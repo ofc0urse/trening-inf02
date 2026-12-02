@@ -236,6 +236,8 @@ select { font: 700 16px var(--f-body); padding: 9px 12px; min-height: 46px; bord
 .expl b { margin-right: 4px; display: inline-flex; align-items: center; gap: 5px; }
 .ans .key svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 button .ic { margin-left: 6px; }
+/* ikony w kafelkach i okrągłych przyciskach stoją na środku, bez odstępu dla tekstu */
+button .ci .ic, button .mi .ic, button.theme .ic { margin-left: 0; }
 .expl b.ok { color: var(--accent); }
 .expl b.no { color: var(--bad); }
 .qnav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
