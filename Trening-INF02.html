@@ -64,7 +64,7 @@ section > p, section > ol, section > ul { max-width: 70ch; }
 nav { position: relative; display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 4px 0; }
 nav::-webkit-scrollbar { display: none; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
-nav a { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 7px; font: 800 15px var(--f-head); text-decoration: none; color: var(--muted); padding: 8px 12px; border-radius: 10px; white-space: nowrap; transition: color .2s; }
+nav a { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 5px; font: 800 15px var(--f-head); text-decoration: none; color: var(--muted); padding: 8px 10px; border-radius: 10px; white-space: nowrap; transition: color .2s; }
 nav a .ic { width: 18px; height: 18px; }
 nav a:hover { color: var(--ink); }
 nav a[aria-current="page"] { color: var(--accent); }
@@ -176,11 +176,18 @@ select { font: 700 16px var(--f-body); padding: 9px 12px; min-height: 46px; bord
   .hero, .more { grid-template-columns: 1fr; }
   .when { padding: 22px; }
 }
-@media (max-width: 640px) {
+/* menu w drugim wierszu, gdy wszystkie zakładki nie mieszczą się obok logo */
+@media (max-width: 1240px) {
   .bar-in { flex-wrap: wrap; gap: 6px 10px; padding-bottom: 4px; }
-  .bar-top { margin-bottom: 22px; }
   .brand { flex: 1; }
-  nav { order: 3; flex-basis: 100%; scroll-snap-type: x proximity; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  nav { order: 3; flex-basis: 100%; }
+}
+@media (max-width: 1000px) { nav a { padding: 8px 9px; gap: 5px; } }
+@media (max-width: 860px) { nav a .ic { display: none; } nav a { padding: 8px; } }
+@media (max-width: 640px) {
+  .bar-top { margin-bottom: 22px; }
+  nav a .ic { display: inline-block; }
+  nav { scroll-snap-type: x proximity; mask-image: linear-gradient(90deg, #000 85%, transparent); }
   nav a { scroll-snap-align: start; }
   .cats { grid-template-columns: 1fr; gap: 12px; }
 }
