@@ -545,6 +545,184 @@ a.btn:hover { background: var(--bg); }
 .game { margin-top: 14px; }
 @media (max-width: 520px) { .bit { width: 36px; min-height: 52px !important; } .bit b { font-size: 18px; } .disk { width: 70px; } }
 
+/* nauka: wizualizacje część 2 */
+.nwidget + .nwidget { margin-top: 18px; }
+.nsvg { width: 100%; max-width: 560px; height: auto; display: block; margin: 8px 0; color: var(--ink); font: 600 12px var(--f-body); overflow: visible; }
+.nsvg text { fill: currentColor; }
+.nsvg .dt { font-weight: 800; font-size: 13px; }
+.nsvg .ds { font-size: 11px; fill: var(--muted); }
+.nsvg .ds.on { fill: var(--accent); font-weight: 800; }
+.nsvg .dev rect, .nsvg .reg rect, .nsvg .alu { fill: var(--paper); stroke: var(--line); stroke-width: 2; transition: fill .2s, stroke .2s, opacity .2s; }
+.nsvg .dev.mid rect { fill: color-mix(in srgb, var(--c-sieci) 18%, var(--paper)); stroke: color-mix(in srgb, var(--c-sieci) 60%, var(--line)); }
+.nsvg .dev.on rect, .nsvg .reg.on rect, .nsvg .reg.on .alu { fill: var(--accent-soft); stroke: var(--accent); }
+.nsvg .dev.ok rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; }
+.nsvg .dev.drop { opacity: .35; }
+.nsvg .dev.off rect { fill: var(--bad-soft); stroke: var(--bad); }
+.nsvg .lnk { stroke: var(--line); stroke-width: 3; fill: none; transition: stroke .2s; }
+.nsvg .lnk.on { stroke: var(--accent); }
+.nsvg .lnk.off { stroke-dasharray: 5 6; opacity: .6; }
+.nsvg .pkt rect { fill: var(--accent); stroke: var(--accent-deep); stroke-width: 1.5; }
+.nsvg .pkt text { fill: var(--accent-ink); font: 800 10px var(--f-mono); }
+.nsvg .pkt.rep rect { fill: var(--c-serwer); stroke: none; }
+.nsvg .pkt.rep text { fill: #fff; }
+.nsvg .hostbox { fill: color-mix(in srgb, var(--ink) 4%, transparent); stroke: var(--line); stroke-dasharray: 6 5; stroke-width: 2; }
+.nsvg .mm { font: 600 12px var(--f-mono); }
+.nsvg .mm.cur { fill: var(--accent); font-weight: 800; }
+.nsvg .rv { font: 900 16px var(--f-mono); }
+.nsvg .axis { stroke: var(--muted); stroke-width: 1.5; }
+.nsvg .wf { fill: none; stroke-width: 3; }
+.nsvg .wf.a0 { stroke: var(--c-sieci); } .nsvg .wf.a1 { stroke: var(--c-serwer); } .nsvg .wf.a2 { stroke: var(--c-sprzet); }
+.nsvg .wf.bad { stroke: var(--bad); stroke-dasharray: 6 4; }
+/* płyta główna */
+.mobo { display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: 16px; align-items: start; }
+.mobo .nsvg { max-width: 320px; }
+.nsvg .pcb { fill: color-mix(in srgb, #2f8f5b 22%, var(--paper)); stroke: color-mix(in srgb, #2f8f5b 60%, var(--line)); stroke-width: 2; }
+.nsvg .hot rect, .nsvg .hot circle { fill: color-mix(in srgb, var(--ink) 55%, var(--paper)); stroke: var(--paper); stroke-width: 1.5; cursor: pointer; transition: fill .15s; }
+.nsvg .hot rect.alt { fill: color-mix(in srgb, var(--c-windows) 60%, var(--paper)); }
+.nsvg .hot rect.in { fill: color-mix(in srgb, var(--ink) 30%, var(--paper)); }
+.nsvg .hot text { fill: var(--paper); pointer-events: none; }
+.nsvg .hot:hover rect, .nsvg .hot:hover circle, .nsvg .hot:focus-visible rect, .nsvg .hot:focus-visible circle { fill: var(--warn); }
+.nsvg .hot.on rect, .nsvg .hot.on circle { fill: var(--accent); }
+.nsvg .hot:focus { outline: none; }
+@media (max-width: 640px) { .mobo { grid-template-columns: 1fr; } .mobo .nsvg { max-width: 260px; margin: 0 auto; } }
+/* RAM */
+.slots { display: flex; gap: 10px; margin: 12px 0; }
+.slot { display: grid; justify-items: center; gap: 6px; width: 64px; min-height: 150px !important; padding: 8px 4px !important; border-radius: 10px; background: color-mix(in srgb, var(--c-sprzet) 12%, var(--paper)); }
+.slot.c2 { background: color-mix(in srgb, var(--c-windows) 14%, var(--paper)); }
+.slot i { width: 18px; height: 104px; border-radius: 3px; border: 2px dashed var(--line); }
+.slot.on i { border: 0; background: repeating-linear-gradient(var(--accent) 0 10px, var(--accent-deep) 10px 14px); }
+.slot span { font: 800 13px var(--f-mono); }
+/* partycje */
+.pbar { display: flex; height: 64px; border-radius: 10px; overflow: hidden; border: 2px solid var(--line); margin: 10px 0; }
+.pp { min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 4px 6px; border-right: 2px solid var(--paper); overflow: hidden; }
+.pp b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp small { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp.pri, .pp.sys { background: color-mix(in srgb, var(--c-dyski) 35%, var(--paper)); }
+.pp.log { background: color-mix(in srgb, var(--c-serwer) 30%, var(--paper)); }
+.pp.ext { display: none; }
+.pp.efi { background: color-mix(in srgb, var(--c-sprzet) 40%, var(--paper)); }
+.pp.msr { background: color-mix(in srgb, var(--muted) 30%, var(--paper)); }
+.pp.rec { background: color-mix(in srgb, var(--warn) 35%, var(--paper)); }
+.pp.dat { background: color-mix(in srgb, var(--c-windows) 30%, var(--paper)); }
+.pp.free { background: var(--bg); }
+.pp.dead { background: repeating-linear-gradient(45deg, var(--bad-soft) 0 8px, var(--paper) 8px 14px); }
+.pp.dead small { color: var(--bad); font-weight: 700; }
+/* montaż */
+.asm { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.asm button { text-align: left; }
+.asm-done { margin: 6px 0 10px; padding-left: 22px; }
+.asm-done li { color: var(--accent); font-weight: 700; margin: 3px 0; }
+.wbox button.wrong { border-color: var(--bad); background: var(--bad-soft); }
+/* zasilacz */
+.psuf { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 16px; margin: 10px 0; }
+.psuf label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); font-weight: 600; }
+.psuf select, .psuf input { font: 500 16px var(--f-body); padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); min-height: 40px; }
+.pwr { display: flex; height: 16px; border-radius: 8px; background: var(--bg); overflow: hidden; border: 1px solid var(--line); margin: 10px 0; }
+.pwr i { background: var(--accent); }
+.pwr i.mar { background: color-mix(in srgb, var(--accent) 35%, var(--paper)); }
+/* okna programów */
+.mock { border: 2px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--paper); margin: 10px 0; max-width: 560px; }
+.mtitle { padding: 7px 12px; background: color-mix(in srgb, var(--c-windows) 22%, var(--paper)); font: 800 14px var(--f-body); display: flex; justify-content: space-between; }
+.mtitle span { color: var(--muted); font-weight: 600; }
+.mtabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.mtabs button { border: 0 !important; border-radius: 0 !important; min-height: 36px !important; background: none; font-size: 14px !important; box-shadow: none; }
+.mtabs button.on { background: var(--bg); color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+.mbody { padding: 10px 14px; }
+.mbody table { border-collapse: collapse; width: 100%; }
+.mbody th { text-align: left; font-size: 13px; color: var(--muted); font-weight: 600; padding: 4px 12px 4px 0; width: 45%; }
+.mbody td { font: 600 14px var(--f-mono); padding: 4px 0; border-bottom: 1px solid var(--line); }
+.mock.run .mbody p { font-size: 14px; margin-top: 0; }
+.mock.run label { display: flex; gap: 8px; align-items: center; font-weight: 600; }
+.mock.run input { flex: 1; min-width: 0; font: 500 15px var(--f-mono); padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.rch .chip { font-size: 13px !important; min-height: 34px !important; padding: 4px 10px !important; }
+.cz label { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 600; }
+.cz input { font: 500 16px var(--f-mono); padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); width: 160px; }
+/* AD */
+.adt, .adt ul { list-style: none; margin: 0; padding-left: 0; }
+.adt ul { padding-left: 22px; border-left: 2px solid var(--line); margin-left: 12px; }
+.adt li { margin: 4px 0; }
+.adn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px !important; padding: 4px 10px !important; font-size: 15px !important; }
+.adn.hit { background: var(--accent-soft); border-color: var(--accent); }
+.adn.gpo { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-deep); }
+.adn em { font-style: normal; font: 800 11px var(--f-mono); padding: 1px 5px; border-radius: 4px; background: var(--paper); color: var(--accent); }
+/* terminal */
+.tgrid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .tgrid { grid-template-columns: 1fr; } }
+.term { background: #14201a; color: #d7f5e3; border-radius: 10px; padding: 12px 14px; font: 500 14px/1.5 var(--f-mono); height: 280px; overflow: auto; cursor: text; }
+.term.tsm { height: auto; min-height: 60px; max-height: 220px; cursor: default; }
+.tout div { white-space: pre-wrap; overflow-wrap: anywhere; }
+.tline { display: flex; gap: 0; align-items: baseline; }
+.tp { color: #7ee0a8; white-space: pre; flex: none; max-width: 70%; overflow: hidden; text-overflow: ellipsis; }
+.tin { flex: 1; min-width: 40px; background: none; border: 0; outline: none; color: #fff; font: inherit; padding: 0; }
+.ttask { margin: 0 0 10px; padding-left: 22px; }
+.ttask li { margin: 5px 0; color: var(--muted); }
+.ttask li.cur { color: var(--ink); font-weight: 700; }
+.ttask li.done { color: var(--accent); text-decoration: line-through; }
+.lamps { display: flex; gap: 12px; flex-wrap: wrap; margin: 10px 0; }
+/* skrypty */
+.code { margin: 6px 0; padding: 10px 10px 10px 38px; border-radius: 8px; background: var(--bg); font: 500 14px/1.6 var(--f-mono); overflow-x: auto; }
+.code li { white-space: pre; padding: 0 6px; border-radius: 4px; }
+.code li.cur { background: var(--accent-soft); outline: 2px solid var(--accent); }
+.code li.done { color: var(--muted); }
+/* phishing */
+.mail { border: 2px solid var(--line); border-radius: 10px; overflow: hidden; margin: 10px 0; }
+.mh { padding: 10px 14px; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 14px; display: grid; gap: 4px; justify-items: start; }
+.mb2 { padding: 4px 14px 10px; }
+.ph { all: unset; cursor: pointer; border-radius: 4px; padding: 1px 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ph:hover, .ph:focus-visible { background: var(--warn-soft); outline: 2px dashed var(--warn); }
+.ph.on { background: var(--bad-soft); outline: 2px solid var(--bad); }
+.ph.lnkp { color: #1a5fb4; text-decoration: underline; }
+/* oś czasu egzaminu */
+.tl { display: flex; gap: 4px; margin: 10px 0; }
+.tls { display: grid; gap: 2px; min-width: 0; text-align: left; padding: 8px !important; border-radius: 8px; }
+.tls b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tls small { font-size: 11px; color: var(--muted); }
+.tls.on { background: var(--accent-soft); border-color: var(--accent); }
+@media (max-width: 640px) { .tl { flex-direction: column; } .tls { flex: none !important; } }
+/* słownik */
+.dgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.dw { display: grid; gap: 2px; text-align: left; padding: 8px 12px !important; }
+.dw span { font-weight: 800; }
+.dw em { font-style: normal; font-size: 14px; color: var(--accent); visibility: hidden; }
+.dw.on { border-color: var(--accent); background: var(--accent-soft); }
+.dw.on em { visibility: visible; }
+/* quiz z kart */
+.pq { padding: 14px; border-radius: 10px; background: var(--bg); }
+.pqh { display: flex; justify-content: space-between; }
+.pqs { font-weight: 700; font-size: 17px; }
+.pqo { display: grid; gap: 8px; }
+.pqo button { text-align: left; }
+.pqo button.right { border-color: var(--accent); background: var(--accent-soft); }
+.pqo button.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.pqo button:disabled { opacity: 1; }
+/* porty */
+.nsvg .door rect { fill: var(--paper); stroke: var(--line); stroke-width: 2; transition: fill .2s; }
+.nsvg .door.on rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; }
+.nsvg .door.q { cursor: pointer; }
+.nsvg .door.q:hover rect, .nsvg .door.q:focus-visible rect { fill: var(--warn-soft); }
+.pacts .chip { font-size: 13px !important; min-height: 34px !important; }
+/* routing */
+.rtab tr.hit td { background: var(--warn-soft); }
+.rtab tr.win td { background: var(--accent-soft); font-weight: 800; }
+/* media */
+.mbar { display: grid; grid-template-columns: 180px 1fr; gap: 2px 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.mbar span { font-weight: 700; font-size: 14px; }
+.mbar > div { position: relative; height: 14px; background: var(--bg); border-radius: 7px; }
+.mbar > div i { display: block; height: 100%; border-radius: 7px; }
+.mbar > div b { position: absolute; top: -5px; bottom: -5px; width: 3px; background: var(--ink); border-radius: 2px; }
+.mbar small { grid-column: 2; font-size: 12px; color: var(--muted); }
+.mbar.no { opacity: .45; }
+.mbar.ok span::after { content: " ✓"; color: var(--accent); }
+.c-cu { background: #c77d2e; } .c-mm { background: #2fa7b5; } .c-sm { background: #e0b100; }
+@media (max-width: 640px) { .mbar { grid-template-columns: 1fr; } .mbar small { grid-column: 1; } }
+/* kapsułkowanie */
+.encap { display: flex; flex-wrap: wrap; gap: 3px; margin: 10px 0; }
+.eh { padding: 8px 10px; border-radius: 6px; font: 700 13px var(--f-mono); }
+.eh.data { background: color-mix(in srgb, var(--c-podstawy) 30%, var(--paper)); }
+.eh.tcp { background: color-mix(in srgb, var(--c-serwer) 35%, var(--paper)); }
+.eh.ip { background: color-mix(in srgb, var(--c-sieci) 35%, var(--paper)); }
+.eh.eth { background: color-mix(in srgb, var(--c-sprzet) 40%, var(--paper)); }
+.encap.bits { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -2902,6 +3080,967 @@ W.lsdou = el => stepper(el, "Zasady stosują się po kolei. Jeśli dwie ustawiaj
   ["OU: jednostka organizacyjna", "GPO podpięte do OU, np. Biuro. Stosowane na końcu, więc wygrywa. Dlatego na egzaminie tapetę albo blokadę Panelu sterowania podpinasz do OU z zadania."]
 ], i => `<svg viewBox="0 0 320 70" class="stsvg" aria-hidden="true">${["L", "S", "D", "OU"].map((t, k) => `<rect x="${12 + k * 77}" y="15" width="64" height="40" rx="8" class="box${k <= i ? " on" : ""}"/><text x="${44 + k * 77}" y="41" text-anchor="middle">${t}</text>`).join("")}</svg>`);
 
+// ---------- nauka: wizualizacje, część 2 (animacje i symulatory) ----------
+const SVGNS = "http://www.w3.org/2000/svg";
+const noMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = ms => new Promise(r => setTimeout(r, noMotion() ? 0 : ms));
+// pakiet (prostokącik z napisem) jedzie po łamanej pts; kończy się Promise
+const fly = (svg, pts, label = "", cls = "", ms = 650) => new Promise(res => {
+  const g = document.createElementNS(SVGNS, "g");
+  g.setAttribute("class", "pkt " + cls);
+  const w = Math.max(30, label.length * 6.4 + 12);
+  g.innerHTML = `<rect x="${-w / 2}" y="-9" width="${w}" height="18" rx="5"/>${label ? `<text y="4" text-anchor="middle">${label}</text>` : ""}`;
+  svg.appendChild(g);
+  const seg = []; let tot = 0;
+  for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); tot += d; }
+  const dur = noMotion() ? 0 : ms, t0 = performance.now();
+  const step = now => {
+    const f = dur ? Math.min(1, (now - t0) / dur) : 1;
+    let d = f * tot, i = 0;
+    while (i < seg.length - 1 && d > seg[i]) { d -= seg[i]; i++; }
+    const k = seg[i] ? Math.min(1, d / seg[i]) : 1;
+    g.setAttribute("transform", `translate(${pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k} ${pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k})`);
+    if (f < 1 && g.isConnected) requestAnimationFrame(step); else setTimeout(() => { g.remove(); res(); }, dur ? 120 : 0);
+  };
+  requestAnimationFrame(step);
+});
+const svgEl = (vb, inner, cls = "") => `<svg viewBox="${vb}" class="nsvg ${cls}" role="img">${inner}</svg>`;
+// urządzenie na schemacie: prostokąt z podpisem
+const devBox = (id, x, y, w, h, t, sub = "", cls = "") => `<g class="dev ${cls}" data-dev="${id}"><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="9"/><text x="${x}" y="${y + (sub ? -2 : 5)}" text-anchor="middle" class="dt">${t}</text>${sub ? `<text x="${x}" y="${y + 13}" text-anchor="middle" class="ds">${sub}</text>` : ""}</g>`;
+
+// quiz z kartami scenariuszy: [scenariusz, [odpowiedzi], indeks dobrej, wyjaśnienie]
+const pickq = (el, intro, items) => {
+  const list = shuffle(items.slice());
+  let i = 0, ok = 0;
+  const draw = () => {
+    if (i >= list.length) {
+      el.innerHTML = `<div class="pq done"><p class="pqs">Wynik: <b>${ok} z ${list.length}</b></p><button class="primary pqr">Jeszcze raz</button></div>`;
+      wq(el, ".pqr").onclick = () => { list.splice(0, list.length, ...shuffle(items.slice())); i = 0; ok = 0; draw(); };
+      return;
+    }
+    const [s, opts, good] = list[i], order = shuffle(opts.map((_, k) => k));
+    el.innerHTML = `<p class="wlead">${intro}</p><div class="pq"><div class="pqh"><span class="muted small">${i + 1} z ${list.length}</span><span class="muted small">dobrze: ${ok}</span></div>
+      <p class="pqs">${s}</p><div class="pqo">${order.map(k => `<button data-k="${k}">${opts[k]}</button>`).join("")}</div><div class="pqe" aria-live="polite"></div></div>`;
+    wqa(el, ".pqo button").forEach(b => b.onclick = () => {
+      const k = +b.dataset.k, right = k === good;
+      if (right) ok++;
+      wqa(el, ".pqo button").forEach(x => { x.disabled = true; if (+x.dataset.k === good) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
+      wq(el, ".pqe").innerHTML = `<p>${right ? `<b class="okc">Dobrze.</b> ` : `<b class="noc">Nie.</b> `}${list[i][3]}</p><button class="primary pqn">${i + 1 < list.length ? "Następne" : "Wynik"}</button>`;
+      wq(el, ".pqn").onclick = () => { i++; draw(); };
+    });
+  };
+  draw();
+};
+
+// ===== SPRZĘT =====
+
+// procesor: cykl rozkazowy na małym programie
+W.cpu = el => {
+  const prog = [["LOAD", 7, "ACC ← 7"], ["ADD", 5, "ACC ← ACC + 5"], ["SUB", 2, "ACC ← ACC − 2"], ["STORE", 6, "pamięć[6] ← ACC"], ["HALT", "", "stop"]];
+  const ph = ["Pobranie (fetch)", "Dekodowanie (decode)", "Wykonanie (execute)"];
+  let pc, ir, acc, mem6, p, done;
+  const reset = () => { pc = 0; ir = "—"; acc = 0; mem6 = "—"; p = 0; done = false; };
+  reset();
+  el.innerHTML = `<p class="wlead">Procesor w kółko powtarza trzy kroki: pobierz rozkaz, zdekoduj, wykonaj. Klikaj „Następny krok” i patrz, co się zmienia.</p>
+    <div class="cpuv"></div><div class="stbox" aria-live="polite"></div>
+    <div class="row-btns"><button class="primary cn">Następny krok</button><button class="cr">Od początku</button></div>`;
+  const draw = msg => {
+    const on = k => (!done && p === k) ? " on" : "";
+    wq(el, ".cpuv").innerHTML = svgEl("0 0 520 210", `
+      <g class="dev${on(0)}"><rect x="10" y="10" width="150" height="190" rx="10"/><text x="85" y="30" text-anchor="middle" class="dt">Pamięć RAM</text>
+      ${prog.map((r, k) => `<text x="22" y="${56 + k * 22}" class="mm${k === pc && !done ? " cur" : ""}">${k}: ${r[0]} ${r[1]}</text>`).join("")}<text x="22" y="${56 + 5 * 22}" class="mm">6: ${mem6}</text></g>
+      <path d="M160 70H230" class="lnk${on(0)}"/><path d="M160 150H230" class="lnk${p === 2 && !done && prog[Math.max(0, pc - 1)][0] === "STORE" ? " on" : ""}"/>
+      <g class="dev"><rect x="230" y="10" width="280" height="190" rx="10"/><text x="370" y="30" text-anchor="middle" class="dt">Procesor</text></g>
+      <g class="reg${on(0)}"><rect x="245" y="45" width="110" height="40" rx="6"/><text x="300" y="62" text-anchor="middle" class="ds">PC (licznik rozkazów)</text><text x="300" y="79" text-anchor="middle" class="rv">${pc}</text></g>
+      <g class="reg${on(1)}"><rect x="385" y="45" width="110" height="40" rx="6"/><text x="440" y="62" text-anchor="middle" class="ds">IR (rejestr rozkazu)</text><text x="440" y="79" text-anchor="middle" class="rv">${ir}</text></g>
+      <g class="reg${on(2)}"><path d="M250 120h90l-15 40h-60z" class="alu"/><text x="295" y="145" text-anchor="middle" class="dt">ALU</text></g>
+      <g class="reg${on(2)}"><rect x="385" y="115" width="110" height="40" rx="6"/><text x="440" y="132" text-anchor="middle" class="ds">ACC (akumulator)</text><text x="440" y="149" text-anchor="middle" class="rv">${acc}</text></g>
+      <text x="370" y="190" text-anchor="middle" class="ds">${done ? "Program zakończony" : "Faza: " + ph[p]}</text>`);
+    wq(el, ".stbox").innerHTML = msg || `<b>Start</b><p>PC = 0, więc procesor zacznie od rozkazu spod adresu 0.</p>`;
+    wq(el, ".cn").disabled = done;
+  };
+  wq(el, ".cn").onclick = () => {
+    let msg;
+    if (p === 0) { const r = prog[pc]; ir = `${r[0]} ${r[1]}`.trim(); msg = `<b>Pobranie</b><p>Procesor czyta z pamięci adres wskazany przez PC (${pc}) i kopiuje rozkaz „${ir}” do rejestru IR. PC rośnie o 1, żeby wskazywał następny rozkaz.</p>`; pc++; p = 1; }
+    else if (p === 1) { const r = prog[pc - 1]; msg = `<b>Dekodowanie</b><p>Układ sterowania rozpoznaje rozkaz ${r[0]}: oznacza on „${r[2]}”. Wie już, których układów użyć.</p>`; p = 2; }
+    else {
+      const r = prog[pc - 1];
+      if (r[0] === "LOAD") acc = r[1]; if (r[0] === "ADD") acc += r[1]; if (r[0] === "SUB") acc -= r[1]; if (r[0] === "STORE") mem6 = acc;
+      msg = r[0] === "HALT" ? `<b>Koniec</b><p>HALT zatrzymuje program. W pamięci pod adresem 6 jest wynik: ${mem6}.</p>` : `<b>Wykonanie</b><p>${r[0] === "STORE" ? `Wynik z akumulatora (${acc}) trafia do pamięci pod adres 6.` : `ALU liczy: ${r[2]}. Teraz ACC = ${acc}.`}</p>`;
+      if (r[0] === "HALT") done = true; p = 0;
+    }
+    draw(msg);
+  };
+  wq(el, ".cr").onclick = () => { reset(); draw(); };
+  draw();
+};
+
+// płyta główna: klikalny schemat i tryb „znajdź”
+W.mobo = el => {
+  const P = {
+    cpu: ["Gniazdo procesora", "Tu wkładasz procesor. Intel ma nóżki w gnieździe (LGA 1700, LGA 1851), AMD AM4 nóżki w procesorze, AM5 już w gnieździe. Trójkącik na rogu procesora pasuje do znaczka na gnieździe."],
+    ram: ["Sloty DIMM na RAM", "Cztery sloty pamięci. Dwa moduły wkładasz w sloty tego samego koloru (zwykle A2 i B2), wtedy działa dual channel."],
+    pcie16: ["PCIe x16", "Długie złącze na kartę graficzną, najbliżej procesora."],
+    pcie1: ["PCIe x1", "Krótkie złącze na mniejsze karty: sieciową, dźwiękową, kontroler USB."],
+    m2: ["Złącze M.2", "Na płaski dysk SSD (NVMe albo SATA). Przykręcasz go małą śrubką."],
+    sata: ["Porty SATA", "Tu podłączasz kablem dyski 2,5″ i 3,5″ oraz napędy. Płaskie gniazdo w kształcie litery L."],
+    atx: ["ATX 24-pin", "Główne zasilanie płyty z zasilacza. Największa wtyczka."],
+    eps: ["EPS 8-pin (4+4)", "Dodatkowe zasilanie procesora, zwykle w lewym górnym rogu płyty."],
+    chip: ["Chipset", "Układ, który łączy procesor z resztą: portami SATA, USB, częścią złączy PCIe. Często pod radiatorem."],
+    cmos: ["Bateria CMOS (CR2032)", "Podtrzymuje zegar i ustawienia UEFI. Gdy po wyłączeniu z prądu znika data i godzina, wymień baterię."],
+    io: ["Panel tylny I/O", "Złącza wystające z tyłu obudowy: USB, RJ-45 (sieć), audio, HDMI/DisplayPort z grafiki zintegrowanej."],
+    fp: ["Złącze panelu przedniego", "Tu wpinasz kabelki z obudowy: przycisk Power, Reset, diody zasilania i dysku. Opis jest na płycie i w instrukcji."]
+  };
+  const shapes = `
+    <rect x="10" y="10" width="300" height="340" rx="8" class="pcb"/>
+    <g data-p="io"><rect x="14" y="20" width="44" height="120" rx="3"/><text x="36" y="84" text-anchor="middle" class="ds" transform="rotate(-90 36 84)">I/O</text></g>
+    <g data-p="eps"><rect x="70" y="18" width="40" height="16" rx="3"/></g>
+    <g data-p="cpu"><rect x="90" y="56" width="90" height="90" rx="4"/><rect x="105" y="71" width="60" height="60" rx="3" class="in"/><text x="135" y="105" text-anchor="middle" class="ds">CPU</text></g>
+    <g data-p="ram">${[0, 1, 2, 3].map(k => `<rect x="${206 + k * 14}" y="40" width="9" height="140" rx="2" class="${k % 2 ? "alt" : ""}"/>`).join("")}</g>
+    <g data-p="atx"><rect x="268" y="196" width="22" height="64" rx="3"/></g>
+    <g data-p="pcie1"><rect x="80" y="176" width="40" height="9" rx="2"/></g>
+    <g data-p="m2"><rect x="80" y="200" width="110" height="14" rx="3"/></g>
+    <g data-p="pcie16"><rect x="80" y="232" width="160" height="10" rx="2"/></g>
+    <g data-p="chip"><rect x="170" y="268" width="50" height="44" rx="4"/></g>
+    <g data-p="cmos"><circle cx="110" cy="290" r="16"/></g>
+    <g data-p="sata">${[0, 1, 2, 3].map(k => `<rect x="${240 + (k % 2) * 24}" y="${280 + Math.floor(k / 2) * 22}" width="18" height="14" rx="2"/>`).join("")}</g>
+    <g data-p="fp"><rect x="180" y="328" width="60" height="12" rx="2"/></g>`;
+  let mode = "look", target = null, score = 0, tries = 0;
+  el.innerHTML = `<div class="wrow"><button class="chip on" data-m="look">Oglądaj</button><button class="chip" data-m="find">Znajdź na płycie</button></div>
+    <div class="mobo">${svgEl("0 0 320 360", shapes, "mb")}<div class="stbox mbi" aria-live="polite"></div></div>`;
+  const svg = wq(el, "svg"), info = wq(el, ".mbi");
+  wqa(svg, "[data-p]").forEach(g => { g.setAttribute("class", "hot"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", P[g.dataset.p][0]); });
+  const next = () => { target = shuffle(Object.keys(P))[0]; info.innerHTML = `<b>Kliknij: ${P[target][0]}</b><p class="muted small">Trafione: ${score} z ${tries}</p>`; };
+  const pick = k => {
+    wqa(svg, "[data-p]").forEach(g => g.classList.toggle("on", g.dataset.p === k));
+    if (mode === "look") { info.innerHTML = `<b>${P[k][0]}</b><p>${P[k][1]}</p>`; return; }
+    tries++;
+    if (k === target) { score++; info.innerHTML = `<b class="okc">Dobrze, to ${P[k][0]}.</b><p>${P[k][1]}</p><p class="muted small">Trafione: ${score} z ${tries}</p><button class="primary mbn">Następne</button>`; wq(info, ".mbn").onclick = next; }
+    else info.innerHTML = `<b class="noc">To ${P[k][0]}.</b><p>Szukasz: <b>${P[target][0]}</b>. Spróbuj jeszcze raz.</p><p class="muted small">Trafione: ${score} z ${tries}</p>`;
+  };
+  svg.addEventListener("click", e => { const g = e.target.closest("[data-p]"); if (g) pick(g.dataset.p); });
+  svg.addEventListener("keydown", e => { const g = e.target.closest("[data-p]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(g.dataset.p); } });
+  el.addEventListener("click", e => { const t = e.target.closest("[data-m]"); if (!t) return; mode = t.dataset.m; wqa(el, "[data-m]").forEach(c => c.classList.toggle("on", c === t)); score = 0; tries = 0; wqa(svg, "[data-p]").forEach(g => g.classList.remove("on")); if (mode === "find") next(); else info.innerHTML = "<b>Kliknij element płyty</b><p>Zobaczysz, co to jest i co się do niego podłącza.</p>"; });
+  info.innerHTML = "<b>Kliknij element płyty</b><p>Zobaczysz, co to jest i co się do niego podłącza.</p>";
+};
+
+// RAM: sloty, dual channel, przepustowość i opóźnienie
+W.dualch = el => {
+  const T = { "DDR4-3200": [3200, 16], "DDR5-5600": [5600, 40], "DDR3-1600": [1600, 11] };
+  let slots = [false, true, false, false], type = "DDR4-3200", cl = 16;
+  el.innerHTML = `<p class="wlead">Klikaj sloty, żeby włożyć albo wyjąć moduł. Sloty A1 i B1 mają jeden kolor, A2 i B2 drugi.</p>
+    <div class="wrow"><label>Pamięć <select class="rt">${Object.keys(T).map(k => `<option${k === type ? " selected" : ""}>${k}</option>`).join("")}</select></label><label>CL <input class="rc" type="number" min="5" max="60" value="${cl}"></label></div>
+    <div class="slots"></div><div class="wout"></div>`;
+  const draw = () => {
+    wq(el, ".slots").innerHTML = ["A1", "A2", "B1", "B2"].map((n, k) => `<button class="slot${k % 2 ? " c2" : ""}${slots[k] ? " on" : ""}" data-s="${k}" aria-pressed="${slots[k]}"><i></i><span>${n}</span></button>`).join("");
+    const a = slots[0] || slots[1], b = slots[2] || slots[3], n = slots.filter(Boolean).length;
+    const ch = a && b ? 2 : n ? 1 : 0, mts = T[type][0];
+    const bw = ch * 8 * mts / 1000, ns = (cl * 2000 / mts).toFixed(1);
+    const pair = (slots[1] && slots[3] && !slots[0] && !slots[2]) || (slots[0] && slots[2] && !slots[1] && !slots[3]);
+    wq(el, ".wout").innerHTML = n === 0 ? `<p class="noc">Bez pamięci komputer nie przejdzie POST: usłyszysz sygnały dźwiękowe albo zobaczysz diodę DRAM.</p>` :
+      `<table class="wtab"><tr><th>tryb</th><td><b>${ch === 2 ? "dual channel" : "single channel"}</b> (${n} ${n === 1 ? "moduł" : n < 5 ? "moduły" : "modułów"})</td></tr>
+      <tr><th>przepustowość</th><td class="m">${ch} × 8 B × ${mts} MT/s ≈ ${bw.toFixed(1)} GB/s</td></tr>
+      <tr><th>opóźnienie</th><td class="m">CL${cl} × 2000 / ${mts} ≈ ${ns} ns</td></tr></table>
+      <p class="muted small">${ch === 2 ? (pair || n === 4 ? "Moduły w slotach tego samego koloru: oba kanały pracują razem, przepustowość się podwaja." : "Dwa kanały działają, ale producent zaleca sloty tego samego koloru (najpierw A2 i B2).") : n === 2 ? "Oba moduły są w kanale A, więc działa tylko jeden kanał. Przełóż jeden do kanału B." : "Jeden moduł to jeden kanał. Drugi moduł w kanale B podwoi przepustowość."} Wyższe taktowanie przy tym samym CL to mniejsze opóźnienie w nanosekundach.</p>`;
+  };
+  el.addEventListener("click", e => { const t = e.target.closest("[data-s]"); if (t) { slots[+t.dataset.s] = !slots[+t.dataset.s]; draw(); } });
+  wq(el, ".rt").onchange = e => { type = e.target.value; cl = T[type][1]; wq(el, ".rc").value = cl; draw(); };
+  wq(el, ".rc").oninput = e => { const v = parseInt(e.target.value, 10); if (v > 0) { cl = v; draw(); } };
+  draw();
+};
+
+// dyski: budowanie partycji na MBR i GPT
+W.parts = el => {
+  let table = "MBR", size = 3000, parts = [];
+  const LIM = 2199; // GB, 2 TiB dla MBR przy sektorze 512 B
+  el.innerHTML = `<p class="wlead">Wybierz tablicę partycji i dodawaj partycje. Zobacz, gdzie MBR się kończy.</p>
+    <div class="wrow"><button class="chip on" data-t="MBR">MBR</button><button class="chip" data-t="GPT">GPT</button>
+    <label>Dysk <select class="ds2"><option value="1000">1 TB</option><option value="3000" selected>3 TB</option></select></label></div>
+    <div class="pbar"></div>
+    <div class="wrow"><label>Rozmiar <select class="psz"><option>100</option><option selected>300</option><option>500</option><option>1000</option></select> GB</label>
+    <button class="primary padd">Dodaj partycję podstawową</button><button class="pext">Dodaj rozszerzoną z logicznymi</button><button class="pclr">Wyczyść</button></div><div class="wout" aria-live="polite"></div>`;
+  const used = () => parts.reduce((s, p) => s + p.s, 0);
+  const draw = msg => {
+    const usable = table === "MBR" ? Math.min(size, LIM) : size;
+    wq(el, ".pext").hidden = table !== "MBR";
+    wq(el, ".pbar").innerHTML = parts.map((p, k) => `<div class="pp ${p.t}" style="flex-basis:${p.s / size * 100}%" title="${p.n}"><b>${p.n}</b><small>${p.s >= 1000 ? p.s / 1000 + " TB" : p.s + " GB"}</small></div>`).join("") +
+      `<div class="pp free" style="flex-basis:${Math.max(0, usable - used()) / size * 100}%"><small>wolne</small></div>` +
+      (usable < size ? `<div class="pp dead" style="flex-basis:${(size - usable) / size * 100}%"><small>MBR tego nie widzi</small></div>` : "");
+    const prim = parts.filter(p => p.t !== "log").length;
+    wq(el, ".wout").innerHTML = `<p>${msg || (table === "MBR" ? `MBR: najwyżej 4 partycje podstawowe albo 3 podstawowe i 1 rozszerzona, w której robisz dowolnie wiele logicznych. Teraz: ${prim} z 4 wpisów w tablicy.` : `GPT: Windows pozwala na 128 partycji, nie ma podziału na podstawowe i logiczne. Dysk może mieć wiele TB. Do rozruchu potrzeba UEFI.`)}</p>`;
+  };
+  const add = (t, s) => {
+    const usable = table === "MBR" ? Math.min(size, LIM) : size;
+    if (used() + s > usable) return draw(table === "MBR" && size > LIM ? `Brak miejsca. Na MBR zostaje tylko ok. 2 TB (2 TiB), reszta dysku 3 TB jest stracona. Żeby jej użyć, przekonwertuj dysk na GPT.` : "Brak wolnego miejsca na dysku.");
+    if (table === "MBR") {
+      const prim = parts.filter(p => p.t !== "log").length, ext = parts.some(p => p.t === "ext");
+      if (t === "pri" && prim >= 4) return draw("Tablica MBR ma tylko 4 wpisy. Piątej partycji podstawowej nie zrobisz: użyj partycji rozszerzonej z logicznymi albo GPT.");
+      if (t === "pri" && prim >= 3 && ext) return draw("Są już 3 podstawowe i rozszerzona, czyli wszystkie 4 wpisy. Dodawaj partycje logiczne.");
+      if (t === "log") {
+        if (!ext) { if (prim >= 4) return draw("Nie ma wolnego wpisu na partycję rozszerzoną."); parts.push({ t: "ext", n: "rozszerzona", s: 0 }); }
+        const nl = parts.filter(p => p.t === "log").length;
+        parts.push({ t: "log", n: `logiczna ${nl + 1}`, s });
+        return draw(`Dodano partycję logiczną w rozszerzonej. Rozszerzona to „pojemnik” i zajmuje jeden z 4 wpisów MBR.`);
+      }
+      parts.push({ t: "pri", n: `podstawowa ${prim + 1}`, s });
+    } else parts.push({ t: "pri", n: `partycja ${parts.length + 1}`, s });
+    draw();
+  };
+  wq(el, ".padd").onclick = () => add("pri", +wq(el, ".psz").value);
+  wq(el, ".pext").onclick = () => add("log", +wq(el, ".psz").value);
+  wq(el, ".pclr").onclick = () => { parts = []; draw(); };
+  wq(el, ".ds2").onchange = e => { size = +e.target.value; parts = []; draw(); };
+  el.addEventListener("click", e => { const t = e.target.closest("[data-t]"); if (!t) return; table = t.dataset.t; parts = []; wqa(el, "[data-t]").forEach(c => c.classList.toggle("on", c === t)); draw(); });
+  draw();
+};
+
+// montaż: ułóż kroki po kolei
+W.assembly = el => {
+  const S = [
+    ["Załóż opaskę antystatyczną", "Najpierw rozładuj się i przypnij opaskę do obudowy. Pracuj na wyłączonym sprzęcie, zasilacz odłączony od gniazdka."],
+    ["Włóż procesor do gniazda", "Podnieś dźwignię, dopasuj trójkącik na rogu, połóż bez nacisku i zamknij dźwignię."],
+    ["Nałóż pastę termoprzewodzącą", "Mała kropla na środek procesora. Docisk chłodzenia sam ją rozprowadzi."],
+    ["Zamontuj chłodzenie i podłącz wentylator do CPU_FAN", "Bez wentylatora na CPU_FAN płyta może nie wystartować albo pokaże błąd."],
+    ["Włóż RAM w sloty tego samego koloru", "Wcięcie w module musi trafić w występ slotu. Dociśnij, aż zatrzaski klikną."],
+    ["Przykręć płytę do obudowy na dystansach", "Najpierw zaślepka panelu I/O w obudowie. Dystanse zapobiegają zwarciu z blachą."],
+    ["Zamontuj zasilacz, dysk i kartę graficzną", "Dysk M.2 możesz wkręcić wcześniej. Grafika do najwyższego PCIe x16."],
+    ["Podłącz zasilanie: 24-pin, 8-pin CPU, SATA, PCIe", "Zapomniany 8-pin procesora to częsta przyczyna braku startu."],
+    ["Podłącz panel przedni: Power SW, Reset, LED", "Zgodnie z opisem na płycie. Bez Power SW przycisk obudowy nic nie zrobi."],
+    ["Uruchom i sprawdź POST oraz UEFI", "W UEFI sprawdź, czy widać procesor, całą pamięć i dyski. Ustaw kolejność rozruchu."]
+  ];
+  let done = 0, order = shuffle(S.map((_, k) => k)), miss = 0;
+  const draw = msg => {
+    el.innerHTML = `<p class="wlead">Kliknij kroki w kolejności, w jakiej składasz komputer.</p>
+      <ol class="asm-done">${S.slice(0, done).map(s => `<li>${s[0]}</li>`).join("")}</ol>
+      ${done < S.length ? `<div class="asm">${order.filter(k => k >= done).map(k => `<button data-k="${k}">${S[k][0]}</button>`).join("")}</div>` : `<p class="okc"><b>Gotowe! Pomyłki: ${miss}.</b></p><button class="primary ar">Jeszcze raz</button>`}
+      <div class="stbox" aria-live="polite">${msg || "<p>Zacznij od tego, co robisz zanim w ogóle dotkniesz podzespołów.</p>"}</div>`;
+    const r = wq(el, ".ar"); if (r) r.onclick = () => { done = 0; miss = 0; order = shuffle(S.map((_, k) => k)); draw(); };
+  };
+  el.addEventListener("click", e => {
+    const t = e.target.closest("[data-k]"); if (!t) return;
+    const k = +t.dataset.k;
+    if (k === done) { done++; draw(`<b class="okc">${S[k][0]}</b><p>${S[k][1]}</p>`); }
+    else { miss++; t.classList.add("wrong"); setTimeout(() => t.classList.remove("wrong"), 500); wq(el, ".stbox").innerHTML = `<b class="noc">Jeszcze nie teraz.</b><p>Najpierw: coś, co robisz wcześniej. Pomyłki: ${miss}.</p>`; }
+  });
+  draw();
+};
+
+// zasilacz: kalkulator mocy
+W.psu = el => {
+  const C = [["Procesor", [["biurowy 65 W", 65], ["wydajny 125 W", 125], ["topowy 250 W", 250]], 1], ["Karta graficzna", [["zintegrowana", 0], ["średnia 170 W", 170], ["mocna 320 W", 320]], 1], ["Płyta główna", [["płyta 40 W", 40]], 0], ["Moduły RAM (po 5 W)", null, 2], ["Dyski HDD (po 8 W)", null, 1], ["Dyski SSD (po 4 W)", null, 1], ["Wentylatory (po 3 W)", null, 3]];
+  const W5 = [5, 0, 0, 5, 8, 4, 3];
+  el.innerHTML = `<p class="wlead">Wybierz podzespoły. Moc zasilacza dobierasz z zapasem, a UPS liczysz w VA.</p><div class="psuf">${C.map((c, k) => `<label>${c[0]} ${c[1] ? `<select data-k="${k}">${c[1].map(o => `<option value="${o[1]}">${o[0]}</option>`).join("")}</select>` : `<input type="number" min="0" max="8" value="${c[2]}" data-k="${k}">`}</label>`).join("")}</div><div class="wout"></div>`;
+  const draw = () => {
+    let sum = 0;
+    wqa(el, "[data-k]").forEach(x => { const k = +x.dataset.k; sum += C[k][1] ? +x.value : (+x.value || 0) * W5[k]; });
+    const need = Math.ceil(sum * 1.3), std = [350, 450, 550, 650, 750, 850, 1000, 1200].find(v => v >= need) || 1600;
+    const va = Math.ceil(sum / 0.6 / 50) * 50;
+    wq(el, ".wout").innerHTML = `<div class="pwr"><i style="width:${Math.min(100, sum / std * 100)}%"></i><i class="mar" style="width:${Math.min(100, (need - sum) / std * 100)}%"></i></div>
+      <table class="wtab"><tr><th>pobór podzespołów</th><td class="m">${sum} W</td></tr><tr><th>z zapasem 30%</th><td class="m">${need} W → zasilacz <b>${std} W</b></td></tr>
+      <tr><th>z gniazdka (80 PLUS Gold, ok. 90%)</th><td class="m">${Math.round(sum / 0.9)} W</td></tr><tr><th>UPS (współczynnik mocy 0,6)</th><td class="m">${sum} W / 0,6 ≈ <b>${va} VA</b></td></tr></table>
+      <p class="muted small">Waty (W) to moc rzeczywista, VA to moc pozorna. Na UPS piszą zwykle VA, a VA ≥ W. Sprawność 80 PLUS mówi, ile prądu z gniazdka zamienia się w moc dla komputera, a nie o mocy zasilacza.</p>`;
+  };
+  el.addEventListener("input", draw); el.addEventListener("change", draw);
+  draw();
+};
+
+// UPS: co się dzieje przy zaniku prądu
+W.ups = el => {
+  const T = {
+    off: ["Offline (standby)", "Normalnie prąd idzie z sieci prosto do komputera. Przy zaniku UPS przełącza się na baterię w ok. 5–10 ms. Najtańszy, do domu."],
+    li: ["Line-interactive", "Jak offline, ale ma AVR: wyrównuje za niskie i za wysokie napięcie bez sięgania po baterię. Przełączenie ok. 2–4 ms. Typowy do biura i małych serwerów."],
+    on: ["Online (podwójna konwersja)", "Prąd zawsze idzie przez prostownik, baterię i falownik. Przy zaniku nic się nie przełącza: czas 0 ms. Najdroższy, do serwerowni."]
+  };
+  let t = "off", cut = false;
+  el.innerHTML = `<div class="wrow">${Object.keys(T).map(k => `<button class="chip${k === t ? " on" : ""}" data-u="${k}">${T[k][0]}</button>`).join("")}</div><div class="upsv"></div>
+    <div class="row-btns"><button class="primary ucut">Wyłącz prąd w sieci</button></div><div class="stbox" aria-live="polite"></div>`;
+  const draw = () => {
+    const batt = cut || t === "on";
+    wq(el, ".upsv").innerHTML = svgEl("0 0 520 190", `
+      <path d="M110 60H200" class="lnk${cut ? " off" : " on"}"/><path d="M320 60H400" class="lnk on"/><path d="M260 92V128" class="lnk${batt ? " on" : ""}"/>
+      ${devBox("g", 60, 60, 100, 50, "Sieć 230 V", cut ? "brak prądu" : "jest prąd", cut ? "off" : "")}
+      ${devBox("u", 260, 60, 120, 64, "UPS", t === "on" ? "prostownik → falownik" : cut ? "przełączył na baterię" : "przepuszcza prąd z sieci", "mid")}
+      ${devBox("pc", 455, 60, 100, 50, "Komputer", "działa", "on")}
+      ${devBox("b", 260, 155, 110, 40, "Bateria", batt ? (cut ? "zasila komputer" : "zawsze w obwodzie") : "czeka, ładuje się", batt ? "on" : "")}`);
+    wq(el, ".stbox").innerHTML = `<b>${T[t][0]}</b><p>${T[t][1]}</p>${cut ? `<p class="okc"><b>Czas przełączenia: ${{ off: "ok. 5–10 ms", li: "ok. 2–4 ms", on: "0 ms" }[t]}.</b> Komputer pracuje na baterii.</p>` : ""}`;
+    wq(el, ".ucut").textContent = cut ? "Przywróć prąd" : "Wyłącz prąd w sieci";
+  };
+  el.addEventListener("click", e => { const b = e.target.closest("[data-u]"); if (b) { t = b.dataset.u; wqa(el, "[data-u]").forEach(c => c.classList.toggle("on", c === b)); draw(); } });
+  wq(el, ".ucut").onclick = () => { cut = !cut; draw(); };
+  draw();
+};
+
+// diagnostyka na egzaminie: okno w stylu CPU-Z
+W.cpuz = el => {
+  const tabs = {
+    CPU: [["Name", "Intel Core i5-12400"], ["Code Name", "Alder Lake"], ["Package", "Socket 1700 LGA"], ["Technology", "10 nm"], ["Core Speed", "4389.4 MHz"], ["Cache L3", "18 MBytes"], ["Cores", "6"], ["Threads", "12"]],
+    Mainboard: [["Manufacturer", "ASUSTeK COMPUTER INC."], ["Model", "PRIME B660M-A D4"], ["Chipset", "Intel B660"], ["BIOS Version", "1620"], ["Graphic Interface", "PCI-Express 4.0 x16"]],
+    Memory: [["Type", "DDR4"], ["Size", "16 GBytes"], ["Channel #", "2 x 64-bit (Dual)"], ["DRAM Frequency", "1596.0 MHz"], ["CAS# Latency (CL)", "16.0 clocks"]],
+    SPD: [["Slot #2", "DDR4"], ["Module Size", "8 GBytes"], ["Max Bandwidth", "DDR4-3200 (1600 MHz)"], ["Module Manuf.", "Kingston"], ["Part Number", "KF432C16BB/8"]]
+  };
+  const Q = [["Ile rdzeni ma procesor?", "6", "CPU", "Cores"], ["Ile wątków ma procesor?", "12", "CPU", "Threads"], ["W jakim gnieździe jest procesor? (np. LGA 1700)", "lga 1700", "CPU", "Package"], ["Jaki chipset ma płyta główna?", "b660", "Mainboard", "Chipset"], ["Ile GB RAM ma komputer?", "16", "Memory", "Size"], ["Jaki typ pamięci (DDR?)", "ddr4", "Memory", "Type"], ["Jaka jest efektywna szybkość RAM w MT/s? (DRAM Frequency × 2)", "3200", "Memory", "DRAM Frequency"], ["Ile GB ma jeden moduł w slocie 2?", "8", "SPD", "Module Size"]];
+  let tab = "CPU", qi = 0, ok = 0;
+  el.innerHTML = `<p class="wlead">Tak wygląda CPU-Z. Na egzaminie przepisujesz z niego parametry do tabeli. Znajdź odpowiedź na pytanie, przełączając zakładki.</p>
+    <div class="mock"><div class="mtitle">CPU-Z <span>ver. 2.x</span></div><div class="mtabs"></div><div class="mbody"></div></div><div class="cz"></div>`;
+  const draw = () => {
+    wq(el, ".mtabs").innerHTML = Object.keys(tabs).map(k => `<button class="${k === tab ? "on" : ""}" data-t="${k}">${k}</button>`).join("");
+    wq(el, ".mbody").innerHTML = `<table>${tabs[tab].map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`;
+  };
+  const ask = msg => {
+    if (qi >= Q.length) { wq(el, ".cz").innerHTML = `<p class="okc"><b>Koniec: ${ok} z ${Q.length}.</b></p><p class="muted small">Na egzaminie jedna zła wartość w wierszu tabeli może unieważnić cały punkt. Przepisuj dokładnie, z jednostkami.</p>`; return; }
+    wq(el, ".cz").innerHTML = `${msg || ""}<div class="wrow"><label>${Q[qi][0]} <input class="ca"></label><button class="primary cc">Sprawdź</button></div>`;
+    const go = () => {
+      const v = wq(el, ".ca").value.trim().toLowerCase().replace(/\s+/g, " "), q = Q[qi], right = v.replace(/ /g, "") === q[1].replace(/ /g, "");
+      if (right) ok++;
+      qi++;
+      ask(`<p>${right ? `<b class="okc">Dobrze.</b>` : `<b class="noc">Nie.</b> Odpowiedź: ${q[1].toUpperCase()}.`} Szukaj w zakładce <b>${q[2]}</b>, pole <b>${q[3]}</b>.</p>`);
+    };
+    wq(el, ".cc").onclick = go; wq(el, ".ca").onkeydown = e => { if (e.key === "Enter") go(); };
+  };
+  el.addEventListener("click", e => { const t = e.target.closest("[data-t]"); if (t) { tab = t.dataset.t; draw(); } });
+  draw(); ask();
+};
+
+// ===== WINDOWS I SERWER =====
+
+// instalacja Windows: jak powstają partycje na dysku GPT
+W.wininst = el => {
+  const P = [["EFI", 100, "efi", "Partycja systemowa EFI (FAT32): tu jest program rozruchowy. UEFI uruchamia system właśnie z niej."], ["MSR", 16, "msr", "Partycja zastrzeżona Microsoft. Niewidoczna w Eksploratorze, rezerwa dla systemu."], ["C: Windows", 0, "sys", "Partycja z systemem, NTFS. Na egzaminie często każą zrobić ją o podanym rozmiarze, a resztę zostawić na drugą partycję."], ["Odzyskiwanie", 700, "rec", "Windows RE: środowisko naprawy (Naprawa systemu, Przywracanie, wiersz poleceń)."], ["D: Dane", 0, "dat", "Druga partycja na dane, robiona w instalatorze („Nowy”) albo potem w diskmgmt.msc."]];
+  stepper(el, "Co się dzieje z dyskiem, gdy instalujesz Windows 11 na pustym dysku GPT. Przejdź krok po kroku.", [
+    ["Rozruch z pendrive’a", "W UEFI (F2/Del) albo w menu rozruchu (F8/F11/F12) wybierasz pendrive. Dysk jest jeszcze pusty: „Nieprzydzielone miejsce”."],
+    ["„Nowy” w instalatorze", "Klikasz Nowy i podajesz rozmiar w MB, np. 81920 MB = 80 GB. Instalator sam dodaje partycje EFI i MSR."],
+    ["Partycja systemowa", "Powstaje C: dla Windows. Windows 11 potrzebuje UEFI, Secure Boot i TPM 2.0."],
+    ["Partycja odzyskiwania", "Instalator dodaje Windows RE. Na tablicy MBR zamiast EFI byłaby partycja „Zarezerwowane przez system”."],
+    ["Druga partycja", "Z reszty miejsca robisz D: na dane. Potem w diskmgmt.msc możesz ją sformatować, zmienić literę, zmniejszyć albo rozszerzyć wolumin."]
+  ], i => `<div class="pbar">${P.filter((p, k) => k === 0 ? i >= 1 : k === 1 ? i >= 1 : k === 2 ? i >= 2 : k === 3 ? i >= 3 : i >= 4).map(p => `<div class="pp ${p[2]}" style="flex:${p[1] ? 0.6 : 3} 1 0" title="${p[3]}"><b>${p[0]}</b><small>${p[1] ? p[1] + " MB" : p[0].startsWith("C") ? "80 GB" : "reszta"}</small></div>`).join("")}${i < 4 ? `<div class="pp free" style="flex:${i < 2 ? 8 : 3} 1 0"><small>nieprzydzielone</small></div>` : ""}</div>`);
+};
+
+// Win+R: co otwiera polecenie
+W.msc = el => {
+  const C = {
+    "devmgmt.msc": ["Menedżer urządzeń", "Sterowniki i sprzęt. Żółty wykrzyknik to brak albo błąd sterownika. Tu aktualizujesz, wycofujesz i wyłączasz sterownik."],
+    "diskmgmt.msc": ["Zarządzanie dyskami", "Partycje i woluminy: tworzenie, formatowanie, litery dysków, zmniejszanie i rozszerzanie, dyski dynamiczne i RAID programowy."],
+    "eventvwr.msc": ["Podgląd zdarzeń", "Dzienniki: System, Aplikacja, Zabezpieczenia. Szukasz tu przyczyny błędu albo nieudanych logowań."],
+    "services.msc": ["Usługi", "Uruchamianie i zatrzymywanie usług oraz typ uruchomienia: automatyczny, ręczny, wyłączony."],
+    "compmgmt.msc": ["Zarządzanie komputerem", "Jedna konsola, w której są: Podgląd zdarzeń, Użytkownicy i grupy, Zarządzanie dyskami, Usługi."],
+    "lusrmgr.msc": ["Użytkownicy i grupy lokalne", "Konta i grupy na tym komputerze: hasło nigdy nie wygasa, wyłączenie konta, członkostwo w grupach. Nie działa w wersji Home."],
+    "gpedit.msc": ["Edytor lokalnych zasad grupy", "Zasady na jednym komputerze: blokady, skrypty, ustawienia haseł. W domenie używasz gpmc.msc."],
+    "secpol.msc": ["Zasady zabezpieczeń lokalnych", "Zasady haseł i blokady konta, prawa użytkowników, inspekcja."],
+    "wf.msc": ["Zapora Windows z zabezpieczeniami zaawansowanymi", "Reguły przychodzące i wychodzące. Tu włączasz regułę na ping (Żądanie echa ICMPv4)."],
+    "ncpa.cpl": ["Połączenia sieciowe", "Karty sieciowe: właściwości IPv4, adres, maska, brama, DNS, zmiana nazwy połączenia."],
+    "regedit": ["Edytor rejestru", "Baza ustawień systemu: HKEY_LOCAL_MACHINE (cały komputer), HKEY_CURRENT_USER (zalogowany użytkownik). Zmieniaj ostrożnie."],
+    "msconfig": ["Konfiguracja systemu", "Opcje rozruchu, tryb awaryjny, uruchamianie diagnostyczne, wyłączanie usług przy starcie."],
+    "taskmgr": ["Menedżer zadań", "Procesy, wydajność CPU, RAM, dysku i sieci, programy autostartu. Skrót Ctrl+Shift+Esc."],
+    "perfmon": ["Monitor wydajności", "Liczniki wydajności na wykresie i zbieranie danych w czasie."],
+    "msinfo32": ["Informacje o systemie", "Wersja Windows, procesor, ilość RAM, tryb BIOS (UEFI czy starszy), płyta główna."],
+    "dxdiag": ["Narzędzie diagnostyczne DirectX", "Karta graficzna, jej pamięć, wersja sterownika i DirectX, dźwięk."],
+    "control": ["Panel sterowania", "Klasyczny panel ustawień."],
+    "cmd": ["Wiersz polecenia", "ipconfig, ping, net user, diskpart i inne polecenia."]
+  };
+  const keys = Object.keys(C);
+  el.innerHTML = `<p class="wlead">Okno Uruchamianie (Win+R). Wpisz polecenie albo kliknij jedno z listy.</p>
+    <div class="mock run"><div class="mtitle">Uruchamianie</div><div class="mbody"><p>Wpisz nazwę programu, folderu, dokumentu lub zasobu internetowego, a zostanie on otwarty przez system Windows.</p>
+    <label>Otwórz: <input class="ri m" list="rl" autocomplete="off" spellcheck="false" placeholder="np. devmgmt.msc"></label><datalist id="rl">${keys.map(k => `<option value="${k}">`).join("")}</datalist>
+    <div class="row-btns"><button class="primary rok">OK</button></div></div></div>
+    <div class="wrow rch">${keys.map(k => `<button class="chip m" data-c="${k}">${k}</button>`).join("")}</div><div class="win-open" aria-live="polite"></div>`;
+  const open = k => {
+    k = k.trim().toLowerCase();
+    const c = C[k] || C[k + ".msc"] || C[k.replace(/\.exe$/, "")];
+    wq(el, ".win-open").innerHTML = c ? `<div class="mock"><div class="mtitle">${c[0]}</div><div class="mbody"><p>${c[1]}</p></div></div>` : `<p class="noc">System Windows nie może odnaleźć „${esc(k)}”. Sprawdź, czy nazwa jest wpisana poprawnie.</p>`;
+  };
+  wq(el, ".rok").onclick = () => open(wq(el, ".ri").value);
+  wq(el, ".ri").onkeydown = e => { if (e.key === "Enter") open(e.target.value); };
+  el.addEventListener("click", e => { const t = e.target.closest("[data-c]"); if (t) { wq(el, ".ri").value = t.dataset.c; open(t.dataset.c); } });
+};
+
+// Active Directory: drzewo i dziedziczenie GPO
+W.adtree = el => {
+  const T = { id: "dom", n: "firma.local", t: "dom", c: [
+    { id: "kont", n: "Computers", t: "cont", c: [{ id: "pc9", n: "PC-NOWY", t: "pc" }] },
+    { id: "biuro", n: "Biuro", t: "ou", c: [{ id: "u1", n: "anowak", t: "user" }, { id: "u2", n: "jkowal", t: "user" }, { id: "g1", n: "G_Biuro", t: "grp" }, { id: "pc1", n: "PC-BIURO1", t: "pc" }] },
+    { id: "ksieg", n: "Księgowość", t: "ou", c: [{ id: "u3", n: "mzielinska", t: "user" }, { id: "kad", n: "Kadry", t: "ou", c: [{ id: "u4", n: "pwisniewski", t: "user" }] }] },
+    { id: "users", n: "Users", t: "cont", c: [{ id: "u5", n: "Administrator", t: "user" }] }
+  ] };
+  const ic = { dom: "🌐", ou: "📁", cont: "🗂️", user: "👤", grp: "👥", pc: "🖥️" };
+  const nm = { dom: "domena", ou: "jednostka organizacyjna (OU)", cont: "kontener (nie OU)", user: "użytkownik", grp: "grupa", pc: "komputer" };
+  let gpo = null;
+  const under = (n, id, inside) => { const on = inside || n.id === id; const r = []; if (on) r.push(n.id); (n.c || []).forEach(c => r.push(...under(c, id, on))); return r; };
+  const draw = msg => {
+    const hit = gpo ? under(T, gpo, false) : [];
+    const node = n => `<li><button class="adn${hit.includes(n.id) ? " hit" : ""}${n.id === gpo ? " gpo" : ""}" data-n="${n.id}" data-t="${n.t}"><span aria-hidden="true">${ic[n.t]}</span>${n.n}${n.id === gpo ? ` <em>GPO</em>` : ""}</button>${n.c ? `<ul>${n.c.map(node).join("")}</ul>` : ""}</li>`;
+    el.innerHTML = `<p class="wlead">Kliknij domenę albo OU, żeby podpiąć do niej obiekt zasad grupy (GPO). Podświetlą się obiekty, do których dotrą zasady.</p>
+      <ul class="adt">${node(T)}</ul><div class="stbox" aria-live="polite">${msg || "<p>W dsa.msc widzisz to samo drzewo. Foldery z ikonką książki to OU, zwykłe foldery Users i Computers to kontenery.</p>"}</div>`;
+  };
+  const find = (n, id) => n.id === id ? n : (n.c || []).map(c => find(c, id)).find(Boolean);
+  el.addEventListener("click", e => {
+    const b = e.target.closest("[data-n]"); if (!b) return;
+    const n = find(T, b.dataset.n);
+    if (n.t === "dom" || n.t === "ou") {
+      gpo = n.id;
+      const users = under(T, n.id, false).map(id => find(T, id)).filter(x => x.t === "user" || x.t === "pc").map(x => x.n);
+      draw(`<b>GPO podpięty do: ${n.n}</b><p>Zasady obejmą: ${users.join(", ")}. ${n.t === "ou" ? "Działają też w OU zagnieżdżonych (dziedziczenie)." : "GPO na domenie działa na wszystkich, także w kontenerach Users i Computers."}</p>`);
+    } else if (n.t === "cont") draw(`<b>${n.n} to kontener, nie OU</b><p>Do kontenerów Users i Computers nie podepniesz GPO. Dlatego nowe konta i komputery przenosisz do własnych OU. Nowy komputer dołączony do domeny trafia domyślnie do Computers.</p>`);
+    else draw(`<b>${ic[n.t]} ${n.n}: ${nm[n.t]}</b><p>${n.t === "grp" ? "Grupy zbierają konta, żeby nadawać uprawnienia wielu osobom naraz. Grupa nie jest kontenerem: GPO nie działa „przez grupę” (do tego służy filtrowanie zabezpieczeń)." : n.t === "pc" ? "Konto komputera powstaje, gdy dołączasz go do domeny (sysdm.cpl → Zmień → Domena)." : "Konto użytkownika: we Właściwościach ustawiasz godziny logowania, wygaśnięcie konta, profil i folder macierzysty."}</p>`);
+  });
+  draw();
+};
+
+// profil mobilny krok po kroku
+W.roaming = el => stepper(el, "Profil mobilny: użytkownik ma ten sam pulpit na każdym komputerze w domenie.", [
+  ["Ustawienie", "W dsa.msc we właściwościach konta, zakładka Profil, wpisujesz ścieżkę: \\\\SERWER\\profile$\\%username%. Udział profile$ ma $ na końcu, więc jest ukryty."],
+  ["Logowanie na PC1", "Przy logowaniu Windows kopiuje profil z serwera na komputer. Za pierwszym razem profil jest pusty i powstaje nowy."],
+  ["Praca i wylogowanie", "Użytkownik zmienia tapetę i zapisuje plik na pulpicie. Przy wylogowaniu zmiany wracają na serwer."],
+  ["Logowanie na PC2", "Na innym komputerze Windows znowu pobiera profil z serwera: ta sama tapeta i te same pliki."],
+  ["Profil obowiązkowy", "Gdy zmienisz nazwę pliku NTUSER.DAT na NTUSER.MAN, profil staje się obowiązkowy: zmiany nie zapiszą się przy wylogowaniu."]
+], i => svgEl("0 0 520 150", `
+  ${devBox("s", 260, 35, 150, 46, "SERWER", "\\\\profile$\\anowak", i === 0 ? "on" : "")}
+  ${devBox("a", 90, 120, 120, 44, "PC1", i >= 1 && i <= 2 ? "anowak zalogowany" : "", i === 1 || i === 2 ? "on" : "")}
+  ${devBox("b", 430, 120, 120, 44, "PC2", i >= 3 ? "anowak zalogowany" : "", i >= 3 ? "on" : "")}
+  <path d="M185 50L120 98" class="lnk${i === 1 || i === 2 ? " on" : ""}"/><path d="M335 50L400 98" class="lnk${i >= 3 ? " on" : ""}"/>
+  <text x="${i === 2 ? 125 : i >= 3 ? 395 : 125}" y="72" text-anchor="middle" class="ds on">${["", "↓ pobiera profil", "↑ zapisuje zmiany", "↓ pobiera profil", i === 4 ? "↓ pobiera, nie zapisuje" : ""][i]}</text>`));
+
+// role serwera: co zainstalować
+W.rolepick = el => pickq(el, "Firma potrzebuje… Którą rolę albo funkcję Windows Server zainstalujesz?", [
+  ["Pracownicy mają logować się jednym kontem na każdym komputerze.", ["AD DS (Usługi domenowe Active Directory)", "DHCP", "IIS", "Hyper-V"], 0, "AD DS robi z serwera kontroler domeny: konta, grupy, GPO."],
+  ["Komputery mają same dostawać adresy IP.", ["DNS", "DHCP", "RRAS", "WDS"], 1, "Serwer DHCP przydziela adresy z zakresu wraz z bramą (opcja 003) i DNS (006)."],
+  ["Firmowa strona WWW ma działać na porcie 8080.", ["IIS (serwer sieci Web)", "Usługi plików", "WSUS", "AD CS"], 0, "W IIS tworzysz witrynę, wskazujesz folder i ustawiasz powiązanie na porcie 8080."],
+  ["Aktualizacje Windows mają być pobierane raz i rozsyłane z serwera do komputerów.", ["WSUS", "WDS", "RDS", "DHCP"], 0, "Windows Server Update Services: serwer pobiera poprawki i zatwierdza je dla klientów."],
+  ["Na jednym fizycznym serwerze mają działać trzy maszyny wirtualne.", ["Hyper-V", "RDS", "IIS", "NPS"], 0, "Hyper-V to hiperwizor Microsoftu."],
+  ["System ma się instalować przez sieć (PXE) na 30 nowych komputerach.", ["WDS", "WSUS", "DHCP", "AD DS"], 0, "Windows Deployment Services: rozruch PXE i instalacja obrazu przez sieć."],
+  ["Serwer z dwiema kartami ma łączyć sieć firmy z internetem i robić NAT.", ["RRAS (Routing i dostęp zdalny)", "DNS", "Hyper-V", "IIS"], 0, "RRAS zamienia serwer w router: routing, NAT, VPN."],
+  ["Wszyscy mają drukować na jednej drukarce przez serwer.", ["Usługi drukowania i zarządzania dokumentami", "Usługi plików", "WDS", "NPS"], 0, "Serwer wydruku: udostępnia drukarki i sterowniki, kolejka w printmanagement.msc."],
+  ["Nazwa intranet.firma.local ma wskazywać adres serwera WWW.", ["DNS (rekord A)", "DHCP (rezerwacja)", "IIS", "AD DS"], 0, "W DNS dodajesz rekord A: nazwa → adres IPv4."],
+  ["Kilku użytkowników ma pracować zdalnie na programach uruchomionych na serwerze.", ["Usługi pulpitu zdalnego (RDS)", "Hyper-V", "RRAS", "WSUS"], 0, "RDS udostępnia pulpity i programy wielu użytkownikom przez RDP. Każdy potrzebuje licencji RDS CAL."]
+]);
+
+// drukarka sieciowa krok po kroku
+W.netprinter = el => stepper(el, "Drukarka sieciowa na egzaminie: od adresu IP do strony testowej.", [
+  ["Adres drukarki", "Na panelu drukarki albo przez jej stronę WWW ustawiasz statyczny adres z zadania, np. 192.168.0.200/24, i bramę. Albo robisz rezerwację w DHCP po adresie MAC drukarki."],
+  ["Sprawdzenie", "Z komputera: ping 192.168.0.200. Jeśli nie odpowiada, sprawdź kabel i czy komputer jest w tej samej sieci."],
+  ["Dodanie w Windows", "Ustawienia → Drukarki i skanery → Dodaj ręcznie → „Dodaj drukarkę przy użyciu adresu TCP/IP”. Wpisujesz 192.168.0.200, powstaje port standardowy TCP/IP."],
+  ["Sterownik", "Wybierasz producenta i model z listy albo z dysku. Nadajesz nazwę drukarki z zadania."],
+  ["Udostępnienie i test", "We właściwościach drukarki: Udostępnianie, nazwa udziału. Drukujesz stronę testową i robisz zrzut ekranu."]
+], i => svgEl("0 0 520 130", `${devBox("pc", 80, 65, 120, 50, "Komputer", "192.168.0.10", i >= 1 ? "on" : "")}
+  ${devBox("sw", 260, 65, 90, 40, "Przełącznik", "")}
+  ${devBox("pr", 440, 65, 130, 50, "Drukarka", i >= 0 ? "192.168.0.200" : "", i === 0 || i === 4 ? "on" : "")}
+  <path d="M140 65H215M305 65H375" class="lnk${i >= 1 ? " on" : ""}"/>
+  <text x="260" y="120" text-anchor="middle" class="ds on">${["adres statyczny lub rezerwacja", "ping 192.168.0.200 → odpowiedź", "port TCP/IP 192.168.0.200", "sterownik zainstalowany", "strona testowa ✓"][i]}</text>`));
+
+// ===== LINUX =====
+
+// mini terminal na udawanym systemie plików
+W.term = el => {
+  const fs0 = () => ({ "/": ["bin", "boot", "dev", "etc", "home", "proc", "var"], "/bin": [], "/boot": ["grub"], "/boot/grub": ["grub.cfg"], "/dev": ["sda", "sda1", "sdb"], "/etc": ["fstab", "hostname", "passwd", "netplan", "ssh"], "/etc/netplan": ["50-cloud-init.yaml"], "/etc/ssh": ["sshd_config"], "/home": ["uczen"], "/home/uczen": ["notatki.txt"], "/proc": ["cpuinfo", "meminfo"], "/var": ["log"], "/var/log": ["syslog", "auth.log"] });
+  const files = { "/etc/hostname": "serwer-egzamin", "/home/uczen/notatki.txt": "INF.02: ls -l pokazuje prawa, cd .. idzie w górę.", "/etc/fstab": "UUID=1234-abcd  /      ext4  defaults  0 1\n/dev/sdb1       /dane  ext4  defaults  0 2", "/proc/cpuinfo": "model name : Intel(R) Core(TM) i5\ncpu cores  : 4" };
+  const desc = { "/etc": "konfiguracja systemu", "/home": "katalogi domowe użytkowników", "/var/log": "dzienniki (logi)", "/dev": "urządzenia, np. dyski sda, sdb", "/proc": "informacje o działającym systemie", "/boot": "jądro i GRUB", "/bin": "podstawowe programy" };
+  const tasks = [["Wyświetl, gdzie jesteś", s => s.last === "pwd"], ["Przejdź do katalogu /etc", s => s.cwd === "/etc"], ["Wróć do katalogu domowego (cd albo cd ~)", s => s.cwd === "/home/uczen" && s.etc], ["Utwórz katalog projekt", s => !!s.fs["/home/uczen/projekt"]], ["Utwórz w nim plik plan.txt (touch projekt/plan.txt)", s => (s.fs["/home/uczen/projekt"] || []).includes("plan.txt")], ["Usuń katalog projekt razem z zawartością", s => s.removed]];
+  let s;
+  const reset = () => { s = { fs: fs0(), cwd: "/home/uczen", out: [], last: "", n: 0, removed: false }; };
+  reset();
+  const abs = p => { if (!p || p === "~") return "/home/uczen"; let parts = (p.startsWith("/") ? p : s.cwd + "/" + p).replace(/^~/, "/home/uczen").split("/"), r = []; parts.forEach(x => { if (!x || x === ".") return; if (x === "..") r.pop(); else r.push(x); }); return "/" + r.join("/"); };
+  const isDir = p => !!s.fs[p];
+  const exists = p => { if (isDir(p)) return true; const d = p.slice(0, p.lastIndexOf("/")) || "/"; return (s.fs[d] || []).includes(p.slice(p.lastIndexOf("/") + 1)); };
+  const run = line => {
+    const [cmd, ...a] = line.trim().split(/\s+/); s.n++; s.last = line.trim();
+    const args = a.filter(x => !x.startsWith("-")), fl = a.filter(x => x.startsWith("-")).join("");
+    const parent = p => p.slice(0, p.lastIndexOf("/")) || "/", base = p => p.slice(p.lastIndexOf("/") + 1);
+    switch (cmd) {
+      case undefined: case "": return "";
+      case "pwd": return s.cwd;
+      case "cd": { const t = abs(args[0]); if (!isDir(t)) return `bash: cd: ${args[0]}: Nie ma takiego pliku ani katalogu`; s.cwd = t; if (t === "/etc") s.etc = true; return ""; }
+      case "ls": { const t = abs(args[0] || "."); if (!isDir(t)) return exists(t) ? base(t) : `ls: nie ma dostępu do '${args[0]}': Nie ma takiego pliku ani katalogu`; let l = s.fs[t].slice(); if (fl.includes("a")) l = [".", "..", ".bashrc", ...l]; return fl.includes("l") ? l.map(x => `${isDir(t === "/" ? "/" + x : t + "/" + x) || x === "." || x === ".." ? "drwxr-xr-x" : "-rw-r--r--"} 1 uczen uczen 4096 gru  2 10:00 ${x}`).join("\n") : l.join("  "); }
+      case "mkdir": { if (!args[0]) return "mkdir: brakujący argument"; const t = abs(args[0]); if (exists(t)) return `mkdir: nie można utworzyć katalogu '${args[0]}': Plik istnieje`; if (!isDir(parent(t))) return `mkdir: nie można utworzyć katalogu '${args[0]}': Nie ma takiego pliku ani katalogu`; s.fs[t] = []; s.fs[parent(t)].push(base(t)); return ""; }
+      case "touch": { if (!args[0]) return "touch: brakujący argument"; const t = abs(args[0]); if (!isDir(parent(t))) return `touch: nie można wykonać touch '${args[0]}': Nie ma takiego pliku ani katalogu`; if (!exists(t)) s.fs[parent(t)].push(base(t)); return ""; }
+      case "cat": { const t = abs(args[0]); if (isDir(t)) return `cat: ${args[0]}: Jest katalogiem`; if (!exists(t)) return `cat: ${args[0]}: Nie ma takiego pliku ani katalogu`; return files[t] || ""; }
+      case "rm": { if (!args[0]) return "rm: brakujący argument"; const t = abs(args[0]); if (!exists(t)) return `rm: nie można usunąć '${args[0]}': Nie ma takiego pliku ani katalogu`; if (t.startsWith("/") && !t.startsWith("/home/uczen")) return `rm: nie można usunąć '${args[0]}': Brak dostępu (to plik systemowy, potrzebne sudo)`; if (isDir(t) && !fl.includes("r")) return `rm: nie można usunąć '${args[0]}': Jest katalogiem (użyj rm -r)`; Object.keys(s.fs).forEach(k => { if (k === t || k.startsWith(t + "/")) delete s.fs[k]; }); s.fs[parent(t)] = s.fs[parent(t)].filter(x => x !== base(t)); if (t === "/home/uczen/projekt") s.removed = true; return ""; }
+      case "clear": s.out = []; return null;
+      case "whoami": return "uczen";
+      case "hostname": return "serwer-egzamin";
+      case "help": return "Działa tu: pwd, ls [-l] [-a], cd, mkdir, touch, cat, rm [-r], whoami, hostname, clear";
+      default: return `${cmd}: nie znaleziono polecenia (w tym ćwiczeniu: help)`;
+    }
+  };
+  el.innerHTML = `<p class="wlead">Prawdziwe polecenia na udawanym systemie. Nic nie zepsujesz. Wpisz <code>help</code>, jeśli nie wiesz, co dalej.</p>
+    <div class="tgrid"><div class="term" tabindex="-1"><div class="tout" aria-live="polite"></div><label class="tline"><span class="tp"></span><input class="tin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Polecenie"></label></div>
+    <div><ol class="ttask"></ol><p class="tdesc muted small"></p><button class="trs">Od nowa</button></div></div>`;
+  const prompt = () => `uczen@serwer:${s.cwd.replace(/^\/home\/uczen/, "~")}$`;
+  const draw = () => {
+    wq(el, ".tout").innerHTML = s.out.map(x => `<div>${esc(x)}</div>`).join("");
+    wq(el, ".tp").textContent = prompt() + " ";
+    let first = true;
+    wq(el, ".ttask").innerHTML = tasks.map(t => { const d = t[1](s); if (d) t.done = true; const c = t.done ? "done" : first ? "cur" : ""; if (!t.done) first = false; return `<li class="${c}">${t[0]}</li>`; }).join("");
+    wq(el, ".tdesc").textContent = desc[s.cwd] ? `${s.cwd}: ${desc[s.cwd]}` : "";
+    const t = wq(el, ".term"); t.scrollTop = t.scrollHeight;
+  };
+  const inp = wq(el, ".tin"); let hist = [], hi = 0;
+  inp.addEventListener("keydown", e => {
+    if (e.key === "Enter") { const line = inp.value; const p = prompt(); const r = run(line); if (r !== null) { s.out.push(p + " " + line); if (r) s.out.push(...r.split("\n")); } if (line.trim()) { hist.push(line); hi = hist.length; } inp.value = ""; draw(); }
+    if (e.key === "ArrowUp" && hi > 0) { hi--; inp.value = hist[hi]; e.preventDefault(); }
+    if (e.key === "ArrowDown") { hi = Math.min(hist.length, hi + 1); inp.value = hist[hi] || ""; }
+  });
+  wq(el, ".term").addEventListener("click", () => inp.focus());
+  wq(el, ".trs").onclick = () => { reset(); tasks.forEach(t => delete t.done); draw(); };
+  draw();
+};
+
+// systemctl: stan usługi teraz i po restarcie
+W.systemd = el => {
+  let inst = false, active = false, enabled = false, log = [];
+  const cmds = ["sudo apt install openssh-server", "sudo systemctl start ssh", "sudo systemctl stop ssh", "sudo systemctl restart ssh", "sudo systemctl enable ssh", "sudo systemctl disable ssh", "systemctl status ssh", "sudo reboot"];
+  el.innerHTML = `<p class="wlead">Klikaj polecenia i patrz na dwie lampki: czy usługa działa teraz (active) i czy wstanie po restarcie (enabled).</p>
+    <div class="lamps"><div class="lamp la">active</div><div class="lamp le">enabled</div></div>
+    <div class="wrow">${cmds.map(c => `<button class="chip m" data-c="${c}">${c}</button>`).join("")}</div><div class="term tsm"><div class="tout"></div></div>`;
+  const draw = () => {
+    wq(el, ".la").classList.toggle("on", active); wq(el, ".le").classList.toggle("on", enabled);
+    wq(el, ".la").textContent = active ? "active (running)" : "inactive (dead)"; wq(el, ".le").textContent = enabled ? "enabled" : "disabled";
+    wq(el, ".tout").innerHTML = log.slice(-12).map(x => `<div>${esc(x)}</div>`).join("");
+  };
+  el.addEventListener("click", e => {
+    const b = e.target.closest("[data-c]"); if (!b) return;
+    const c = b.dataset.c; log.push("$ " + c);
+    if (c.includes("apt install")) { if (inst) log.push("openssh-server jest już w najnowszej wersji."); else { inst = true; active = true; enabled = true; log.push("Konfigurowanie pakietu openssh-server…", "Created symlink … ssh.service (usługa od razu włączona i uruchomiona)"); } }
+    else if (!inst && !c.includes("reboot")) log.push("Failed: Unit ssh.service not found. (najpierw zainstaluj pakiet)");
+    else if (c.endsWith("start ssh")) { active = true; }
+    else if (c.endsWith("stop ssh")) { active = false; }
+    else if (c.endsWith("restart ssh")) { active = true; log.push("(zatrzymana i uruchomiona ponownie: wczytuje nowy plik konfiguracji)"); }
+    else if (c.endsWith("enable ssh")) { enabled = true; log.push("Created symlink /etc/systemd/system/multi-user.target.wants/ssh.service"); }
+    else if (c.endsWith("disable ssh")) { enabled = false; log.push("Removed /etc/systemd/system/multi-user.target.wants/ssh.service"); }
+    else if (c.includes("status")) log.push("● ssh.service - OpenBSD Secure Shell server", `     Loaded: loaded (/lib/systemd/system/ssh.service; ${enabled ? "enabled" : "disabled"})`, `     Active: ${active ? "active (running)" : "inactive (dead)"}`);
+    else if (c.includes("reboot")) { active = inst && enabled; log.push("… restart systemu …", inst ? `Po starcie: usługa ${enabled ? "uruchomiła się sama, bo jest enabled" : "nie działa, bo jest disabled"}.` : ""); }
+    log = log.filter(Boolean); draw();
+  });
+  draw();
+};
+
+// skrypt .bat i bash wykonywany linia po linii
+W.batrun = el => {
+  const S = {
+    bat: { name: "powitanie.bat", lines: ["@echo off", "cls", "set /p imie=Podaj imie: ", "set licznik=3", "echo Czesc %imie%!", "for /L %%i in (1,1,%licznik%) do echo Linia %%i", "if \"%imie%\"==\"Admin\" (echo Witaj szefie) else (echo Milej pracy)", "pause"],
+      run: (k, v, o) => [() => "Wyłącza wypisywanie samych poleceń. Widać tylko wyniki. @ ukrywa też to jedno polecenie.", () => { o.length = 0; return "Czyści ekran."; }, () => { v.imie = "Ania"; o.push("Podaj imie: Ania"); return "set /p pyta o dane i zapisuje odpowiedź w zmiennej imie."; }, () => { v.licznik = "3"; return "set bez /p po prostu nadaje wartość."; }, () => { o.push("Czesc Ania!"); return "%imie% to odwołanie do zmiennej: w to miejsce wchodzi jej wartość."; }, () => { o.push("Linia 1", "Linia 2", "Linia 3"); return "for /L liczy od 1 co 1 do 3. W pliku .bat zmienną pętli piszesz %%i (w wierszu poleceń %i)."; }, () => { o.push("Milej pracy"); return "if porównuje tekst. imie to Ania, nie Admin, więc wykonuje się else."; }, () => { o.push("Aby kontynuować, naciśnij dowolny klawisz . . ."); return "pause czeka na klawisz, żeby okno nie zamknęło się od razu."; }][k]() },
+    sh: { name: "kopia.sh", lines: ["#!/bin/bash", "katalog=$1", "echo \"Kopia katalogu $katalog\"", "for plik in a.txt b.txt c.txt", "do", "  cp \"$katalog/$plik\" /backup/", "done", "echo \"Gotowe: $(date +%F)\""],
+      run: (k, v, o) => [() => "Shebang: system wie, że skrypt ma uruchomić bash. Uruchamiasz go: chmod +x kopia.sh, potem ./kopia.sh /home/jan.", () => { v.katalog = "/home/jan"; v.$1 = "/home/jan"; return "$1 to pierwszy parametr podany przy uruchomieniu. W bash przy przypisaniu nie ma spacji wokół =."; }, () => { o.push("Kopia katalogu /home/jan"); return "$katalog wstawia wartość zmiennej."; }, () => { v.plik = "a.txt"; return "Pętla for przejdzie po kolei po trzech nazwach plików."; }, () => "do zaczyna ciało pętli.", () => { o.push("(cp /home/jan/a.txt, b.txt, c.txt → /backup/)"); v.plik = "c.txt"; return "Polecenie w pętli wykona się 3 razy, raz dla każdego pliku."; }, () => "done kończy pętlę.", () => { o.push("Gotowe: " + new Date().toISOString().slice(0, 10)); return "$( ) wstawia wynik polecenia, tu dzisiejszą datę."; }][k]() }
+  };
+  let t = "bat", k = -1, v = {}, o = [], why = "";
+  el.innerHTML = `<div class="wrow"><button class="chip on" data-t="bat">Windows .bat</button><button class="chip" data-t="sh">Linux bash</button></div><div class="bat"></div>
+    <div class="row-btns"><button class="primary bn">Wykonaj następną linię</button><button class="br">Od początku</button></div>`;
+  const draw = () => {
+    const sc = S[t];
+    wq(el, ".bat").innerHTML = `<div class="two"><div><h4>${sc.name}</h4><ol class="code">${sc.lines.map((l, i) => `<li class="${i === k ? "cur" : i < k ? "done" : ""}">${esc(l)}</li>`).join("")}</ol></div>
+      <div><h4>Zmienne</h4><table class="wtab">${Object.keys(v).length ? Object.entries(v).map(([a, b]) => `<tr><th class="m">${a}</th><td class="m">${esc(b)}</td></tr>`).join("") : `<tr><td class="muted">brak</td></tr>`}</table>
+      <h4>Ekran</h4><div class="term tsm"><div class="tout">${o.map(x => `<div>${esc(x)}</div>`).join("") || "&nbsp;"}</div></div></div></div>
+      <div class="stbox" aria-live="polite">${why ? `<p>${why}</p>` : "<p>Kliknij „Wykonaj następną linię”.</p>"}</div>`;
+    wq(el, ".bn").disabled = k >= sc.lines.length - 1;
+  };
+  wq(el, ".bn").onclick = () => { k++; why = S[t].run(k, v, o); draw(); };
+  wq(el, ".br").onclick = () => { k = -1; v = {}; o = []; why = ""; draw(); };
+  el.addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { t = b.dataset.t; wqa(el, "[data-t]").forEach(c => c.classList.toggle("on", c === b)); k = -1; v = {}; o = []; why = ""; draw(); } });
+  draw();
+};
+
+// ===== BEZPIECZEŃSTWO, PRAWO, EGZAMIN =====
+
+// phishing: znajdź podejrzane miejsca w mailu
+W.phish = el => {
+  const F = {
+    from: "Nadawca: bank-pko@pko-bp-weryfikacja.com. Prawdziwy bank pisze ze swojej domeny, a nie z dziwnej domeny „podobnej”.",
+    hi: "„Szanowny Kliencie” zamiast imienia i nazwiska. Bank zna twoje dane.",
+    rush: "Presja czasu i strach: „w ciągu 24 godzin konto zostanie zablokowane”. Oszust chce, żebyś działał bez myślenia.",
+    link: "Link prowadzi gdzie indziej, niż pokazuje tekst: http://pko-login.xyz. Najedź myszką i sprawdź adres przed kliknięciem. Do tego http bez s.",
+    pass: "Prośba o login i hasło. Żaden bank ani administrator nie prosi o hasło w mailu.",
+    att: "Załącznik „Faktura.pdf.exe”: to program, nie PDF. Podwójne rozszerzenie to klasyczny sposób na trojana."
+  };
+  const found = new Set();
+  el.innerHTML = `<p class="wlead">To fałszywy mail. Kliknij każde podejrzane miejsce. Jest ich ${Object.keys(F).length}.</p>
+    <div class="mail"><div class="mh"><button class="ph" data-f="from">Od: Bank PKO &lt;bank-pko@pko-bp-weryfikacja.com&gt;</button><div>Temat: PILNE: weryfikacja konta</div></div>
+    <div class="mb2"><p><button class="ph" data-f="hi">Szanowny Kliencie,</button></p>
+    <p>wykryliśmy nietypowe logowanie. <button class="ph" data-f="rush">Jeśli nie potwierdzisz danych w ciągu 24 godzin, konto zostanie zablokowane.</button></p>
+    <p>Kliknij tutaj: <button class="ph lnkp" data-f="link">https://www.pkobp.pl/logowanie</button></p>
+    <p><button class="ph" data-f="pass">W formularzu podaj login, hasło i kod z SMS.</button></p>
+    <p><button class="ph" data-f="att">📎 Faktura.pdf.exe</button></p><p>Pozdrawiamy, Dział Bezpieczeństwa</p></div></div>
+    <div class="stbox" aria-live="polite"><p>Znalezione: 0 z ${Object.keys(F).length}</p></div>`;
+  el.addEventListener("click", e => {
+    const b = e.target.closest("[data-f]"); if (!b) return;
+    found.add(b.dataset.f); b.classList.add("on");
+    wq(el, ".stbox").innerHTML = `<p><b>${F[b.dataset.f]}</b></p><p class="muted small">Znalezione: ${found.size} z ${Object.keys(F).length}${found.size === Object.keys(F).length ? ". Wszystkie! Taki mail zgłaszasz i usuwasz. To phishing: podszywanie się, żeby wyłudzić dane." : ""}</p>`;
+  });
+};
+
+// rodzaje zagrożeń
+W.threat = el => pickq(el, "Co to za zagrożenie?", [
+  ["Pliki na dysku mają nowe rozszerzenie .locked, a na pulpicie jest żądanie zapłaty w bitcoinach.", ["ransomware", "robak", "adware", "rootkit"], 0, "Ransomware szyfruje pliki i żąda okupu. Ratunek: kopia zapasowa offline (3-2-1)."],
+  ["Szkodnik sam rozsyła swoje kopie po sieci, bez udziału użytkownika.", ["robak (worm)", "wirus", "trojan", "keylogger"], 0, "Robak rozmnaża się sam przez sieć. Wirus potrzebuje nosiciela, np. zarażonego pliku, który ktoś uruchomi."],
+  ["Darmowa „gra” po instalacji otwiera atakującemu zdalny dostęp do komputera.", ["koń trojański", "robak", "phishing", "DDoS"], 0, "Trojan udaje przydatny program, a w tle robi coś szkodliwego."],
+  ["Program zapisuje każde naciśnięcie klawisza i wysyła to atakującemu.", ["keylogger", "adware", "spoofing", "ransomware"], 0, "Keylogger przechwytuje hasła i numery kart."],
+  ["Tysiące zainfekowanych komputerów naraz zalewa serwer sklepu zapytaniami.", ["DDoS", "DoS", "MITM", "phishing"], 0, "DDoS: atak rozproszony z wielu maszyn (botnet). DoS z jednej."],
+  ["Napastnik w kawiarni przechwytuje i zmienia ruch między laptopem a routerem.", ["man-in-the-middle", "DDoS", "rootkit", "adware"], 0, "MITM: ktoś „po środku” podsłuchuje i może zmieniać dane. Chroni szyfrowanie (HTTPS, VPN)."],
+  ["Szkodnik ukrywa swoje procesy i pliki tak, że antywirus ich nie widzi.", ["rootkit", "robak", "adware", "phishing"], 0, "Rootkit chowa się głęboko w systemie i daje ukryty dostęp."],
+  ["Atakujący wysyła ramki z cudzym adresem MAC, żeby udawać inny komputer.", ["spoofing", "keylogger", "ransomware", "brute force"], 0, "Spoofing to podszywanie się: pod adres MAC, IP, nadawcę maila."],
+  ["Program w kółko próbuje haseł ze słownika, aż trafi.", ["atak brute force (siłowy)", "phishing", "DDoS", "rootkit"], 0, "Chroni długie hasło, blokada konta po kilku próbach i 2FA."]
+]);
+
+// licencje
+W.lic = el => pickq(el, "Jaka to licencja?", [
+  ["Windows kupiony razem z laptopem. Nie wolno go przenieść na inny komputer.", ["OEM", "BOX", "GPL", "trial"], 0, "OEM jest przypisana do sprzętu, z którym ją kupiono."],
+  ["Windows w pudełku ze sklepu. Po sprzedaży starego komputera instalujesz go na nowym.", ["BOX (Retail)", "OEM", "CAL", "freeware"], 0, "BOX możesz przenieść, ale działa na jednym komputerze naraz."],
+  ["Możesz używać, zmieniać i rozpowszechniać kod, ale zmiany też muszą być na tej licencji.", ["GNU GPL", "freeware", "shareware", "public domain"], 0, "GPL to wolne oprogramowanie z zasadą copyleft."],
+  ["Program jest darmowy, ale nie dostajesz kodu i nie możesz go zmieniać.", ["freeware", "GPL", "shareware", "BOX"], 0, "Freeware: za darmo, ale bez praw do kodu."],
+  ["Pełna wersja działa 30 dni, potem trzeba kupić.", ["trial", "shareware", "adware", "donationware"], 0, "Trial: pełna wersja ograniczona czasem."],
+  ["Program można używać za darmo i rozdawać, ale ma ograniczenia, a autor zachęca do zakupu.", ["shareware", "trial", "freeware", "OEM"], 0, "Shareware: do wypróbowania, często z ograniczeniami funkcji."],
+  ["Darmowy program, który wyświetla reklamy.", ["adware", "freeware", "donationware", "GPL"], 0, "Adware utrzymuje się z reklam."],
+  ["50 pracowników łączy się z serwerem plików Windows Server. Co trzeba dokupić poza licencją serwera?", ["licencje dostępowe CAL", "50 licencji OEM", "licencję GPL", "nic"], 0, "CAL (Client Access License) to prawo dostępu do serwera dla użytkownika albo urządzenia."],
+  ["Autor zrzekł się praw majątkowych, każdy może robić z programem, co chce.", ["public domain", "GPL", "freeware", "trial"], 0, "Domena publiczna: brak ograniczeń."],
+  ["Program jest darmowy, a autor prosi o dobrowolną wpłatę.", ["donationware", "shareware", "adware", "trial"], 0, "Donationware: wpłata jest dobrowolna."]
+]);
+
+// wirtualizacja: tryby karty sieciowej VirtualBox
+W.vmnet = el => {
+  const M = {
+    nat: ["NAT", { inet: 1, host: 0, lan: 0, vm: 0 }, "Maszyna wychodzi do internetu przez adres hosta (dostaje 10.0.2.15). Z zewnątrz, a nawet z hosta, nikt się do niej nie dostanie bez przekierowania portów. Maszyny w trybie NAT nie widzą się nawzajem."],
+    natnet: ["Sieć NAT", { inet: 1, host: 0, lan: 0, vm: 1 }, "Jak NAT, ale kilka maszyn w tej samej sieci NAT widzi się nawzajem i ma internet."],
+    br: ["Mostkowana karta (bridged)", { inet: 1, host: 1, lan: 1, vm: 1 }, "Maszyna jest jak osobny komputer w sieci szkolnej: dostaje adres z tego samego DHCP co host, widzą ją inni."],
+    int: ["Sieć wewnętrzna", { inet: 0, host: 0, lan: 0, vm: 1 }, "Tylko maszyny wirtualne w tej samej sieci wewnętrznej (np. „intnet”) widzą się nawzajem. Brak internetu i hosta. Tak robisz lab: serwer i klient na egzaminie."],
+    ho: ["Karta tylko z hostem", { inet: 0, host: 1, lan: 0, vm: 1 }, "Maszyny i host w małej prywatnej sieci (192.168.56.0/24). Bez internetu."]
+  };
+  let m = "int";
+  el.innerHTML = `<div class="wrow">${Object.keys(M).map(k => `<button class="chip${k === m ? " on" : ""}" data-m="${k}">${M[k][0]}</button>`).join("")}</div><div class="vmv"></div><div class="stbox" aria-live="polite"></div>`;
+  const draw = () => {
+    const r = M[m][1], c = k => r[k] ? "on" : "off";
+    wq(el, ".vmv").innerHTML = svgEl("0 0 520 220", `
+      <rect x="150" y="10" width="220" height="200" rx="12" class="hostbox"/><text x="260" y="30" text-anchor="middle" class="ds">Komputer z VirtualBox (host)</text>
+      ${devBox("vm1", 210, 80, 90, 44, "VM1", "serwer")}${devBox("vm2", 310, 80, 90, 44, "VM2", "klient")}
+      ${devBox("h", 260, 175, 120, 40, "System hosta", "", r.host ? "on" : "")}
+      ${devBox("lan", 60, 175, 100, 44, "Sieć szkolna", "inne PC", r.lan ? "on" : "")}${devBox("i", 460, 80, 100, 44, "Internet", "", r.inet ? "on" : "")}
+      <path d="M255 80H265" class="lnk ${c("vm")}"/><path d="M220 102L250 155" class="lnk ${c("host")}"/><path d="M165 90L110 155" class="lnk ${c("lan")}"/><path d="M355 80H410" class="lnk ${c("inet")}"/>
+      <text x="260" y="70" text-anchor="middle" class="ds ${r.vm ? "on" : ""}">${r.vm ? "✓" : "✗"}</text>`);
+    wq(el, ".stbox").innerHTML = `<b>${M[m][0]}</b><p>${M[m][2]}</p><p class="muted small">Zielona linia: połączenie działa. Szara: maszyna tego nie widzi.</p>`;
+  };
+  el.addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) { m = b.dataset.m; wqa(el, "[data-m]").forEach(x => x.classList.toggle("on", x === b)); draw(); } });
+  draw();
+};
+
+// plan 150 minut na egzaminie praktycznym
+W.examplan = el => {
+  const S = [[10, "Czytanie", "Przeczytaj całe zadanie i zaznacz, co robisz przy egzaminatorze (zgłoszenia) i co w plikach. Sprawdź hasła i nazwy z treści."], [30, "Sprzęt i sieć", "Okablowanie, ruter albo przełącznik, adresy kart. Od razu ping i zgłoszenie gotowości, gdy zadanie tego wymaga."], [45, "Serwer", "Nazwa, IP, role, AD, DHCP, DNS, udziały. Po każdej części sprawdzasz działanie i robisz zrzut."], [35, "Stacja robocza", "Partycje, konta, drukarka, dołączenie do domeny, Linux. Ponowne logowanie i test."], [20, "Dokumentacja i zapas", "Uzupełnij tabele i pliki z wynikami. Sprawdź nazwy plików i folderu wyników. Zostaw zapas na niespodzianki."], [10, "Ostatnie sprawdzenie", "Czy wszystko, co wymaga oceny na żywo, zostało pokazane? Czy pliki są zapisane?"]];
+  let sel = 0, t = 0;
+  el.innerHTML = `<p class="wlead">150 minut, podzielone na etapy. Kliknij etap.</p><div class="tl">${S.map((s, k) => { const st = t; t += s[0]; return `<button class="tls${k === 0 ? " on" : ""}" data-k="${k}" style="flex:${s[0]} 1 0"><b>${s[1]}</b><small>${st}–${t} min</small></button>`; }).join("")}</div><div class="stbox" aria-live="polite"></div>`;
+  const draw = () => { wqa(el, ".tls").forEach((b, k) => b.classList.toggle("on", k === sel)); wq(el, ".stbox").innerHTML = `<b>${S[sel][1]} (${S[sel][0]} min)</b><p>${S[sel][2]}</p>`; };
+  el.addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) { sel = +b.dataset.k; draw(); } });
+  draw();
+};
+
+// angielskie nazwy w panelach
+W.dict = el => {
+  const D = [["Subnet mask", "maska podsieci"], ["Default gateway", "brama domyślna"], ["Primary DNS", "główny serwer DNS"], ["DHCP Server: Enable", "serwer DHCP: włączony"], ["Start IP / End IP", "początek i koniec puli adresów"], ["Lease time", "czas dzierżawy adresu"], ["SSID", "nazwa sieci Wi-Fi"], ["Security mode: WPA2-PSK", "zabezpieczenie: WPA2 z hasłem"], ["Port forwarding", "przekierowanie portów"], ["Firmware upgrade", "aktualizacja oprogramowania urządzenia"], ["Reboot", "uruchom ponownie"], ["Factory reset", "przywróć ustawienia fabryczne"], ["MAC filtering", "filtrowanie adresów MAC"], ["Shared folder", "folder udostępniony"], ["Apply / Save", "zastosuj / zapisz"]];
+  el.innerHTML = `<p class="wlead">Panel rutera po angielsku. Kliknij napis, żeby zobaczyć tłumaczenie.</p><div class="rpanel"><div class="rtop">Router Settings <span>Advanced</span></div><div class="dgrid">${D.map((d, k) => `<button class="dw" data-k="${k}"><span>${d[0]}</span><em>${d[1]}</em></button>`).join("")}</div></div>`;
+  el.addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) b.classList.toggle("on"); });
+};
+
+// ===== SIECI =====
+
+// koncentrator i przełącznik: animacja ramek i tablica MAC
+W.switchsim = el => {
+  const PC = [["A", "AA:AA", 70, 40], ["B", "BB:BB", 450, 40], ["C", "CC:CC", 70, 200], ["D", "DD:DD", 450, 200]];
+  const C = [260, 120];
+  let dev = "switch", mac = {}, src = 0, dst = 3, busy = false;
+  el.innerHTML = `<div class="wrow"><button class="chip" data-d="hub">Koncentrator (hub)</button><button class="chip on" data-d="switch">Przełącznik (switch)</button></div>
+    <div class="swv"></div>
+    <div class="wrow"><span class="muted small">Nadawca</span>${PC.map((p, k) => `<button class="chip" data-s="${k}">${p[0]}</button>`).join("")}</div>
+    <div class="wrow"><span class="muted small">Odbiorca</span>${PC.map((p, k) => `<button class="chip" data-t="${k}">${p[0]}</button>`).join("")}<button class="chip" data-t="b">wszyscy (rozgłoszenie)</button></div>
+    <div class="row-btns"><button class="primary sgo">Wyślij ramkę</button><button class="sclr">Wyczyść tablicę MAC</button></div>
+    <div class="stbox" aria-live="polite"></div><div class="mact"></div>`;
+  const svgWrap = wq(el, ".swv");
+  const base = () => {
+    svgWrap.innerHTML = svgEl("0 0 520 240", PC.map((p, k) => `<path d="M${p[2]} ${p[3]}L${C[0]} ${C[1]}" class="lnk"/><text x="${(p[2] + C[0]) / 2 + (k % 2 ? 14 : -14)}" y="${(p[3] + C[1]) / 2 - 6}" text-anchor="middle" class="ds">port ${k + 1}</text>`).join("") +
+      devBox("sw", C[0], C[1], 120, 50, dev === "hub" ? "Koncentrator" : "Przełącznik", dev === "hub" ? "warstwa 1" : "warstwa 2", "mid") +
+      PC.map((p, k) => devBox("pc" + k, p[2], p[3], 92, 46, "PC " + p[0], p[1])).join(""));
+    wqa(el, "[data-s]").forEach(b => b.classList.toggle("on", +b.dataset.s === src));
+    wqa(el, "[data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === String(dst)));
+    wqa(el, "[data-d]").forEach(b => b.classList.toggle("on", b.dataset.d === dev));
+    wq(el, ".sclr").hidden = dev === "hub";
+    wq(el, ".mact").innerHTML = dev === "hub" ? `<p class="muted small">Koncentrator nie ma tablicy MAC. Nie czyta adresów, tylko powtarza sygnał na wszystkie porty. Wszystkie porty to jedna domena kolizyjna.</p>` :
+      `<table class="wtab tt"><tr><th>adres MAC</th><th>port</th></tr>${Object.keys(mac).length ? Object.entries(mac).map(([m, p]) => `<tr><td>${m}</td><td>${p}</td></tr>`).join("") : `<tr><td colspan="2" class="muted">tablica pusta</td></tr>`}</table>`;
+  };
+  const mark = (k, cls) => { const g = wq(svgWrap, `[data-dev="pc${k}"]`); if (g) g.classList.add(cls); };
+  const pos = k => [PC[k][2], PC[k][3]];
+  const go = async () => {
+    if (busy) return;
+    if (dst !== "b" && +dst === src) { wq(el, ".stbox").innerHTML = "<p>Wybierz innego odbiorcę niż nadawca.</p>"; return; }
+    busy = true; base();
+    const bc = dst === "b", label = bc ? "→ FF:FF" : "→ " + PC[dst][1];
+    const say = h => { wq(el, ".stbox").innerHTML = h; };
+    mark(src, "on");
+    say(`<p>PC ${PC[src][0]} wysyła ramkę. W nagłówku: nadawca <b>${PC[src][1]}</b>, odbiorca <b>${bc ? "FF:FF:FF:FF:FF:FF (wszyscy)" : PC[dst][1]}</b>.</p>`);
+    await fly(wq(svgWrap, "svg"), [pos(src), C], label);
+    let outs, why;
+    if (dev === "hub") { outs = PC.map((_, k) => k).filter(k => k !== src); why = "Koncentrator nie wie, kto gdzie jest. Kopiuje sygnał na wszystkie porty oprócz tego, z którego przyszedł."; }
+    else {
+      const learned = !mac[PC[src][1]]; mac[PC[src][1]] = src + 1;
+      const known = !bc && mac[PC[dst][1]];
+      outs = known ? [+dst] : PC.map((_, k) => k).filter(k => k !== src);
+      why = `${learned ? `Przełącznik zapamiętuje: ${PC[src][1]} jest na porcie ${src + 1}. ` : ""}${bc ? "Rozgłoszenie przełącznik zawsze wysyła na wszystkie porty: cała sieć to jedna domena rozgłoszeniowa." : known ? `Zna ${PC[dst][1]} z tablicy (port ${mac[PC[dst][1]]}), więc wysyła ramkę tylko tam.` : `Nie zna jeszcze ${PC[dst][1]}, więc tym razem wysyła na wszystkie porty (zalewanie). Gdy ${PC[dst][0]} odpowie, przełącznik się go nauczy.`}`;
+    }
+    base(); mark(src, "on");
+    say(`<p>${why}</p>`);
+    await Promise.all(outs.map(k => fly(wq(svgWrap, "svg"), [C, pos(k)], label)));
+    outs.forEach(k => mark(k, bc || k === +dst ? "ok" : "drop"));
+    say(`<p>${why}</p><p>${bc ? "Wszyscy odbierają rozgłoszenie." : `PC ${PC[dst][0]} przyjmuje ramkę.${outs.length > 1 ? ` Pozostali widzą, że to nie do nich, i ją odrzucają (szare).` : ""}`}</p>`);
+    if (dev === "switch" && !bc && outs.length > 1) {
+      await wait(500);
+      say(`<p>${why}</p><p>PC ${PC[dst][0]} odpowiada. Teraz przełącznik uczy się, gdzie jest ${PC[dst][1]}.</p>`);
+      await fly(wq(svgWrap, "svg"), [pos(+dst), C], "→ " + PC[src][1], "rep");
+      mac[PC[dst][1]] = +dst + 1; base();
+      await fly(wq(svgWrap, "svg"), [C, pos(src)], "→ " + PC[src][1], "rep");
+      base(); mark(src, "ok");
+      say(`<p>Odpowiedź poszła tylko do PC ${PC[src][0]}, bo przełącznik już go znał. W tablicy MAC są teraz oba adresy. Wyślij ramkę jeszcze raz: pójdzie prosto do celu.</p>`);
+    }
+    busy = false;
+  };
+  el.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || busy) return;
+    if (b.dataset.d) { dev = b.dataset.d; mac = {}; base(); wq(el, ".stbox").innerHTML = dev === "hub" ? "<p>Koncentrator: każdą ramkę dostają wszyscy. Gdy dwa komputery nadają naraz, sygnały się zderzają (kolizja).</p>" : "<p>Przełącznik: uczy się adresów MAC i wysyła ramki tylko do właściwego portu. Każdy port to osobna domena kolizyjna.</p>"; }
+    if (b.dataset.s) { src = +b.dataset.s; base(); }
+    if (b.dataset.t) { dst = b.dataset.t === "b" ? "b" : +b.dataset.t; base(); }
+  });
+  wq(el, ".sgo").onclick = go;
+  wq(el, ".sclr").onclick = () => { if (!busy) { mac = {}; base(); } };
+  base();
+  wq(el, ".stbox").innerHTML = "<p>Wybierz nadawcę i odbiorcę, kliknij „Wyślij ramkę”. Porównaj koncentrator z przełącznikiem.</p>";
+};
+
+// porty: pakiet trafia do właściwych „drzwi” serwera
+W.ports = el => {
+  const P = [[21, "FTP", "TCP", "pliki (sterowanie; dane na 20)"], [22, "SSH", "TCP", "zdalny terminal, szyfrowany"], [23, "Telnet", "TCP", "zdalny terminal bez szyfrowania"], [25, "SMTP", "TCP", "wysyłanie poczty"], [53, "DNS", "UDP/TCP", "nazwa → adres IP"], [67, "DHCP", "UDP", "przydział adresu (serwer 67, klient 68)"], [80, "HTTP", "TCP", "strony WWW"], [110, "POP3", "TCP", "odbiór poczty, pobiera i usuwa"], [143, "IMAP", "TCP", "odbiór poczty, zostaje na serwerze"], [443, "HTTPS", "TCP", "strony WWW szyfrowane (TLS)"], [3389, "RDP", "TCP", "pulpit zdalny Windows"]];
+  const A = [["otwierasz stronę https://", 443], ["otwierasz stronę http://", 80], ["łączysz się PuTTY z Linuksem", 22], ["wysyłasz maila", 25], ["Outlook pobiera pocztę POP3", 110], ["Thunderbird synchronizuje IMAP", 143], ["wpisujesz adres i trzeba go zamienić na IP", 53], ["komputer prosi o adres IP", 67], ["wgrywasz pliki na serwer FTP", 21], ["łączysz się pulpitem zdalnym (mstsc)", 3389]];
+  let mode = "show", busy = false, q = null, ok = 0, n = 0;
+  el.innerHTML = `<div class="wrow"><button class="chip on" data-m="show">Pokaż</button><button class="chip" data-m="quiz">Zgadnij port</button></div>
+    <div class="pv"></div><div class="wrow pacts"></div><div class="stbox" aria-live="polite"></div>`;
+  const W0 = 520, door = k => [150 + (k % 6) * 62, 40 + Math.floor(k / 6) * 120];
+  const draw = hl => {
+    wq(el, ".pv").innerHTML = svgEl(`0 0 ${W0} 230`, `${devBox("c", 50, 110, 80, 50, "Klient", "")}
+      <rect x="125" y="14" width="390" height="200" rx="12" class="hostbox"/><text x="320" y="122" text-anchor="middle" class="ds">serwer: każda usługa słucha na swoim porcie</text>
+      ${P.map((p, k) => { const [x, y] = door(k); return `<g class="door${hl === k ? " on" : ""}${mode === "quiz" ? " q" : ""}" data-k="${k}" tabindex="${mode === "quiz" ? 0 : -1}"><rect x="${x - 26}" y="${y - 22}" width="52" height="44" rx="6"/><text x="${x}" y="${y - 4}" text-anchor="middle" class="dt">${p[0]}</text><text x="${x}" y="${y + 12}" text-anchor="middle" class="ds">${mode === "quiz" && hl !== k ? "?" : p[1]}</text></g>`; }).join("")}`);
+  };
+  const send = async k => {
+    if (busy) return; busy = true;
+    const p = P[k], [x, y] = door(k);
+    draw();
+    await fly(wq(el, "svg"), [[90, 110], [118, 110], [118, y + (y < 100 ? 32 : -32)], [x, y + (y < 100 ? 32 : -32)], [x, y]], `${p[2].split("/")[0]} ${p[0]}`);
+    draw(k); busy = false;
+  };
+  const acts = () => {
+    wq(el, ".pacts").innerHTML = mode === "show" ? A.map((a, k) => `<button class="chip" data-a="${k}">${a[0]}</button>`).join("") : "";
+    if (mode === "quiz") { q = shuffle(A.slice())[0]; wq(el, ".stbox").innerHTML = `<b>${q[0]}. Kliknij port, na który pójdzie pakiet.</b><p class="muted small">Wynik: ${ok} z ${n}</p>`; }
+    else wq(el, ".stbox").innerHTML = "<p>Kliknij, co robisz, i patrz, do których drzwi trafia pakiet.</p>";
+  };
+  el.addEventListener("click", async e => {
+    const m = e.target.closest("[data-m]");
+    if (m) { mode = m.dataset.m; wqa(el, "[data-m]").forEach(c => c.classList.toggle("on", c === m)); ok = 0; n = 0; draw(); acts(); return; }
+    const a = e.target.closest("[data-a]");
+    if (a && !busy) { const act = A[+a.dataset.a], k = P.findIndex(p => p[0] === act[1]); wq(el, ".stbox").innerHTML = `<p>${act[0]}…</p>`; await send(k); const p = P[k]; wq(el, ".stbox").innerHTML = `<b>Port ${p[0]} (${p[2]}): ${p[1]}</b><p>${p[3]}.</p>`; return; }
+    const d = e.target.closest(".door.q");
+    if (d && !busy && q) {
+      const k = +d.dataset.k, good = P.findIndex(p => p[0] === q[1]); n++;
+      if (k === good) ok++;
+      await send(good);
+      wq(el, ".stbox").innerHTML = `<p>${k === good ? `<b class="okc">Dobrze!</b>` : `<b class="noc">Nie, kliknąłeś ${P[k][0]} (${P[k][1]}).</b>`} ${q[0]}: port <b>${P[good][0]}</b>, ${P[good][1]}, ${P[good][3]}.</p><p class="muted small">Wynik: ${ok} z ${n}</p><button class="primary pn">Następne</button>`;
+      wq(el, ".pn").onclick = acts;
+    }
+  });
+  draw(); acts();
+};
+
+// ARP: kto ma ten adres IP?
+W.arp = el => {
+  const H = [["PC1", "192.168.1.10", "AA:AA", 70, 50], ["PC2", "192.168.1.20", "BB:BB", 450, 50], ["PC3", "192.168.1.30", "CC:CC", 70, 190], ["Drukarka", "192.168.1.40", "DD:DD", 450, 190]];
+  const C = [260, 120];
+  let busy = false, cache = {};
+  el.innerHTML = `<p class="wlead">PC1 chce wysłać coś do 192.168.1.20. Zna adres IP, ale do wysłania ramki potrzebuje adresu MAC. Pyta ARP.</p><div class="arpv"></div>
+    <div class="row-btns"><button class="primary ago">Wyślij ping do 192.168.1.20</button><button class="arst">Wyczyść tablicę ARP</button></div><div class="stbox" aria-live="polite"></div><div class="arpt"></div>`;
+  const base = () => {
+    wq(el, ".arpv").innerHTML = svgEl("0 0 520 240", H.map(h => `<path d="M${h[3]} ${h[4]}L${C[0]} ${C[1]}" class="lnk"/>`).join("") + devBox("sw", C[0], C[1], 110, 44, "Przełącznik", "", "mid") + H.map((h, k) => devBox("h" + k, h[3], h[4], 120, 46, h[0], h[1])).join(""));
+    wq(el, ".arpt").innerHTML = `<p class="muted small">Tablica ARP w PC1 (arp -a):</p><table class="wtab tt"><tr><th>adres IP</th><th>adres MAC</th></tr>${Object.keys(cache).length ? Object.entries(cache).map(([i, m]) => `<tr><td>${i}</td><td>${m}</td></tr>`).join("") : `<tr><td colspan="2" class="muted">pusta</td></tr>`}</table>`;
+  };
+  const p = k => [H[k][3], H[k][4]];
+  wq(el, ".ago").onclick = async () => {
+    if (busy) return; busy = true; base();
+    const say = h => wq(el, ".stbox").innerHTML = h, svg = () => wq(el, "svg");
+    if (cache["192.168.1.20"]) { say("<p>PC1 ma już adres MAC w tablicy ARP, więc od razu wysyła ramkę do BB:BB. Bez pytania.</p>"); await fly(svg(), [p(0), C, p(1)], "ping → BB:BB"); busy = false; return; }
+    say("<p><b>1. ARP Request (rozgłoszenie).</b> PC1 woła do wszystkich: „Kto ma 192.168.1.20? Odpowiedz do AA:AA”. Adres docelowy MAC: FF:FF:FF:FF:FF:FF.</p>");
+    await fly(svg(), [p(0), C], "Kto ma .20?");
+    await Promise.all([1, 2, 3].map(k => fly(svg(), [C, p(k)], "Kto ma .20?")));
+    [2, 3].forEach(k => wq(el, `[data-dev="h${k}"]`).classList.add("drop")); wq(el, `[data-dev="h1"]`).classList.add("on");
+    await wait(400);
+    say("<p><b>2. ARP Reply (do jednego).</b> Tylko PC2 rozpoznaje swój adres i odpowiada bezpośrednio do PC1: „192.168.1.20 to ja, mój MAC to BB:BB”. Reszta ignoruje pytanie.</p>");
+    await fly(svg(), [p(1), C, p(0)], ".20 = BB:BB", "rep");
+    cache["192.168.1.20"] = "BB:BB"; base();
+    say("<p><b>3. Zapis i wysyłka.</b> PC1 zapisuje parę IP → MAC w tablicy ARP i wysyła ping. Następnym razem nie będzie pytał. Kliknij jeszcze raz i porównaj.</p>");
+    await fly(svg(), [p(0), C, p(1)], "ping → BB:BB");
+    busy = false;
+  };
+  wq(el, ".arst").onclick = () => { if (!busy) { cache = {}; base(); } };
+  base(); wq(el, ".stbox").innerHTML = "<p>Kliknij „Wyślij ping”.</p>";
+};
+
+// NAT: router podmienia adres nadawcy
+W.nat = el => {
+  const L = [["PC1", "192.168.1.10"], ["PC2", "192.168.1.11"]];
+  let busy = false, tab = [], port = 50001;
+  el.innerHTML = `<p class="wlead">Komputery w domu mają adresy prywatne. W internecie widać tylko publiczny adres rutera. Wyślij zapytanie i patrz na adresy.</p><div class="natv"></div>
+    <div class="row-btns"><button class="primary" data-n="0">PC1 otwiera stronę</button><button data-n="1">PC2 otwiera stronę</button></div><div class="stbox" aria-live="polite"></div><div class="natt"></div>`;
+  const base = () => {
+    wq(el, ".natv").innerHTML = svgEl("0 0 520 200", `<path d="M80 50L230 100M80 150L230 100M290 100H420" class="lnk"/>
+      ${devBox("p0", 70, 50, 110, 44, "PC1", L[0][1])}${devBox("p1", 70, 150, 110, 44, "PC2", L[1][1])}
+      ${devBox("r", 260, 100, 100, 54, "Ruter NAT", "LAN .1 | WAN 83.12.5.7", "mid")}${devBox("w", 450, 100, 120, 50, "Serwer WWW", "142.250.1.1")}
+      <text x="160" y="190" text-anchor="middle" class="ds">sieć prywatna</text><text x="400" y="190" text-anchor="middle" class="ds">internet</text>`);
+    wq(el, ".natt").innerHTML = `<p class="muted small">Tablica NAT rutera:</p><table class="wtab tt"><tr><th>wewnątrz</th><th>na zewnątrz</th></tr>${tab.length ? tab.map(t => `<tr><td>${t[0]}</td><td>${t[1]}</td></tr>`).join("") : `<tr><td colspan="2" class="muted">pusta</td></tr>`}</table>`;
+  };
+  el.addEventListener("click", async e => {
+    const b = e.target.closest("[data-n]"); if (!b || busy) return; busy = true;
+    const k = +b.dataset.n, y = k ? 150 : 50, src = `${L[k][1]}:${40000 + k}`, pub = `83.12.5.7:${port}`;
+    const say = h => wq(el, ".stbox").innerHTML = h, svg = () => wq(el, "svg");
+    base();
+    say(`<p><b>1.</b> ${L[k][0]} wysyła pakiet. Nadawca: <b>${src}</b> (adres prywatny), odbiorca 142.250.1.1:443.</p>`);
+    await fly(svg(), [[120, y], [230, 100]], "od " + src, "", 700);
+    tab.push([src, pub]); base();
+    say(`<p><b>2.</b> Ruter podmienia nadawcę na swój adres publiczny i wolny port: <b>${pub}</b>. Zapisuje to w tablicy NAT. To jest PAT (NAT z portami): wiele komputerów pod jednym adresem.</p>`);
+    await wait(300);
+    await fly(svg(), [[290, 100], [400, 100]], "od " + pub, "", 700);
+    say(`<p><b>3.</b> Serwer widzi tylko 83.12.5.7 i odpowiada na ten adres i port ${port}.</p>`);
+    await fly(svg(), [[400, 100], [290, 100]], "do " + pub, "rep", 700);
+    say(`<p><b>4.</b> Ruter sprawdza w tablicy NAT, że port ${port} należy do ${src}, podmienia odbiorcę i oddaje odpowiedź do ${L[k][0]}.</p>`);
+    await fly(svg(), [[230, 100], [120, y]], "do " + src, "rep", 700);
+    port++; busy = false;
+  });
+  base(); wq(el, ".stbox").innerHTML = "<p>Kliknij jeden z przycisków. Potem drugi i porównaj porty.</p>";
+};
+
+// tablica routingu: najdłuższe dopasowanie
+W.rtable = el => {
+  const R = [["192.168.1.0", 24, "C", "Gi0/0", "bezpośrednio podłączona", 0], ["192.168.2.0", 24, "C", "Gi0/1", "bezpośrednio podłączona", 1], ["10.0.0.0", 8, "S", "192.168.2.254", "statyczna przez ruter R2", 1], ["10.5.0.0", 16, "S", "192.168.1.254", "statyczna przez ruter R3", 0], ["0.0.0.0", 0, "S*", "83.12.5.1", "domyślna do internetu", 2]];
+  const OUT = [[90, 60, "LAN 1 / R3"], [90, 180, "LAN 2 / R2"], [440, 120, "internet"]];
+  let busy = false;
+  el.innerHTML = `<p class="wlead">Ruter dostaje pakiet. Szuka w tablicy wszystkich pasujących tras i wybiera tę z najdłuższą maską.</p>
+    <div class="wrow"><label>Adres docelowy <input class="rd m" value="10.5.3.7" size="15"></label><button class="primary rgo">Wyślij</button>${["192.168.2.40", "10.200.1.1", "10.5.3.7", "8.8.8.8"].map(a => `<button class="chip m" data-a="${a}">${a}</button>`).join("")}</div>
+    <div class="rtv"></div><div class="rtt"></div><div class="stbox" aria-live="polite"></div>`;
+  const draw = (hits, win) => {
+    wq(el, ".rtv").innerHTML = svgEl("0 0 520 220", `${OUT.map(o => `<path d="M260 120L${o[0]} ${o[1]}" class="lnk"/>`).join("")}${devBox("r", 260, 120, 100, 50, "Ruter R1", "", "mid")}${OUT.map((o, k) => devBox("o" + k, o[0], o[1], 120, 40, o[2], "", win != null && R[win][5] === k ? "ok" : "")).join("")}`);
+    wq(el, ".rtt").innerHTML = `<table class="wtab rtab"><tr><th>sieć</th><th>typ</th><th>dokąd</th><th></th></tr>${R.map((r, k) => `<tr class="${k === win ? "win" : hits && hits.includes(k) ? "hit" : ""}"><td class="m">${r[0]}/${r[1]}</td><td class="m">${r[2]}</td><td class="m">${r[3]}</td><td class="small">${r[4]}</td></tr>`).join("")}</table><p class="muted small">C = podłączona (connected), S = statyczna, S* = trasa domyślna 0.0.0.0/0, pasuje do każdego adresu.</p>`;
+  };
+  const go = async () => {
+    if (busy) return;
+    const ip = ip2n(wq(el, ".rd").value);
+    if (ip == null) { wq(el, ".stbox").innerHTML = `<p class="noc">To nie jest poprawny adres IPv4.</p>`; return; }
+    const hits = R.map((r, k) => ((ip & pmask(r[1])) >>> 0) === ((ip2n(r[0]) & pmask(r[1])) >>> 0) || r[1] === 0 ? k : -1).filter(k => k >= 0);
+    const win = hits.reduce((a, k) => R[k][1] > R[a][1] ? k : a, hits[0]);
+    busy = true; draw(hits);
+    wq(el, ".stbox").innerHTML = `<p>Pasuje ${hits.length} ${hits.length === 1 ? "trasa" : "trasy"}: ${hits.map(k => R[k][0] + "/" + R[k][1]).join(", ")}.</p>`;
+    await fly(wq(el, "svg"), [[0, 120], [210, 120]], wq(el, ".rd").value.trim());
+    await wait(300); draw(hits, win);
+    const o = OUT[R[win][5]];
+    await fly(wq(el, "svg"), [[260, 120], [o[0], o[1]]], wq(el, ".rd").value.trim());
+    wq(el, ".stbox").innerHTML = R[win][1] === 0 ? `<p>Żadna konkretna trasa nie pasuje, więc pakiet idzie <b>trasą domyślną 0.0.0.0/0</b> do internetu (bramy 83.12.5.1).</p>` : `<p>Wygrywa <b>${R[win][0]}/${R[win][1]}</b> (${R[win][4]}), bo ma najdłuższą maskę spośród pasujących.${hits.length > 2 ? " Trasa domyślna też pasuje, ale jest najmniej dokładna." : ""}</p>`;
+    busy = false;
+  };
+  wq(el, ".rgo").onclick = go;
+  wq(el, ".rd").onkeydown = e => { if (e.key === "Enter") go(); };
+  el.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b) { wq(el, ".rd").value = b.dataset.a; go(); } });
+  draw();
+};
+
+// Cisco IOS: tryby i podpowiedzi
+W.ios = el => {
+  const M = { user: "Router>", priv: "Router#", conf: "Router(config)#", int: "Router(config-if)#" };
+  let mode = "user", log = [], ip = null, up = false, saved = false;
+  const help = { user: "enable", priv: "configure terminal | show running-config | show ip interface brief | copy running-config startup-config | disable", conf: "interface g0/0 | hostname NAZWA | exit | end", int: "ip address 192.168.1.1 255.255.255.0 | no shutdown | exit | end" };
+  const run = l => {
+    const c = l.trim().toLowerCase().replace(/\s+/g, " ");
+    const ab = (full, ...short) => [full, ...short].includes(c);
+    if (c === "?" || c === "help") return "Możesz tu wpisać: " + help[mode];
+    if (mode === "user") { if (ab("enable", "en")) { mode = "priv"; return ""; } }
+    if (mode === "priv") {
+      if (ab("configure terminal", "conf t", "conf term")) { mode = "conf"; return "Enter configuration commands, one per line. End with CNTL/Z."; }
+      if (ab("disable")) { mode = "user"; return ""; }
+      if (ab("show running-config", "sh run", "show run")) return `hostname Router\ninterface GigabitEthernet0/0\n${ip ? ` ip address ${ip}\n` : " no ip address\n"}${up ? "" : " shutdown\n"}end`;
+      if (ab("show ip interface brief", "sh ip int br", "sh ip int brief")) return `Interface    IP-Address     Status\nGi0/0        ${ip ? ip.split(" ")[0] : "unassigned"}    ${up ? "up" : "administratively down"}`;
+      if (ab("copy running-config startup-config", "copy run start", "wr", "write")) { saved = true; return "Building configuration...\n[OK]  (konfiguracja zapisana na stałe w NVRAM)"; }
+    }
+    if (mode === "conf") {
+      if (ab("interface g0/0", "int g0/0", "interface gigabitethernet0/0")) { mode = "int"; return ""; }
+      if (c.startsWith("hostname ")) { const n = l.trim().split(/\s+/)[1]; Object.keys(M).forEach(k => M[k] = M[k].replace(/^[^>#(]+/, n)); return ""; }
+    }
+    if (mode === "int") {
+      const m = c.match(/^ip address (\d+\.\d+\.\d+\.\d+) (\d+\.\d+\.\d+\.\d+)$/);
+      if (m) { ip = m[1] + " " + m[2]; saved = false; return ""; }
+      if (ab("no shutdown", "no shut")) { up = true; saved = false; return "%LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to up"; }
+      if (ab("shutdown")) { up = false; return ""; }
+    }
+    if ((mode === "conf" || mode === "int") && ab("exit")) { mode = mode === "int" ? "conf" : "priv"; return ""; }
+    if ((mode === "conf" || mode === "int") && ab("end")) { mode = "priv"; return ""; }
+    return "% Invalid input detected. (wpisz ? żeby zobaczyć, co działa w tym trybie)";
+  };
+  const tasks = [["Przejdź do trybu uprzywilejowanego", () => mode !== "user" || log.length > 2], ["Wejdź w konfigurację globalną", () => ["conf", "int"].includes(mode) || ip], ["Wejdź w interfejs g0/0", () => mode === "int" || ip], ["Nadaj adres 192.168.1.1 255.255.255.0", () => ip === "192.168.1.1 255.255.255.0"], ["Włącz interfejs", () => up], ["Zapisz konfigurację na stałe", () => saved && ip && up]];
+  el.innerHTML = `<p class="wlead">Symulator wiersza poleceń Cisco. Znak zachęty pokazuje, w jakim jesteś trybie. Wpisz <code>?</code>, żeby zobaczyć dostępne polecenia.</p>
+    <div class="tgrid"><div class="term"><div class="tout" aria-live="polite"></div><label class="tline"><span class="tp"></span><input class="tin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Polecenie IOS"></label></div><div><ol class="ttask"></ol></div></div>`;
+  const draw = () => {
+    wq(el, ".tout").innerHTML = log.slice(-40).map(x => `<div>${esc(x)}</div>`).join("");
+    wq(el, ".tp").textContent = M[mode] + " ";
+    let first = true;
+    wq(el, ".ttask").innerHTML = tasks.map(t => { if (t[1]()) t.d = true; const c = t.d ? "done" : first ? "cur" : ""; if (!t.d) first = false; return `<li class="${c}">${t[0]}</li>`; }).join("");
+    const t = wq(el, ".term"); t.scrollTop = t.scrollHeight;
+  };
+  const inp = wq(el, ".tin");
+  inp.addEventListener("keydown", e => { if (e.key !== "Enter") return; const p = M[mode], l = inp.value; const r = run(l); log.push(p + l); if (r) log.push(...r.split("\n")); inp.value = ""; draw(); });
+  wq(el, ".term").addEventListener("click", () => inp.focus());
+  draw();
+};
+
+// media: który kabel na jaką odległość
+W.medium = el => {
+  const M = [["Skrętka kat. 5e", 100, "1 Gb/s", "c-cu"], ["Skrętka kat. 6", 100, "1 Gb/s (10 Gb/s do 55 m)", "c-cu"], ["Skrętka kat. 6A", 100, "10 Gb/s", "c-cu"], ["Światłowód wielomodowy (OM3)", 300, "10 Gb/s", "c-mm"], ["Światłowód wielomodowy 1 Gb/s", 550, "1 Gb/s", "c-mm"], ["Światłowód jednomodowy", 10000, "10 Gb/s i więcej, nawet dziesiątki km", "c-sm"]];
+  let d = 80, sp = 1, emi = false;
+  el.innerHTML = `<p class="wlead">Ustaw odległość, prędkość i otoczenie. Zobacz, które medium da radę.</p>
+    <div class="wrow"><label>Odległość <input class="md" type="range" min="10" max="2000" step="10" value="${d}"></label><b class="mdv m"></b></div>
+    <div class="wrow"><button class="chip on" data-s="1">1 Gb/s</button><button class="chip" data-s="10">10 Gb/s</button><label><input type="checkbox" class="me"> obok silników i maszyn (zakłócenia)</label></div><div class="mbars"></div><div class="wout"></div>`;
+  const draw = () => {
+    wq(el, ".mdv").textContent = d + " m";
+    const scale = v => Math.log10(v) / Math.log10(20000) * 100;
+    wq(el, ".mbars").innerHTML = M.map(m => { const okD = d <= (sp === 10 && m[0].includes("6") && !m[0].includes("6A") ? 55 : m[1]), okS = sp === 1 || !m[0].includes("5e") && !m[0].includes("1 Gb/s"), ok = okD && okS && !(emi && m[3] === "c-cu"); return `<div class="mbar ${ok ? "ok" : "no"}"><span>${m[0]}</span><div><i class="${m[3]}" style="width:${scale(m[1])}%"></i><b style="left:${scale(d)}%"></b></div><small>${m[1] >= 1000 ? m[1] / 1000 + " km+" : m[1] + " m"} · ${m[2]}</small></div>`; }).join("");
+    wq(el, ".wout").innerHTML = `<p class="muted small">Pionowa kreska to twoja odległość. Skala jest logarytmiczna. Skrętka miedziana: zawsze najwyżej 100 m (90 m kabla stałego + 10 m kabli krosowych). ${emi ? "Przy zakłóceniach elektromagnetycznych wybierasz skrętkę ekranowaną (S/FTP) albo światłowód, który zakłóceń w ogóle nie łapie." : ""}</p>`;
+  };
+  wq(el, ".md").oninput = e => { d = +e.target.value; draw(); };
+  wq(el, ".me").onchange = e => { emi = e.target.checked; draw(); };
+  el.addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) { sp = +b.dataset.s; wqa(el, "[data-s]").forEach(x => x.classList.toggle("on", x === b)); draw(); } });
+  draw();
+};
+
+// Wi-Fi: nakładające się kanały 2,4 GHz
+W.wifichan = el => {
+  let ap = [1, 6, 11];
+  const f = c => 2412 + (c - 1) * 5, X = mhz => 20 + (mhz - 2400) / 90 * 480;
+  el.innerHTML = `<p class="wlead">Trzy punkty dostępowe obok siebie. Każdy kanał 2,4 GHz ma ok. 22 MHz szerokości, a kanały są co 5 MHz. Ustaw kanały i zobacz, które się nakładają.</p><div class="wfv"></div>
+    <div class="wrow">${[0, 1, 2].map(k => `<label>AP${k + 1} <select data-k="${k}">${Array.from({ length: 13 }, (_, i) => `<option${i + 1 === ap[k] ? " selected" : ""}>${i + 1}</option>`).join("")}</select></label>`).join("")}<button class="chip" data-p="bad">1, 3, 5</button><button class="chip" data-p="good">1, 6, 11</button></div><div class="wout"></div>`;
+  const draw = () => {
+    const over = (a, b) => Math.abs(a - b) < 5;
+    const bad = [0, 1, 2].filter(k => [0, 1, 2].some(j => j !== k && over(ap[k], ap[j])));
+    wq(el, ".wfv").innerHTML = svgEl("0 0 520 170", `<path d="M20 140H500" class="axis"/>${Array.from({ length: 13 }, (_, i) => `<text x="${X(f(i + 1))}" y="160" text-anchor="middle" class="ds">${i + 1}</text>`).join("")}
+      ${ap.map((c, k) => { const x0 = X(f(c) - 11), x1 = X(f(c) + 11), xm = X(f(c)); return `<path d="M${x0} 140Q${xm} ${10 + k * 12} ${x1} 140" class="wf a${k}${bad.includes(k) ? " bad" : ""}"/><text x="${xm}" y="${30 + k * 12}" text-anchor="middle" class="dt">AP${k + 1}</text>`; }).join("")}`);
+    wq(el, ".wout").innerHTML = bad.length ? `<p class="noc">Nakładają się: ${bad.map(k => "AP" + (k + 1)).join(", ")}. Sieci zakłócają się nawzajem i zwalniają.</p>` : `<p class="okc">Żadne kanały się nie nakładają. W paśmie 2,4 GHz są tylko trzy takie kanały: 1, 6 i 11.</p>`;
+    wqa(el, "select[data-k]").forEach(s => s.value = ap[+s.dataset.k]);
+  };
+  el.addEventListener("change", e => { const s = e.target.closest("[data-k]"); if (s) { ap[+s.dataset.k] = +s.value; draw(); } });
+  el.addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) { ap = b.dataset.p === "good" ? [1, 6, 11] : [1, 3, 5]; draw(); } });
+  draw();
+};
+
+// kapsułkowanie: dane dostają kolejne nagłówki
+W.encap = el => stepper(el, "Przeglądarka wysyła zapytanie o stronę. Każda warstwa dokleja swój nagłówek.", [
+  ["Aplikacji: dane", "HTTP tworzy zapytanie: GET /index.html. To są dane."],
+  ["Transportowa: segment", "TCP dokleja nagłówek z portami: źródłowy 50123, docelowy 443. Dzięki portowi serwer wie, której usłudze dać dane."],
+  ["Sieciowa: pakiet", "IP dokleja adresy: nadawca 192.168.1.10, odbiorca 142.250.1.1. Routery czytają tylko ten nagłówek."],
+  ["Łącza danych: ramka", "Ethernet dokleja adresy MAC (nadawcy i bramy) oraz na końcu sumę kontrolną FCS. Przełącznik czyta adres MAC."],
+  ["Fizyczna: bity", "Karta sieciowa zamienia ramkę na impulsy elektryczne w skrętce, światło w światłowodzie albo fale radiowe w Wi-Fi."]
+], i => `<div class="encap">${[["eth", "MAC", 3], ["ip", "IP", 2], ["tcp", "TCP :443", 1]].filter(h => i >= h[2]).map(h => `<span class="eh ${h[0]}">${h[1]}</span>`).join("")}<span class="eh data">GET /index.html</span>${i >= 3 ? `<span class="eh eth">FCS</span>` : ""}</div>${i === 4 ? `<div class="encap bits m">0100 1011 0110 1100 0001 …</div>` : ""}`);
+
 // Zdjęcia: Wikimedia Commons (miniatury 330 px przez Special:FilePath), autor i licencja w podpisie.
 const IMG = {
   mb: ["https://commons.wikimedia.org/wiki/Special:FilePath/Acer_E360_Socket_939_motherboard_by_Foxconn_pl.svg?width=330", "Płyta główna micro-ATX z opisanymi elementami: gniazdo procesora, sloty RAM, złącza SATA, PCI/PCIe", "Jdx (after Moxfyre)", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Acer_E360_Socket_939_motherboard_by_Foxconn_pl.svg"],
@@ -2998,7 +4137,7 @@ const NAUKA = [
 <h3>Kodowanie znaków</h3>
 <p><b>ASCII</b> zapisuje znak na 7 bitach (128 znaków): litery angielskie, cyfry, znaki interpunkcyjne. „A” to 65, „a” to 97, cyfra „0” to 48. Polskich liter w ASCII nie ma. <b>Unicode</b> obejmuje wszystkie alfabety świata, a <b>UTF-8</b> to jego najpopularniejszy zapis: znaki ASCII zajmują 1 bajt, polskie litery 2 bajty.</p>`,
   trap: "Mała i duża litera robią różnicę: 1 MB/s to 8 Mb/s. USB 3.0 to 5 Gb/s (gigabitów)." },
-{ id: "procesor", t: "Jak działa procesor", d: "ALU, rejestry, licznik rozkazów, pamięć podręczna, rdzenie i wątki.", u: ["u-x10"], qk: "ALU|[Rr]ejestr procesora|rdzenie i 8 wątków",
+{ id: "procesor", w: "cpu", wt: "Procesor wykonuje program krok po kroku", t: "Jak działa procesor", d: "ALU, rejestry, licznik rozkazów, pamięć podręczna, rdzenie i wątki.", u: ["u-x10"], qk: "ALU|[Rr]ejestr procesora|rdzenie i 8 wątków",
   why: "Pytania o elementy procesora (ALU, rejestr) i o rdzenie oraz wątki.",
   body: `<p>Procesor (CPU) wykonuje program rozkaz po rozkazie. Każdy rozkaz przechodzi przez cykl: <b>pobierz</b> rozkaz z pamięci, <b>zdekoduj</b> go, <b>wykonaj</b>, <b>zapisz</b> wynik.</p>
 <dl><dt>ALU</dt><dd>jednostka arytmetyczno-logiczna. Liczy: dodaje, odejmuje, porównuje, robi AND/OR.</dd>
@@ -3035,7 +4174,7 @@ const NAUKA = [
   trap: "Farad to jednostka pojemności (kondensator), henr indukcyjności (cewka), om oporu. Opór multimetrem mierzysz zawsze bez zasilania." }
 ]],
 ["Sprzęt i budowa komputera", "cpu", [
-{ id: "plyta", t: "Płyta główna i złącza", d: "Co jest na płycie, gniazda procesorów, sloty i złącza z tyłu obudowy.", u: ["u-s1", "u-s2", "u-s14"], qk: "gnieździe|złącze|Złącze|PS/2|EPS|gniazdo przedstawia|HDMI|złącze przedstawia", img: ["mb", "cpu", "psu", "hdmi", "dp", "vga", "dvi", "usbc", "ps2", "rj11"],
+{ id: "plyta", w: "mobo", wt: "Płyta główna: kliknij i poznaj, potem znajdź", t: "Płyta główna i złącza", d: "Co jest na płycie, gniazda procesorów, sloty i złącza z tyłu obudowy.", u: ["u-s1", "u-s2", "u-s14"], qk: "gnieździe|złącze|Złącze|PS/2|EPS|gniazdo przedstawia|HDMI|złącze przedstawia", img: ["mb", "cpu", "psu", "hdmi", "dp", "vga", "dvi", "usbc", "ps2", "rj11"],
   why: "Co czwarte pytanie ma zdjęcie albo rysunek. Musisz rozpoznać złącze po kształcie i wiedzieć, do czego służy.",
   body: `<p>Płyta główna łączy wszystkie podzespoły. Na niej znajdziesz:</p>
 <dl><dt>gniazdo procesora (socket)</dt><dd>Intel 12.–14. generacja: <b>LGA1700</b> (styki w gnieździe, nóżek nie ma na procesorze). Intel Core Ultra: LGA1851. AMD: <b>AM4</b> (Ryzen do serii 5000, nóżki na procesorze) i <b>AM5</b> (Ryzen 7000 i nowsze, styki LGA).</dd>
@@ -3056,7 +4195,7 @@ const NAUKA = [
 <dt>PS/2</dt><dd>okrągłe: fioletowe klawiatura, zielone mysz.</dd>
 <dt>audio jack 3,5 mm</dt><dd>zielony wyjście na głośniki, różowy mikrofon, niebieski wejście liniowe.</dd></dl>`,
   trap: "VGA to jedyne popularne złącze analogowe obrazu. Na teście pytają, które złącze przenosi też dźwięk (HDMI, DisplayPort), a które nie (VGA, DVI)." },
-{ id: "ram", qc: "sprzet", t: "Pamięć RAM", d: "DDR3, DDR4, DDR5, SO-DIMM, ECC, opóźnienie CL i dual channel.", u: ["u-s3"], qk: "DDR|RAM|dual|ECC|rejestrowan", img: ["ram", "sodimm"],
+{ id: "ram", w: "dualch", wt: "Sloty RAM i dual channel", qc: "sprzet", t: "Pamięć RAM", d: "DDR3, DDR4, DDR5, SO-DIMM, ECC, opóźnienie CL i dual channel.", u: ["u-s3"], qk: "DDR|RAM|dual|ECC|rejestrowan", img: ["ram", "sodimm"],
   why: "Pytania o liczbę styków, napięcia, ECC i dual channel. W praktyce czasem wymiana pamięci.",
   body: `<p>RAM to pamięć operacyjna: trzyma programy, które teraz działają. Po wyłączeniu prądu traci zawartość (jest ulotna).</p>
 <dl><dt>DIMM</dt><dd>moduł do komputera stacjonarnego. DDR3: 240 styków, DDR4 i DDR5: 288 styków.</dd>
@@ -3069,7 +4208,7 @@ const NAUKA = [
 <p>Dwa moduły włożone do właściwych gniazd (instrukcja płyty, zwykle co drugie gniazdo albo ten sam kolor) pracują jednocześnie i podwajają przepustowość. Najlepiej dwa identyczne moduły.</p>
 <div class="anal">dual channel to dwie kasy w sklepie zamiast jednej. Ludzi tyle samo, a obsługa dwa razy szybsza.</div>`,
   trap: "BIOS pokazuje mniej pamięci, niż włożyłeś? Moduł źle siedzi, jest uszkodzony albo część pamięci zabiera zintegrowana grafika. 32-bitowy Windows widzi najwyżej ok. 4 GB." },
-{ id: "dyski", t: "Dyski, partycje i systemy plików", d: "HDD, SSD SATA i NVMe, MBR i GPT, NTFS, FAT32, exFAT, ext4.", u: ["u-s4", "u-s5"], qk: "MBR|GPT|SSD|NVMe|exFAT|FAT32|klaster|TRIM|AHCI|obr\\./min|1 TB", img: ["hdd", "ssd", "m2", "sata"],
+{ id: "dyski", w: "parts", wt: "Partycje na MBR i GPT", t: "Dyski, partycje i systemy plików", d: "HDD, SSD SATA i NVMe, MBR i GPT, NTFS, FAT32, exFAT, ext4.", u: ["u-s4", "u-s5"], qk: "MBR|GPT|SSD|NVMe|exFAT|FAT32|klaster|TRIM|AHCI|obr\\./min|1 TB", img: ["hdd", "ssd", "m2", "sata"],
   why: "Dyski i RAID to ok. 15% pytań testu. Pytają o MBR i GPT, systemy plików, różnice HDD i SSD.",
   body: `<h3>Rodzaje dysków</h3>
 <dl><dt>HDD</dt><dd>talerze magnetyczne i głowica na ramieniu. Tani i pojemny, ale wolny i wrażliwy na wstrząsy. Typowo 7200 obr./min (laptop 5400).</dd>
@@ -3099,7 +4238,7 @@ const NAUKA = [
 <p>W diskmgmt.msc tworzysz woluminy: <b>rozłożony</b> (= RAID 0), <b>lustrzany</b> (= RAID 1), <b>RAID-5</b> (= RAID 5) i <b>łączony</b> (dyski jeden po drugim, bez szybkości i bez ochrony, jak JBOD).</p>
 <p>Przykład: 4 dyski po 2 TB w RAID 5 → (4 − 1) · 2 = 6 TB.</p>`,
   trap: "RAID to nie kopia zapasowa. Skasowany plik albo ransomware znika z obu dysków lustra naraz." },
-{ id: "montaz", qx: "Kabel kosztuje", t: "Montaż komputera, UEFI i BHP", d: "Kolejność składania, pasta, ESD, ustawienia UEFI i bezpieczna praca.", u: ["u-s7", "u-s8", "u-s12"], qk: "[Pp]astę|Przed wymianą|porażony|gaśnic|kosz|BHP|ESD|antystatycz", img: ["paste", "esd", "cmos"],
+{ id: "montaz", w: "assembly", wt: "Złóż komputer w dobrej kolejności", qx: "Kabel kosztuje", t: "Montaż komputera, UEFI i BHP", d: "Kolejność składania, pasta, ESD, ustawienia UEFI i bezpieczna praca.", u: ["u-s7", "u-s8", "u-s12"], qk: "[Pp]astę|Przed wymianą|porażony|gaśnic|kosz|BHP|ESD|antystatycz", img: ["paste", "esd", "cmos"],
   why: "Na teście: BHP, pasta, ESD, UEFI. W praktyce: wymiana RAM i ocena BHP przy stanowisku.",
   body: `<h3>Zanim otworzysz obudowę</h3>
 <ol><li>Wyłącz komputer i <b>odłącz kabel zasilający</b>. Wciśnij przycisk zasilania, żeby rozładować kondensatory.</li><li>Załóż <b>opaskę antystatyczną</b> (ESD) i podłącz ją do metalowej części obudowy. Wyładowanie elektrostatyczne, którego nawet nie poczujesz, potrafi uszkodzić pamięć.</li><li>Pracuj na macie antystatycznej, części trzymaj za krawędzie.</li></ol>
@@ -3135,7 +4274,7 @@ const NAUKA = [
 <h3>Monitor</h3>
 <p>Rozdzielczość: Full HD 1920 × 1080, QHD 2560 × 1440, 4K UHD 3840 × 2160. Odświeżanie w Hz (60, 144), czas reakcji w ms, jasność w cd/m². Matryce: TN (szybka, kiepskie kolory), IPS (dobre kolory i kąty), VA (głęboka czerń), OLED (każdy piksel świeci sam).</p>`,
   trap: "Toner jest w laserowej, taśma w igłowej, tusz w atramentowej. Pytanie o kalkę to zawsze drukarka igłowa." },
-{ id: "zasilanie", qx: "Kabel kosztuje", t: "Zasilacz i UPS", d: "Moc zasilacza, sprawność 80 PLUS, W i VA, rodzaje UPS.", u: ["u-s11"], qk: "[Zz]asilacz|UPS|80 PLUS|VA", img: ["psu", "ups"],
+{ id: "zasilanie", w: "psu", wt: "Kalkulator zasilacza i UPS", w2: "ups", wt2: "Co robi UPS, gdy zabraknie prądu", qx: "Kabel kosztuje", t: "Zasilacz i UPS", d: "Moc zasilacza, sprawność 80 PLUS, W i VA, rodzaje UPS.", u: ["u-s11"], qk: "[Zz]asilacz|UPS|80 PLUS|VA", img: ["psu", "ups"],
   why: "Pytania o dobór mocy, oznaczenie 80 PLUS i typy UPS.",
   body: `<p>Zasilacz ATX zamienia 230 V AC na napięcia stałe: 12 V (procesor, karta graficzna), 5 V i 3,3 V. Moc dobierasz z sumy poboru podzespołów plus 20–30% zapasu.</p>
 <p><b>80 PLUS</b> (Bronze, Silver, Gold, Platinum, Titanium) mówi o sprawności: ile prądu z gniazdka zamienia na prąd dla komputera, a ile traci na ciepło. Gold to ok. 90%.</p>
@@ -3150,7 +4289,7 @@ const NAUKA = [
   trap: "UPS 1000 VA nie da 1000 W. Do serwerowni wybierasz UPS online." }
 ]],
 ["Windows na stacji roboczej", "monitor", [
-{ id: "win-instalacja", t: "Instalacja, partycje i konta lokalne", d: "Instalator Windows, diskmgmt.msc, diskpart, lusrmgr.msc i net user.", u: ["u-w1", "u-w2"], qk: "net user|lusrmgr|diskpart|[Pp]artycje z wiersza|Administrator w Windows|TPM",
+{ id: "win-instalacja", w: "wininst", wt: "Co instalator robi z dyskiem", t: "Instalacja, partycje i konta lokalne", d: "Instalator Windows, diskmgmt.msc, diskpart, lusrmgr.msc i net user.", u: ["u-w1", "u-w2"], qk: "net user|lusrmgr|diskpart|[Pp]artycje z wiersza|Administrator w Windows|TPM",
   why: "Na praktyce zakładasz konta z dokładnymi ustawieniami. Na teście pytają o polecenia net user i diskpart.",
   body: `<h3>Instalacja Windows 11</h3>
 <p>Uruchamiasz komputer z pendrive'a (wybór nośnika w menu rozruchu, często F8, F11 albo F12). W instalatorze wybierasz „Instalacja niestandardowa” i tam dzielisz dysk: Nowy → rozmiar w MB. Windows sam dołoży małe partycje systemowe (EFI, MSR, odzyskiwanie). Windows 11 wymaga UEFI z Secure Boot, TPM 2.0, 4 GB RAM i 64 GB dysku.</p>
@@ -3195,7 +4334,7 @@ const NAUKA = [
 <p>Mapowanie to przypisanie udziału do litery dysku: Eksplorator → Ten komputer → Mapuj dysk sieciowy, albo <code>net use Z: \\\\SERWER\\Dane /persistent:yes</code>. Znak $ na końcu nazwy (Dane$) ukrywa udział na liście, ale nadal wejdziesz, znając nazwę.</p>
 <p>W konsoli uprawnienia NTFS zmienisz poleceniem <code>icacls</code>, a atrybuty pliku (ukryty, tylko do odczytu) poleceniem <code>attrib</code>.</p>`,
   trap: "Pełna kontrola w udziale i Odczyt w NTFS dają przez sieć tylko Odczyt. Uprawnienia NTFS ustawiasz grupom, nie pojedynczym osobom, jeśli zadanie mówi o grupie." },
-{ id: "win-narzedzia", t: "Narzędzia systemowe Windows", d: "Menedżer urządzeń, Podgląd zdarzeń, usługi, rejestr, msconfig, aktualizacje, BitLocker.", u: ["u-w8", "u-w11"], qk: "Podgląd|rejestru|[Mm]onitor wydajności|BitLocker|sfc|chkdsk|pagefile|BCD|hosts|driverquery|systeminfo|Przystawk|Zaporę Windows|uruchomisz poleceniem",
+{ id: "win-narzedzia", w: "msc", wt: "Win+R: co otwiera polecenie", t: "Narzędzia systemowe Windows", d: "Menedżer urządzeń, Podgląd zdarzeń, usługi, rejestr, msconfig, aktualizacje, BitLocker.", u: ["u-w8", "u-w11"], qk: "Podgląd|rejestru|[Mm]onitor wydajności|BitLocker|sfc|chkdsk|pagefile|BCD|hosts|driverquery|systeminfo|Przystawk|Zaporę Windows|uruchomisz poleceniem",
   why: "Kilka pytań w każdym teście: które narzędzie do czego, jaka nazwa .msc, co robi sfc albo chkdsk.",
   body: `<dl><dt>devmgmt.msc</dt><dd>Menedżer urządzeń: sterowniki, wykrzyknik przy urządzeniu bez sterownika.</dd>
 <dt>eventvwr.msc</dt><dd>Podgląd zdarzeń: dzienniki błędów systemu i aplikacji.</dd>
@@ -3223,7 +4362,7 @@ const NAUKA = [
   trap: "Przyrostowa: od ostatniej DOWOLNEJ kopii. Różnicowa: od ostatniej PEŁNEJ. Pytanie zwykle podmienia te dwa słowa." }
 ]],
 ["Windows Server", "server", [
-{ id: "ad", t: "Active Directory: domena, OU, konta i grupy", d: "Kontroler domeny, nowy las, jednostki organizacyjne, użytkownicy, grupy, dołączenie klienta.", u: ["u-ws1", "u-ws2", "u-ws3", "u-w10", "u-ws12"], qc: "serwer", qk: "Active Directory|kontroler domeny|Grupa|grupy|AD\\b|New-ADUser|kontenera|godzinach",
+{ id: "ad", w: "adtree", wt: "Drzewo domeny i działanie GPO", t: "Active Directory: domena, OU, konta i grupy", d: "Kontroler domeny, nowy las, jednostki organizacyjne, użytkownicy, grupy, dołączenie klienta.", u: ["u-ws1", "u-ws2", "u-ws3", "u-w10", "u-ws12"], qc: "serwer", qk: "Active Directory|kontroler domeny|Grupa|grupy|AD\\b|New-ADUser|kontenera|godzinach",
   why: "Serce praktyki z Windows Server: domena, OU, konta z ustawieniami, grupy, klient w domenie.",
   body: `<p><b>Active Directory</b> to książka adresowa całej firmy: kto jest użytkownikiem, jakie ma hasło, do jakich grup należy, jakie komputery są w firmie. Serwer, który ją przechowuje, to <b>kontroler domeny</b>.</p>
 <h3>Przed instalacją</h3>
@@ -3272,7 +4411,7 @@ const NAUKA = [
 <dt>tapeta</dt><dd>Konfiguracja użytkownika → … → Pulpit → Pulpit → Tapeta pulpitu, ścieżka sieciowa do pliku.</dd></dl>
 <p>Na kliencie <code>gpupdate /force</code> stosuje zasady od razu, a <code>gpresult /r</code> pokazuje, które działają.</p>`,
   trap: "Zasady haseł podpięte do zwykłej OU nie działają dla kont domenowych: działają z poziomu domeny." },
-{ id: "pliki-profile", t: "Serwer plików, przydziały i profile", d: "Udziały na serwerze, przydziały dyskowe, kopie w tle, profil mobilny, folder macierzysty.", u: ["u-ws7", "u-ws11"], qk: "[Pp]rofil|przydział|Limit miejsca|[Kk]opie w tle|Przekierowanie|przekierowan|DFS",
+{ id: "pliki-profile", w: "roaming", wt: "Profil mobilny krok po kroku", t: "Serwer plików, przydziały i profile", d: "Udziały na serwerze, przydziały dyskowe, kopie w tle, profil mobilny, folder macierzysty.", u: ["u-ws7", "u-ws11"], qk: "[Pp]rofil|przydział|Limit miejsca|[Kk]opie w tle|Przekierowanie|przekierowan|DFS",
   why: "Arkusze z serwerem plików: udział z uprawnieniami, czasem przydział, profil mobilny albo folder domowy.",
   body: `<h3>Udział na serwerze</h3>
 <p>Tak samo jak na stacji (karta Udostępnianie i Zabezpieczenia) albo przez Menedżer serwera → Usługi plików i magazynowania → Udziały. Zasada: w udziale szeroko, w NTFS dokładnie.</p>
@@ -3285,7 +4424,7 @@ const NAUKA = [
 <p><b>Folder macierzysty</b> (domowy): ta sama karta → Połącz: H: → <code>\\\\SERWER\\domowe$\\%username%</code>. Windows sam utworzy folder z uprawnieniami.</p>
 <p><b>Przekierowanie folderów</b> w GPO przenosi np. Dokumenty wszystkich użytkowników na serwer.</p>`,
   trap: "Użytkownicy domeny muszą mieć prawo zapisu do folderu profili, inaczej profil się nie utworzy. Profil zapisuje się przy wylogowaniu." },
-{ id: "role", t: "IIS i pozostałe role serwera", d: "Witryna IIS na porcie, serwer wydruku, FTP, RRAS, WSUS, Hyper-V, WDS, RDS.", u: ["u-ws8", "u-ws10"], qk: "IIS|[Rr]ola|rolą|WSUS|Hyper-V|PXE|RADIUS|certyfikat|RODC|tylko do odczytu|pulpity",
+{ id: "role", w: "rolepick", wt: "Dobierz rolę serwera", t: "IIS i pozostałe role serwera", d: "Witryna IIS na porcie, serwer wydruku, FTP, RRAS, WSUS, Hyper-V, WDS, RDS.", u: ["u-ws8", "u-ws10"], qk: "IIS|[Rr]ola|rolą|WSUS|Hyper-V|PXE|RADIUS|certyfikat|RODC|tylko do odczytu|pulpity",
   why: "Witryna IIS na porcie bywa w praktyce. Na teście: która rola do czego.",
   body: `<h3>Witryna IIS</h3>
 <ol><li>Dodaj rolę <b>Serwer sieci Web (IIS)</b>.</li><li>Utwórz folder (np. C:\\www) i plik index.html.</li><li><code>inetmgr</code> → Witryny → Dodaj witrynę: nazwa, ścieżka fizyczna, powiązanie: typ http, adres IP, port (np. 8080), opcjonalnie nazwa hosta.</li><li>Test: <code>http://adres:8080</code>. Na porcie 80 najpierw zatrzymaj Default Web Site.</li></ol>
@@ -3303,7 +4442,7 @@ const NAUKA = [
   trap: "Serwer WWW w Windows to IIS, a w Linuksie Apache albo nginx. Na stanowisku na egzaminie przeglądarka może być tekstowa (lynx)." }
 ]],
 ["Linux", "terminal", [
-{ id: "linux-start", qx: "Użytkownika|[Kk]onto|umask", t: "Pierwsze kroki w Linuksie", d: "Terminal, sudo, katalogi systemu, praca z plikami, montowanie.", u: ["u-l1", "u-l5", "u-l8"], qc: "linux", qk: "katalog|Katalog|cd ~|ukryty|fstab|GRUB|instrukcję|error|archiwum|Ścieżkę|tail -f|ls -l|lista\\.txt",
+{ id: "linux-start", w: "term", wt: "Terminal Linuksa do ćwiczeń", qx: "Użytkownika|[Kk]onto|umask", t: "Pierwsze kroki w Linuksie", d: "Terminal, sudo, katalogi systemu, praca z plikami, montowanie.", u: ["u-l1", "u-l5", "u-l8"], qc: "linux", qk: "katalog|Katalog|cd ~|ukryty|fstab|GRUB|instrukcję|error|archiwum|Ścieżkę|tail -f|ls -l|lista\\.txt",
   why: "Na teście kilka pytań o polecenia i katalogi. Na praktyce coraz częściej zadanie na Ubuntu albo openSUSE.",
   body: `<p>Linux to rodzina systemów. Na egzaminie spotkasz <b>Ubuntu</b> (22.04, 24.04), <b>Debiana</b> albo <b>openSUSE Leap</b>. Serwer zwykle nie ma okienek: wszystko robisz w terminalu.</p>
 <h3>Kim jestem i gdzie jestem</h3>
@@ -3356,7 +4495,7 @@ const NAUKA = [
 <h3>umask</h3>
 <p>Maska odejmowana od praw nowych plików (666) i katalogów (777). Przy umask 022 nowy plik ma 644, a katalog 755.</p>`,
   trap: "Pierwszy znak w ls -l to typ (- plik, d katalog, l dowiązanie), nie prawo. Liczysz dopiero 9 znaków po nim." },
-{ id: "linux-uslugi", t: "Pakiety, usługi i procesy", d: "apt, zypper, systemctl, journalctl, ps, top, df, free, SSH, Samba.", u: ["u-l6", "u-l7", "u-l9"], qc: "linux", qk: "apt|systemctl|usług|Samba|Procesy|[Ww]olne miejsce|journalctl|zypper|PuTTY|Drukowaniem|ssh",
+{ id: "linux-uslugi", w: "systemd", wt: "systemctl: działa teraz i po restarcie", t: "Pakiety, usługi i procesy", d: "apt, zypper, systemctl, journalctl, ps, top, df, free, SSH, Samba.", u: ["u-l6", "u-l7", "u-l9"], qc: "linux", qk: "apt|systemctl|usług|Samba|Procesy|[Ww]olne miejsce|journalctl|zypper|PuTTY|Drukowaniem|ssh",
   why: "Na teście: polecenia do pakietów, usług i stanu systemu. Na praktyce: instalacja i uruchomienie usługi, połączenie SSH.",
   body: `<h3>Pakiety</h3>
 <p>Ubuntu i Debian: <code>sudo apt update</code> (odśwież listę), <code>sudo apt upgrade</code> (aktualizuj), <code>sudo apt install openssh-server</code>, <code>sudo apt remove</code>. openSUSE: <code>sudo zypper install</code>. Red Hat i Fedora: dnf (dawniej yum).</p>
@@ -3369,7 +4508,7 @@ const NAUKA = [
   trap: "start uruchamia usługę teraz, enable tylko ustawia autostart. Potrzebujesz zwykle obu: systemctl enable --now usługa." }
 ]],
 ["Sieci: teoria", "network", [
-{ id: "osi", t: "Model OSI i TCP/IP", d: "Siedem warstw, jednostki danych, gdzie pracuje który protokół i urządzenie.", u: ["u-n1"], qk: "warstw|OSI|Jednostka danych|three-way|SYN", w: "osi", wt: "Przeglądaj warstwy",
+{ id: "osi", w2: "encap", wt2: "Kapsułkowanie: dane dostają nagłówki", t: "Model OSI i TCP/IP", d: "Siedem warstw, jednostki danych, gdzie pracuje który protokół i urządzenie.", u: ["u-n1"], qk: "warstw|OSI|Jednostka danych|three-way|SYN", w: "osi", wt: "Przeglądaj warstwy",
   why: "Pytania: w której warstwie działa przełącznik, router, protokół IP, TCP; jak nazywa się jednostka danych.",
   body: `<p>Model OSI dzieli komunikację w sieci na 7 warstw. Każda zajmuje się jedną rzeczą i korzysta z warstwy pod sobą. Model <b>TCP/IP</b> to praktyczna wersja z 4 warstwami: dostępu do sieci, internetowa, transportowa, aplikacji.</p>
 <div class="anal">wysyłasz list. Piszesz treść (aplikacja), wkładasz do koperty z numerem pokoju (port, transportowa), piszesz adres miasta i ulicy (IP, sieciowa), listonosz niesie go od skrzynki do skrzynki (MAC, łącza danych), a sam list jedzie samochodem po drodze (kabel, fizyczna).</div>
@@ -3399,7 +4538,7 @@ const NAUKA = [
 <dl><dt>::1</dt><dd>pętla zwrotna (jak 127.0.0.1).</dd><dt>fe80::/10</dt><dd>link-local: każda karta ma go sama, działa tylko w lokalnej sieci.</dd><dt>fc00::/7 (fd…)</dt><dd>unikatowe adresy lokalne, odpowiednik prywatnych.</dd><dt>2000::/3</dt><dd>globalne, publiczne (zaczynają się od 2 albo 3).</dd><dt>ff00::/8</dt><dd>multicast. W IPv6 nie ma rozgłoszenia.</dd></dl>
 <p>Prefiks sieci w IPv6 to zwykle /64. Adres może ustawić sobie sam komputer (SLAAC) albo dać go serwer DHCPv6.</p>`,
   trap: ":: dwa razy w jednym adresie to błąd. Adres MAC ma 48 bitów, IPv4 32, IPv6 128." },
-{ id: "protokoly", qx: "rozsyła|[Pp]rzełącznik|STP|PoE", t: "Protokoły i porty", d: "HTTP, DNS, DHCP, poczta, FTP, SSH, RDP, SNMP, ARP, ICMP, NAT.", u: ["u-n5", "u-n6", "u-n18"], qc: "sieci", qk: "[Pp]ort|[Pp]rotokół|ARP|NAT|POP3|IMAP|SMTP|SNMP|TFTP|NetBIOS|HTTPS",
+{ id: "protokoly", w: "ports", wt: "Porty: do których drzwi trafia pakiet", w2: "arp", wt2: "ARP: jak komputer zdobywa adres MAC", qx: "rozsyła|[Pp]rzełącznik|STP|PoE", t: "Protokoły i porty", d: "HTTP, DNS, DHCP, poczta, FTP, SSH, RDP, SNMP, ARP, ICMP, NAT.", u: ["u-n5", "u-n6", "u-n18"], qc: "sieci", qk: "[Pp]ort|[Pp]rotokół|ARP|NAT|POP3|IMAP|SMTP|SNMP|TFTP|NetBIOS|HTTPS",
   why: "Ok. 7 pytań w teście dotyczy protokołów i portów. Do wykucia tabela portów.",
   body: `<p>Port to numer „drzwi” programu w komputerze. Adres IP wskazuje komputer, port wskazuje usługę.</p>
 <dl><dt>20, 21 TCP</dt><dd>FTP: przesyłanie plików (21 sterowanie, 20 dane).</dd><dt>22 TCP</dt><dd>SSH, SFTP: szyfrowany terminal i pliki.</dd><dt>23 TCP</dt><dd>Telnet: terminal bez szyfrowania.</dd><dt>25 (587) TCP</dt><dd>SMTP: wysyłanie poczty.</dd><dt>53 UDP/TCP</dt><dd>DNS.</dd><dt>67, 68 UDP</dt><dd>DHCP (serwer, klient).</dd><dt>69 UDP</dt><dd>TFTP: proste pliki bez logowania.</dd><dt>80 TCP</dt><dd>HTTP.</dd><dt>110 TCP</dt><dd>POP3: odbiór poczty (pobiera na komputer).</dd><dt>123 UDP</dt><dd>NTP: synchronizacja czasu.</dd><dt>143 TCP</dt><dd>IMAP: odbiór poczty (zostaje na serwerze).</dd><dt>161 UDP</dt><dd>SNMP: monitorowanie urządzeń.</dd><dt>389 TCP</dt><dd>LDAP: usługa katalogowa (AD).</dd><dt>443 TCP</dt><dd>HTTPS.</dd><dt>445 TCP</dt><dd>SMB: udziały Windows.</dd><dt>3389 TCP</dt><dd>RDP: pulpit zdalny.</dd></dl>
@@ -3407,7 +4546,7 @@ const NAUKA = [
 <dl><dt>ICMP</dt><dd>komunikaty kontrolne, używa go ping i tracert.</dd><dt>ARP</dt><dd>zamienia znany adres IP na adres MAC w sieci lokalnej.</dd><dt>NAT, PAT</dt><dd>router zamienia prywatne adresy komputerów na swój jeden publiczny. PAT (NAT z przeciążeniem) rozróżnia komputery po portach.</dd></dl>
 <p>Litera S na końcu (HTTPS, FTPS, SFTP) oznacza wersję szyfrowaną (Secure).</p>`,
   trap: "POP3 i IMAP odbierają, SMTP wysyła. DHCP i DNS to usługi, ale DNS działa na 53, DHCP na 67 i 68." },
-{ id: "media", t: "Kable, światłowody i okablowanie strukturalne", d: "Skrętka UTP, FTP, S/FTP, kategorie, światłowody, szafa rack, panel krosowy, normy, pomiary.", u: ["u-n7", "u-n9", "u-n13"], qc: "sieci", qk: "[Ss]krętk|kat\\.|kategorii|[Śś]wiatłowód|S/FTP|NEXT|Przerwę w kablu|Gigabit|SFP|złącze światłowod", img: ["utp", "fiber", "sfp", "patch", "rack"],
+{ id: "media", w: "medium", wt: "Które medium na jaką odległość", t: "Kable, światłowody i okablowanie strukturalne", d: "Skrętka UTP, FTP, S/FTP, kategorie, światłowody, szafa rack, panel krosowy, normy, pomiary.", u: ["u-n7", "u-n9", "u-n13"], qc: "sieci", qk: "[Ss]krętk|kat\\.|kategorii|[Śś]wiatłowód|S/FTP|NEXT|Przerwę w kablu|Gigabit|SFP|złącze światłowod", img: ["utp", "fiber", "sfp", "patch", "rack"],
   why: "Pytania o kategorie skrętki, ekranowanie, światłowody i pomiary. W praktyce montaż w szafie i gnieździe.",
   body: `<h3>Skrętka</h3>
 <p>8 żył skręconych w 4 pary. Skręcenie zmniejsza zakłócenia. Najdłuższy odcinek w Ethernecie: <b>100 m</b>.</p>
@@ -3421,7 +4560,7 @@ const NAUKA = [
 <h3>Pomiary</h3>
 <p><b>Tester okablowania</b> sprawdza mapę połączeń (czy pin 1 łączy się z 1 itd.). <b>Reflektometr</b> (TDR, OTDR dla światłowodu) znajduje miejsce przerwy i mierzy długość. Certyfikacja mierzy m.in. tłumienie i <b>NEXT</b> (przesłuch zbliżny: zakłócenia między parami przy nadajniku).</p>`,
   trap: "STP to też nazwa protokołu drzewa rozpinającego na przełącznikach. Z kontekstu poznasz, czy chodzi o kabel, czy o protokół." },
-{ id: "urzadzenia", t: "Urządzenia sieciowe i domeny", d: "Koncentrator, przełącznik, router, punkt dostępowy, most, modem, zapora, konwerter.", u: ["u-n8", "u-n17"], qc: "sieci", qk: "[Pp]rzełącznik|[Rr]outer|koncentrator|domen|wszystkie porty|Światłowód ze skrętką", img: ["switch", "router", "ap"],
+{ id: "urzadzenia", w: "switchsim", wt: "Jak działa koncentrator i przełącznik", t: "Urządzenia sieciowe i domeny", d: "Koncentrator, przełącznik, router, punkt dostępowy, most, modem, zapora, konwerter.", u: ["u-n8", "u-n17"], qc: "sieci", qk: "[Pp]rzełącznik|[Rr]outer|koncentrator|domen|wszystkie porty|Światłowód ze skrętką", img: ["switch", "router", "ap"],
   why: "Ok. 5–6 pytań: które urządzenie do czego, w której warstwie, jak dzieli domeny.",
   body: `<dl><dt>koncentrator (hub)</dt><dd>warstwa 1. Ramkę z jednego portu rozsyła na wszystkie. Wszyscy w jednej domenie kolizyjnej. Dziś praktycznie nie spotkasz.</dd>
 <dt>przełącznik (switch)</dt><dd>warstwa 2. Uczy się, za którym portem jest który adres MAC (tablica MAC), i wysyła ramkę tylko tam. Każdy port to osobna domena kolizyjna.</dd>
@@ -3436,7 +4575,7 @@ const NAUKA = [
 <h3>Domeny</h3>
 <p><b>Domena kolizyjna</b>: fragment sieci, w którym dwa urządzenia nadające naraz się zakłócają. Dzieli ją przełącznik i most. <b>Domena rozgłoszeniowa</b>: zasięg rozgłoszenia. Dzieli ją router albo VLAN. Przełącznik 24-portowy bez VLAN: 24 domeny kolizyjne, 1 rozgłoszeniowa.</p>`,
   trap: "Przełącznikowi zarządzalnemu nadajesz adres IP tylko po to, żeby wejść do jego panelu. Ramek nie przełącza on po IP, tylko po MAC." },
-{ id: "wifi", t: "Sieci bezprzewodowe", d: "Standardy 802.11, pasma, kanały, SSID, WPA2 i WPA3, filtrowanie MAC.", u: ["u-n10"], qk: "Wi-Fi|WPA|kanały|802\\.11|CSMA|bezprzewod",
+{ id: "wifi", w: "wifichan", wt: "Kanały Wi-Fi 2,4 GHz", t: "Sieci bezprzewodowe", d: "Standardy 802.11, pasma, kanały, SSID, WPA2 i WPA3, filtrowanie MAC.", u: ["u-n10"], qk: "Wi-Fi|WPA|kanały|802\\.11|CSMA|bezprzewod",
   why: "Pytania o standardy i zabezpieczenia. W praktyce: SSID, WPA2, hasło na ruterze lub punkcie dostępowym.",
   body: `<dl><dt>802.11n (Wi-Fi 4)</dt><dd>2,4 i 5 GHz, do 600 Mb/s.</dd><dt>802.11ac (Wi-Fi 5)</dt><dd>5 GHz.</dd><dt>802.11ax (Wi-Fi 6, 6E)</dt><dd>2,4, 5 i (6E) 6 GHz.</dd><dt>802.11be (Wi-Fi 7)</dt><dd>najnowszy.</dd></dl>
 <p><b>2,4 GHz</b>: dalej sięga i lepiej przechodzi przez ściany, ale wolniejsze i zatłoczone. Kanały, które na siebie nie nachodzą: 1, 6, 11. <b>5 GHz</b>: szybciej, więcej kanałów, mniejszy zasięg.</p>
@@ -3458,7 +4597,7 @@ const NAUKA = [
 <h3>Cisco w skrócie</h3>
 <p><code>enable</code> → <code>configure terminal</code> → <code>vlan 10</code> → <code>interface fa0/1</code> → <code>switchport mode access</code> → <code>switchport access vlan 10</code>. Na koniec <code>copy running-config startup-config</code>.</p>`,
   trap: "Na egzaminie zapisz konfigurację przełącznika (Save). Po zmianie jego adresu IP zaloguj się na nowy adres." },
-{ id: "routing", t: "Routing, brama i NAT", d: "Tablica routingu, trasa domyślna, statyczna, RIP, OSPF, NAT.", u: ["u-n12", "u-n16"], qk: "[Rr]outing|RIP|[Bb]rama|NAT|trasa|przeskok|configure terminal|running-config",
+{ id: "routing", w: "rtable", wt: "Ruter wybiera trasę", w2: "ios", wt2: "Cisco IOS: tryby i polecenia", t: "Routing, brama i NAT", d: "Tablica routingu, trasa domyślna, statyczna, RIP, OSPF, NAT.", u: ["u-n12", "u-n16"], qk: "[Rr]outing|RIP|[Bb]rama|NAT|trasa|przeskok|configure terminal|running-config",
   why: "Pytania o bramę domyślną, RIP i OSPF, NAT, polecenia route print i Cisco.",
   body: `<p>Router ma <b>tablicę routingu</b>: listę sieci i informację, przez który port albo następny router do nich dojść. Pakiet do nieznanej sieci idzie <b>trasą domyślną</b> (0.0.0.0/0).</p>
 <p><b>Brama domyślna</b> w ustawieniach komputera to adres routera w jego sieci. Komputer wysyła tam wszystko, co nie jest w jego podsieci.</p>
@@ -3495,7 +4634,7 @@ const NAUKA = [
 <h3>Co pokazuje tester</h3>
 <p>Zamienione dwie diody: pomylona kolejność. Brak diody: przerwa albo żyła nie doszła do styku. Kilka diod naraz: zwarcie.</p>`,
   trap: "Kabel z obu stron w T568B to kabel prosty (do łączenia komputera z przełącznikiem). Jeden koniec A, drugi B to kabel z przeplotem." },
-{ id: "ruter", t: "Konfiguracja rutera i punktu dostępowego", d: "LAN, WAN statyczny, DHCP, rezerwacja, Wi-Fi, hasło, przekierowanie portów, zapis.", u: ["u-p3", "u-p4", "u-p6", "u-p9", "u-p12", "u-p17"], qk: "ruter|DMZ|przekierowan|WAN", w: "router", wt: "Ustaw ruter jak na egzaminie",
+{ id: "ruter", w2: "nat", wt2: "NAT: jak ruter podmienia adresy", t: "Konfiguracja rutera i punktu dostępowego", d: "LAN, WAN statyczny, DHCP, rezerwacja, Wi-Fi, hasło, przekierowanie portów, zapis.", u: ["u-p3", "u-p4", "u-p6", "u-p9", "u-p12", "u-p17"], qk: "ruter|DMZ|przekierowan|WAN", w: "router", wt: "Ustaw ruter jak na egzaminie",
   why: "W prawie każdym arkuszu. Punkty tracisz na masce wpisanej jako /28, niezapisanej konfiguracji i literówkach.",
   body: `<h3>Pierwsze wejście</h3>
 <p>Komputer kablem do portu LAN rutera. Adres panelu i hasło są na naklejce (często 192.168.0.1 albo 192.168.1.1). Jeśli ruter był używany, przywróć ustawienia fabryczne: przycisk Reset przytrzymany ok. 10 s.</p>
@@ -3506,7 +4645,7 @@ const NAUKA = [
 <dl><dt>przekierowanie portów (Virtual Server)</dt><dd>port z zewnątrz → adres i port w LAN, protokół TCP/UDP.</dd><dt>filtrowanie MAC</dt><dd>lista dozwolonych lub zabronionych adresów MAC dla Wi-Fi.</dd><dt>DMZ</dt><dd>cały ruch z zewnątrz do jednego komputera.</dd><dt>kontrola rodzicielska, harmonogram Wi-Fi</dt><dd>zdarzają się rzadziej.</dd></dl>
 <p>Angielskie nazwy w panelach: Subnet Mask (maska), Default Gateway (brama), Primary DNS, Lease Time (czas dzierżawy), Start/End IP Address (zakres DHCP), Firmware (oprogramowanie urządzenia).</p>`,
   trap: "Ćwicz bez sprzętu na emulatorach producentów (np. emulator TP-Link). Menu różnią się między modelami, ale pola są te same." },
-{ id: "drukarka-siec", t: "Drukarka sieciowa", d: "Adres IP drukarki, dodanie jej w Windows po adresie, udostępnianie.", u: ["u-p13"], qk: "drukarka sieciowa|[Dd]rukarkę sieciow|Drukowaniem",
+{ id: "drukarka-siec", w: "netprinter", wt: "Drukarka sieciowa krok po kroku", t: "Drukarka sieciowa", d: "Adres IP drukarki, dodanie jej w Windows po adresie, udostępnianie.", u: ["u-p13"], qk: "drukarka sieciowa|[Dd]rukarkę sieciow|Drukowaniem",
   why: "Drukarka sieciowa jest w 18 z 42 arkuszy: adres IP drukarki i dodanie jej na stacji.",
   body: `<h3>Adres drukarki</h3>
 <p>Na panelu drukarki (Ustawienia → Sieć → TCP/IP) albo przez jej stronę WWW: wyłączasz DHCP i wpisujesz adres, maskę, bramę z zadania (często np. 192.168.0.200). Raport konfiguracji sieci wydrukujesz z menu drukarki: zobaczysz na nim aktualny adres.</p>
@@ -3515,7 +4654,7 @@ const NAUKA = [
 <p>Drukarkę podłączoną do komputera udostępnisz innym: Właściwości drukarki → Udostępnianie. W domenie robi to serwer wydruku (rola Usługi drukowania).</p>
 <p>Ping do drukarki to szybki test, czy adres jest dobry.</p>`,
   trap: "Jeśli drukarka dostaje adres z DHCP, w zadaniu może być rezerwacja: wtedy adres ustawiasz w DHCP po jej MAC, a nie na drukarce." },
-{ id: "egzamin-praktyka", t: "Jak zdać część praktyczną", d: "Czytanie zadania, kolejność pracy, zgłaszanie gotowości, zrzuty, tabela poleceń.", u: ["u-p8", "u-p15", "u-p16", "u-d7"],
+{ id: "egzamin-praktyka", w: "examplan", wt: "Plan 150 minut", t: "Jak zdać część praktyczną", d: "Czytanie zadania, kolejność pracy, zgłaszanie gotowości, zrzuty, tabela poleceń.", u: ["u-p8", "u-p15", "u-p16", "u-d7"],
   why: "Próg to 75%. Większość straconych punktów to nie brak wiedzy, tylko drobiazgi i brak zgłoszenia.",
   body: `<h3>Jak to wygląda</h3>
 <p>150 minut, wcześniej czas na przeczytanie zadania. Masz stanowisko z komputerami (często maszyny wirtualne), ruterem, przełącznikiem, czasem drukarką, kablem, wtykami i zaciskarką. Egzaminator sprawdza wynik według kryteriów 0/1 (rezultaty R.1, R.2… i przebieg pracy).</p>
@@ -3530,7 +4669,7 @@ const NAUKA = [
   trap: "Nie zmieniaj ustawień, o które zadanie nie prosi, np. hasła administratora na serwerze. Możesz zablokować sobie dostęp." }
 ]],
 ["Praktyka: diagnostyka, kosztorys, skrypty", "file-text", [
-{ id: "diag-praktyka", t: "Diagnostyka komputera na egzaminie", d: "CPU-Z, GPU-Z, CrystalDiskInfo, smartctl, tabela parametrów i ocena wymagań.", u: ["u-d1", "u-d2", "u-d3", "u-d8"], qk: "dxdiag|CrystalDisk|MemTest|smartctl",
+{ id: "diag-praktyka", w: "cpuz", wt: "Odczytaj parametry z CPU-Z", t: "Diagnostyka komputera na egzaminie", d: "CPU-Z, GPU-Z, CrystalDiskInfo, smartctl, tabela parametrów i ocena wymagań.", u: ["u-d1", "u-d2", "u-d3", "u-d8"], qk: "dxdiag|CrystalDisk|MemTest|smartctl",
   why: "Od 2025 w każdej sesji: odczytaj parametry, wpisz do tabeli zgodnie ze zrzutami, oceń, czy komputer spełnia wymagania programu.",
   body: `<h3>Programy</h3>
 <dl><dt>CPU-Z</dt><dd>karta CPU: nazwa procesora, rdzenie (Cores), wątki (Threads), gniazdo (Package), taktowanie. Mainboard: płyta i chipset. Memory: typ RAM (DDR4), rozmiar, tryb (Dual). SPD: każdy moduł osobno.</dd>
@@ -3545,7 +4684,7 @@ const NAUKA = [
 <h3>Wymiana pamięci</h3>
 <p>Wyłącz i odłącz zasilanie, opaska ESD, rozchyl zatrzaski, wyjmij moduł, nowy włóż zgodnie z wycięciem, aż zatrzaski się zamkną. Zgłoś egzaminatorowi, uruchom i sprawdź w UEFI albo CPU-Z, czy pamięć jest widoczna.</p>`,
   trap: "Nie zaokrąglaj i nie tłumacz wartości z programu, chyba że zadanie tak każe. Zrzut ekranu musi pokazywać to, co wpisałeś." },
-{ id: "skrypty", t: "Skrypty .bat i bash", d: "echo, zmienne, pytanie o dane, parametry, if, pętla for, uruchamianie.", u: ["u-d5", "u-d6"], qk: "skrypcie|\\.bat",
+{ id: "skrypty", w: "batrun", wt: "Skrypt wykonywany linia po linii", t: "Skrypty .bat i bash", d: "echo, zmienne, pytanie o dane, parametry, if, pętla for, uruchamianie.", u: ["u-d5", "u-d6"], qk: "skrypcie|\\.bat",
   why: "Skrypty pojawiają się w arkuszach od 2026 coraz częściej: prosty .bat albo skrypt bash z parametrami.",
   body: `<h3>Plik .bat (Windows)</h3>
 <p>Piszesz w Notatniku i zapisujesz z rozszerzeniem .bat (Zapisz jako → Wszystkie pliki, żeby nie powstało skrypt.bat.txt).</p>
@@ -3557,13 +4696,13 @@ const NAUKA = [
   trap: "W bash nie ma spacji wokół znaku = przy przypisaniu: imie=Jan, nie imie = Jan." }
 ]],
 ["Bezpieczeństwo i licencje", "shield-check", [
-{ id: "zagrozenia", t: "Zagrożenia i ochrona", d: "Wirus, robak, trojan, ransomware, phishing, DoS, ochrona i 2FA.", u: ["u-b1", "u-b2"], qk: "[Ss]zkodn|malware|[Aa]tak|phishing|[Zz]apora|cookie|2FA|brute|haseł|złożoności Windows",
+{ id: "zagrozenia", w: "phish", wt: "Znajdź oznaki phishingu", w2: "threat", wt2: "Co to za zagrożenie?", t: "Zagrożenia i ochrona", d: "Wirus, robak, trojan, ransomware, phishing, DoS, ochrona i 2FA.", u: ["u-b1", "u-b2"], qk: "[Ss]zkodn|malware|[Aa]tak|phishing|[Zz]apora|cookie|2FA|brute|haseł|złożoności Windows",
   why: "2–3 pytania: rozpoznaj zagrożenie po opisie, wybierz sposób ochrony.",
   body: `<dl><dt>malware</dt><dd>ogólna nazwa złośliwego oprogramowania.</dd><dt>wirus</dt><dd>dopisuje się do plików i rozprzestrzenia, gdy je uruchomisz.</dd><dt>robak (worm)</dt><dd>rozprzestrzenia się sam przez sieć, bez udziału człowieka.</dd><dt>trojan</dt><dd>udaje przydatny program, a w tle robi coś złego (np. otwiera tylne drzwi).</dd><dt>ransomware</dt><dd>szyfruje pliki i żąda okupu.</dd><dt>rootkit</dt><dd>ukrywa obecność intruza w systemie.</dd><dt>keylogger</dt><dd>zapisuje naciśnięcia klawiszy, np. hasła.</dd><dt>spyware, adware</dt><dd>szpieguje użytkownika, wyświetla reklamy.</dd><dt>phishing</dt><dd>fałszywy e-mail albo strona udająca bank, żeby wyłudzić hasło.</dd><dt>DoS, DDoS</dt><dd>zalewanie serwera ruchem, aż przestanie odpowiadać (DDoS z wielu komputerów naraz).</dd><dt>spoofing</dt><dd>podszywanie się (pod adres IP, MAC, e-mail).</dd><dt>man-in-the-middle</dt><dd>podsłuch i podmiana danych między dwiema stronami.</dd><dt>brute force</dt><dd>zgadywanie hasła po kolei.</dd></dl>
 <h3>Ochrona</h3>
 <p>Aktualizacje systemu i programów, antywirus, zapora, silne i różne hasła (długie, z wielkimi i małymi literami, cyframi, znakami specjalnymi), uwierzytelnianie dwuskładnikowe (hasło + kod z telefonu), szyfrowanie (BitLocker, HTTPS, VPN), kopie zapasowe 3-2-1, konto bez uprawnień administratora na co dzień.</p>`,
   trap: "Robak nie potrzebuje użytkownika, wirus tak. Pliki cookie to nie wirusy, tylko dane stron zapisane w przeglądarce." },
-{ id: "licencje", qx: "monitorem", t: "Licencje, prawo i normy", d: "OEM, BOX, GPL, freeware, shareware, CAL, prawo autorskie, RODO, WCAG, ergonomia.", u: ["u-b3", "u-b4", "u-b6"], qk: "[Ll]icencj|Program darmowy|Program działa|CE|monitorem górna",
+{ id: "licencje", w: "lic", wt: "Rozpoznaj licencję", qx: "monitorem", t: "Licencje, prawo i normy", d: "OEM, BOX, GPL, freeware, shareware, CAL, prawo autorskie, RODO, WCAG, ergonomia.", u: ["u-b3", "u-b4", "u-b6"], qk: "[Ll]icencj|Program darmowy|Program działa|CE|monitorem górna",
   why: "1–2 pytania o rodzaje licencji, czasem o RODO, oznaczenia na sprzęcie i ergonomię.",
   body: `<dl><dt>OEM</dt><dd>przypisana do komputera, z którym ją kupiono. Nie przeniesiesz jej na inny.</dd><dt>BOX (Retail)</dt><dd>pudełkowa, możesz przenieść na inny komputer (usuwając z poprzedniego).</dd><dt>GPL</dt><dd>wolne oprogramowanie: możesz używać, zmieniać i rozpowszechniać, ale zmiany udostępniasz na tej samej licencji z kodem.</dd><dt>freeware</dt><dd>darmowy, ale bez prawa do zmian w kodzie.</dd><dt>shareware</dt><dd>do wypróbowania, potem trzeba zapłacić (czasem z ograniczeniami).</dd><dt>trial</dt><dd>pełna wersja na określony czas.</dd><dt>adware</dt><dd>darmowy w zamian za reklamy.</dd><dt>donationware</dt><dd>darmowy, autor prosi o datek.</dd><dt>public domain</dt><dd>bez praw autorskich, do dowolnego użytku.</dd><dt>licencja grupowa (zbiorowa)</dt><dd>na wiele stanowisk w firmie lub szkole.</dd><dt>CAL</dt><dd>licencja dostępu klienta do serwera (na użytkownika albo urządzenie).</dd></dl>
 <h3>Prawo</h3>
@@ -3571,7 +4710,7 @@ const NAUKA = [
 <h3>Oznaczenia i ergonomia</h3>
 <p><b>CE</b>: urządzenie spełnia wymagania Unii Europejskiej. Przekreślony kosz: elektroodpad. <b>Energy Star</b>: energooszczędność. Monitor: górna krawędź na wysokości oczu lub trochę niżej, 40–75 cm od oczu, światło z boku. Co godzinę przerwa. <b>WCAG</b> to zasady dostępności stron i programów dla osób z niepełnosprawnościami (np. kontrast, opisy obrazków).</p>`,
   trap: "Freeware jest darmowy, ale nie jest open source. GPL wymaga udostępnienia kodu zmian." },
-{ id: "wirtualizacja", t: "Wirtualizacja i odzyskiwanie danych", d: "Maszyny wirtualne, hiperwizor, migawki, tryby sieci, odzyskiwanie danych.", u: ["u-b8", "u-b7"], qk: "[Ww]irtual|Hyper-V|odzysk",
+{ id: "wirtualizacja", w: "vmnet", wt: "Tryby sieci w VirtualBox", t: "Wirtualizacja i odzyskiwanie danych", d: "Maszyny wirtualne, hiperwizor, migawki, tryby sieci, odzyskiwanie danych.", u: ["u-b8", "u-b7"], qk: "[Ww]irtual|Hyper-V|odzysk",
   why: "Na egzaminie pracujesz na maszynach wirtualnych. Na teście: typy sieci VM, hiperwizor, odzyskiwanie danych.",
   body: `<p><b>Maszyna wirtualna</b> to komputer udawany przez program. <b>Hiperwizor</b> dzieli prawdziwy sprzęt między maszyny: typ 1 działa bezpośrednio na sprzęcie (Hyper-V, VMware ESXi), typ 2 jako program w systemie (VirtualBox, VMware Workstation).</p>
 <h3>Tryby karty sieciowej (VirtualBox)</h3>
@@ -3580,7 +4719,7 @@ const NAUKA = [
 <h3>Odzyskiwanie danych</h3>
 <p>Po skasowaniu pliku albo partycji <b>przestań zapisywać na ten dysk</b>: nowe dane nadpiszą stare. Programy (np. Recuva, TestDisk, PhotoRec) odzyskują dane, zapisując je na inny nośnik. Z dysku, który stuka albo ma złe sektory w SMART, najpierw rób kopię (obraz), a dopiero na kopii próbuj odzyskiwania. Fizycznie uszkodzony dysk oddaje się do specjalistycznej firmy.</p>`,
   trap: "Wirtualizacja w UEFI (VT-x, AMD-V/SVM) musi być włączona, żeby 64-bitowe maszyny wirtualne działały." },
-{ id: "zespol", t: "Praca w zespole i angielski w panelach", d: "Kompetencje społeczne z informatora CKE i słownik pojęć z interfejsów.", u: ["u-b9", "u-b5"],
+{ id: "zespol", w: "dict", wt: "Panel rutera po angielsku", t: "Praca w zespole i angielski w panelach", d: "Kompetencje społeczne z informatora CKE i słownik pojęć z interfejsów.", u: ["u-b9", "u-b5"],
   why: "Podstawa programowa obejmuje kompetencje personalne i język obcy zawodowy. Pytania zdarzają się rzadko, ale angielski w panelach przyda się na praktyce.",
   body: `<h3>Kompetencje, o które pyta CKE</h3>
 <ul><li><b>Etyka</b>: nie zaglądasz w cudze dane bez potrzeby, nie instalujesz nielegalnych programów, przyznajesz się do błędu.</li><li><b>Stres</b>: dzielisz pracę na kroki, zaczynasz od tego, co umiesz, robisz krótkie przerwy.</li><li><b>Komunikacja</b>: tłumaczysz klientowi bez żargonu, słuchasz, dopytujesz.</li><li><b>Planowanie</b>: najpierw zakres i harmonogram, potem praca, na końcu kontrola jakości i dokumentacja.</li><li><b>Zespół</b>: dzielisz zadania według umiejętności, ustalasz odpowiedzialność, informujesz o problemach.</li></ul>
@@ -3621,14 +4760,14 @@ function renderNauka() {
     ${L.why ? `<div class="nwhy">${ico("target")}<div><b>Na egzaminie:</b> ${L.why}</div></div>` : ""}
     <div class="nbody">${L.body}</div>
     ${(L.img || []).length ? `<div class="nfigs">${L.img.map(figure).join("")}</div>` : ""}
-    ${L.w ? `<section class="card nwidget"><h3>${ico("zap")}${esc(L.wt || "Pokliknij i zobacz")}</h3><div class="wbox" id="nw"></div></section>` : ""}
+    ${[[L.w, L.wt], [L.w2, L.wt2]].filter(x => x[0]).map((x, k) => `<section class="card nwidget"><h3>${ico("zap")}${esc(x[1] || "Pokliknij i zobacz")}</h3><div class="wbox" id="nw${k}" data-w="${x[0]}"></div></section>`).join("")}
     ${L.trap ? `<div class="ntrap">${ico("lightbulb")}<div><b>Pułapki na teście:</b> ${L.trap}</div></div>` : ""}
     ${qs.length ? `<section class="ncheck"><h3>Sprawdź się</h3>${qs.map((q, k) => nq(q, k)).join("")}</section>` : ""}
     ${(L.u || []).length ? `<section class="ncover"><h3>Ta lekcja obejmuje punkty z „Co umieć”</h3><ul>${L.u.filter(u => UMIEC_TXT[u]).map(u => `<li>${esc(UMIEC_TXT[u])}</li>`).join("")}</ul><p><a href="#umiec">Odhacz je w „Co umieć”</a>, gdy umiesz je bez podglądania.</p></section>` : ""}
     <div class="row-btns nnav">${prev ? `<a class="btn" href="#nauka/${prev.id}">← ${esc(prev.t)}</a>` : ""}
       <button class="${stats.lab["n-" + L.id] ? "" : "primary "}nread">${stats.lab["n-" + L.id] ? ico("check") + "Przeczytane" : "Oznacz jako przeczytane"}</button>
       ${next ? `<a class="btn" href="#nauka/${next.id}">${esc(next.t)} →</a>` : ""}</div></article>`;
-  if (L.w && W[L.w]) W[L.w](document.getElementById("nw"));
+  el.querySelectorAll(".wbox[data-w]").forEach(b => { if (W[b.dataset.w]) W[b.dataset.w](b); });
   el.querySelector(".nread").addEventListener("click", () => {
     const k = "n-" + L.id;
     if (stats.lab[k]) delete stats.lab[k]; else stats.lab[k] = new Date().toISOString().slice(0, 10);
