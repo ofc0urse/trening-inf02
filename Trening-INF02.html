@@ -398,6 +398,43 @@ section.in, .qcard.in .qtext, .qcard.in .ans, .expl, .score { animation: fade .2
   .task input:checked { animation: pop .25s ease-out; }
   .score { animation: rise .5s cubic-bezier(.16, 1, .3, 1) both; }
 }
+
+/* ---------- arkusze ---------- */
+.qfig img { display: block; max-width: 100%; height: auto; margin: 0 auto; background: #fff; border-radius: 8px; }
+.ark-pis { display: grid; gap: 14px; padding: 18px clamp(16px, 3vw, 24px); }
+.ark-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.ark-big > b { font: 900 40px/1 var(--f-head); color: var(--accent); }
+.ark-pis .row-btns { margin: 0; }
+.ark-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.ark-cat { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left; padding: 12px 14px; cursor: pointer; color: var(--ink); font: inherit; }
+.ark-cat .ci { grid-row: span 2; color: var(--accent); }
+.ark-cat small { color: var(--muted); font-size: 13px; }
+.ark-cat:hover { border-color: var(--accent); }
+.ark-ses h3 { margin: 18px 0 8px; font-size: 17px; text-transform: capitalize; }
+.ark-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.ark-sh { min-height: 40px; padding: 6px 14px; border-radius: 10px; border: 2px solid var(--line); background: var(--paper); color: var(--ink); font: 700 15px var(--f-body); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.ark-sh:hover { border-color: var(--accent); }
+.ark-sh.done { border-color: var(--accent); background: var(--accent-soft); }
+.ark-sh .ic { width: 16px; height: 16px; color: var(--accent); }
+.ark-bar { position: sticky; top: var(--navh, 100px); z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.ark-timer { margin-left: auto; font: 800 18px var(--f-mono); }
+.ark-timer.late { color: var(--warn); }
+.ark-doc { max-width: 860px; margin-top: 16px; font-size: 16px; line-height: 1.6; }
+.ark-doc h1 { font-size: clamp(26px, 4vw, 34px); margin: 4px 0 14px; }
+.ark-doc .ark-code { font: 600 13px var(--f-mono); color: var(--muted); text-transform: uppercase; margin: 0; }
+.ark-doc h3 { margin-top: 26px; }
+.ark-doc img { display: block; max-width: 100%; height: auto; margin: 12px auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.ark-doc code { font: 600 0.92em var(--f-mono); background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+.ark-doc ul.circled, .ark-doc ul.circledin { padding-left: 22px; }
+.ark-doc li { margin-bottom: 4px; }
+.ark-doc dl { margin: 12px 0; padding: 10px 14px; border-left: 4px solid var(--warn); background: var(--paper); border-radius: 0 10px 10px 0; }
+.ark-doc dt { font-weight: 800; }
+.ark-doc dd { margin: 4px 0 0; }
+.ark-doc dfn { font-style: normal; }
+.ark-doc table { border-collapse: collapse; display: block; overflow-x: auto; max-width: 100%; }
+.ark-doc td, .ark-doc th { border: 1px solid var(--line); padding: 6px 8px; }
+.ark-end { margin: 26px 0; padding: 16px 18px; }
+.ark-end label { font-weight: 700; display: flex; gap: 10px; align-items: center; }
 /* ---------- podsieci: liczenie w głowie ---------- */
 .subtab-wrap { overflow-x: auto; margin: 12px 0 6px; }
 .subtab { border-collapse: collapse; font-size: 15px; min-width: 520px; }
@@ -889,6 +926,13 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
       <div class="filter">
         <label for="catsel" class="muted">Dział:</label>
         <select id="catsel"></select>
+        <label for="srcsel" class="muted">Pytania:</label>
+        <select id="srcsel">
+          <option value="all">wszystkie</option>
+          <option value="cke">tylko prawdziwe z arkuszy CKE</option>
+          <option value="site">tylko z wyjaśnieniami</option>
+          <option value="img">tylko z rysunkami</option>
+        </select>
       </div>
     </div>
     <div id="quiz-run" hidden></div>
@@ -1021,16 +1065,21 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
 
   <!-- ARKUSZE -->
   <section id="tab-arkusze" hidden>
-    <h2>Prawdziwe arkusze CKE</h2>
-    <p>Pytania się powtarzają. Odhacz sesję, gdy zrobisz ją na czas i sprawdzisz wynik.</p>
-    <div class="callout">
-      <p><strong>Test z całej bazy CKE:</strong> <a href="https://egzamin-informatyk.pl/testy-inf02-ee08-sprzet-systemy-sieci/" target="_blank" rel="noopener">egzamin-informatyk.pl</a>, jeden dziennie.</p>
-      <p><strong>Całe sesje CKE (2018–2026):</strong> <a href="https://kwalifikacjewzawodzie.pl/kwalifikacja-inf02-administracja-i-eksploatacja-systemow-komputerowych-urzadzen-peryferyjnych-i-lokalnych-sieci-komputerowych/" target="_blank" rel="noopener">kwalifikacjewzawodzie.pl</a>, te same co na lekcjach.</p>
-      <p><strong>Generator testu:</strong> <a href="https://arkusze.pl/egzamin-zawodowy-inf-02-egzamin-pisemny/" target="_blank" rel="noopener">arkusze.pl, egzamin pisemny INF.02</a>.</p>
+    <div id="ark-home">
+      <h2>Część pisemna: prawdziwe pytania CKE</h2>
+      <p>Pytania z dawnych arkuszy INF.02 i EE.08, z oryginalnymi rysunkami i słowami jak na egzaminie. Pytania się powtarzają, więc im więcej przerobisz, tym więcej rozpoznasz na sali.</p>
+      <div class="ark-pis card">
+        <div class="ark-big"><b id="ark-n">0</b><span>prawdziwych pytań, w tym <b id="ark-img">0</b> z rysunkiem</span></div>
+        <div class="row-btns"><button class="primary" id="ark-exam"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg>Arkusz: 40 pytań, 60 minut</button><button id="ark-imgq"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>Tylko pytania z rysunkami</button></div>
+      </div>
+      <h3>Ćwicz dział (20 pytań CKE)</h3>
+      <div class="ark-cats" id="ark-cats"></div>
+      <h2>Część praktyczna: arkusze CKE</h2>
+      <p>Prawdziwe zadania praktyczne INF.02 z ostatnich sesji. Otwórz arkusz, włącz czas i rób na maszynach wirtualnych. Odhacz arkusz, gdy zrobisz go w 150 minut.</p>
+      <div class="counter" id="ark-count"></div>
+      <div id="ark-list"></div>
     </div>
-    <div class="counter" id="sheet-count"></div>
-    <div class="sheets" id="sheets"></div>
-    <p class="small muted" style="margin-top:14px">Klucz odpowiedzi do praktyki (zasady oceniania) czytaj dopiero po zrobieniu zadania. Pokazuje, za co dokładnie egzaminator daje punkty.</p>
+    <div id="ark-view" hidden></div>
   </section>
 
   <!-- PLAN -->
@@ -1066,6 +1115,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
   </section>
 </div>
 
+<script src="arkusze/pisemne.js"></script>
 <script>
 // [id, dział, pytanie, [POPRAWNA, zła, zła, zła], wyjaśnienie]. Id nie zmieniać: po nich zapisują się postępy.
 const CATS = { sprzet: "Sprzęt", windows: "Windows", linux: "Linux", sieci: "Sieci", serwer: "Serwery", bezp: "Bezpieczeństwo i BHP", podstawy: "Liczby, bramki, elektronika", dyski: "Dyski, RAID, kopie" };
@@ -1452,6 +1502,11 @@ const Q = [
 [795,"bezp","Licencja CAL do Windows Server:",["uprawnia użytkownika lub urządzenie do korzystania z usług serwera", "pozwala zainstalować serwer na dowolnej liczbie komputerów", "jest licencją open source", "dotyczy tylko gier"],"CAL to Client Access License. Kupujesz ją na użytkownika albo na urządzenie."],
 [796,"bezp","Przy stanowisku z monitorem górna krawędź ekranu powinna być:",["na wysokości oczu lub trochę niżej, w odległości ok. 40–75 cm", "30 cm nad oczami", "na wysokości klawiatury", "jak najbliżej oczu"],"Do tego krzesło z regulacją, stopy na podłodze, przerwa od ekranu co godzinę."],
 ];
+// prawdziwe pytania z arkuszy CKE (arkusze/pisemne.js): id od 100000, bez własnego wyjaśnienia
+const CKE_BASE = 100000;
+if (Array.isArray(window.CKE_Q)) window.CKE_Q.forEach(c => Q.push([CKE_BASE + c[0], c[1], c[2], c[3], "Prawdziwe pytanie z arkusza CKE (INF.02 / EE.08).", c[4] ? `<img src="arkusze/img/p/${c[4]}" alt="Rysunek do pytania" loading="lazy">` : ""]));
+const isCke = q => q[0] >= CKE_BASE;
+
 
 // grupa: [tytuł, ikona Lucide, punkty]; punkt: [id, co umieć, teoria/praktyka, gdzie ćwiczyć]. Id nie zmieniać: po nich zapisuje się odhaczenie.
 const UMIEC = [
@@ -1592,18 +1647,45 @@ const UMIEC = [
   ]]
 ];
 
-const SHEETS = [
-  ["ark-2026-06","czerwiec 2026","https://arkusze.pl/egzamin-zawodowy-inf-02-2026-czerwiec/"],
-  ["ark-2026-01","styczeń 2026","https://arkusze.pl/egzamin-zawodowy-inf-02-2026-styczen/"],
-  ["ark-2025-06","czerwiec 2025","https://arkusze.pl/egzamin-zawodowy-inf-02-2025-czerwiec/"],
-  ["ark-2025-01","styczeń 2025","https://arkusze.pl/egzamin-zawodowy-inf-02-2025-styczen/"],
-  ["ark-2024-06","czerwiec 2024","https://arkusze.pl/egzamin-zawodowy-inf-02-2024-czerwiec/"],
-  ["ark-2024-01","styczeń 2024","https://arkusze.pl/egzamin-zawodowy-inf-02-2024-styczen/"],
-  ["ark-2023-06","czerwiec 2023","https://arkusze.pl/egzamin-zawodowy-inf-02-2023-czerwiec/"],
-  ["ark-2023-01","styczeń 2023","https://arkusze.pl/egzamin-zawodowy-inf-02-2023-styczen/"],
-  ["ark-2022-06","czerwiec 2022","https://arkusze.pl/egzamin-zawodowy-inf-02-2022-czerwiec/"],
-  ["ark-2022-01","styczeń 2022","https://arkusze.pl/egzamin-zawodowy-inf-02-2022-styczen/"],
-  ["ark-2021-06","czerwiec 2021","https://arkusze.pl/egzamin-zawodowy-inf-02-2021-czerwiec/"],
+const PRAKT_LIST = [
+  ["inf02-2025-06-10", "czerwiec 2025", 10, "INF.02-10-25.06-SG"],
+  ["inf02-2025-06-09", "czerwiec 2025", 9, "INF.02-09-25.06-SG"],
+  ["inf02-2025-06-08", "czerwiec 2025", 8, "INF.02-08-25.06-SG"],
+  ["inf02-2025-06-07", "czerwiec 2025", 7, "INF.02-07-25.06-SG"],
+  ["inf02-2025-06-06", "czerwiec 2025", 6, "INF.02-06-25.06-SG"],
+  ["inf02-2025-06-05", "czerwiec 2025", 5, "INF.02-05-25.06-SG"],
+  ["inf02-2025-06-04", "czerwiec 2025", 4, "INF.02-04-25.06-SG"],
+  ["inf02-2025-06-03", "czerwiec 2025", 3, "INF.02-03-25.06-SG"],
+  ["inf02-2025-06-02", "czerwiec 2025", 2, "INF.02-02-25.06-SG"],
+  ["inf02-2025-06-01", "czerwiec 2025", 1, "INF.02-01-25.06-SG"],
+  ["inf02-2025-01-04", "styczeń 2025", 4, "INF.02-04-25.01-SG"],
+  ["inf02-2025-01-03", "styczeń 2025", 3, "INF.02-03-25.01-SG"],
+  ["inf02-2025-01-02", "styczeń 2025", 2, "INF.02-02-25.01-SG"],
+  ["inf02-2025-01-01", "styczeń 2025", 1, "INF.02-01-25.01-SG"],
+  ["inf02-2024-06-06", "czerwiec 2024", 6, "INF.02-06-24.06-SG"],
+  ["inf02-2024-06-05", "czerwiec 2024", 5, "INF.02-05-24.06-SG"],
+  ["inf02-2024-06-04", "czerwiec 2024", 4, "INF.02-04-24.06-SG"],
+  ["inf02-2024-06-03", "czerwiec 2024", 3, "INF.02-03-24.06-SG"],
+  ["inf02-2024-06-02", "czerwiec 2024", 2, "INF.02-02-24.06-SG"],
+  ["inf02-2024-06-01", "czerwiec 2024", 1, "INF.02-01-24.06-SG"],
+  ["inf02-2024-01-04", "styczeń 2024", 4, "INF.02-04-24.01-SG"],
+  ["inf02-2024-01-03", "styczeń 2024", 3, "INF.02-03-24.01-SG"],
+  ["inf02-2024-01-02", "styczeń 2024", 2, "INF.02-02-24.01-SG"],
+  ["inf02-2024-01-01", "styczeń 2024", 1, "INF.02-01-24.01-SG"],
+  ["inf02-2023-06-04", "czerwiec 2023", 4, "INF.02-04-23.06-SG"],
+  ["inf02-2023-06-03", "czerwiec 2023", 3, "INF.02-03-23.06-SG"],
+  ["inf02-2023-06-02", "czerwiec 2023", 2, "INF.02-02-23.06-SG"],
+  ["inf02-2023-06-01", "czerwiec 2023", 1, "INF.02-01-23.06-SG"],
+  ["inf02-2023-01-04", "styczeń 2023", 4, "INF.02-04-23.01-SG"],
+  ["inf02-2023-01-03", "styczeń 2023", 3, "INF.02-03-23.01-SG"],
+  ["inf02-2023-01-02", "styczeń 2023", 2, "INF.02-02-23.01-SG"],
+  ["inf02-2023-01-01", "styczeń 2023", 1, "INF.02-01-23.01-SG"],
+  ["inf02-2022-06-04", "czerwiec 2022", 4, "INF.02-04-22.06-SG"],
+  ["inf02-2022-06-03", "czerwiec 2022", 3, "INF.02-03-22.06-SG"],
+  ["inf02-2022-06-02", "czerwiec 2022", 2, "INF.02-02-22.06-SG"],
+  ["inf02-2022-06-01", "czerwiec 2022", 1, "INF.02-01-22.06-SG"],
+  ["inf02-2022-01-01", "styczeń 2022", 1, "INF.02-01-22.01-SG"],
+  ["inf02-2021-06-01", "czerwiec 2021", 1, "INF.02-01-21.06-SG"]
 ];
 
 
@@ -2000,7 +2082,7 @@ function renderStats() {
     row("#umiec", "list-checks", "Co umieć", done(umiec), umiec.length) +
     row("#liczby", "binary", "Bramki na pamięć", GNAMES.filter(gMastered).length, GNAMES.length) +
     row("#lab", "flask-conical", "Lab", done(lab), lab.length) +
-    row("#arkusze", "file-text", "Arkusze CKE", done(SHEETS), SHEETS.length);
+    row("#arkusze", "file-text", "Arkusze praktyczne", PRAKT_LIST.filter(a => stats.lab["ark-" + a[0]]).length, PRAKT_LIST.length);
 
   const ex = stats.s.filter(x => x.m === "egzamin" && x.n === 40).slice(-8);
   document.getElementById("hist-box").hidden = !ex.length;
@@ -2042,12 +2124,14 @@ function weightedPick(pool, n) {
 const EXAM_MIX = { sieci: 12, windows: 7, sprzet: 6, dyski: 4, serwer: 4, linux: 4, podstawy: 2, bezp: 1 };
 function examDraw() {
   const out = [];
-  Object.entries(EXAM_MIX).forEach(([c, n]) => out.push(...shuffle(Q.filter(q => q[1] === c)).slice(0, n)));
-  const rest = shuffle(Q.filter(q => !out.includes(q)));
+  const src = Q.filter(srcOk);
+  Object.entries(EXAM_MIX).forEach(([c, n]) => out.push(...shuffle(src.filter(q => q[1] === c)).slice(0, n)));
+  const rest = shuffle(src.filter(q => !out.includes(q)));
   while (out.length < 40 && rest.length) out.push(rest.pop());
   return shuffle(out);
 }
-function pool() { const c = document.getElementById("catsel").value; return c ? Q.filter(q => q[1] === c) : Q; }
+function srcOk(q) { const s = document.getElementById("srcsel").value; return s === "cke" ? isCke(q) : s === "site" ? !isCke(q) : s === "img" ? !!q[5] : true; }
+function pool() { const c = document.getElementById("catsel").value; return Q.filter(q => (!c || q[1] === c) && srcOk(q)); }
 
 function startRun(mode) {
   let qs;
@@ -2690,7 +2774,7 @@ function renderPrac() {
     el.innerHTML = `<div class="prac-row"><button class="primary" id="prac-start">${ico("timer")}Start: 150 minut</button><button id="prac-sheet">${ico("file-text")}Losuj arkusz CKE</button></div>
       ${hist ? `<p class="small muted" style="margin:12px 0 0">Ostatnie wyniki: ${hist}</p>` : ""}`;
     document.getElementById("prac-start").onclick = () => { stats.prac = { start: Date.now(), marks: {} }; scheduleSave(); renderPrac(); };
-    document.getElementById("prac-sheet").onclick = () => { const sh = SHEETS[rnd(SHEETS.length)]; window.open(sh[2], "_blank", "noopener"); };
+    document.getElementById("prac-sheet").onclick = () => { const sh = PRAKT_LIST[rnd(PRAKT_LIST.length)]; location.hash = "#arkusze"; openSheet(sh[0]); };
     return;
   }
   const left = pracLeft(), sc = pracScore();
@@ -4958,7 +5042,7 @@ function renderNauka() {
     return;
   }
   const i = LESSONS.indexOf(L), prev = LESSONS[i - 1], next = LESSONS[i + 1];
-  const qs = L.qk ? shuffle(Q.filter(q => (!L.qc || q[1] === L.qc) && new RegExp(L.qk).test(q[2]) && !(L.qx && new RegExp(L.qx).test(q[2])))).slice(0, 4) : [];
+  const qs = L.qk ? shuffle(Q.filter(q => !isCke(q) && (!L.qc || q[1] === L.qc) && new RegExp(L.qk).test(q[2]) && !(L.qx && new RegExp(L.qx).test(q[2])))).slice(0, 4) : [];
   el.innerHTML = `<p class="ncrumb"><a href="#nauka">${ico("book-open")}Nauka</a> › ${esc(L.ch)}</p>
     <article class="lesson"><h1>${esc(L.t)}</h1>
     <p class="nmeta"><span>Lekcja ${i + 1} z ${LESSONS.length}</span><span>ok. ${Math.max(2, Math.round(lessonText(L.id).split(/\s+/).length / 180))} min czytania</span>${stats.lab["n-" + L.id] ? `<span class="ok">${ico("check")}przeczytana</span>` : ""}</p>
@@ -4998,6 +5082,80 @@ function renderNauka() {
 function nq(q, k) {
   const order = shuffle([0, 1, 2, 3]);
   return `<div class="nq" data-q="${q[0]}">${q[5] ? `<figure class="qfig">${q[5]}</figure>` : ""}<p class="qtext">${k + 1}. ${esc(q[2])}</p><div class="nans">${order.map((a, i) => `<button class="ans" data-a="${a}"><span class="key">${"ABCD"[i]}</span><span>${esc(q[3][a])}</span></button>`).join("")}</div></div>`;
+}
+
+// ---------- arkusze ----------
+function renderArkusze() {
+  const cke = Q.filter(isCke);
+  document.getElementById("ark-n").textContent = cke.length;
+  document.getElementById("ark-img").textContent = cke.filter(q => q[5]).length;
+  const go = (cat, src, mode) => { document.getElementById("catsel").value = cat; document.getElementById("srcsel").value = src; location.hash = "#quiz"; startRun(mode); };
+  document.getElementById("ark-exam").onclick = () => go("", "cke", "egzamin");
+  document.getElementById("ark-imgq").onclick = () => go("", "img", "losowe");
+  const cats = document.getElementById("ark-cats");
+  cats.innerHTML = Object.keys(CATS).map(c => { const all = cke.filter(q => q[1] === c), seen = all.filter(q => stats.q[q[0]]).length;
+    return `<button class="card ark-cat" data-c="${c}"><span class="ci">${ico(CAT_ICON[c] || "binary")}</span><b>${CATS[c]}</b><small>${seen} z ${all.length} przerobionych</small></button>`; }).join("");
+  cats.querySelectorAll("button").forEach(b => b.onclick = () => go(b.dataset.c, "cke", "losowe"));
+  // arkusze praktyczne pogrupowane według sesji
+  const groups = {};
+  PRAKT_LIST.forEach(a => (groups[a[1]] = groups[a[1]] || []).push(a));
+  const list = document.getElementById("ark-list");
+  list.innerHTML = Object.entries(groups).map(([s, arr]) => `<div class="ark-ses"><h3>${esc(s)}</h3><div class="ark-row">${arr.sort((x, y) => x[2] - y[2]).map(a =>
+    `<button class="ark-sh${stats.lab["ark-" + a[0]] ? " done" : ""}" data-id="${a[0]}">${stats.lab["ark-" + a[0]] ? ico("check") : ""}zad. ${String(a[2]).padStart(2, "0")}</button>`).join("")}</div></div>`).join("");
+  list.querySelectorAll(".ark-sh").forEach(b => b.onclick = () => openSheet(b.dataset.id));
+  document.getElementById("ark-count").textContent = `Zrobione: ${PRAKT_LIST.filter(a => stats.lab["ark-" + a[0]]).length} z ${PRAKT_LIST.length}`;
+}
+// treść arkuszy ładuje się dopiero przy pierwszym otwarciu (plik ok. 400 kB)
+function loadPrakt(cb) {
+  if (window.CKE_PRAKT) return cb();
+  const s = document.createElement("script");
+  s.src = "arkusze/praktyczne.js";
+  s.onload = cb;
+  s.onerror = () => { document.getElementById("ark-view").innerHTML = `<p>Nie udało się wczytać arkusza. Sprawdź internet i spróbuj jeszcze raz.</p>`; };
+  document.head.appendChild(s);
+}
+let arkTick = null;
+function openSheet(id) {
+  const a = PRAKT_LIST.find(x => x[0] === id); if (!a) return;
+  const home = document.getElementById("ark-home"), view = document.getElementById("ark-view");
+  home.hidden = true; view.hidden = false;
+  view.innerHTML = `<p class="muted">Wczytuję arkusz…</p>`;
+  window.scrollTo(0, 0);
+  loadPrakt(() => {
+    const k = "ark-" + id, mine = stats.prac && stats.prac.sheet === id;
+    view.innerHTML = `<div class="ark-bar"><button id="ark-back">← Wszystkie arkusze</button><span class="ark-timer" id="ark-timer"></span>
+        <button class="primary" id="ark-start">${ico("timer")}${mine ? "Czas leci" : "Start: 150 minut"}</button></div>
+      <article class="ark-doc"><p class="ark-code">INF.02 · ${esc(a[1])} · zadanie ${String(a[2]).padStart(2, "0")}${a[3] ? " · " + esc(a[3]) : ""}</p>
+      <h1>Arkusz praktyczny</h1>${window.CKE_PRAKT[id] || "<p>Brak treści.</p>"}</article>
+      <div class="ark-end card"><label><input type="checkbox" id="ark-done" ${stats.lab[k] ? "checked" : ""}> Zrobiłem ten arkusz w 150 minut</label>
+      <p class="small muted">Po skończeniu oceń się kryteriami w zakładce Lab → „Próbna praktyka na czas”. Próg zdania to 75%.</p></div>`;
+    document.getElementById("ark-back").onclick = closeSheet;
+    document.getElementById("ark-done").onchange = e => { if (e.target.checked) stats.lab[k] = today(); else delete stats.lab[k]; scheduleSave(); renderStats(); };
+    document.getElementById("ark-start").onclick = () => {
+      if (!(stats.prac && stats.prac.sheet === id) && (!stats.prac || confirm("Trwa inna próbna praktyka. Zacząć od nowa z tym arkuszem?"))) {
+        stats.prac = { start: Date.now(), marks: {}, sheet: id }; scheduleSave(); renderPrac();
+      }
+      arkClock(id);
+    };
+    arkClock(id);
+  });
+}
+function arkClock(id) {
+  clearTimeout(arkTick);
+  const el = document.getElementById("ark-timer"); if (!el) return;
+  if (!(stats.prac && stats.prac.sheet === id)) { el.textContent = ""; return; }
+  const left = pracLeft();
+  el.textContent = left ? "Zostało " + mmss(left) : "Koniec czasu";
+  el.classList.toggle("late", left < 900000);
+  document.getElementById("ark-start").innerHTML = ico("timer") + "Czas leci";
+  if (left) arkTick = setTimeout(() => arkClock(id), 1000);
+}
+function closeSheet() {
+  clearTimeout(arkTick);
+  document.getElementById("ark-view").hidden = true;
+  document.getElementById("ark-home").hidden = false;
+  renderArkusze();
+  window.scrollTo(0, 0);
 }
 
 // ---------- zakładki ----------
@@ -5050,7 +5208,7 @@ function renderAll() {
   renderCatSelect();
   renderStats();
   renderWeeks();
-  renderTasks("sheets", "sheet-count", SHEETS, t => `<span class="title"><a href="${t[2]}" target="_blank" rel="noopener">INF.02 ${t[1]}${ico("external-link")}</a></span><span class="meta">test i zadanie praktyczne</span>`);
+  renderArkusze();
   renderTasks("setup-tasks", "setup-count", LAB_SETUP, t => `<span class="title"><strong>${esc(t[1])}</strong></span><span class="meta">${esc(t[2])}</span>`);
   renderLab();
   renderUmiec();
