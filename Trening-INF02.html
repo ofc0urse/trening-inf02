@@ -5179,116 +5179,231 @@ drwxrwxr-x ... test</i></pre>
 ["Sieci: teoria", "network", [
 { id: "osi", w2: "encap", wt2: "Kapsułkowanie: dane dostają nagłówki", t: "Model OSI i TCP/IP", d: "Siedem warstw, jednostki danych, gdzie pracuje który protokół i urządzenie.", u: ["u-n1"], qk: "warstw|OSI|Jednostka danych|three-way|SYN", w: "osi", wt: "Przeglądaj warstwy",
   why: "Pytania: w której warstwie działa przełącznik, router, protokół IP, TCP; jak nazywa się jednostka danych.",
-  body: `<p>Model OSI dzieli komunikację w sieci na 7 warstw. Każda zajmuje się jedną rzeczą i korzysta z warstwy pod sobą. Model <b>TCP/IP</b> to praktyczna wersja z 4 warstwami: dostępu do sieci, internetowa, transportowa, aplikacji.</p>
-<div class="anal">wysyłasz list. Piszesz treść (aplikacja), wkładasz do koperty z numerem pokoju (port, transportowa), piszesz adres miasta i ulicy (IP, sieciowa), listonosz niesie go od skrzynki do skrzynki (MAC, łącza danych), a sam list jedzie samochodem po drodze (kabel, fizyczna).</div>
-<h3>Przy wysyłaniu dane schodzą w dół</h3>
-<p>Każda warstwa dokleja swój nagłówek (kapsułkowanie): dane → segment (port) → pakiet (adres IP) → ramka (adres MAC) → bity w kablu. Odbiorca odkleja nagłówki w odwrotnej kolejności.</p>
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>7 warstw OSI od dołu: <b>fizyczna, łącza danych, sieciowa, transportowa, sesji, prezentacji, aplikacji</b></li><li>MAC = warstwa 2, IP = warstwa 3, port = warstwa 4</li><li>TCP: z potwierdzeniami. UDP: szybki, bez potwierdzeń</li></ul></div>
+<h3>Warstwy OSI</h3>
+<dl><dt>7 aplikacji</dt><dd>HTTP, DNS, FTP, SMTP</dd>
+<dt>6 prezentacji</dt><dd>kodowanie, szyfrowanie, kompresja</dd>
+<dt>5 sesji</dt><dd>nawiązanie i zamknięcie rozmowy</dd>
+<dt>4 transportowa</dt><dd>TCP, UDP, porty. Jednostka: segment</dd>
+<dt>3 sieciowa</dt><dd>IP, router. Jednostka: pakiet</dd>
+<dt>2 łącza danych</dt><dd>MAC, przełącznik. Jednostka: ramka</dd>
+<dt>1 fizyczna</dt><dd>kabel, bity, koncentrator</dd></dl>
+<div class="anal">Wysyłasz list. Treść (aplikacja), numer pokoju (port), adres ulicy (IP), listonosz od skrzynki do skrzynki (MAC), samochód i droga (kabel).</div>
+<p>Model <b>TCP/IP</b> ma 4 warstwy: dostępu do sieci, internetowa, transportowa, aplikacji.</p>
 <h3>TCP czy UDP</h3>
-<p><b>TCP</b> jest połączeniowy: najpierw uzgodnienie SYN, SYN-ACK, ACK, potem potwierdzenia i ponowne wysyłanie zgubionych danych. Strony WWW, poczta, pliki. <b>UDP</b> jest bezpołączeniowy: wysyła i nie sprawdza. Szybszy: DNS, DHCP, transmisje na żywo, gry.</p>`,
-  trap: "Przełącznik to warstwa 2 (MAC), router to warstwa 3 (IP), koncentrator to warstwa 1. Przełącznik warstwy 3 umie też routować." },
+<dl><dt>TCP</dt><dd>połączeniowy: SYN, SYN-ACK, ACK, potem potwierdzenia. WWW, poczta, pliki</dd>
+<dt>UDP</dt><dd>bezpołączeniowy, szybszy. DNS, DHCP, transmisje na żywo, gry</dd></dl>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>kapsułkowanie</dt><dd>każda warstwa dokleja nagłówek: dane → segment → pakiet → ramka → bity</dd>
+<dt>PDU</dt><dd>nazwa jednostki danych na danej warstwie</dd></dl></details>`,
+  trap: "Przełącznik to warstwa 2 (MAC), router warstwa 3 (IP). Porty TCP i UDP to warstwa 4." },
 { id: "ipv4", qx: "IPv6", t: "Adresy IPv4 i podsieci", d: "Klasy, adresy prywatne i specjalne, maska, adres sieci, rozgłoszenie, liczba hostów.", u: ["u-n2", "u-n3"], qc: "sieci", qk: "maską|maska|Maska|hostów|klas|podsieci|169\\.254|rozgłoszeniowy|Adres sieci|prywatny|pętli|poprawny zapis|internecie", w: "subnet", wt: "Zobacz bity adresu",
   why: "Najczęstszy temat testu (ok. 6–7 pytań) i podstawa każdego zadania praktycznego.",
-  body: `<p>Adres IPv4 to 32 bity zapisane jako 4 liczby 0–255 (oktety), np. 192.168.10.77. <b>Maska</b> mówi, która część adresu to numer sieci, a która numer komputera (hosta). Maska /27 = 27 jedynek z przodu = 255.255.255.224.</p>
-<div class="anal">adres to numer ulicy i numer domu. Maska mówi, gdzie kończy się nazwa ulicy. Komputery z tej samej ulicy (sieci) rozmawiają bezpośrednio, do innej ulicy idą przez bramę (router).</div>
-<h3>Cztery adresy, które liczysz zawsze</h3>
-<dl><dt>adres sieci</dt><dd>bity hosta ustawione na 0 (IP AND maska). Nie nadasz go komputerowi.</dd><dt>rozgłoszeniowy</dt><dd>bity hosta ustawione na 1. Też nie dla komputera.</dd><dt>pierwszy host</dt><dd>sieć + 1 (często tu jest brama).</dd><dt>ostatni host</dt><dd>rozgłoszenie − 1.</dd></dl>
-<p>Hostów jest <b>2^(32 − prefiks) − 2</b>: /24 → 254, /25 → 126, /26 → 62, /27 → 30, /28 → 14, /29 → 6, /30 → 2.</p>
-<h3>Szybko w głowie</h3>
-<p>Blok = 256 − wartość maski w „ciekawym” oktecie. Dla /27: 256 − 224 = 32, więc sieci zaczynają się co 32: .0, .32, .64, .96… Adres .77 wpada do bloku .64–.95. Ćwicz w zakładce <a href="#podsieci">Podsieci</a>.</p>
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>adres sieci, rozgłoszeniowy, pierwszy i ostatni host</li><li>hosty: <b>2^(32 − prefiks) − 2</b></li><li>blok = 256 − maska w „ciekawym” oktecie</li><li>prywatne: 10.x, 172.16–31.x, 192.168.x</li></ul></div>
+<p>Adres IPv4 to 32 bity, 4 liczby 0–255. Maska mówi, ile bitów to sieć. /27 = 255.255.255.224.</p>
+<div class="anal">Adres to ulica i numer domu. Maska mówi, gdzie kończy się nazwa ulicy. Do innej ulicy idziesz przez bramę (router).</div>
+<h3>Hosty i maski</h3>
+<pre class="term">/24  255.255.255.0    254 hosty
+/25  255.255.255.128  126
+/26  255.255.255.192   62
+/27  255.255.255.224   30
+/28  255.255.255.240   14
+/29  255.255.255.248    6
+/30  255.255.255.252    2</pre>
+<div class="ex"><p>dla hosta 192.168.10.77/27 podaj adres sieci, rozgłoszeniowy, pierwszy i ostatni host</p>
+<pre class="term">blok = 256 − 224 = 32  <i>→ sieci co 32: .0 .32 .64 .96</i>
+.77 jest w bloku .64–.95
+sieć          192.168.10.64
+pierwszy host 192.168.10.65
+ostatni host  192.168.10.94
+rozgłoszenie  192.168.10.95</pre>
+<p>Ćwicz w zakładce Podsieci.</p></div>
 <h3>Adresy specjalne</h3>
-<dl><dt>prywatne</dt><dd>10.0.0.0/8, 172.16.0.0–172.31.255.255 (/12), 192.168.0.0/16. Nie wychodzą do internetu bez NAT.</dd><dt>127.0.0.1</dt><dd>pętla zwrotna, „ja sam”.</dd><dt>169.254.x.x</dt><dd>APIPA: nie było serwera DHCP.</dd><dt>0.0.0.0, 255.255.255.255</dt><dd>„każdy adres” i rozgłoszenie w lokalnej sieci.</dd><dt>klasy</dt><dd>A 1–126, B 128–191, C 192–223, D 224–239 (multicast), E 240–255. Klasa wynika z pierwszego oktetu.</dd></dl>`,
-  trap: "W panelu rutera maskę wpisujesz kropkowo (255.255.255.240), a nie /28. Brama i komputer muszą być w tej samej podsieci." },
+<dl><dt>10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16</dt><dd>prywatne, do internetu tylko przez NAT</dd>
+<dt>127.0.0.1</dt><dd>pętla zwrotna, „ja sam”</dd>
+<dt>169.254.x.x</dt><dd>APIPA: nie było serwera DHCP</dd>
+<dt>255.255.255.255</dt><dd>rozgłoszenie w lokalnej sieci</dd></dl>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>klasy</dt><dd>A 1–126, B 128–191, C 192–223, D 224–239 (multicast), E 240–255</dd>
+<dt>adres sieci</dt><dd>IP AND maska</dd>
+<dt>0.0.0.0</dt><dd>„każdy adres”, trasa domyślna</dd></dl></details>`,
+  trap: "Adresu sieci i rozgłoszeniowego nie dajesz komputerowi. /30 ma tylko 2 hosty." },
 { id: "ipv6", t: "IPv6", d: "Zapis, skracanie, typy adresów: ::1, fe80::, fc00::, 2000::, ff00::.", u: ["u-n4"], qk: "IPv6", w: "ipv6", wt: "Skróć adres IPv6",
   why: "Jedno, dwa pytania: poprawny skrót adresu albo typ adresu po prefiksie.",
-  body: `<p>Adres IPv6 ma <b>128 bitów</b>: 8 grup po 4 cyfry szesnastkowe, rozdzielonych dwukropkami. Np. 2001:0db8:0000:0000:0000:0000:0000:0001.</p>
-<h3>Skracanie, dwie zasady</h3>
-<ol><li>W każdej grupie możesz usunąć zera wiodące: 0db8 → db8, 0000 → 0.</li><li><b>Jeden raz</b> w adresie ciąg zerowych grup zamieniasz na <code>::</code>. Powyższy adres to 2001:db8::1.</li></ol>
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>128 bitów, 8 grup po 4 cyfry hex</li><li>skracanie: usuń zera z przodu grupy, <b>raz</b> wstaw <code>::</code></li><li><code>::1</code> pętla, <b>fe80::</b> link-local</li><li>prefiks zwykle /64, brak rozgłoszenia</li></ul></div>
+<h3>Skracanie</h3>
+<div class="ex"><p>zapisz w najkrótszej postaci adres 2001:0db8:0000:0000:0000:0000:0000:0001</p>
+<pre class="term">2001:0db8:0000:0000:0000:0000:0000:0001
+2001:db8:0:0:0:0:0:1     <i>zera wiodące usunięte</i>
+<b>2001:db8::1</b>              <i>ciąg zer → :: (tylko raz)</i></pre></div>
 <h3>Typy adresów</h3>
-<dl><dt>::1</dt><dd>pętla zwrotna (jak 127.0.0.1).</dd><dt>fe80::/10</dt><dd>link-local: każda karta ma go sama, działa tylko w lokalnej sieci.</dd><dt>fc00::/7 (fd…)</dt><dd>unikatowe adresy lokalne, odpowiednik prywatnych.</dd><dt>2000::/3</dt><dd>globalne, publiczne (zaczynają się od 2 albo 3).</dd><dt>ff00::/8</dt><dd>multicast. W IPv6 nie ma rozgłoszenia.</dd></dl>
-<p>Prefiks sieci w IPv6 to zwykle /64. Adres może ustawić sobie sam komputer (SLAAC) albo dać go serwer DHCPv6.</p>`,
-  trap: ":: dwa razy w jednym adresie to błąd. Adres MAC ma 48 bitów, IPv4 32, IPv6 128." },
+<dl><dt>::1</dt><dd>pętla zwrotna (jak 127.0.0.1)</dd>
+<dt>fe80::/10</dt><dd>link-local: karta ustawia sama, działa tylko lokalnie</dd>
+<dt>fc00::/7 (fd…)</dt><dd>unikatowe lokalne, jak prywatne</dd>
+<dt>2000::/3</dt><dd>globalne, publiczne (zaczynają się od 2 lub 3)</dd>
+<dt>ff00::/8</dt><dd>multicast</dd></dl>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>SLAAC</dt><dd>komputer sam ustawia sobie adres z prefiksu od routera</dd>
+<dt>DHCPv6</dt><dd>adres z serwera</dd>
+<dt>EUI-64</dt><dd>część hosta zbudowana z adresu MAC</dd></dl></details>`,
+  trap: "Dwa razy :: w jednym adresie jest błędem. Zer na końcu grupy nie usuwasz (db80 zostaje db80)." },
 { id: "protokoly", w: "ports", wt: "Porty: do których drzwi trafia pakiet", w2: "arp", wt2: "ARP: jak komputer zdobywa adres MAC", qx: "rozsyła|[Pp]rzełącznik|STP|PoE", t: "Protokoły i porty", d: "HTTP, DNS, DHCP, poczta, FTP, SSH, RDP, SNMP, ARP, ICMP, NAT.", u: ["u-n5", "u-n6", "u-n18"], qc: "sieci", qk: "[Pp]ort|[Pp]rotokół|ARP|NAT|POP3|IMAP|SMTP|SNMP|TFTP|NetBIOS|HTTPS",
   why: "Ok. 7 pytań w teście dotyczy protokołów i portów. Do wykucia tabela portów.",
-  body: `<p>Port to numer „drzwi” programu w komputerze. Adres IP wskazuje komputer, port wskazuje usługę.</p>
-<dl><dt>20, 21 TCP</dt><dd>FTP: przesyłanie plików (21 sterowanie, 20 dane).</dd><dt>22 TCP</dt><dd>SSH, SFTP: szyfrowany terminal i pliki.</dd><dt>23 TCP</dt><dd>Telnet: terminal bez szyfrowania.</dd><dt>25 (587) TCP</dt><dd>SMTP: wysyłanie poczty.</dd><dt>53 UDP/TCP</dt><dd>DNS.</dd><dt>67, 68 UDP</dt><dd>DHCP (serwer, klient).</dd><dt>69 UDP</dt><dd>TFTP: proste pliki bez logowania.</dd><dt>80 TCP</dt><dd>HTTP.</dd><dt>110 TCP</dt><dd>POP3: odbiór poczty (pobiera na komputer).</dd><dt>123 UDP</dt><dd>NTP: synchronizacja czasu.</dd><dt>143 TCP</dt><dd>IMAP: odbiór poczty (zostaje na serwerze).</dd><dt>161 UDP</dt><dd>SNMP: monitorowanie urządzeń.</dd><dt>389 TCP</dt><dd>LDAP: usługa katalogowa (AD).</dd><dt>443 TCP</dt><dd>HTTPS.</dd><dt>445 TCP</dt><dd>SMB: udziały Windows.</dd><dt>3389 TCP</dt><dd>RDP: pulpit zdalny.</dd></dl>
-<h3>Protokoły bez portów</h3>
-<dl><dt>ICMP</dt><dd>komunikaty kontrolne, używa go ping i tracert.</dd><dt>ARP</dt><dd>zamienia znany adres IP na adres MAC w sieci lokalnej.</dd><dt>NAT, PAT</dt><dd>router zamienia prywatne adresy komputerów na swój jeden publiczny. PAT (NAT z przeciążeniem) rozróżnia komputery po portach.</dd></dl>
-<p>Litera S na końcu (HTTPS, FTPS, SFTP) oznacza wersję szyfrowaną (Secure).</p>`,
-  trap: "POP3 i IMAP odbierają, SMTP wysyła. DHCP i DNS to usługi, ale DNS działa na 53, DHCP na 67 i 68." },
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>porty: <b>20/21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 67/68 DHCP, 80 HTTP, 110 POP3, 143 IMAP, 443 HTTPS, 3389 RDP</b></li><li>ICMP = ping, ARP = IP → MAC</li><li>S na końcu = szyfrowany</li></ul></div>
+<p>Adres IP wskazuje komputer, port wskazuje usługę.</p>
+<h3>Porty</h3>
+<dl><dt>20, 21</dt><dd>FTP: pliki (21 sterowanie, 20 dane)</dd>
+<dt>22</dt><dd>SSH, SFTP: szyfrowany terminal</dd>
+<dt>23</dt><dd>Telnet: terminal bez szyfrowania</dd>
+<dt>25</dt><dd>SMTP: wysyłanie poczty</dd>
+<dt>53</dt><dd>DNS</dd>
+<dt>67, 68 (UDP)</dt><dd>DHCP: serwer, klient</dd>
+<dt>80 / 443</dt><dd>HTTP / HTTPS</dd>
+<dt>110</dt><dd>POP3: odbiór poczty (pobiera na komputer)</dd>
+<dt>143</dt><dd>IMAP: odbiór poczty (zostaje na serwerze)</dd>
+<dt>445</dt><dd>SMB: udziały Windows</dd>
+<dt>3389</dt><dd>RDP: pulpit zdalny</dd></dl>
+<h3>Bez portów</h3>
+<dl><dt>ICMP</dt><dd>ping i tracert</dd>
+<dt>ARP</dt><dd>znany IP → adres MAC w sieci lokalnej</dd>
+<dt>NAT / PAT</dt><dd>router zamienia prywatne adresy na swój publiczny</dd></dl>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>69 UDP</dt><dd>TFTP: pliki bez logowania</dd>
+<dt>123 UDP</dt><dd>NTP: czas</dd>
+<dt>161 UDP</dt><dd>SNMP: monitorowanie urządzeń</dd>
+<dt>389</dt><dd>LDAP: usługa katalogowa (AD)</dd>
+<dt>587</dt><dd>SMTP z uwierzytelnieniem</dd>
+<dt>993 / 995</dt><dd>IMAPS / POP3S</dd></dl></details>`,
+  trap: "POP3 pobiera pocztę, SMTP wysyła. Telnet nie szyfruje, SSH tak." },
 { id: "media", w: "medium", wt: "Które medium na jaką odległość", t: "Kable, światłowody i okablowanie strukturalne", d: "Skrętka UTP, FTP, S/FTP, kategorie, światłowody, szafa rack, panel krosowy, normy, pomiary.", u: ["u-n7", "u-n9", "u-n13"], qc: "sieci", qk: "[Ss]krętk|kat\\.|kategorii|[Śś]wiatłowód|S/FTP|NEXT|Przerwę w kablu|Gigabit|SFP|złącze światłowod", img: ["utp", "fiber", "sfp", "patch", "rack"],
   why: "Pytania o kategorie skrętki, ekranowanie, światłowody i pomiary. W praktyce montaż w szafie i gnieździe.",
-  body: `<h3>Skrętka</h3>
-<p>8 żył skręconych w 4 pary. Skręcenie zmniejsza zakłócenia. Najdłuższy odcinek w Ethernecie: <b>100 m</b>.</p>
-<dl><dt>kat. 5e</dt><dd>1 Gb/s, 100 MHz.</dd><dt>kat. 6</dt><dd>1 Gb/s, 250 MHz (10 Gb/s do ok. 55 m).</dd><dt>kat. 6A</dt><dd>10 Gb/s na 100 m, 500 MHz.</dd><dt>kat. 7, 8</dt><dd>600 MHz i więcej, zawsze ekranowane.</dd></dl>
-<p>Oznaczenie X/YTP: pierwsza litera to ekran całego kabla, druga to ekran każdej pary. <b>U/UTP</b>: bez ekranu. <b>F/UTP</b> (dawniej FTP): folia na całości. <b>S/FTP</b>: oplot na całości i folia na każdej parze. Gigabit Ethernet (1000Base-T) używa wszystkich 4 par.</p>
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>skrętka: max <b>100 m</b></li><li>kat. 5e/6: 1 Gb/s, kat. 6A: 10 Gb/s</li><li>U/UTP bez ekranu, F/UTP folia, S/FTP oplot + folia na parach</li><li>światłowód: jednomodowy daleko, wielomodowy blisko</li></ul></div>
+<h3>Skrętka</h3>
+<dl><dt>kat. 5e</dt><dd>1 Gb/s, 100 MHz</dd>
+<dt>kat. 6</dt><dd>1 Gb/s, 250 MHz (10 Gb/s do ok. 55 m)</dd>
+<dt>kat. 6A</dt><dd>10 Gb/s na 100 m, 500 MHz</dd>
+<dt>kat. 7, 8</dt><dd>zawsze ekranowane</dd>
+<dt>X/YTP</dt><dd>pierwsza litera: ekran całego kabla. Druga: ekran każdej pary</dd></dl>
 <h3>Światłowód</h3>
-<dl><dt>jednomodowy (SM)</dt><dd>cienki rdzeń 9 µm, laser, kilkadziesiąt km. Zwykle żółty.</dd><dt>wielomodowy (MM)</dt><dd>grubszy rdzeń 50 lub 62,5 µm, do kilkuset metrów. Pomarańczowy albo turkusowy.</dd><dt>złącza</dt><dd>SC (kwadratowe, zatrzask), LC (małe, w modułach SFP), ST (bagnet).</dd></dl>
-<p>Odporny na zakłócenia elektromagnetyczne. Ze skrętką łączysz go konwerterem mediów albo modułem SFP w przełączniku.</p>
+<dl><dt>jednomodowy (SM)</dt><dd>rdzeń 9 µm, laser, kilkadziesiąt km, zwykle żółty</dd>
+<dt>wielomodowy (MM)</dt><dd>rdzeń 50 lub 62,5 µm, do kilkuset m, pomarańczowy lub turkusowy</dd>
+<dt>złącza</dt><dd>SC (kwadratowe), LC (małe, w SFP), ST (bagnet)</dd>
+<dt>zaleta</dt><dd>odporny na zakłócenia elektromagnetyczne</dd></dl>
 <h3>Okablowanie strukturalne</h3>
-<p>Kabel z gniazda w pokoju biegnie do <b>szafy rack</b> (szerokość 19″, wysokość w jednostkach U, 1U = 4,45 cm) i kończy się w <b>panelu krosowym</b> (patch panel). Krótkimi kablami krosowymi (patchcordami) łączysz porty panelu z przełącznikiem. Szafa to punkt dystrybucyjny. Normy: PN-EN 50173, ISO/IEC 11801, TIA/EIA-568.</p>
-<h3>Pomiary</h3>
-<p><b>Tester okablowania</b> sprawdza mapę połączeń (czy pin 1 łączy się z 1 itd.). <b>Reflektometr</b> (TDR, OTDR dla światłowodu) znajduje miejsce przerwy i mierzy długość. Certyfikacja mierzy m.in. tłumienie i <b>NEXT</b> (przesłuch zbliżny: zakłócenia między parami przy nadajniku).</p>`,
-  trap: "STP to też nazwa protokołu drzewa rozpinającego na przełącznikach. Z kontekstu poznasz, czy chodzi o kabel, czy o protokół." },
+<dl><dt>szafa rack</dt><dd>19″, wysokość w U (1U = 4,45 cm)</dd>
+<dt>patch panel</dt><dd>tu kończą się kable z gniazd</dd>
+<dt>patchcord</dt><dd>krótki kabel z panelu do przełącznika</dd></dl>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>normy</dt><dd>PN-EN 50173, ISO/IEC 11801, TIA/EIA-568</dd>
+<dt>tester okablowania</dt><dd>mapa połączeń (pin 1 do 1…)</dd>
+<dt>reflektometr TDR / OTDR</dt><dd>miejsce przerwy i długość (OTDR do światłowodu)</dd>
+<dt>NEXT</dt><dd>przesłuch zbliżny między parami</dd>
+<dt>1000Base-T</dt><dd>gigabit używa wszystkich 4 par</dd></dl></details>`,
+  trap: "Kat. 6 daje 10 Gb/s tylko do ok. 55 m. Jednomodowy jest cieńszy, a sięga dalej." },
 { id: "urzadzenia", w: "switchsim", wt: "Jak działa koncentrator i przełącznik", t: "Urządzenia sieciowe i domeny", d: "Koncentrator, przełącznik, router, punkt dostępowy, most, modem, zapora, konwerter.", u: ["u-n8", "u-n17"], qc: "sieci", qk: "[Pp]rzełącznik|[Rr]outer|koncentrator|domen|wszystkie porty|Światłowód ze skrętką", img: ["switch", "router", "ap"],
   why: "Ok. 5–6 pytań: które urządzenie do czego, w której warstwie, jak dzieli domeny.",
-  body: `<dl><dt>koncentrator (hub)</dt><dd>warstwa 1. Ramkę z jednego portu rozsyła na wszystkie. Wszyscy w jednej domenie kolizyjnej. Dziś praktycznie nie spotkasz.</dd>
-<dt>przełącznik (switch)</dt><dd>warstwa 2. Uczy się, za którym portem jest który adres MAC (tablica MAC), i wysyła ramkę tylko tam. Każdy port to osobna domena kolizyjna.</dd>
-<dt>router</dt><dd>warstwa 3. Łączy różne sieci i wybiera trasę na podstawie adresu IP i tablicy routingu. Dzieli domeny rozgłoszeniowe.</dd>
-<dt>punkt dostępowy (AP)</dt><dd>dołącza urządzenia Wi-Fi do sieci przewodowej.</dd>
-<dt>most (bridge)</dt><dd>warstwa 2, łączy dwa segmenty sieci.</dd>
-<dt>modem</dt><dd>zamienia sygnał cyfrowy na sygnał linii (DSL, kablówka, światłowód: ONT) i z powrotem.</dd>
-<dt>zapora (firewall)</dt><dd>przepuszcza albo blokuje ruch według reguł.</dd>
-<dt>konwerter mediów</dt><dd>łączy światłowód ze skrętką.</dd>
-<dt>wzmacniak (repeater)</dt><dd>wzmacnia sygnał, warstwa 1.</dd></dl>
-<p>Domowy „router Wi-Fi” to w jednym pudełku router, przełącznik, punkt dostępowy, serwer DHCP i zapora.</p>
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>hub: warstwa 1, wysyła na wszystkie porty</li><li>przełącznik: warstwa 2, adresy MAC</li><li>router: warstwa 3, adresy IP, łączy sieci</li><li>przełącznik dzieli domeny kolizyjne, router rozgłoszeniowe</li></ul></div>
+<dl><dt>koncentrator (hub)</dt><dd>warstwa 1, ramka na wszystkie porty</dd>
+<dt>przełącznik (switch)</dt><dd>warstwa 2, tablica MAC, ramka tylko do właściwego portu</dd>
+<dt>router</dt><dd>warstwa 3, łączy sieci, tablica routingu</dd>
+<dt>punkt dostępowy (AP)</dt><dd>dołącza Wi-Fi do sieci kablowej</dd>
+<dt>modem</dt><dd>sygnał cyfrowy ↔ sygnał linii (DSL, kablówka, ONT)</dd>
+<dt>zapora (firewall)</dt><dd>przepuszcza albo blokuje ruch według reguł</dd>
+<dt>konwerter mediów</dt><dd>światłowód ↔ skrętka</dd>
+<dt>wzmacniak (repeater)</dt><dd>wzmacnia sygnał, warstwa 1</dd></dl>
+<p>Domowy „router Wi-Fi” to w jednym pudełku: router, przełącznik, AP, DHCP i zapora.</p>
 <h3>Domeny</h3>
-<p><b>Domena kolizyjna</b>: fragment sieci, w którym dwa urządzenia nadające naraz się zakłócają. Dzieli ją przełącznik i most. <b>Domena rozgłoszeniowa</b>: zasięg rozgłoszenia. Dzieli ją router albo VLAN. Przełącznik 24-portowy bez VLAN: 24 domeny kolizyjne, 1 rozgłoszeniowa.</p>`,
-  trap: "Przełącznikowi zarządzalnemu nadajesz adres IP tylko po to, żeby wejść do jego panelu. Ramek nie przełącza on po IP, tylko po MAC." },
+<div class="ex"><p>ile domen kolizyjnych i rozgłoszeniowych tworzy przełącznik 24-portowy bez VLAN</p>
+<p><b>24 kolizyjne</b> (każdy port osobno) i <b>1 rozgłoszeniowa</b>. Rozgłoszenia dzieli dopiero router albo VLAN.</p></div>`,
+  trap: "Przełącznik nie dzieli domeny rozgłoszeniowej. Hub ma jedną domenę kolizyjną na wszystkie porty." },
 { id: "wifi", w: "wifichan", wt: "Kanały Wi-Fi 2,4 GHz", t: "Sieci bezprzewodowe", d: "Standardy 802.11, pasma, kanały, SSID, WPA2 i WPA3, filtrowanie MAC.", u: ["u-n10"], qk: "Wi-Fi|WPA|kanały|802\\.11|CSMA|bezprzewod",
   why: "Pytania o standardy i zabezpieczenia. W praktyce: SSID, WPA2, hasło na ruterze lub punkcie dostępowym.",
-  body: `<dl><dt>802.11n (Wi-Fi 4)</dt><dd>2,4 i 5 GHz, do 600 Mb/s.</dd><dt>802.11ac (Wi-Fi 5)</dt><dd>5 GHz.</dd><dt>802.11ax (Wi-Fi 6, 6E)</dt><dd>2,4, 5 i (6E) 6 GHz.</dd><dt>802.11be (Wi-Fi 7)</dt><dd>najnowszy.</dd></dl>
-<p><b>2,4 GHz</b>: dalej sięga i lepiej przechodzi przez ściany, ale wolniejsze i zatłoczone. Kanały, które na siebie nie nachodzą: 1, 6, 11. <b>5 GHz</b>: szybciej, więcej kanałów, mniejszy zasięg.</p>
-<h3>Bezpieczeństwo</h3>
-<dl><dt>WEP</dt><dd>stary, łamany w minuty. Nie używać.</dd><dt>WPA</dt><dd>przestarzały.</dd><dt>WPA2-PSK (AES)</dt><dd>standard na egzaminie: hasło min. 8 znaków.</dd><dt>WPA3</dt><dd>najmocniejszy.</dd><dt>WPA2-Enterprise</dt><dd>logowanie kontem użytkownika przez serwer RADIUS.</dd></dl>
-<p><b>SSID</b> to nazwa sieci. Ukrycie SSID i filtrowanie MAC to słaba ochrona (adres MAC da się podrobić), ale bywają w zadaniach. <b>WPS</b> wyłączasz, bo ma znaną lukę.</p>
-<p>Wi-Fi unika kolizji metodą <b>CSMA/CA</b> (unikanie), a stary Ethernet je wykrywał: CSMA/CD.</p>`,
-  trap: "Najmocniejsze z listy zabezpieczenie to WPA3 (albo WPA2, jeśli WPA3 nie ma w odpowiedziach). AES jest lepsze od TKIP." },
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>na egzaminie: <b>WPA2-PSK z AES</b>, hasło min. 8 znaków</li><li>2,4 GHz: dalej, wolniej, kanały 1, 6, 11</li><li>5 GHz: szybciej, mniejszy zasięg</li><li>WEP i WPS: nie używać</li></ul></div>
+<h3>Standardy</h3>
+<dl><dt>802.11n (Wi-Fi 4)</dt><dd>2,4 i 5 GHz, do 600 Mb/s</dd>
+<dt>802.11ac (Wi-Fi 5)</dt><dd>5 GHz</dd>
+<dt>802.11ax (Wi-Fi 6/6E)</dt><dd>2,4, 5 i 6 GHz</dd>
+<dt>802.11be (Wi-Fi 7)</dt><dd>najnowszy</dd></dl>
+<h3>Zabezpieczenia</h3>
+<dl><dt>WEP</dt><dd>łamany w minuty</dd>
+<dt>WPA</dt><dd>przestarzały</dd>
+<dt>WPA2-PSK (AES)</dt><dd>standard na egzaminie</dd>
+<dt>WPA3</dt><dd>najmocniejszy</dd>
+<dt>WPA2-Enterprise</dt><dd>logowanie kontem przez serwer RADIUS</dd></dl>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>ukryty SSID, filtrowanie MAC</dt><dd>słaba ochrona, ale bywają w zadaniach</dd>
+<dt>CSMA/CA</dt><dd>Wi-Fi unika kolizji. Stary Ethernet je wykrywał: CSMA/CD</dd>
+<dt>TKIP</dt><dd>stare szyfrowanie WPA, wybieraj AES</dd></dl></details>`,
+  trap: "WPA2 z TKIP to nie to samo co z AES. Na 2,4 GHz kanały 1, 6, 11 nie nachodzą na siebie." },
 { id: "vlan", t: "Przełączniki zarządzalne i VLAN", d: "Adres IP przełącznika, VLAN 802.1Q, porty tagged i untagged, STP, LACP, PoE.", u: ["u-n11", "u-p5", "u-p10", "u-p11"], qk: "VLAN|802\\.1Q|trunk|STP|PoE|LACP|mirror|Agregacja|Cisco", w: "vlan", wt: "Ustaw VLAN-y na porcie",
   why: "Adres IP przełącznika jest w prawie każdym arkuszu (ok. 37 z 42), VLAN-y w co drugim.",
-  body: `<p>Przełącznik niezarządzalny po prostu działa. <b>Zarządzalny</b> ma panel WWW (albo konsolę), w którym ustawiasz adres IP zarządzania, hasło, VLAN-y i inne funkcje.</p>
-<h3>VLAN</h3>
-<p>VLAN dzieli jeden fizyczny przełącznik na kilka logicznych. Komputery w VLAN 10 nie widzą komputerów w VLAN 20, chociaż są w tym samym pudełku. Rozmowa między VLAN-ami wymaga routera.</p>
-<div class="anal">jeden budynek, kilka firm na różnych piętrach. Ta sama klatka schodowa, ale każda firma ma swoje drzwi i nie wchodzi do innych.</div>
-<dl><dt>port nietagowany (untagged, access)</dt><dd>port dla komputera. Należy do jednego VLAN-u, ramki bez znacznika. Ustawiasz też PVID (VLAN dla ramek przychodzących).</dd>
-<dt>port tagowany (tagged, trunk)</dt><dd>niesie wiele VLAN-ów naraz, każda ramka ma znacznik 802.1Q z numerem VLAN. Łączy przełączniki ze sobą albo z routerem.</dd></dl>
-<h3>Inne funkcje</h3>
-<dl><dt>STP</dt><dd>wyłącza zapasowe połączenia, żeby nie było pętli.</dd><dt>LACP (agregacja)</dt><dd>kilka portów jako jedno szybsze łącze.</dd><dt>PoE</dt><dd>zasilanie przez skrętkę (punkty dostępowe, kamery, telefony IP). 802.3af: 15,4 W, 802.3at: 30 W.</dd><dt>port mirroring</dt><dd>kopia ruchu na port do analizy (Wireshark).</dd><dt>port security</dt><dd>ogranicza adresy MAC na porcie.</dd></dl>
-<h3>Cisco w skrócie</h3>
-<p><code>enable</code> → <code>configure terminal</code> → <code>vlan 10</code> → <code>interface fa0/1</code> → <code>switchport mode access</code> → <code>switchport access vlan 10</code>. Na koniec <code>copy running-config startup-config</code>.</p>`,
-  trap: "Na egzaminie zapisz konfigurację przełącznika (Save). Po zmianie jego adresu IP zaloguj się na nowy adres." },
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>VLAN dzieli przełącznik na osobne sieci</li><li>port <b>nietagowany</b> (access): komputer, jeden VLAN</li><li>port <b>tagowany</b> (trunk): wiele VLAN-ów, do przełącznika lub routera</li><li>między VLAN-ami potrzebny router</li></ul></div>
+<div class="anal">Jeden budynek, kilka firm na różnych piętrach. Ta sama klatka schodowa, ale każda firma ma swoje drzwi.</div>
+<div class="ex"><p>na przełączniku zarządzalnym utwórz VLAN 10 dla portów 1–4 i VLAN 20 dla portów 5–8; port 24 ma przenosić oba VLAN-y do rutera</p>
+<ol class="steps"><li>Wejdź przez przeglądarkę na adres zarządzania przełącznika (z naklejki).</li>
+<li>Menu <b>VLAN → 802.1Q VLAN</b>: dodaj VLAN 10 i VLAN 20.</li>
+<li>VLAN 10: porty 1–4 jako <b>Untagged</b>. VLAN 20: porty 5–8 jako Untagged.</li>
+<li>Port 24 w obu VLAN-ach jako <b>Tagged</b>.</li>
+<li>Ustaw <b>PVID</b> portów 1–4 na 10, a 5–8 na 20. Zapisz konfigurację.</li></ol></div>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>802.1Q</dt><dd>znacznik VLAN w ramce</dd>
+<dt>STP</dt><dd>wyłącza zapasowe połączenia, żeby nie było pętli</dd>
+<dt>LACP</dt><dd>kilka portów jako jedno szybsze łącze</dd>
+<dt>PoE</dt><dd>zasilanie przez skrętkę. 802.3af 15,4 W, 802.3at 30 W</dd>
+<dt>port mirroring</dt><dd>kopia ruchu na port do analizy</dd>
+<dt>Cisco</dt><dd>vlan 10, interface fa0/1, switchport mode access, switchport access vlan 10</dd></dl></details>`,
+  trap: "Komputer w VLAN 10 nie dogada się z VLAN 20 bez routera, choć siedzi w tym samym przełączniku." },
 { id: "routing", w: "rtable", wt: "Ruter wybiera trasę", w2: "ios", wt2: "Cisco IOS: tryby i polecenia", t: "Routing, brama i NAT", d: "Tablica routingu, trasa domyślna, statyczna, RIP, OSPF, NAT.", u: ["u-n12", "u-n16"], qk: "[Rr]outing|RIP|[Bb]rama|NAT|trasa|przeskok|configure terminal|running-config",
   why: "Pytania o bramę domyślną, RIP i OSPF, NAT, polecenia route print i Cisco.",
-  body: `<p>Router ma <b>tablicę routingu</b>: listę sieci i informację, przez który port albo następny router do nich dojść. Pakiet do nieznanej sieci idzie <b>trasą domyślną</b> (0.0.0.0/0).</p>
-<p><b>Brama domyślna</b> w ustawieniach komputera to adres routera w jego sieci. Komputer wysyła tam wszystko, co nie jest w jego podsieci.</p>
-<div class="anal">brama to drzwi wyjściowe z osiedla. Do sąsiada idziesz sam, ale do innego miasta zawsze przez te drzwi.</div>
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>brama domyślna = adres routera w Twojej sieci</li><li>trasa domyślna: 0.0.0.0/0</li><li>NAT: prywatne adresy → jeden publiczny</li><li>przekierowanie portów: z internetu do komputera w LAN</li></ul></div>
+<p>Router ma <b>tablicę routingu</b>: do jakiej sieci którędy. Nieznane sieci idą trasą domyślną.</p>
+<div class="anal">Brama to drzwi wyjściowe z osiedla. Do sąsiada idziesz sam, do innego miasta zawsze przez te drzwi.</div>
 <h3>Skąd router zna trasy</h3>
-<dl><dt>trasy bezpośrednio podłączone</dt><dd>sieci na jego portach, zna je sam.</dd><dt>trasy statyczne</dt><dd>wpisane ręcznie przez administratora. Windows: <code>route add</code>, Linux: <code>ip route add</code>.</dd><dt>RIP</dt><dd>protokół routingu dynamicznego, metryka to liczba przeskoków (routerów), maksimum 15.</dd><dt>OSPF</dt><dd>dynamiczny, liczy koszt łącza (prędkość). Dla większych sieci.</dd></dl>
+<dl><dt>bezpośrednio podłączone</dt><dd>sieci na jego portach</dd>
+<dt>statyczne</dt><dd>wpisane ręcznie przez administratora</dd>
+<dt>RIP</dt><dd>dynamiczny, liczy przeskoki, max 15</dd>
+<dt>OSPF</dt><dd>dynamiczny, liczy koszt łącza, większe sieci</dd></dl>
+<div class="ex"><p>dodaj na stacji trasę statyczną do sieci 10.0.0.0/24 przez ruter 192.168.10.254</p>
+<pre class="term"><b>C:\&gt;</b> route add 10.0.0.0 mask 255.255.255.0 192.168.10.254
+<b>$</b> sudo ip route add 10.0.0.0/24 via 192.168.10.254
+<i>pierwsza linia Windows, druga Linux</i></pre></div>
 <h3>NAT</h3>
-<p>Router w domu ma jeden publiczny adres od dostawcy (WAN) i wiele prywatnych w sieci domowej (LAN). NAT podmienia adres nadawcy na publiczny przy wyjściu do internetu. <b>Przekierowanie portów</b> działa w drugą stronę: ruch z internetu na port 3389 kieruje do konkretnego komputera w LAN. <b>DMZ</b> wystawia cały komputer na zewnątrz.</p>`,
-  trap: "Router decyduje na podstawie adresu IP odbiorcy, przełącznik na podstawie adresu MAC." },
+<dl><dt>NAT</dt><dd>ruter podmienia adres nadawcy na swój publiczny (WAN)</dd>
+<dt>przekierowanie portów</dt><dd>np. port 3389 z internetu → konkretny komputer w LAN</dd>
+<dt>DMZ</dt><dd>cały komputer wystawiony na zewnątrz</dd></dl>`,
+  trap: "Brama musi być w tej samej podsieci co komputer. RIP po 15 przeskokach uznaje sieć za nieosiągalną." },
 { id: "topologie", t: "Topologie sieci", d: "Gwiazda, rozszerzona gwiazda, magistrala, pierścień, siatka. Fizyczna i logiczna.", u: ["u-n15"], qk: "[Tt]opologi|peer-to-peer|token", w: "topo", wt: "Przełączaj topologie",
   why: "Zwykle jedno pytanie z rysunkiem topologii.",
-  body: `<p><b>Topologia fizyczna</b> to sposób połączenia kabli. <b>Logiczna</b> to sposób przesyłania danych (np. Ethernet działa logicznie jak magistrala, choć kable tworzą gwiazdę).</p>
-<p>Na egzaminie rozpoznajesz rysunek: punkt centralny to gwiazda, jeden kabel z odgałęzieniami to magistrala, zamknięty krąg to pierścień, połączenia każdy z każdym to siatka.</p>
-<p>W sieci <b>klient-serwer</b> usługi daje centralny serwer (np. kontroler domeny). W sieci <b>peer-to-peer</b> (P2P) każdy komputer jest równorzędny i sam udostępnia zasoby, jak grupa robocza Windows.</p>`,
-  trap: "Token (żeton) kojarz z pierścieniem (Token Ring)." },
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>rozpoznać rysunek: gwiazda, magistrala, pierścień, siatka</li><li>klient-serwer vs peer-to-peer</li></ul></div>
+<dl><dt>gwiazda</dt><dd>wszystko do jednego punktu (przełącznik). Dziś najczęstsza</dd>
+<dt>magistrala</dt><dd>jeden kabel z odgałęzieniami</dd>
+<dt>pierścień</dt><dd>zamknięty krąg</dd>
+<dt>siatka</dt><dd>połączenia każdy z każdym (pełna) albo wiele zapasowych (częściowa)</dd>
+<dt>gwiazda rozszerzona</dt><dd>kilka gwiazd połączonych ze sobą</dd></dl>
+<p><b>Fizyczna</b> topologia to układ kabli. <b>Logiczna</b> to sposób przesyłania danych (Ethernet logicznie działa jak magistrala, choć kable tworzą gwiazdę).</p>
+<dl><dt>klient-serwer</dt><dd>usługi daje centralny serwer (np. kontroler domeny)</dd>
+<dt>peer-to-peer (P2P)</dt><dd>każdy komputer równorzędny, jak grupa robocza Windows</dd></dl>`,
+  trap: "Awaria środka gwiazdy kładzie całą sieć. Przerwanie magistrali też." },
 { id: "kosztorys", t: "Kosztorys sieci", d: "Ilości, ceny netto, VAT 23%, formuły i funkcja SUMA.", u: ["u-n14", "u-d4"], qk: "brutto|VAT|kosztor", w: "cost", wt: "Arkusz kosztorysu",
   why: "W części arkuszy praktycznych (13 z 42) kosztorys w Excelu albo Calc. Na teście zadania z VAT.",
-  body: `<p>Kosztorys to tabela: nazwa, ilość, jednostka miary, cena jednostkowa netto, wartość netto. Na końcu suma netto, VAT i brutto.</p>
-<ol><li>Wartość netto pozycji = ilość × cena: w komórce E2 wpisujesz <code>=B2*D2</code> i przeciągasz w dół.</li><li>Suma: <code>=SUMA(E2:E5)</code> (w angielskim Excelu SUM).</li><li>VAT 23%: <code>=E6*23%</code> albo <code>=E6*0,23</code>.</li><li>Brutto: netto + VAT albo <code>=E6*1,23</code>.</li></ol>
-<p>Liczby formatujesz jako walutę (zł), z 2 miejscami po przecinku. Ilość kabla bierzesz z zadania (czasem z zapasem, jeśli zadanie tak każe). Robocizna to np. liczba gniazd × stawka za montaż.</p>
-<p>Plik zapisujesz pod nazwą i w miejscu z zadania (np. na pendrive). Bez zapisanego pliku cały rezultat ma 0 punktów.</p>`,
-  trap: "Liczby wpisane na sztywno zamiast formuł egzaminator może nie uznać. Nie dodawaj pozycji, których nie ma w zadaniu." }
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>wartość netto = <b>ilość × cena</b></li><li>suma: <code>=SUMA(E2:E5)</code></li><li>VAT 23%, brutto = netto × 1,23</li><li>zapisz plik pod nazwą i w miejscu z zadania</li></ul></div>
+<div class="ex"><p>w arkuszu kalkulacyjnym sporządź kosztorys: kolumny nazwa, ilość, jednostka, cena netto, wartość netto; oblicz sumę netto, VAT 23% i brutto</p>
+<pre class="term">   A           B    C    D        E
+1  Nazwa       Ilość J.m. Cena    Wartość netto
+2  Kabel kat.6 50   m    1,20 zł  <b>=B2*D2</b>
+3  Wtyk RJ45   10   szt  0,80 zł  =B3*D3
+4  Gniazdo     4    szt  15,00 zł =B4*D4
+5  Robocizna   4    szt  20,00 zł =B5*D5
+6  Netto                           <b>=SUMA(E2:E5)</b>
+7  VAT 23%                         <b>=E6*23%</b>
+8  Brutto                          <b>=E6+E7</b></pre>
+<ol class="steps"><li>Wpisz formułę w E2 i przeciągnij za róg komórki w dół.</li>
+<li>Zaznacz kwoty → Format → Walutowy, 2 miejsca po przecinku.</li>
+<li>Zapisz pod nazwą z zadania (np. na pendrive).</li></ol></div>
+<dl><dt>ilość kabla</dt><dd>z zadania; dodaj zapas tylko, gdy zadanie każe</dd>
+<dt>robocizna</dt><dd>np. liczba gniazd × stawka za montaż</dd>
+<dt>SUM</dt><dd>to samo co SUMA w angielskim Excelu</dd></dl>`,
+  trap: "Bez zapisanego pliku cały rezultat ma 0 punktów. Sprawdź, czy VAT liczysz od sumy netto." }
 ]],
 ["Sieci: praktyka", "cable", [
 { id: "kabel", t: "Zarabianie kabla RJ45 i gniazda", d: "Skrętka: kolejność żył T568B, zaciskanie RJ45 i test.", u: ["u-p1", "u-p2", "u-p14"], qk: "T568|piny 1 i 2|keystone|Żyły skrętki", w: "cable", wt: "Kolory żył i mini gra", img: ["rj45", "crimp", "tester", "keystone"],
