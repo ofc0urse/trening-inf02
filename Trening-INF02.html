@@ -344,7 +344,7 @@ ul.links li { margin-bottom: 8px; }
 .wire span { font: 400 11px/1.2 var(--f-body); color: var(--muted); }
 
 /* rozwiązania w labie */
-.task .body { min-width: 0; flex: 1; display: grid; gap: 6px; }
+.task .body { min-width: 0; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 details.how summary { cursor: pointer; font-size: 15px; font-weight: 600; color: var(--accent); width: fit-content; display: flex; align-items: center; gap: 6px; list-style: none; }
 details.how summary::-webkit-details-marker { display: none; }
 details.how summary .ic { width: 16px; height: 16px; transition: transform .2s cubic-bezier(.16, 1, .3, 1); }
@@ -447,6 +447,7 @@ a.btn:hover { background: var(--bg); }
 .wbox .m { font-family: var(--f-mono); font-size: 15px; overflow-wrap: anywhere; }
 .wbox button { min-height: 40px; padding: 6px 14px; font-size: 15px; }
 .chip { border-width: 2px; border-radius: 999px; }
+.labg h3 { margin: 22px 0 4px; }
 .chip.on { background: var(--accent); border-color: var(--accent-deep); color: var(--accent-ink); }
 .wtab { border-collapse: collapse; width: 100%; margin: 10px 0; }
 .wtab th, .wtab td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -979,7 +980,7 @@ a.btn:hover { background: var(--bg); }
     <div class="counter" id="setup-count"></div>
     <div id="setup-tasks"></div>
     <h2>Ćwiczenia jak na egzaminie</h2>
-    <p>Odhaczaj dopiero bez podglądania.</p>
+    <p>Wybierz system: Windows Server, Windows 11, Linux, sieć albo sprzęt. Odhaczaj dopiero bez podglądania.</p>
     <div class="counter" id="lab-count"></div>
     <div id="lab-tasks"></div>
     <h2>Próbna praktyka na czas</h2>
@@ -1621,7 +1622,12 @@ const LAB_TASKS = [
   ["K","IIS: witryna z folderu C:\\www na porcie 8080 z plikiem index.html, rekord DNS www.egzamin.local wskazujący na serwer, test z klienta.","ok. 20 min",["Menedżer serwera → Dodaj role i funkcje → Serwer sieci Web (IIS) → Instaluj.", "Utwórz C:\\www i w Notatniku zapisz w nim index.html z treścią z zadania. Uważaj na podwójne rozszerzenie: włącz w Eksploratorze widok rozszerzeń, żeby nie powstał index.html.txt.", "Win + R, `inetmgr` → serwer → Witryny → Dodaj witrynę: nazwa z zadania, ścieżka fizyczna C:\\www, typ http, port 8080 → OK.", "Jeśli witryna ma działać na porcie 80, najpierw zatrzymaj albo usuń Default Web Site, bo zajmuje port 80.", "`dnsmgmt.msc` → Strefy wyszukiwania do przodu → nowa strefa egzamin.local (jeśli jej nie ma) → Nowy host (A): www → adres serwera.", "Zapora: reguła przychodząca dla TCP 8080, jeśli klient nie może się połączyć.", "Test na kliencie: przeglądarka http://www.egzamin.local:8080. Zrób zrzut ekranu, jeśli zadanie go wymaga."]],
   ["L","Linux jak w czerwcu 2023: grupa symulatorzy z GID 2222, użytkownik tester z UID 7777, grupą symulatorzy, katalogiem /home/user i powłoką /bin/sh. Każde polecenie wpisz do tabeli.","ok. 15 min",["Otwórz plik na tabelę poleceń (na egzaminie to Tabela w arkuszu albo plik z zadania). Wpisujesz każde polecenie dokładnie tak, jak je wykonałeś.", "PRE:sudo groupadd -g 2222 symulatorzy\nsudo useradd -u 7777 -g symulatorzy -d /home/user -m -s /bin/sh tester\nsudo passwd tester", "Sprawdź: `id tester` pokaże uid=7777 i gid=2222, `getent passwd tester` pokaże katalog domowy i powłokę, `getent group symulatorzy` pokaże GID.", "Jeśli konto już istnieje, nie twórz go od nowa: `sudo usermod -u 7777 -g symulatorzy -d /home/user -m -s /bin/sh tester`.", "Dodatkowa grupa: `sudo usermod -aG sudo tester`. Bez -a usuniesz go z pozostałych grup dodatkowych.", "Na koniec porównaj z treścią zadania: UID, GID, ścieżki i nazwy, litera po literze."]],
   ["M","Ruter jak w styczniu 2025: WAN statyczny 90.0.0.3/28 z bramą 90.0.0.2 i DNS 90.0.0.2, LAN 10.10.0.1/24, DHCP od 10.10.0.2 do 10.10.0.20, rezerwacja 10.10.0.20 dla MAC karty serwera.","ok. 20 min",["Policz przed klikaniem: /28 to 255.255.255.240, sieć 90.0.0.0, hosty .1–.14. W polu maski wpisujesz zapis kropkowy, nie /28.", "Network → WAN: Static IP, adres 90.0.0.3, maska 255.255.255.240, brama 90.0.0.2, DNS 90.0.0.2 → Save.", "Network → LAN: 10.10.0.1, maska 255.255.255.0 → Save. Ruter się zrestartuje, a Ty stracisz połączenie: odnów adres komputera (`ipconfig /renew`) albo ustaw go ręcznie w nowej sieci i wejdź na 10.10.0.1.", "DHCP Server: włączony, start 10.10.0.2, koniec 10.10.0.20, brama 10.10.0.1 → Save.", "Na serwerze `ipconfig /all` → Adres fizyczny karty podłączonej do rutera. DHCP → Address Reservation → MAC (w formacie, którego chce panel, zwykle z myślnikami) → IP 10.10.0.20 → Save.", "Na serwerze ustaw kartę na automatyczny adres i sprawdź `ipconfig /all`, czy dostała 10.10.0.20. Ping 10.10.0.1."]],
-  ["N","Profil mobilny i folder domowy: udział profile$ na serwerze, użytkownik anowak z profilem \\\\SERWER\\profile$\\%username% i folderem domowym H: na \\\\SERWER\\domowe$\\%username%.","ok. 20 min",["Utwórz C:\\Profile i C:\\Domowe. Udostępnij jako profile$ i domowe$. W uprawnieniach udziału daj Użytkownikom domeny Pełną kontrolę albo Zmianę.", "W NTFS obu folderów Użytkownicy domeny potrzebują co najmniej Modyfikacji. Inaczej profil się nie zapisze.", "`dsa.msc` → anowak → Właściwości → karta Profil → Ścieżka profilu: \\\\SERWER\\profile$\\%username%. Po zatwierdzeniu system zamieni %username% na anowak.", "Na tej samej karcie: Folder macierzysty → Połącz: H: → Do: \\\\SERWER\\domowe$\\%username%. Folder domowy powstanie sam z uprawnieniami dla użytkownika.", "Test: zaloguj się na kliencie jako anowak, wyloguj się. W C:\\Profile powinien pojawić się folder anowak.V6 (końcówka zależy od wersji Windows)."]]
+  ["N","Profil mobilny i folder domowy: udział profile$ na serwerze, użytkownik anowak z profilem \\\\SERWER\\profile$\\%username% i folderem domowym H: na \\\\SERWER\\domowe$\\%username%.","ok. 20 min",["Utwórz C:\\Profile i C:\\Domowe. Udostępnij jako profile$ i domowe$. W uprawnieniach udziału daj Użytkownikom domeny Pełną kontrolę albo Zmianę.", "W NTFS obu folderów Użytkownicy domeny potrzebują co najmniej Modyfikacji. Inaczej profil się nie zapisze.", "`dsa.msc` → anowak → Właściwości → karta Profil → Ścieżka profilu: \\\\SERWER\\profile$\\%username%. Po zatwierdzeniu system zamieni %username% na anowak.", "Na tej samej karcie: Folder macierzysty → Połącz: H: → Do: \\\\SERWER\\domowe$\\%username%. Folder domowy powstanie sam z uprawnieniami dla użytkownika.", "Test: zaloguj się na kliencie jako anowak, wyloguj się. W C:\\Profile powinien pojawić się folder anowak.V6 (końcówka zależy od wersji Windows)."]],
+  ["O", "Linux: serwer SSH. Usługa ssh działa i startuje z systemem, zapora ją przepuszcza, z Windows 11 logujesz się na konto egzamin i sprawdzasz, na jakim komputerze jesteś.", "ok. 15 min", ["Pakiet: jeśli przy instalacji Ubuntu nie zaznaczyłeś „Install OpenSSH server”, potrzebujesz internetu. Wyłącz maszynę, w VirtualBox dodaj Kartę 2 jako NAT, uruchom i wpisz `sudo apt update`, potem `sudo apt install openssh-server`. Po instalacji kartę NAT możesz wyłączyć.", "`sudo systemctl enable --now ssh` włącza usługę od razu i przy każdym starcie. Sprawdź: `systemctl status ssh` oraz `sudo ss -tlnp | grep :22`. Ubuntu 24.04 może uruchamiać SSH dopiero przy pierwszym połączeniu (ssh.socket), więc ważne, że port 22 nasłuchuje.", "Zapora: `sudo ufw status`. Jeśli jest „active”, wpisz `sudo ufw allow OpenSSH`.", "Na Windows 11 otwórz Terminal i połącz się wbudowanym klientem:", "PRE:ssh egzamin@192.168.10.20", "Za pierwszym razem odpowiedz `yes` na pytanie o odcisk klucza, potem podaj hasło. Sprawdź `hostname` i `whoami`. Zamiast terminala możesz użyć PuTTY: Host 192.168.10.20, port 22, typ SSH.", "Na zrzut: okno z udanym logowaniem i wynikiem `hostname`. Wylogowanie: `exit`."]],
+  ["P", "Linux: udział Samba „wspolny” z katalogu /srv/wspolny, dostęp tylko dla użytkownika egzamin z prawem zapisu. Z Windows 11 podłączasz go jako dysk Z:.", "ok. 20 min", ["`sudo apt install samba` (potrzebny internet, jak w zadaniu O).", "PRE:sudo mkdir -p /srv/wspolny\nsudo chown egzamin:egzamin /srv/wspolny\nsudo chmod 770 /srv/wspolny", "`sudo nano /etc/samba/smb.conf` i dopisz na samym końcu:", "PRE:[wspolny]\n   path = /srv/wspolny\n   valid users = egzamin\n   read only = no\n   browseable = yes", "Samba ma własne hasła. `sudo smbpasswd -a egzamin` ustawia hasło do udziału (może być takie samo jak do konta).", "`testparm` sprawdza plik konfiguracji i wypisze błędy. Potem `sudo systemctl restart smbd`. Jeśli ufw jest aktywny: `sudo ufw allow samba`.", "Na Windows 11: Win+R → `\\\\192.168.10.20\\wspolny`, zaloguj się jako egzamin. Albo w wierszu poleceń:", "PRE:net use Z: \\\\192.168.10.20\\wspolny /user:egzamin", "Test: utwórz plik na Z:, a na Linuksie sprawdź `ls -l /srv/wspolny`."]],
+  ["Q", "Linux: nowy dysk 5 GB. Jedna partycja ext4 z etykietą DANE, zamontowana w /mnt/dane na stałe przez /etc/fstab, tak żeby została po restarcie.", "ok. 20 min", ["Wyłącz maszynę. VirtualBox → Ustawienia → Pamięć → Kontroler SATA → ikona dodawania dysku twardego → Utwórz → VDI, 5 GB → Wybierz. Uruchom Ubuntu.", "`lsblk` pokaże nowy dysk bez partycji, zwykle `sdb`. Sprawdź rozmiar, żeby nie pomylić go z dyskiem systemowym.", "`sudo fdisk /dev/sdb`, potem kolejno: `g` (nowa tablica GPT), `n` (nowa partycja), trzy razy Enter (cały dysk), `w` (zapisz i wyjdź).", "PRE:sudo mkfs.ext4 -L DANE /dev/sdb1\nsudo mkdir -p /mnt/dane\nsudo blkid /dev/sdb1", "Skopiuj UUID z wyniku `blkid`. `sudo nano /etc/fstab` i dopisz linię (pola rozdzielone spacjami):", "PRE:UUID=tu-wklej-uuid  /mnt/dane  ext4  defaults  0  2", "`sudo systemctl daemon-reload`, potem `sudo mount -a`. Brak komunikatu oznacza, że linia jest poprawna. `df -h /mnt/dane` pokaże zamontowany dysk.", "Sprawdź po restarcie (`sudo reboot`), czy `df -h` dalej pokazuje /mnt/dane. Literówka w fstab może zatrzymać start systemu, dlatego zawsze najpierw `mount -a`."]],
+  ["R", "Linux: diagnostyka do tabeli jak w styczniu 2024. Wersja jądra, system, procesor, pamięć RAM, dyski, karta sieciowa (nazwa, MAC, adres IP) i stan SMART dysku.", "ok. 15 min", ["Przygotuj tabelę: parametr, polecenie, wynik. Wyniki przepisuj dokładnie, z jednostkami.", "PRE:uname -r                 # wersja jądra\ncat /etc/os-release      # nazwa i wersja systemu\nlscpu                    # Model name, CPU(s)\nfree -h                  # pamięć RAM\nlsblk                    # dyski i partycje\ndf -h                    # zajęte i wolne miejsce\nip a                     # karty: nazwa, MAC (link/ether), adres (inet)\nlspci | grep -i ethernet # model karty sieciowej", "SMART: `sudo apt install smartmontools`, potem `sudo smartctl -a /dev/sda`. W maszynie wirtualnej dysk zwykle nie podaje danych SMART. Wtedy w tabeli wpisujesz „brak danych”, tak jak każą zasady oceniania CKE.", "Zrzut ekranu okna maszyny: w VirtualBox menu Widok → Zrób zrzut ekranu (Host+E). Nazwij plik tak, jak każe zadanie.", "Na egzaminie jedna niezgodność w wierszu tabeli może kosztować punkt za cały wiersz. Porównaj tabelę ze zrzutami przed oddaniem."]],
+  ["S", "Linux: wspólny katalog działu. Grupa ksiegowosc, użytkownicy anna i piotr w tej grupie, katalog /srv/ksiegowosc z prawami 2770: grupa pisze, inni nic nie widzą, nowe pliki dostają grupę ksiegowosc.", "ok. 15 min", ["PRE:sudo groupadd ksiegowosc\nsudo useradd -m -s /bin/bash -G ksiegowosc anna\nsudo passwd anna\nsudo adduser piotr\nsudo usermod -aG ksiegowosc piotr", "`useradd -G` przy tworzeniu konta, `usermod -aG` przy dopisywaniu istniejącego. Bez `-a` usuniesz go z innych grup.", "PRE:sudo mkdir -p /srv/ksiegowosc\nsudo chown root:ksiegowosc /srv/ksiegowosc\nsudo chmod 2770 /srv/ksiegowosc\nls -ld /srv/ksiegowosc", "Wynik `drwxrws---`: litera `s` w miejscu x grupy to bit setgid (cyfra 2 z przodu). Dzięki niemu pliki utworzone w katalogu należą do grupy ksiegowosc, a nie do grupy autora.", "Test: `su - anna`, `touch /srv/ksiegowosc/faktura.txt`, `ls -l /srv/ksiegowosc` (grupa ksiegowosc), `exit`. Potem jako egzamin: `ls /srv/ksiegowosc` powinno dać „Brak dostępu”.", "Członkostwo sprawdzisz poleceniem `id anna`. Nowa grupa działa dopiero po ponownym zalogowaniu, dlatego test robisz przez `su -`."]]
 ];
 
 const CHEAT = [
@@ -2097,6 +2103,34 @@ function renderTasks(elId, countId, list, render, extra) {
     el.appendChild(d);
   });
   count();
+}
+
+const LAB_GROUPS = [
+  ["Windows Server", ["A1", "A2", "A3", "A4", "A5", "A6", "K", "N"]],
+  ["Windows 11", ["B"]],
+  ["Linux (Ubuntu)", ["C", "L", "S", "O", "P", "Q", "R", "H"]],
+  ["Sieć i urządzenia", ["D", "M", "J", "E"]],
+  ["Sprzęt, skrypty, kosztorys", ["F", "G", "I"]]
+];
+let labGroup = -1;
+function renderLab() {
+  const box = document.getElementById("lab-tasks");
+  const row = t => `<span class="title"><strong>${t[0]}.</strong> ${esc(t[1])}</span><span class="meta">${esc(t[2])}</span>`;
+  const byId = id => LAB_TASKS.find(t => t[0] === id);
+  const all = LAB_GROUPS.flatMap(g => g[1]);
+  const rest = LAB_TASKS.filter(t => !all.includes(t[0])).map(t => t[0]);
+  const groups = rest.length ? [...LAB_GROUPS, ["Inne", rest]] : LAB_GROUPS;
+  if (!box.querySelector(".labf")) {
+    box.innerHTML = `<div class="wrow labf">${["Wszystkie", ...groups.map(g => g[0])].map((n, i) => `<button class="chip" data-g="${i - 1}">${esc(n)}</button>`).join("")}</div>` +
+      groups.map((g, i) => `<div class="labg" data-g="${i}"><h3>${esc(g[0])}</h3><div class="counter" id="lab-c${i}"></div><div id="lab-g${i}"></div></div>`).join("");
+    box.querySelectorAll(".labf .chip").forEach(b => b.addEventListener("click", () => { labGroup = +b.dataset.g; renderLab(); }));
+  }
+  box.querySelectorAll(".labf .chip").forEach(b => b.classList.toggle("on", +b.dataset.g === labGroup));
+  box.querySelectorAll(".labg").forEach(d => { d.hidden = labGroup >= 0 && +d.dataset.g !== labGroup; });
+  groups.forEach((g, i) => renderTasks("lab-g" + i, "lab-c" + i, g[1].map(byId).filter(Boolean), row, howTo));
+  const total = () => { document.getElementById("lab-count").textContent = `Zrobione: ${LAB_TASKS.filter(t => stats.lab[t[0]]).length} z ${LAB_TASKS.length}`; };
+  total();
+  box.onchange = total;
 }
 
 function renderUmiec() {
@@ -4839,7 +4873,7 @@ function renderAll() {
   renderWeeks();
   renderTasks("sheets", "sheet-count", SHEETS, t => `<span class="title"><a href="${t[2]}" target="_blank" rel="noopener">INF.02 ${t[1]}${ico("external-link")}</a></span><span class="meta">test i zadanie praktyczne</span>`);
   renderTasks("setup-tasks", "setup-count", LAB_SETUP, t => `<span class="title"><strong>${esc(t[1])}</strong></span><span class="meta">${esc(t[2])}</span>`);
-  renderTasks("lab-tasks", "lab-count", LAB_TASKS, t => `<span class="title"><strong>${t[0]}.</strong> ${esc(t[1])}</span><span class="meta">${esc(t[2])}</span>`, howTo);
+  renderLab();
   renderUmiec();
   showTab.nk = null; if (location.hash.startsWith("#nauka")) showTab();
   renderCheat();
