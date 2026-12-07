@@ -525,6 +525,11 @@ a.btn.primary, .ncont { background: var(--accent); border-color: var(--accent-de
 .nbody ol.steps > li { counter-increment: st; position: relative; padding: 10px 14px 10px 50px; background: var(--paper); border: 2px solid var(--line); border-radius: 12px; line-height: 1.5; max-width: none; }
 .nbody ol.steps > li::before { content: counter(st); position: absolute; left: 12px; top: 9px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 800 14px/26px var(--f-body); text-align: center; }
 .nbody .path { font-weight: 700; }
+.nbody .pins { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin: 10px 0 16px; max-width: 520px; }
+.nbody .pins span { display: flex; flex-direction: column; align-items: center; gap: 4px; font: 800 15px var(--f-body); }
+.nbody .pins span::before { content: ""; width: 100%; height: 64px; border-radius: 6px; border: 2px solid var(--line); background: var(--c); }
+.nbody .pins span.s::before { background: repeating-linear-gradient(135deg, #fff 0 6px, var(--c) 6px 12px); }
+.nbody .pins small { font: 600 11px var(--f-body); color: var(--ink-2, inherit); text-align: center; line-height: 1.15; }
 @media (max-width: 640px) { .nbody { font-size: 16.5px; } .nbody h3 { font-size: 19px; } }
 .nwhy, .ntrap { display: flex; gap: 12px; padding: 14px 16px; border-radius: 12px; margin: 0 0 18px; background: var(--paper); border: 2px solid var(--line); }
 .nwhy .ic, .ntrap .ic { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--accent); }
@@ -4581,77 +4586,144 @@ const NAUKA = [
   trap: "UPS 1000 VA nie da 1000 W. Do serwerowni wybierasz UPS online." }
 ]],
 ["Windows na stacji roboczej", "monitor", [
-{ id: "win-instalacja", w: "wininst", wt: "Co instalator robi z dyskiem", t: "Instalacja, partycje i konta lokalne", d: "Instalator Windows, diskmgmt.msc, diskpart, lusrmgr.msc i net user.", u: ["u-w1", "u-w2"], qk: "net user|lusrmgr|diskpart|[Pp]artycje z wiersza|Administrator w Windows|TPM",
-  why: "Na praktyce zakładasz konta z dokładnymi ustawieniami. Na teście pytają o polecenia net user i diskpart.",
-  body: `<h3>Instalacja Windows 11</h3>
-<p>Uruchamiasz komputer z pendrive'a (wybór nośnika w menu rozruchu, często F8, F11 albo F12). W instalatorze wybierasz „Instalacja niestandardowa” i tam dzielisz dysk: Nowy → rozmiar w MB. Windows sam dołoży małe partycje systemowe (EFI, MSR, odzyskiwanie). Windows 11 wymaga UEFI z Secure Boot, TPM 2.0, 4 GB RAM i 64 GB dysku.</p>
-<h3>Partycje po instalacji</h3>
-<p><b>diskmgmt.msc</b> (Zarządzanie dyskami): prawy klik na nieprzydzielone miejsce → Nowy wolumin prosty. Możesz też zmniejszyć wolumin, żeby zrobić miejsce. W konsoli to samo robisz narzędziem <b>diskpart</b>:</p>
-<p><code>list disk</code> → <code>select disk 1</code> → <code>create partition primary size=20000</code> → <code>format fs=ntfs quick label=DANE</code> → <code>assign letter=E</code>.</p>
-<h3>Konta lokalne</h3>
-<p><b>lusrmgr.msc</b> (Lokalni użytkownicy i grupy; nie ma go w wersji Home). Prawy klik na Użytkownicy → Nowy użytkownik. Pola, za które są punkty na egzaminie:</p>
-<ul><li>„Użytkownik musi zmienić hasło przy następnym logowaniu”</li><li>„Hasło nigdy nie wygasa”</li><li>„Konto jest wyłączone”</li><li>przynależność do grup na karcie Członek grupy (np. Administratorzy, Użytkownicy pulpitu zdalnego)</li></ul>
-<p>W konsoli: <code>net user jan Haslo1! /add</code> tworzy konto, <code>net localgroup Administratorzy jan /add</code> dodaje do grupy, <code>net user jan /active:no</code> wyłącza konto, <code>net user</code> bez parametrów pokazuje listę kont.</p>`,
-  trap: "net use mapuje dyski sieciowe, a net user zarządza kontami. useradd to polecenie Linuksa. Nazwy kont wpisuj dokładnie jak w zadaniu: literówka to zero punktów." },
-{ id: "win-siec", t: "Sieć w Windows i ping, który nie działa", d: "ncpa.cpl, ipconfig, ping, tracert, nslookup, zapora i diagnoza krok po kroku.", u: ["u-w3", "u-w6", "u-w7", "u-p7"], qk: "ipconfig|tracert|nslookup|netstat|ARP w Windows|routingu w Windows|ping|flushdns|netsh|MAC karty|Żeby Windows odpowiadał", w: "pingtree", wt: "Ping nie przechodzi: znajdź przyczynę",
-  why: "Na końcu prawie każdego arkusza praktycznego: ping między urządzeniami przy egzaminatorze. Na teście: polecenia sieciowe.",
-  body: `<h3>Adres IP na stałe</h3>
-<p>Win + R → <code>ncpa.cpl</code> → prawy klik na kartę → Właściwości → Protokół internetowy w wersji 4 (TCP/IPv4) → „Użyj następującego adresu IP”: adres, maska, brama domyślna, preferowany serwer DNS. Bramę zostawiasz pustą, jeśli zadanie jej nie podaje.</p>
-<p>W tym samym oknie zmienisz <b>nazwę połączenia</b> (prawy klik → Zmień nazwę), np. na LAN i WAN, gdy serwer ma dwie karty.</p>
-<h3>Polecenia, które musisz znać</h3>
-<dl><dt>ipconfig /all</dt><dd>adres IP, maska, brama, DNS, adres MAC (Adres fizyczny), DHCP.</dd>
-<dt>ipconfig /release, /renew</dt><dd>oddaj i pobierz nowy adres z DHCP.</dd>
-<dt>ipconfig /flushdns</dt><dd>wyczyść pamięć podręczną DNS.</dd>
-<dt>ping 192.168.1.1</dt><dd>czy host odpowiada (ICMP). <code>-n 4</code> liczba pakietów, <code>-t</code> bez końca.</dd>
-<dt>tracert</dt><dd>przez które routery idą pakiety.</dd>
-<dt>nslookup nazwa</dt><dd>zapytaj DNS o adres.</dd>
-<dt>netstat -an</dt><dd>otwarte porty i połączenia.</dd>
-<dt>arp -a</dt><dd>tablica adresów MAC znanych sąsiadów.</dd>
-<dt>route print</dt><dd>tablica routingu.</dd>
-<dt>netsh</dt><dd>konfiguracja sieci z konsoli: <code>netsh interface ipv4 set address name="Ethernet" static 192.168.1.10 255.255.255.0 192.168.1.1</code>.</dd></dl>
-<h3>Zapora a ping</h3>
-<p>Windows domyślnie <b>nie odpowiada na ping</b> w sieci publicznej i często prywatnej. W <code>wf.msc</code> → Reguły przychodzące włączasz „Udostępnianie plików i drukarek (Żądanie echa – ICMPv4-In)”. To najczęstszy powód, dla którego ping na egzaminie nie przechodzi.</p>`,
-  trap: "Adres 169.254.x.x znaczy, że komputer nie dostał adresu z DHCP (APIPA). Brama musi być w tej samej sieci co komputer." },
-{ id: "ntfs", qc: "windows", t: "Uprawnienia NTFS i udostępnianie", d: "Udział a NTFS, uprawnienia efektywne, dziedziczenie, mapowanie dysku.", u: ["u-w4", "u-w5"], qk: "NTFS|[Uu]dział|Mapowanie|net use|icacls|robocopy|attrib", w: "perms", wt: "Policz uprawnienia efektywne",
-  why: "Na praktyce udostępniasz folder z uprawnieniami dla grupy. Na teście liczysz uprawnienia efektywne.",
-  body: `<p>Folder w sieci ma <b>dwa zamki</b>:</p>
-<dl><dt>uprawnienia udziału</dt><dd>karta Udostępnianie → Udostępnianie zaawansowane → Uprawnienia. Tylko trzy: Odczyt, Zmiana, Pełna kontrola. Działają tylko przez sieć.</dd>
-<dt>uprawnienia NTFS</dt><dd>karta Zabezpieczenia. Dokładniejsze: Pełna kontrola, Modyfikacja, Odczyt i wykonanie, Wyświetlanie zawartości folderu, Odczyt, Zapis. Działają zawsze, także lokalnie.</dd></dl>
-<div class="anal">udział to brama do osiedla, NTFS to drzwi do mieszkania. Wejdziesz tylko tam, gdzie wpuszczą cię oba.</div>
-<h3>Uprawnienia efektywne</h3>
-<ul><li>W jednym rodzaju uprawnienia z kilku grup się <b>sumują</b> (Odczyt z jednej grupy + Zapis z drugiej = Odczyt i Zapis).</li><li>Jawna <b>Odmowa</b> wygrywa z każdym zezwoleniem.</li><li>Między udziałem a NTFS wygrywa <b>bardziej restrykcyjne</b>.</li></ul>
-<h3>Dziedziczenie</h3>
-<p>Podfolder dziedziczy uprawnienia z folderu wyżej. Pola dziedziczone są wyszarzone. Zmienisz je dopiero po wyłączeniu dziedziczenia: Zaawansowane → Wyłącz dziedziczenie → Konwertuj.</p>
-<h3>Mapowanie dysku</h3>
-<p>Mapowanie to przypisanie udziału do litery dysku: Eksplorator → Ten komputer → Mapuj dysk sieciowy, albo <code>net use Z: \\\\SERWER\\Dane /persistent:yes</code>. Znak $ na końcu nazwy (Dane$) ukrywa udział na liście, ale nadal wejdziesz, znając nazwę.</p>
-<p>W konsoli uprawnienia NTFS zmienisz poleceniem <code>icacls</code>, a atrybuty pliku (ukryty, tylko do odczytu) poleceniem <code>attrib</code>.</p>`,
-  trap: "Pełna kontrola w udziale i Odczyt w NTFS dają przez sieć tylko Odczyt. Uprawnienia NTFS ustawiasz grupom, nie pojedynczym osobom, jeśli zadanie mówi o grupie." },
-{ id: "win-narzedzia", w: "msc", wt: "Win+R: co otwiera polecenie", t: "Narzędzia systemowe Windows", d: "Menedżer urządzeń, Podgląd zdarzeń, usługi, rejestr, msconfig, aktualizacje, BitLocker.", u: ["u-w8", "u-w11"], qk: "Podgląd|rejestru|[Mm]onitor wydajności|BitLocker|sfc|chkdsk|pagefile|BCD|hosts|driverquery|systeminfo|Przystawk|Zaporę Windows|uruchomisz poleceniem",
-  why: "Kilka pytań w każdym teście: które narzędzie do czego, jaka nazwa .msc, co robi sfc albo chkdsk.",
-  body: `<dl><dt>devmgmt.msc</dt><dd>Menedżer urządzeń: sterowniki, wykrzyknik przy urządzeniu bez sterownika.</dd>
-<dt>eventvwr.msc</dt><dd>Podgląd zdarzeń: dzienniki błędów systemu i aplikacji.</dd>
-<dt>services.msc</dt><dd>Usługi: uruchom, zatrzymaj, typ uruchamiania (automatyczny, ręczny, wyłączony).</dd>
-<dt>taskmgr</dt><dd>Menedżer zadań: procesy, wydajność, autostart. Skrót Ctrl + Shift + Esc.</dd>
-<dt>msconfig</dt><dd>konfiguracja rozruchu, tryb awaryjny.</dd>
-<dt>regedit</dt><dd>rejestr. HKEY_CURRENT_USER to ustawienia zalogowanego użytkownika, HKEY_LOCAL_MACHINE ustawienia całego komputera.</dd>
-<dt>perfmon</dt><dd>Monitor wydajności.</dd>
-<dt>compmgmt.msc</dt><dd>Zarządzanie komputerem: kilka przystawek w jednym oknie.</dd>
-<dt>gpedit.msc, secpol.msc</dt><dd>lokalne zasady grupy i zasady zabezpieczeń.</dd></dl>
-<h3>Naprawa systemu</h3>
-<p><code>sfc /scannow</code> sprawdza i naprawia pliki systemowe. <code>chkdsk C: /f</code> naprawia błędy systemu plików na dysku. <code>bcdedit</code> zmienia konfigurację rozruchu. Plik <code>pagefile.sys</code> to plik wymiany (pamięć wirtualna na dysku). Plik hosts leży w C:\\Windows\\System32\\drivers\\etc.</p>
-<h3>Bezpieczeństwo i aktualizacje</h3>
-<p><b>Windows Update</b> instaluje poprawki. <b>Microsoft Defender</b> to wbudowany antywirus. <b>BitLocker</b> szyfruje cały dysk (najlepiej z TPM). Sterowniki pobierasz ze strony producenta albo przez Windows Update.</p>`,
-  trap: "Skrót Win + L blokuje komputer. Win + R otwiera okno Uruchom, w którym wpisujesz nazwy .msc." },
-{ id: "kopie", t: "Kopie zapasowe i przywracanie", d: "Kopia pełna, przyrostowa, różnicowa, punkt przywracania, zasada 3-2-1.", u: ["u-w9"], qk: "[Kk]opia|kopii|3-2-1", w: "backup", wt: "Co trzeba odtworzyć po awarii",
-  why: "Prawie zawsze jedno pytanie o rodzaje kopii zapasowych.",
-  body: `<dl><dt>pełna</dt><dd>kopiuje wszystko. Długo i dużo miejsca, ale odtwarzasz jedną kopię.</dd>
-<dt>przyrostowa</dt><dd>tylko pliki zmienione od <b>ostatniej kopii dowolnego typu</b>. Mała i szybka, odtwarzasz pełną i wszystkie przyrostowe po kolei.</dd>
-<dt>różnicowa</dt><dd>pliki zmienione od <b>ostatniej pełnej</b>. Rośnie każdego dnia, odtwarzasz pełną i ostatnią różnicową.</dd></dl>
-<h3>Zasada 3-2-1</h3>
-<p>3 kopie danych, na 2 różnych nośnikach, 1 z nich poza firmą (albo w chmurze). Dzięki temu pożar albo ransomware nie zabierze wszystkiego.</p>
-<h3>W Windows</h3>
-<p><b>Punkt przywracania</b> zapisuje stan systemu (rejestr, sterowniki), ale nie twoje pliki. <b>Obraz systemu</b> to kopia całego dysku. <b>Historia plików</b> robi kopie twoich folderów na inny dysk. W Windows Server służy do tego funkcja Kopia zapasowa systemu Windows Server.</p>`,
-  trap: "Przyrostowa: od ostatniej DOWOLNEJ kopii. Różnicowa: od ostatniej PEŁNEJ. Pytanie zwykle podmienia te dwa słowa." }
+{ id: "win-instalacja", w: "wininst", wt: "Co instalator robi z dyskiem", t: "Instalacja, partycje i konta lokalne", d: "Instalacja Windows, partycje, konto lokalne, aktualizacje i sterowniki.", u: ["u-w1", "u-w2"], qk: "net user|lusrmgr|diskpart|[Pp]artycje z wiersza|Administrator w Windows|TPM",
+  why: "Na praktyce zaczynasz od działającego systemu: partycja, konto z zadania, sterowniki, nazwa komputera.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>partycje przy instalacji albo w <code>diskmgmt.msc</code></li><li>konto lokalne: <code>lusrmgr.msc</code></li><li>sterowniki: <code>devmgmt.msc</code> (żółty wykrzyknik = brak)</li><li>nazwa komputera i grupa robocza: <code>sysdm.cpl</code></li></ul></div>
+<h3>Partycje</h3>
+<dl><dt>GPT + UEFI</dt><dd>nowe komputery, dyski powyżej 2 TB, do 128 partycji</dd>
+<dt>MBR + BIOS (Legacy)</dt><dd>starsze, do 4 partycji podstawowych, dysk do 2 TB</dd>
+<dt>NTFS</dt><dd>system plików Windows: prawa, limity, szyfrowanie</dd>
+<dt>FAT32</dt><dd>pendrive, plik do 4 GB</dd></dl>
+<div class="ex"><p>na wolnym miejscu dysku utwórz partycję o rozmiarze 20 GB z systemem NTFS, etykietą DANE i literą E:</p>
+<ol class="steps"><li>Win + R → <code>diskmgmt.msc</code>.</li>
+<li>Prawy klik na <b>nieprzydzielone miejsce</b> → Nowy wolumin prosty.</li>
+<li>Rozmiar w MB: <b>20480</b> (20 × 1024).</li>
+<li>Litera E, system plików NTFS, etykieta DANE → Zakończ.</li></ol></div>
+<h3>Konto lokalne</h3>
+<div class="ex"><p>utwórz konto lokalne uczen z hasłem, które nie wygasa, i dodaj je do grupy Administratorzy</p>
+<ol class="steps"><li>Win + R → <code>lusrmgr.msc</code> → Użytkownicy → prawy klik → Nowy użytkownik.</li>
+<li>Nazwa, hasło. Odznacz „musi zmienić hasło”, zaznacz <b>Hasło nigdy nie wygasa</b>.</li>
+<li>Dwuklik na konto → karta <b>Członek grupy</b> → Dodaj → Administratorzy.</li></ol>
+<pre class="term"><b>C:\&gt;</b> net user uczen Haslo123 /add
+<b>C:\&gt;</b> net localgroup Administratorzy uczen /add
+<i>to samo w wierszu poleceń (jako administrator)</i></pre></div>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>Windows Home</dt><dd>nie dołączy do domeny, brak lusrmgr.msc i gpedit.msc</dd>
+<dt>Sysprep</dt><dd>przygotowanie obrazu systemu do klonowania</dd>
+<dt>plik odpowiedzi</dt><dd>autounattend.xml: instalacja nienadzorowana</dd>
+<dt>Secure Boot</dt><dd>w UEFI: uruchamia tylko podpisane systemy</dd>
+<dt>winver</dt><dd>pokazuje wersję i kompilację Windows</dd></dl></details>`,
+  trap: "20 GB to 20480 MB, nie 20000. Windows Home nie dołączy do domeny." },
+{ id: "win-siec", t: "Sieć w Windows i ping, który nie działa", d: "Statyczny adres IP w Windows i polecenia do sprawdzania sieci.", u: ["u-w3", "u-w6", "u-w7", "u-p7"], qk: "ipconfig|tracert|nslookup|netstat|ARP w Windows|routingu w Windows|ping|flushdns|netsh|MAC karty|Żeby Windows odpowiadał", w: "pingtree", wt: "Ping nie przechodzi: znajdź przyczynę",
+  why: "Na każdej praktyce: ustawić adres, maskę, bramę i DNS, potem sprawdzić ping.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li><code>ncpa.cpl</code> → karta → IPv4 → Właściwości</li><li><code>ipconfig /all</code> pokazuje wszystko</li><li><code>ping</code>, <code>tracert</code>, <code>nslookup</code></li></ul></div>
+<h3>Ustaw adres</h3>
+<div class="ex"><p>skonfiguruj interfejs stacji: adres 192.168.10.20/24, brama 192.168.10.1, DNS 8.8.8.8</p>
+<ol class="steps"><li>Win + R → <code>ncpa.cpl</code>.</li>
+<li>Prawy klik na kartę (np. Ethernet) → Właściwości → <b>Protokół internetowy w wersji 4</b> → Właściwości.</li>
+<li>Użyj następującego adresu: 192.168.10.20, maska <b>255.255.255.0</b> (to jest /24), brama 192.168.10.1.</li>
+<li>Preferowany serwer DNS: 8.8.8.8 → OK.</li></ol>
+<pre class="term"><b>C:\&gt;</b> ipconfig /all
+<b>C:\&gt;</b> ping 192.168.10.1</pre></div>
+<h3>Polecenia do sieci</h3>
+<dl><dt>ipconfig</dt><dd>adres, maska, brama</dd>
+<dt>ipconfig /all</dt><dd>to samo plus MAC, DNS, DHCP</dd>
+<dt>ipconfig /release, /renew</dt><dd>oddaj i pobierz nowy adres z DHCP</dd>
+<dt>ping adres</dt><dd>czy host odpowiada</dd>
+<dt>tracert adres</dt><dd>przez które routery idą pakiety</dd>
+<dt>nslookup nazwa</dt><dd>jaki adres ma nazwa (test DNS)</dd>
+<dt>netstat -an</dt><dd>otwarte połączenia i porty</dd></dl>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>arp -a</dt><dd>tablica adresów MAC w sieci lokalnej</dd>
+<dt>pathping</dt><dd>tracert plus straty pakietów</dd>
+<dt>route print</dt><dd>tablica routingu komputera</dd>
+<dt>ipconfig /flushdns</dt><dd>czyści pamięć DNS</dd>
+<dt>netsh interface ip set address</dt><dd>ustawienie adresu z wiersza poleceń</dd>
+<dt>ping -t</dt><dd>ping bez końca (Ctrl + C kończy)</dd></dl></details>`,
+  trap: "Windows ma tracert, Linux traceroute. Brama musi być w tej samej sieci co komputer." },
+{ id: "ntfs", qc: "windows", t: "Uprawnienia NTFS i udostępnianie", d: "Uprawnienia NTFS, udostępnianie folderu i wynik łączenia praw.", u: ["u-w4", "u-w5"], qk: "NTFS|[Uu]dział|Mapowanie|net use|icacls|robocopy|attrib", w: "perms", wt: "Policz uprawnienia efektywne",
+  why: "Praktyka: folder z prawami dla grupy. Test: które prawo wygrywa.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>prawa ustawiasz na karcie <b>Zabezpieczenia</b></li><li>udział i NTFS razem: wygrywa <b>bardziej restrykcyjne</b></li><li><b>Odmów</b> wygrywa z Zezwalaj</li></ul></div>
+<h3>Prawa NTFS</h3>
+<dl><dt>Pełna kontrola</dt><dd>wszystko, też zmiana uprawnień</dd>
+<dt>Modyfikacja</dt><dd>czytanie, zapis, usuwanie</dd>
+<dt>Odczyt i wykonanie</dt><dd>otwieranie i uruchamianie programów</dd>
+<dt>Odczyt</dt><dd>tylko oglądanie</dd>
+<dt>Zapis</dt><dd>tworzenie plików, bez usuwania</dd></dl>
+<div class="ex"><p>do folderu C:\Projekty grupa Projektanci ma mieć prawo modyfikacji, a grupa Goscie tylko odczyt; folder udostępnij w sieci jako Projekty</p>
+<ol class="steps"><li>Prawy klik na folder → Właściwości → <b>Zabezpieczenia</b> → Edytuj.</li>
+<li>Dodaj → Projektanci → zaznacz <b>Modyfikacja</b>.</li>
+<li>Dodaj → Goscie → zostaw <b>Odczyt</b>.</li>
+<li>Karta <b>Udostępnianie</b> → Udostępnianie zaawansowane → Udostępnij ten folder → Uprawnienia → Wszyscy: Pełna kontrola (dokładne prawa robi NTFS).</li></ol>
+<p>Z innego komputera: Win + R → <code>\\SERWER\Projekty</code>.</p></div>
+<h3>Jak liczyć wynik</h3>
+<div class="anal">Udział daje Zmianę, NTFS daje Odczyt → przez sieć masz <b>Odczyt</b> (mniejsze). Siedząc przy komputerze liczy się tylko NTFS.</div>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>dziedziczenie</dt><dd>podfolder bierze prawa folderu wyżej; wyłączasz w Zaawansowane</dd>
+<dt>kopiowanie</dt><dd>plik bierze prawa nowego folderu</dd>
+<dt>przeniesienie w tym samym dysku</dt><dd>plik zachowuje swoje prawa</dd>
+<dt>EFS</dt><dd>szyfrowanie pliku (Właściwości → Zaawansowane)</dd>
+<dt>BitLocker</dt><dd>szyfrowanie całego dysku</dd>
+<dt>icacls</dt><dd>prawa NTFS z wiersza poleceń</dd></dl></details>`,
+  trap: "Przez sieć liczy się mniejsze z dwóch: udział i NTFS. Jawne Odmów zawsze wygrywa." },
+{ id: "win-narzedzia", w: "msc", wt: "Win+R: co otwiera polecenie", t: "Narzędzia systemowe Windows", d: "Przystawki .msc i polecenia Windows, które trzeba znać na pamięć.", u: ["u-w8", "u-w11"], qk: "Podgląd|rejestru|[Mm]onitor wydajności|BitLocker|sfc|chkdsk|pagefile|BCD|hosts|driverquery|systeminfo|Przystawk|Zaporę Windows|uruchomisz poleceniem",
+  why: "Na teście pytają, co robi dana przystawka albo polecenie. Na praktyce szybciej otwierasz okna przez Win + R.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>Win + R i wpisz nazwę przystawki</li><li>kilka najważniejszych: <code>devmgmt.msc</code>, <code>diskmgmt.msc</code>, <code>services.msc</code>, <code>eventvwr</code>, <code>ncpa.cpl</code></li><li><code>sfc /scannow</code> i <code>chkdsk</code></li></ul></div>
+<h3>Przystawki (Win + R)</h3>
+<dl><dt>devmgmt.msc</dt><dd>Menedżer urządzeń: sterowniki</dd>
+<dt>diskmgmt.msc</dt><dd>Zarządzanie dyskami: partycje</dd>
+<dt>services.msc</dt><dd>Usługi: start, stop, typ uruchomienia</dd>
+<dt>eventvwr</dt><dd>Podgląd zdarzeń: logi błędów</dd>
+<dt>lusrmgr.msc</dt><dd>użytkownicy i grupy lokalne</dd>
+<dt>compmgmt.msc</dt><dd>Zarządzanie komputerem: kilka z powyższych w jednym</dd>
+<dt>ncpa.cpl</dt><dd>karty sieciowe</dd>
+<dt>sysdm.cpl</dt><dd>nazwa komputera, domena, punkty przywracania</dd>
+<dt>msconfig</dt><dd>uruchamianie systemu, tryb awaryjny</dd>
+<dt>taskmgr</dt><dd>Menedżer zadań: procesy, autostart</dd></dl>
+<h3>Polecenia</h3>
+<dl><dt>sfc /scannow</dt><dd>naprawia pliki systemowe</dd>
+<dt>chkdsk C: /f</dt><dd>sprawdza i naprawia dysk</dd>
+<dt>tasklist, taskkill</dt><dd>lista procesów, zabicie procesu</dd>
+<dt>shutdown /r /t 0</dt><dd>restart teraz</dd>
+<dt>gpupdate /force</dt><dd>odśwież zasady grupy</dd></dl>
+<div class="ex"><p>sprawdź w dzienniku zdarzeń błędy systemu z ostatniego uruchomienia i wyłącz automatyczne uruchamianie usługi Bufor wydruku</p>
+<ol class="steps"><li>Win + R → <code>eventvwr</code> → Dzienniki systemu Windows → <b>System</b> → szukaj ikon Błąd.</li>
+<li>Win + R → <code>services.msc</code> → dwuklik <b>Bufor wydruku</b> → Typ uruchomienia: <b>Wyłączony</b> → Zatrzymaj → OK.</li></ol></div>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>regedit</dt><dd>rejestr; HKLM = ustawienia komputera, HKCU = bieżącego użytkownika</dd>
+<dt>perfmon</dt><dd>Monitor wydajności</dd>
+<dt>resmon</dt><dd>Monitor zasobów</dd>
+<dt>msinfo32</dt><dd>informacje o sprzęcie i systemie</dd>
+<dt>dxdiag</dt><dd>diagnostyka grafiki i dźwięku</dd>
+<dt>DISM /Online /Cleanup-Image /RestoreHealth</dt><dd>naprawa obrazu systemu, gdy sfc nie pomaga</dd>
+<dt>cleanmgr</dt><dd>Oczyszczanie dysku</dd>
+<dt>defrag</dt><dd>defragmentacja HDD (SSD nie defragmentujemy)</dd></dl></details>`,
+  trap: "chkdsk to dysk, sfc to pliki systemowe. HKCU to tylko bieżący użytkownik." },
+{ id: "kopie", t: "Kopie zapasowe i przywracanie", d: "Kopia zapasowa, punkt przywracania i rodzaje kopii.", u: ["u-w9"], qk: "[Kk]opia|kopii|3-2-1", w: "backup", wt: "Co trzeba odtworzyć po awarii",
+  why: "Test: pełna, przyrostowa, różnicowa. Praktyka: punkt przywracania albo kopia folderu.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li><b>pełna</b>: wszystko</li><li><b>przyrostowa</b>: zmiany od ostatniej kopii (dowolnej)</li><li><b>różnicowa</b>: zmiany od ostatniej pełnej</li><li>punkt przywracania: <code>sysdm.cpl</code> → Ochrona systemu</li></ul></div>
+<h3>Rodzaje kopii</h3>
+<dl><dt>pełna</dt><dd>wszystko; najwolniejsza, najprostsze odtworzenie</dd>
+<dt>przyrostowa</dt><dd>tylko zmiany od ostatniej kopii; szybka, ale do odtworzenia potrzebna pełna i <b>wszystkie</b> przyrostowe</dd>
+<dt>różnicowa</dt><dd>zmiany od ostatniej pełnej; do odtworzenia pełna i <b>ostatnia</b> różnicowa</dd>
+<dt>3-2-1</dt><dd>3 kopie, 2 rodzaje nośników, 1 poza firmą</dd></dl>
+<div class="anal">Pełna w niedzielę, awaria w czwartek. Przyrostowe: potrzebujesz niedziela + pn + wt + śr. Różnicowe: niedziela + środa.</div>
+<h3>Zrób to</h3>
+<div class="ex"><p>utwórz punkt przywracania systemu o nazwie Egzamin</p>
+<ol class="steps"><li>Win + R → <code>sysdm.cpl</code> → karta <b>Ochrona systemu</b>.</li>
+<li>Jeśli ochrona dysku C: jest wyłączona: Konfiguruj → Włącz ochronę systemu.</li>
+<li><b>Utwórz</b> → wpisz Egzamin → Utwórz.</li></ol></div>
+<div class="ex"><p>wykonaj kopię folderu C:\Dane na dysk E:</p>
+<pre class="term"><b>C:\&gt;</b> robocopy C:\Dane E:\Kopia /E
+<i>/E kopiuje też podfoldery, także puste</i></pre>
+<p>Na Windows Server: rola <b>Kopia zapasowa systemu Windows Server</b> → <code>wbadmin.msc</code>.</p></div>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>Historia plików</dt><dd>Windows 10/11: automatyczne kopie Dokumentów na drugi dysk</dd>
+<dt>obraz systemu</dt><dd>kopia całego dysku z systemem</dd>
+<dt>xcopy</dt><dd>starsze polecenie kopiowania</dd>
+<dt>bit archiwum</dt><dd>znacznik pliku: kopia przyrostowa go czyści, różnicowa nie</dd>
+<dt>rstrui</dt><dd>przywracanie systemu do punktu</dd></dl></details>`,
+  trap: "Punkt przywracania nie jest kopią Twoich plików, tylko ustawień systemu i programów." }
 ]],
 ["Windows Server", "server", [
 { id: "ad", w: "adtree", wt: "Drzewo domeny i działanie GPO", t: "Active Directory: domena, OU, konta i grupy", d: "Domena, OU, konta z ustawieniami, grupy i komputer w domenie.", u: ["u-ws1", "u-ws2", "u-ws3", "u-w10", "u-ws12"], qc: "serwer", qk: "Active Directory|kontroler domeny|Grupa|grupy|AD\\b|New-ADUser|kontenera|godzinach",
@@ -5120,51 +5192,96 @@ drwxrwxr-x ... test</i></pre>
   trap: "Liczby wpisane na sztywno zamiast formuł egzaminator może nie uznać. Nie dodawaj pozycji, których nie ma w zadaniu." }
 ]],
 ["Sieci: praktyka", "cable", [
-{ id: "kabel", t: "Zarabianie kabla RJ45 i gniazda", d: "T568A i T568B, kabel prosty i z przeplotem, zaciskarka, keystone, tester.", u: ["u-p1", "u-p2", "u-p14"], qk: "T568|piny 1 i 2|keystone|Żyły skrętki", w: "cable", wt: "Kolory żył i mini gra", img: ["rj45", "crimp", "tester", "keystone"],
+{ id: "kabel", t: "Zarabianie kabla RJ45 i gniazda", d: "Skrętka: kolejność żył T568B, zaciskanie RJ45 i test.", u: ["u-p1", "u-p2", "u-p14"], qk: "T568|piny 1 i 2|keystone|Żyły skrętki", w: "cable", wt: "Kolory żył i mini gra", img: ["rj45", "crimp", "tester", "keystone"],
   why: "Okablowanie jest w 31 z 42 arkuszy. Kryteria: standard T568B, izolacja żył najwyżej 25 mm, pary rozkręcone najwyżej 13 mm, test testerem.",
-  body: `<h3>Kolejność T568B (najczęściej na egzaminie)</h3>
-<p>Wtyk trzymasz zatrzaskiem w dół, stykami do siebie. Od lewej: <b>1 biało-pomarańczowy, 2 pomarańczowy, 3 biało-zielony, 4 niebieski, 5 biało-niebieski, 6 zielony, 7 biało-brązowy, 8 brązowy</b>. T568A zamienia miejscami pary pomarańczową i zieloną.</p>
-<div class="anal">zapamiętaj: „biało-pomarańczowy otwiera, brązowy zamyka, a niebieskie siedzą w środku na odwrót” (4 niebieski przed 5 biało-niebieskim).</div>
-<h3>Krok po kroku</h3>
-<ol><li>Ściągnij ok. 3 cm płaszcza (zdejmowaczem, nie nożem, żeby nie naciąć żył).</li><li>Rozkręć pary tylko tyle, ile trzeba, wyprostuj żyły i ułóż w kolejności.</li><li>Utnij równo, tak żeby żyły wystawały z płaszcza najwyżej ok. 12–13 mm (kryterium CKE: nie więcej niż 25 mm, pary rozkręcone nie więcej niż 13 mm).</li><li>Wsuń do wtyku do samego końca. Płaszcz musi wejść pod zatrzask (zacisk) wtyku.</li><li>Zaciśnij zaciskarką do oporu.</li><li>Sprawdź testerem: diody 1–1, 2–2 … 8–8 po kolei.</li></ol>
-<h3>Gniazdo i panel krosowy</h3>
-<p>W gnieździe keystone i w panelu krosowym żył nie zaciskasz we wtyku, tylko <b>wciskasz narzędziem uderzeniowym</b> (punch-down, LSA) w złącza IDC, kolorami według naklejki (wybierz schemat B). Narzędzie przy okazji obcina nadmiar żyły.</p>
-<h3>Co pokazuje tester</h3>
-<p>Zamienione dwie diody: pomylona kolejność. Brak diody: przerwa albo żyła nie doszła do styku. Kilka diod naraz: zwarcie.</p>`,
-  trap: "Kabel z obu stron w T568B to kabel prosty (do łączenia komputera z przełącznikiem). Jeden koniec A, drugi B to kabel z przeplotem." },
-{ id: "ruter", w2: "nat", wt2: "NAT: jak ruter podmienia adresy", t: "Konfiguracja rutera i punktu dostępowego", d: "LAN, WAN statyczny, DHCP, rezerwacja, Wi-Fi, hasło, przekierowanie portów, zapis.", u: ["u-p3", "u-p4", "u-p6", "u-p9", "u-p12", "u-p17"], qk: "ruter|DMZ|przekierowan|WAN", w: "router", wt: "Ustaw ruter jak na egzaminie",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>kolejność żył <b>T568B</b> (kolory niżej)</li><li>prosty kabel: oba końce T568B</li><li>izolacja zdjęta najwyżej <b>25 mm</b>, pary rozkręcone najwyżej <b>13 mm</b> (kryteria CKE)</li></ul></div>
+<h3>Kolejność T568B (zatrzask do dołu, styki do Ciebie, od lewej)</h3>
+<div class="pins"><span class="s" style="--c:#f08a24">1<small>b-pom</small></span><span class="" style="--c:#f08a24">2<small>pom</small></span><span class="s" style="--c:#2e9e48">3<small>b-ziel</small></span><span class="" style="--c:#2f6fd6">4<small>nieb</small></span><span class="s" style="--c:#2f6fd6">5<small>b-nieb</small></span><span class="" style="--c:#2e9e48">6<small>ziel</small></span><span class="s" style="--c:#8a5a2b">7<small>b-brąz</small></span><span class="" style="--c:#8a5a2b">8<small>brąz</small></span></div>
+<p>1 biało-pomarańczowy, 2 pomarańczowy, 3 biało-zielony, 4 niebieski, 5 biało-niebieski, 6 zielony, 7 biało-brązowy, 8 brązowy.</p>
+<div class="anal">T568A to to samo, tylko pomarańczowa i zielona para zamienione miejscami.</div>
+<div class="ex"><p>wykonaj kabel połączeniowy prosty w standardzie T568B i sprawdź go testerem</p>
+<ol class="steps"><li>Zdejmij do 25 mm izolacji, rozplecz pary i ułóż żyły w kolejności T568B.</li>
+<li>Utnij równo na ok. 1,2 cm. Pary mają być rozkręcone najwyżej 13 mm.</li>
+<li>Wsuń do wtyku RJ45 do końca (żyły widać przy czubku), płaszcz ma wejść pod zacisk.</li>
+<li>Zaciśnij zaciskarką. Drugi koniec tak samo.</li>
+<li>Tester: lampki 1–8 muszą zapalać się po kolei po obu stronach.</li></ol></div>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>kabel krosowany</dt><dd>jeden koniec T568A, drugi T568B (dawniej PC–PC)</dd>
+<dt>UTP, FTP, S/FTP</dt><dd>bez ekranu, folia na całości, oplot i folia na parach</dd>
+<dt>kategoria 5e / 6 / 6A</dt><dd>1 Gb/s / 1 Gb/s (10 Gb/s do 55 m) / 10 Gb/s do 100 m</dd>
+<dt>gniazdo keystone</dt><dd>żyły wciskasz narzędziem uderzeniowym (LSA), kolory są na gnieździe</dd>
+<dt>długość</dt><dd>skrętka maks. 100 m</dd>
+<dt>patch panel</dt><dd>w szafie; tam kończą się kable z gniazd</dd></dl></details>`,
+  trap: "Na tester patrz po obu stronach: zamienione lampki to złe ułożenie żył, brak lampki to przerwa." },
+{ id: "ruter", w2: "nat", wt2: "NAT: jak ruter podmienia adresy", t: "Konfiguracja rutera i punktu dostępowego", d: "Ustawienia rutera i przełącznika przez przeglądarkę: WAN, LAN, DHCP, Wi-Fi.", u: ["u-p3", "u-p4", "u-p6", "u-p9", "u-p12", "u-p17"], qk: "ruter|DMZ|przekierowan|WAN", w: "router", wt: "Ustaw ruter jak na egzaminie",
   why: "W prawie każdym arkuszu. Punkty tracisz na masce wpisanej jako /28, niezapisanej konfiguracji i literówkach.",
-  body: `<h3>Pierwsze wejście</h3>
-<p>Komputer kablem do portu LAN rutera. Adres panelu i hasło są na naklejce (często 192.168.0.1 albo 192.168.1.1). Jeśli ruter był używany, przywróć ustawienia fabryczne: przycisk Reset przytrzymany ok. 10 s.</p>
-<h3>Kolejność, która oszczędza nerwy</h3>
-<ol><li><b>WAN</b>: typ połączenia Static IP, adres, maska <b>kropkowo</b>, brama, DNS. Przy /28 to 255.255.255.240, przy /29 255.255.255.248.</li><li><b>Wi-Fi</b>: SSID, WPA2-PSK (AES), hasło, kanał jeśli podany. Wyłącz WPS.</li><li><b>DHCP</b>: włącz lub wyłącz zgodnie z zadaniem, zakres od–do, rezerwacja adresu dla adresu MAC (Address Reservation).</li><li><b>Hasło administratora</b> (System Tools → Administration).</li><li><b>LAN na końcu</b>: zmiana adresu rutera zrywa połączenie. Potem <code>ipconfig /renew</code> albo ręczny adres w nowej sieci i logowanie na nowy adres.</li></ol>
-<p>Po każdej sekcji klikasz <b>Save</b>. Na niektórych ruterach trzeba jeszcze zrestartować urządzenie, żeby zmiany zadziałały.</p>
-<h3>Inne częste funkcje</h3>
-<dl><dt>przekierowanie portów (Virtual Server)</dt><dd>port z zewnątrz → adres i port w LAN, protokół TCP/UDP.</dd><dt>filtrowanie MAC</dt><dd>lista dozwolonych lub zabronionych adresów MAC dla Wi-Fi.</dd><dt>DMZ</dt><dd>cały ruch z zewnątrz do jednego komputera.</dd><dt>kontrola rodzicielska, harmonogram Wi-Fi</dt><dd>zdarzają się rzadziej.</dd></dl>
-<p>Angielskie nazwy w panelach: Subnet Mask (maska), Default Gateway (brama), Primary DNS, Lease Time (czas dzierżawy), Start/End IP Address (zakres DHCP), Firmware (oprogramowanie urządzenia).</p>`,
-  trap: "Ćwicz bez sprzętu na emulatorach producentów (np. emulator TP-Link). Menu różnią się między modelami, ale pola są te same." },
-{ id: "drukarka-siec", w: "netprinter", wt: "Drukarka sieciowa krok po kroku", t: "Drukarka sieciowa", d: "Adres IP drukarki, dodanie jej w Windows po adresie, udostępnianie.", u: ["u-p13"], qk: "drukarka sieciowa|[Dd]rukarkę sieciow|Drukowaniem",
-  why: "Drukarka sieciowa jest w 18 z 42 arkuszy: adres IP drukarki i dodanie jej na stacji.",
-  body: `<h3>Adres drukarki</h3>
-<p>Na panelu drukarki (Ustawienia → Sieć → TCP/IP) albo przez jej stronę WWW: wyłączasz DHCP i wpisujesz adres, maskę, bramę z zadania (często np. 192.168.0.200). Raport konfiguracji sieci wydrukujesz z menu drukarki: zobaczysz na nim aktualny adres.</p>
-<h3>Dodanie w Windows po adresie IP</h3>
-<ol><li>Ustawienia → Bluetooth i urządzenia → Drukarki i skanery → Dodaj urządzenie → „Drukarki, której szukam, nie ma na liście”.</li><li>„Dodaj drukarkę przy użyciu adresu TCP/IP lub nazwy hosta” → wpisz adres.</li><li>Wybierz sterownik (lista producenta albo Windows Update), nazwij drukarkę, wydrukuj stronę testową.</li></ol>
-<p>Drukarkę podłączoną do komputera udostępnisz innym: Właściwości drukarki → Udostępnianie. W domenie robi to serwer wydruku (rola Usługi drukowania).</p>
-<p>Ping do drukarki to szybki test, czy adres jest dobry.</p>`,
-  trap: "Jeśli drukarka dostaje adres z DHCP, w zadaniu może być rezerwacja: wtedy adres ustawiasz w DHCP po jej MAC, a nie na drukarce." },
-{ id: "egzamin-praktyka", w: "examplan", wt: "Plan 150 minut", t: "Jak zdać część praktyczną", d: "Czytanie zadania, kolejność pracy, zgłaszanie gotowości, zrzuty, tabela poleceń.", u: ["u-p8", "u-p15", "u-p16", "u-d7"],
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>wejście: przeglądarka → adres rutera (np. 192.168.1.1)</li><li>LAN: nowy adres rutera</li><li>DHCP: zakres adresów</li><li>Wi-Fi: SSID, WPA2-PSK, hasło</li><li>maska kropkowo: /28 = 255.255.255.240, /29 = 255.255.255.248</li><li>kliknij <b>Zapisz</b> po każdej zmianie</li><li>zmień hasło administratora</li></ul></div>
+<div class="ex"><p>ustaw ruter: interfejs LAN 192.168.20.1/24, DHCP od .50 do .100, sieć bezprzewodowa SSID Egzamin, WPA2-PSK z AES, hasło administratora rutera zmień na podane</p>
+<ol class="steps"><li>Podłącz komputer do portu <b>LAN</b>. Adres rutera i login są na naklejce. Wpisz adres w przeglądarce.</li>
+<li><b>LAN</b>: adres 192.168.20.1, maska 255.255.255.0 → Zapisz. Ruter zmieni adres, wejdź ponownie na 192.168.20.1 (na komputerze <code>ipconfig /renew</code>).</li>
+<li><b>DHCP</b>: włączony, początek .50, koniec .100.</li>
+<li><b>Wi-Fi / Wireless</b>: SSID Egzamin, zabezpieczenia <b>WPA2-PSK</b>, szyfrowanie <b>AES</b>, hasło min. 8 znaków.</li>
+<li><b>System / Administracja</b>: nowe hasło administratora.</li>
+<li>Gdy zadanie każe: <b>WAN</b> statyczny (Static IP: adres, maska kropkowo, brama, DNS).</li>
+<li>Rezerwacja DHCP: DHCP → Address Reservation → MAC komputera i adres.</li></ol></div>
+<h3>Słowa z menu rutera</h3>
+<dl><dt>WAN</dt><dd>strona do internetu (port zwykle innego koloru)</dd>
+<dt>LAN</dt><dd>sieć w środku</dd>
+<dt>przekierowanie portów</dt><dd>z internetu na port komputera w środku, np. 80 → 192.168.20.10</dd>
+<dt>filtrowanie MAC</dt><dd>lista dozwolonych lub zabronionych kart</dd>
+<dt>ukryj SSID</dt><dd>sieć nie pokazuje się na liście</dd></dl>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>przełącznik zarządzalny</dt><dd>też przez przeglądarkę: adres IP, VLAN, hasło</dd>
+<dt>reset</dt><dd>przytrzymaj przycisk Reset ok. 10 s: ustawienia fabryczne</dd>
+<dt>DMZ</dt><dd>cały ruch z internetu na jeden komputer</dd>
+<dt>WPS</dt><dd>łączenie przyciskiem; niebezpieczne, wyłącz</dd>
+<dt>aktualizacja firmware</dt><dd>nowe oprogramowanie rutera, nie odłączaj zasilania</dd></dl></details>`,
+  trap: "Po zmianie adresu LAN tracisz połączenie: wejdź na nowy adres. Zrób zrzut ekranu każdej zmiany, jeśli zadanie każe." },
+{ id: "drukarka-siec", w: "netprinter", wt: "Drukarka sieciowa krok po kroku", t: "Drukarka sieciowa", d: "Drukarka sieciowa: adres IP drukarki, port TCP/IP w Windows, udostępnienie.", u: ["u-p13"], qk: "drukarka sieciowa|[Dd]rukarkę sieciow|Drukowaniem",
+  why: "Arkusze z drukarką: ustaw jej adres, dodaj w Windows przez port TCP/IP, wydrukuj stronę testową.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>adres drukarki ustawiasz z panelu albo przez przeglądarkę</li><li>w Windows: drukarka przez <b>adres TCP/IP</b></li><li>strona testowa = dowód</li></ul></div>
+<div class="ex"><p>skonfiguruj drukarkę sieciową z adresem 192.168.10.50 i zainstaluj ją na stacji roboczej</p>
+<ol class="steps"><li>Na drukarce (panel albo przeglądarka na jej obecny adres): statyczny IP 192.168.10.50, maska, brama.</li>
+<li>Na komputerze: <code>ping 192.168.10.50</code>.</li>
+<li>Ustawienia → Drukarki i skanery → Dodaj urządzenie → <b>Drukarki, której szukam, nie ma na liście</b>.</li>
+<li>Wybierz <b>Dodaj drukarkę przy użyciu adresu TCP/IP</b> → wpisz 192.168.10.50.</li>
+<li>Wybierz sterownik → nazwa → <b>Drukuj stronę testową</b>.</li></ol></div>
+<h3>Udostępnienie drukarki</h3>
+<ol class="steps"><li>Drukarka → Właściwości drukarki → karta <b>Udostępnianie</b> → Udostępnij tę drukarkę → nazwa.</li>
+<li>Na innym komputerze: Win + R → <code>\\KOMPUTER</code> → dwuklik na drukarkę.</li></ol>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>port 9100</dt><dd>druk bezpośredni (RAW)</dd>
+<dt>IPP</dt><dd>drukowanie przez HTTP, port 631</dd>
+<dt>LPD</dt><dd>stary protokół drukowania, port 515</dd>
+<dt>printmanagement.msc</dt><dd>Zarządzanie drukowaniem na serwerze</dd>
+<dt>Bufor wydruku</dt><dd>usługa Windows; gdy zadania się zatną, zrestartuj ją</dd>
+<dt>CUPS</dt><dd>drukowanie w Linuksie, panel na localhost:631</dd></dl></details>`,
+  trap: "Drukarka sieciowa ma mieć adres statyczny, inaczej po restarcie zmieni go z DHCP." },
+{ id: "egzamin-praktyka", w: "examplan", wt: "Plan 150 minut", t: "Jak zdać część praktyczną", d: "Jak przejść część praktyczną: kolejność, czas, zrzuty i podpis.", u: ["u-p8", "u-p15", "u-p16", "u-d7"],
   why: "Próg to 75%. Większość straconych punktów to nie brak wiedzy, tylko drobiazgi i brak zgłoszenia.",
-  body: `<h3>Jak to wygląda</h3>
-<p>150 minut, wcześniej czas na przeczytanie zadania. Masz stanowisko z komputerami (często maszyny wirtualne), ruterem, przełącznikiem, czasem drukarką, kablem, wtykami i zaciskarką. Egzaminator sprawdza wynik według kryteriów 0/1 (rezultaty R.1, R.2… i przebieg pracy).</p>
-<h3>Plan pracy</h3>
-<ol><li>Przeczytaj całe zadanie i podkreśl każdą liczbę, nazwę i hasło.</li><li>Zacznij od kabla i połączeń (podłączasz według schematu w załączniku).</li><li>Potem ruter i przełącznik, potem serwer, na końcu stacja.</li><li>Przy każdym podpunkcie odhacz ołówkiem, że zrobione.</li><li>Na koniec ping między urządzeniami z zadania.</li></ol>
-<h3>Zgłaszanie</h3>
-<p>Niektóre rzeczy egzaminator ocenia <b>na żywo</b>: okablowanie, wymianę podzespołu, ping. Podnosisz rękę i mówisz, że chcesz zgłosić gotowość do sprawdzenia. Bez zgłoszenia punktu nie ma.</p>
-<h3>Dokumenty</h3>
-<ul><li>Zrzuty ekranu i pliki zapisujesz pod nazwą i w folderze z zadania (np. na pendrive opisanym w zadaniu albo w podanym folderze).</li><li>Polecenia z konsoli wpisujesz do tabeli w arkuszu.</li><li>Wyniki diagnostyki wpisujesz zgodnie ze zrzutami.</li></ul>
-<h3>Serwer z dwiema kartami</h3>
-<p>Częste zadanie: zmień nazwy połączeń (np. LAN i WAN) i zaadresuj każdą kartę. Sprawdź w ipconfig /all, która karta jest podłączona gdzie (adres MAC z zadania albo stan „kabel odłączony”).</p>`,
-  trap: "Nie zmieniaj ustawień, o które zadanie nie prosi, np. hasła administratora na serwerze. Możesz zablokować sobie dostęp." }
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>150 minut, zdane od 75%</li><li>najpierw przeczytaj cały arkusz</li><li>rób po kolei, zaznaczaj zrobione punkty</li><li><b>zgłoś gotowość</b> egzaminatorowi, gdy arkusz każe (np. kabel do sprawdzenia). Bez zgłoszenia nie ma punktu</li><li>ocena 0/1 za każdy rezultat (R.1, R.2…)</li></ul></div>
+<h3>Kolejność</h3>
+<ol class="steps"><li>10 minut: przeczytaj wszystko, podkreśl adresy, nazwy, hasła.</li>
+<li>Kabel i fizyczne połączenia (sprzęt potrzebny do reszty).</li>
+<li>Adresy IP na serwerze, kliencie, ruterze. Sprawdź <code>ping</code>.</li>
+<li>Serwer: role, konta, udziały, DHCP, DNS.</li>
+<li>Linux, jeśli jest.</li>
+<li>Na koniec <code>ping</code> między wszystkimi urządzeniami.</li>
+<li>Dokumentacja, kosztorys, odpowiedzi w pliku.</li>
+<li>Ostatnie 10 minut: sprawdź, czy wszystko zapisane.</li></ol>
+<h3>Typowe pułapki</h3>
+<dl><dt>literówka w nazwie</dt><dd>jkowalski ≠ jkowalsky: punkt stracony</dd>
+<dt>nie zapisany plik</dt><dd>zapisuj co chwilę, w miejscu z arkusza</dd>
+<dt>brak zrzutu</dt><dd>gdy arkusz każe zrzut: PrtSc, wklej do Painta, zapisz pod podaną nazwą</dd>
+<dt>wielkie litery</dt><dd>w Linuksie Biuro ≠ biuro</dd>
+<dt>hasła</dt><dd>wpisz dokładnie te z arkusza, zapisz na kartce</dd></dl>
+<div class="anal">Zablokowany na jednym punkcie? Pomiń go, zrób resztę i wróć. Każdy punkt jest punktowany osobno.</div>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>zrzut okna</dt><dd>Alt + PrtSc: tylko aktywne okno</dd>
+<dt>wycinek</dt><dd>Win + Shift + S</dd>
+<dt>zrzut w Linuksie</dt><dd>klawisz PrtSc albo program Zrzut ekranu</dd>
+<dt>pliki z arkusza</dt><dd>zwykle w folderze na pulpicie; nie zmieniaj ich nazw</dd></dl></details>`,
+  trap: "Nie restartuj serwera bez potrzeby w ostatnich minutach. Zgłoś egzaminatorowi koniec, jeśli arkusz tego wymaga." }
 ]],
 ["Praktyka: diagnostyka, kosztorys, skrypty", "file-text", [
 { id: "diag-praktyka", w: "cpuz", wt: "Odczytaj parametry z CPU-Z", t: "Diagnostyka komputera na egzaminie", d: "CPU-Z, GPU-Z, CrystalDiskInfo, smartctl, tabela parametrów i ocena wymagań.", u: ["u-d1", "u-d2", "u-d3", "u-d8"], qk: "dxdiag|CrystalDisk|MemTest|smartctl",
