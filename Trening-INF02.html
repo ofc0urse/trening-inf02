@@ -4389,201 +4389,300 @@ const NAUKA = [
 ["Podstawy informatyki i elektroniki", "binary", [
 { id: "liczby", t: "Systemy liczbowe", d: "Dwójkowy, ósemkowy, dziesiętny, szesnastkowy i jak między nimi skakać.", u: ["u-x1", "u-x2", "u-x3"], qk: "zapisana|₁₆|₈ \\+|₂ zapisana|dziesiętnie to|bitów potrzeba", w: "conv", wt: "Bity na żywo",
   why: "2–3 pytania w każdym teście: zamień liczbę, dodaj dwie liczby w innym systemie, policz bity.",
-  body: `<p>Komputer zna tylko dwa stany: jest prąd albo go nie ma. Zapisujemy je jako 1 i 0. Każda cyfra dwójkowa to <b>bit</b>, a 8 bitów to <b>bajt</b>.</p>
-<p>W systemie dziesiętnym każda pozycja jest 10 razy ważniejsza od poprzedniej (jedności, dziesiątki, setki). W dwójkowym każda jest 2 razy ważniejsza: 1, 2, 4, 8, 16, 32, 64, 128.</p>
-<div class="anal">liczba dwójkowa to rząd żarówek z napisami 128, 64, 32, 16, 8, 4, 2, 1. Zapalone żarówki dodajesz: 0100 1101 to 64 + 8 + 4 + 1 = 77.</div>
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>wagi dwójkowe: <b>128 64 32 16 8 4 2 1</b></li><li>1 cyfra hex = 4 bity, 1 cyfra ósemkowa = 3 bity</li><li>A=10, B=11, C=12, D=13, E=14, F=15</li><li>dodawanie: zamień na dziesiętny, dodaj, zamień z powrotem</li></ul></div>
+<p>Komputer zna tylko 0 i 1. Jedna cyfra to <b>bit</b>, 8 bitów to <b>bajt</b>.</p>
+<h3>Z dwójkowego na dziesiętny</h3>
+<div class="anal">Liczba dwójkowa to rząd żarówek z napisami 128, 64, 32, 16, 8, 4, 2, 1. Dodajesz tylko zapalone.</div>
+<pre class="term">  128  64  32  16   8   4   2   1
+    0   1   0   0   1   1   0   1
+<i>64 + 8 + 4 + 1 = 77</i></pre>
 <h3>Z dziesiętnego na dwójkowy</h3>
-<p>Najszybciej odejmując wagi od największej: 77 − 64 = 13 (piszesz 1 przy 64), 32 i 16 się nie mieszczą (0, 0), 13 − 8 = 5 (1), 5 − 4 = 1 (1), 2 się nie mieści (0), 1 − 1 = 0 (1). Wynik: 0100 1101. Druga metoda to dzielenie przez 2 i czytanie reszt od dołu.</p>
-<h3>Szesnastkowy i ósemkowy, czyli skróty</h3>
-<p>Szesnastkowy (hex) ma cyfry 0–9 i A–F (A = 10, B = 11 … F = 15). Jedna cyfra hex to dokładnie <b>4 bity</b>, więc dzielisz liczbę dwójkową na czwórki od prawej: 1010 1101 → A D → AD₁₆. Ósemkowy ma cyfry 0–7 i jedna cyfra to <b>3 bity</b>: dzielisz na trójki od prawej.</p>
-<p>Z hex na dziesiętny mnożysz przez wagi 1, 16, 256: 2F₁₆ = 2 · 16 + 15 = 47. Z ósemkowego wagi to 1, 8, 64: 157₈ = 1 · 64 + 5 · 8 + 7 = 111.</p>
-<h3>Dodawanie w innym systemie</h3>
-<p>Najbezpieczniej: zamień obie liczby na dziesiętne, dodaj, wynik zamień na system z pytania. 25₈ + 13₈ = 21 + 11 = 32 = 100000₂.</p>`,
-  trap: "FFFF₁₆ to 4 cyfry hex, czyli 16 bitów. Liczba 256 potrzebuje już 9 bitów (1 0000 0000). Litera na końcu (h, b, o) albo indeks (₁₆, ₂, ₈) mówi, w jakim systemie jest liczba." },
+<p>Odejmuj wagi od największej. Mieści się → 1, nie mieści → 0.</p>
+<div class="ex"><p>zamień 77 na system dwójkowy</p>
+<pre class="term">77 − 64 = 13  <i>→ 1 (64)</i>
+32, 16 nie   <i>→ 0 0</i>
+13 − 8  = 5   <i>→ 1 (8)</i>
+5 − 4   = 1   <i>→ 1 (4)</i>
+2 nie        <i>→ 0</i>
+1 − 1   = 0   <i>→ 1 (1)</i>
+<i>wynik: 0100 1101</i></pre></div>
+<h3>Szesnastkowy (hex) i ósemkowy</h3>
+<dl><dt>dwójkowy → hex</dt><dd>dziel na czwórki od prawej: 1010 1101 → A D → AD₁₆</dd>
+<dt>dwójkowy → ósemkowy</dt><dd>dziel na trójki od prawej: 101 101 → 55₈</dd>
+<dt>hex → dziesiętny</dt><dd>wagi 1, 16, 256: 2F₁₆ = 2·16 + 15 = 47</dd>
+<dt>ósemkowy → dziesiętny</dt><dd>wagi 1, 8, 64: 157₈ = 64 + 40 + 7 = 111</dd></dl>
+<div class="ex"><p>oblicz 25₈ + 13₈ i podaj wynik w systemie dwójkowym</p>
+<pre class="term">25₈ = 2·8 + 5 = 21
+13₈ = 1·8 + 3 = 11
+21 + 11 = 32 = <b>100000₂</b></pre></div>`,
+  trap: "Przy dzieleniu na czwórki i trójki zaczynasz od prawej. Brakujące cyfry z lewej to zera." },
 { id: "u2-bity", t: "Kod U2 i operacje bitowe", d: "Liczby ujemne w komputerze oraz AND, OR, XOR na bitach.", u: ["u-x4", "u-x5"], qk: "U2|AND 1010|OR 1010|XOR 1010", w: "bitops", wt: "Operacje bitowe",
   why: "Pytanie o zapis liczby ujemnej w U2 albo wynik AND/OR/XOR na dwóch liczbach. AND przydaje się też do liczenia adresu sieci.",
-  body: `<p>Komputer nie ma osobnego znaku minus. Liczby ujemne zapisuje w <b>kodzie U2</b> (uzupełnień do dwóch). Najstarszy bit (pierwszy z lewej) ma wagę ujemną: w bajcie to −128 zamiast 128.</p>
-<h3>Jak zapisać −5 w U2 na 8 bitach</h3>
-<ol><li>Zapisz 5 dwójkowo: 0000 0101.</li><li>Odwróć wszystkie bity (zera na jedynki i odwrotnie): 1111 1010.</li><li>Dodaj 1: 1111 1011. To jest −5.</li></ol>
-<p>Sprawdzenie: −128 + 64 + 32 + 16 + 8 + 2 + 1 = −5. Liczba −1 to same jedynki: 1111 1111.</p>
-<p>Starszy <b>kod ZM</b> (znak-moduł) tylko zmienia pierwszy bit na 1: −5 = 1000 0101. Ma wadę: dwa zera (+0 i −0), dlatego komputery używają U2.</p>
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>liczba ujemna w U2: <b>odwróć bity i dodaj 1</b></li><li>w bajcie pierwszy bit waży <b>−128</b></li><li>AND, OR, XOR, NOT liczysz kolumna po kolumnie</li></ul></div>
+<h3>Kod U2</h3>
+<p>Komputer nie ma znaku minus. Liczby ujemne zapisuje w <b>U2</b>: pierwszy bit z lewej ma wagę ujemną.</p>
+<div class="ex"><p>zapisz liczbę −5 w kodzie U2 na 8 bitach</p>
+<pre class="term"> 5          = 0000 0101
+odwróć bity = 1111 1010
+dodaj 1     = <b>1111 1011</b>
+<i>sprawdzenie: −128 + 64 + 32 + 16 + 8 + 2 + 1 = −5</i></pre></div>
+<dl><dt>−1</dt><dd>same jedynki: 1111 1111</dd>
+<dt>ZM (znak-moduł)</dt><dd>tylko pierwszy bit = 1: −5 = 1000 0101. Wada: dwa zera (+0 i −0)</dd></dl>
 <h3>Operacje bitowe</h3>
-<p>Liczysz kolumna po kolumnie, każda para bitów osobno:</p>
-<dl><dt>AND</dt><dd>1 tylko gdy oba bity to 1. 1100 AND 1010 = 1000.</dd><dt>OR</dt><dd>1 gdy choć jeden bit to 1. 1100 OR 1010 = 1110.</dd><dt>XOR</dt><dd>1 gdy bity są różne. 1100 XOR 1010 = 0110.</dd><dt>NOT</dt><dd>odwraca każdy bit. NOT 1100 = 0011.</dd></dl>`,
-  trap: "W U2 dodajesz 1 po odwróceniu bitów. Samo odwrócenie to kod U1. Liczba dodatnia w U2 wygląda tak samo jak zwykła liczba dwójkowa." },
+<dl><dt>AND</dt><dd>1 tylko gdy oba to 1: 1100 AND 1010 = <b>1000</b></dd>
+<dt>OR</dt><dd>1 gdy choć jeden to 1: 1100 OR 1010 = <b>1110</b></dd>
+<dt>XOR</dt><dd>1 gdy są różne: 1100 XOR 1010 = <b>0110</b></dd>
+<dt>NOT</dt><dd>odwraca: NOT 1100 = <b>0011</b></dd></dl>
+<pre class="term">  1100
+  1010
+  ---- AND
+  1000  <i>tylko ostatnia kolumna z lewej ma dwie jedynki</i></pre>`,
+  trap: "U2: najpierw odwracasz, potem dodajesz 1. Samo odwrócenie to kod U1." },
 { id: "bramki", t: "Bramki logiczne", d: "AND, OR, NOT, NAND, NOR, XOR: symbole, tabele prawdy i proste układy.", u: ["u-x6", "u-x7"], qk: "[Bb]ramk", w: "gates", wt: "Przełączaj wejścia",
   why: "Zwykle jedno pytanie z rysunkiem bramki albo układu dwóch bramek. Symbol trzeba rozpoznać z kształtu.",
-  body: `<p>Bramka to mały układ elektroniczny. Dostaje jedno lub dwa wejścia (0 albo 1) i daje jedno wyjście. Z miliardów bramek zbudowany jest procesor.</p>
-<dl><dt>AND</dt><dd>„i”: 1 tylko gdy wszystkie wejścia to 1. Kształt litery D.</dd>
-<dt>OR</dt><dd>„lub”: 1 gdy choć jedno wejście to 1. Kształt pocisku z wklęsłym tyłem.</dd>
-<dt>NOT</dt><dd>odwraca: z 0 robi 1, z 1 robi 0. Trójkąt z kółkiem.</dd>
-<dt>XOR</dt><dd>„albo-albo”: 1 gdy wejścia są różne. Jak OR, ale z dodatkową kreską z tyłu.</dd>
-<dt>NAND, NOR, XNOR</dt><dd>to AND, OR i XOR z kółkiem na wyjściu. Kółko znaczy: policz zwykłą bramkę i odwróć wynik.</dd></dl>
-<div class="anal">AND to dwa włączniki połączone szeregowo: światło zapali się, gdy włączysz oba. OR to dwa włączniki równolegle: wystarczy jeden.</div>
-<h3>Układ z kilku bramek</h3>
-<p>Liczysz od lewej do prawej. Wynik pierwszej bramki jest wejściem następnej. Zapisuj pośrednie wyniki ołówkiem przy kreskach na rysunku.</p>
-<p>Więcej ćwiczeń z powtórkami masz w zakładce <a href="#liczby">Liczby</a>.</p>`,
-  trap: "Kółko jest małe i łatwo je przeoczyć. Najpierw patrz na kształt (AND, OR, XOR), potem szukaj kółka na wyjściu." },
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>AND: 1 gdy <b>oba</b> to 1</li><li>OR: 1 gdy <b>choć jedno</b> to 1</li><li>XOR: 1 gdy <b>różne</b></li><li>kółko na wyjściu (NAND, NOR, XNOR) = odwróć wynik</li></ul></div>
+<p>Bramka dostaje wejścia 0 lub 1 i daje jedno wyjście.</p>
+<h3>Bramki i ich kształt</h3>
+<dl><dt>AND („i”)</dt><dd>kształt litery D</dd>
+<dt>OR („lub”)</dt><dd>pocisk z wklęsłym tyłem</dd>
+<dt>NOT</dt><dd>trójkąt z kółkiem, odwraca 0 ↔ 1</dd>
+<dt>XOR („albo”)</dt><dd>jak OR, z dodatkową kreską z tyłu</dd>
+<dt>NAND, NOR, XNOR</dt><dd>to samo z kółkiem na wyjściu</dd></dl>
+<h3>Tabela prawdy</h3>
+<pre class="term">A B | AND OR XOR NAND NOR
+0 0 |  0   0   0   1    1
+0 1 |  0   1   1   1    0
+1 0 |  0   1   1   1    0
+1 1 |  1   1   0   0    0</pre>
+<div class="anal">AND to dwa włączniki jeden za drugim: światło świeci, gdy oba włączone. OR to dwa włączniki obok siebie: wystarczy jeden.</div>
+<div class="ex"><p>na wejścia układu podano A = 1, B = 0. Wyjście bramki AND podłączono do bramki NOT. Podaj stan wyjścia</p>
+<pre class="term">AND(1, 0) = 0
+NOT(0)    = <b>1</b></pre>
+<p>Liczysz od lewej do prawej, wynik zapisuj ołówkiem przy kresce.</p></div>
+<p>Więcej ćwiczeń jest w zakładce Liczby.</p>`,
+  trap: "XOR daje 0, gdy oba wejścia to 1. NAND daje 0 tylko dla 1 i 1." },
 { id: "jednostki", t: "Jednostki i kodowanie znaków", d: "Bit i bajt, kB i KiB, Mb/s i MB/s, ASCII i Unicode.", u: ["u-x8", "u-x9"], qk: "KiB|Mb/s|kb/s|ASCII|USB 3.0", w: "units", wt: "Ile naprawdę pobierzesz",
   why: "Pytania o przeliczenie przepustowości łącza, KiB na bajty albo kod znaku w ASCII.",
-  body: `<p><b>Bit</b> (mała litera b) to jedno 0 lub 1. <b>Bajt</b> (duża litera B) to 8 bitów. Prędkość łącza podaje się w bitach na sekundę (Mb/s), a rozmiar plików w bajtach (MB). Żeby z Mb/s zrobić MB/s, dzielisz przez 8: łącze 100 Mb/s pobiera najwyżej 12,5 MB na sekundę.</p>
-<h3>Przedrostki: kilo czy kibi</h3>
-<p>Przedrostki dziesiętne (SI): k = 1000, M = 1000², G = 1000³. Przedrostki binarne (IEC): Ki = 1024, Mi = 1024², Gi = 1024³. 1 KiB = 1024 B. Producent dysku liczy dziesiętnie, a Windows binarnie, ale pisze „GB”. Dlatego dysk 1 TB pokazuje się jako ok. 931 GB.</p>
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li><b>b</b> = bit, <b>B</b> = bajt = 8 bitów</li><li>Mb/s ÷ 8 = MB/s</li><li>k = 1000, Ki = 1024</li><li>dysk 1 TB w Windows ≈ 931 GB</li></ul></div>
+<h3>Bit i bajt</h3>
+<dl><dt>Mb/s (mała b)</dt><dd>prędkość łącza</dd>
+<dt>MB (duża B)</dt><dd>rozmiar pliku</dd></dl>
+<div class="ex"><p>ile maksymalnie megabajtów na sekundę pobierze łącze 100 Mb/s</p>
+<pre class="term">100 Mb/s ÷ 8 = <b>12,5 MB/s</b></pre></div>
+<h3>Przedrostki</h3>
+<dl><dt>k, M, G (SI)</dt><dd>1000, 1000², 1000³: tak liczy producent dysku</dd>
+<dt>Ki, Mi, Gi (IEC)</dt><dd>1024, 1024², 1024³: tak liczy Windows (choć pisze „GB”)</dd>
+<dt>1 KiB</dt><dd>1024 B</dd></dl>
 <h3>Częstotliwość</h3>
-<p>Herc (Hz) to jedno powtórzenie na sekundę. Procesor 3 GHz wykonuje 3 miliardy cykli zegara na sekundę. Okres to odwrotność częstotliwości: T = 1 / f, więc prąd w gniazdku 50 Hz zmienia kierunek co 20 ms.</p>
-<h3>Kodowanie znaków</h3>
-<p><b>ASCII</b> zapisuje znak na 7 bitach (128 znaków): litery angielskie, cyfry, znaki interpunkcyjne. „A” to 65, „a” to 97, cyfra „0” to 48. Polskich liter w ASCII nie ma. <b>Unicode</b> obejmuje wszystkie alfabety świata, a <b>UTF-8</b> to jego najpopularniejszy zapis: znaki ASCII zajmują 1 bajt, polskie litery 2 bajty.</p>`,
-  trap: "Mała i duża litera robią różnicę: 1 MB/s to 8 Mb/s. USB 3.0 to 5 Gb/s (gigabitów)." },
+<dl><dt>1 Hz</dt><dd>jedno powtórzenie na sekundę</dd>
+<dt>3 GHz</dt><dd>3 miliardy cykli zegara na sekundę</dd>
+<dt>T = 1 / f</dt><dd>okres. Gniazdko 50 Hz → 20 ms</dd></dl>
+<h3>Znaki</h3>
+<dl><dt>ASCII</dt><dd>7 bitów, 128 znaków, bez polskich liter. „A” = 65, „a” = 97, „0” = 48</dd>
+<dt>UTF-8</dt><dd>zapis Unicode: ASCII 1 bajt, polskie litery 2 bajty</dd></dl>`,
+  trap: "Mała b to bit, duża B to bajt. Przy łączu zawsze dzielisz przez 8." },
 { id: "procesor", w: "cpu", wt: "Procesor wykonuje program krok po kroku", t: "Jak działa procesor", d: "ALU, rejestry, licznik rozkazów, pamięć podręczna, rdzenie i wątki.", u: ["u-x10"], qk: "ALU|[Rr]ejestr procesora|rdzenie i 8 wątków",
   why: "Pytania o elementy procesora (ALU, rejestr) i o rdzenie oraz wątki.",
-  body: `<p>Procesor (CPU) wykonuje program rozkaz po rozkazie. Każdy rozkaz przechodzi przez cykl: <b>pobierz</b> rozkaz z pamięci, <b>zdekoduj</b> go, <b>wykonaj</b>, <b>zapisz</b> wynik.</p>
-<dl><dt>ALU</dt><dd>jednostka arytmetyczno-logiczna. Liczy: dodaje, odejmuje, porównuje, robi AND/OR.</dd>
-<dt>Rejestry</dt><dd>najszybsza, malutka pamięć wewnątrz procesora. Trzyma liczby, na których ALU właśnie pracuje.</dd>
-<dt>Licznik rozkazów</dt><dd>rejestr z adresem następnego rozkazu do pobrania.</dd>
-<dt>Pamięć podręczna (cache)</dt><dd>L1, L2, L3: szybka pamięć między procesorem a RAM. L1 najmniejsza i najszybsza, L3 największa i wspólna dla rdzeni.</dd>
-<dt>Rdzeń</dt><dd>osobny „mini procesor” w jednej kostce. 6 rdzeni robi 6 rzeczy naraz.</dd>
-<dt>Wątek</dt><dd>dzięki Hyper-Threading (Intel) albo SMT (AMD) jeden rdzeń obsługuje 2 wątki. Procesor 4 rdzenie / 8 wątków Windows pokaże jako 8 procesorów logicznych.</dd></dl>
-<div class="anal">ALU to kalkulator, rejestry to kartka na biurku, cache to szuflada biurka, RAM to szafa w pokoju, a dysk to piwnica. Im dalej, tym więcej miejsca, ale dłużej się chodzi.</div>`,
-  trap: "Taktowanie (GHz) to nie jedyna miara szybkości. Liczą się też rdzenie, cache i architektura." },
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>cykl rozkazu: <b>pobierz, zdekoduj, wykonaj, zapisz</b></li><li>ALU liczy, rejestry trzymają dane</li><li>cache L1 najszybszy i najmniejszy, L3 największy</li><li>4 rdzenie / 8 wątków = 8 procesorów logicznych</li></ul></div>
+<h3>Części procesora</h3>
+<dl><dt>ALU</dt><dd>jednostka arytmetyczno-logiczna: dodaje, odejmuje, porównuje, AND/OR</dd>
+<dt>rejestry</dt><dd>najszybsza, malutka pamięć w procesorze</dd>
+<dt>licznik rozkazów</dt><dd>adres następnego rozkazu</dd>
+<dt>cache L1, L2, L3</dt><dd>szybka pamięć między procesorem a RAM</dd>
+<dt>rdzeń</dt><dd>osobny „mini procesor” w jednej kostce</dd>
+<dt>wątek</dt><dd>Hyper-Threading (Intel) / SMT (AMD): 2 wątki na rdzeń</dd></dl>
+<div class="anal">ALU to kalkulator, rejestry to kartka na biurku, cache to szuflada, RAM to szafa, dysk to piwnica. Im dalej, tym więcej miejsca, ale dłużej się chodzi.</div>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>TDP</dt><dd>ile ciepła (W) musi odebrać chłodzenie</dd>
+<dt>gniazdo (socket)</dt><dd>LGA (piny w płycie, Intel), AM5 też LGA, AM4 PGA (piny w procesorze)</dd>
+<dt>x86-64</dt><dd>architektura procesorów PC; ARM w telefonach</dd>
+<dt>pasta termoprzewodząca</dt><dd>cienka warstwa między procesorem a radiatorem</dd>
+<dt>throttling</dt><dd>procesor zwalnia, gdy jest za gorący</dd></dl></details>`,
+  trap: "L1 jest najszybszy, ale najmniejszy. Wątki logiczne to nie fizyczne rdzenie." },
 { id: "elektryka", qx: "DDR3L", t: "Prąd, elementy i pomiary", d: "Napięcie, prąd, opór, moc, prawo Ohma, elementy na schemacie, multimetr.", u: ["u-x11", "u-x12", "u-x13", "u-x14", "u-x15"], qk: "rezystor|[Tt]ransformator|[Dd]ioda|[Ff]arad|multimetr|czynny|stanów 0 i 1|25 A|DDR3L|symbol na schemacie", w: "ohm", wt: "Kalkulator prawa Ohma",
   img: ["resistor", "capacitor", "diode", "transistor", "multimeter"],
   why: "Jedno, dwa pytania: oblicz prąd lub moc, rozpoznaj element na schemacie, wybierz przyrząd pomiarowy.",
-  body: `<dl><dt>Napięcie U [V]</dt><dd>„ciśnienie”, które pcha prąd. Zasilacz ATX daje 3,3 V, 5 V i 12 V.</dd>
-<dt>Prąd I [A]</dt><dd>ile ładunku przepływa w sekundę.</dd>
-<dt>Opór R [Ω]</dt><dd>jak mocno element hamuje prąd.</dd>
-<dt>Moc P [W]</dt><dd>ile energii zużywa urządzenie: P = U · I.</dd></dl>
-<div class="anal">prąd to woda w rurze. Napięcie to ciśnienie, natężenie to ile litrów płynie na sekundę, a opór to zwężenie rury.</div>
-<h3>Prawo Ohma</h3>
-<p><b>U = I · R</b>. Z tego I = U / R i R = U / I. Przykład: rezystor 4 Ω na 12 V → I = 12 / 4 = 3 A. Moc linii 12 V przy 25 A: P = 12 · 25 = 300 W.</p>
-<h3>Prąd stały i przemienny</h3>
-<p>Stały (DC) płynie cały czas w jedną stronę: bateria, zasilacz komputera na wyjściu. Przemienny (AC) zmienia kierunek: gniazdko 230 V, 50 Hz. Zasilacz komputera zamienia AC na DC.</p>
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>prawo Ohma: <b>U = I · R</b></li><li>moc: <b>P = U · I</b></li><li>zasilacz ATX: 3,3 V, 5 V, 12 V</li><li>multimetr: napięcie równolegle, prąd szeregowo, opór bez zasilania</li></ul></div>
+<h3>Wielkości</h3>
+<dl><dt>napięcie U [V]</dt><dd>„ciśnienie”, które pcha prąd</dd>
+<dt>prąd I [A]</dt><dd>ile ładunku płynie na sekundę</dd>
+<dt>opór R [Ω]</dt><dd>jak mocno element hamuje prąd</dd>
+<dt>moc P [W]</dt><dd>ile energii zużywa urządzenie</dd></dl>
+<div class="anal">Prąd to woda w rurze. Napięcie to ciśnienie, natężenie to ile litrów płynie, opór to zwężenie rury.</div>
+<div class="ex"><p>oblicz natężenie prądu płynącego przez rezystor 4 Ω podłączony do 12 V oraz moc linii 12 V obciążonej prądem 25 A</p>
+<pre class="term">I = U / R = 12 / 4 = <b>3 A</b>
+P = U · I = 12 · 25 = <b>300 W</b></pre></div>
+<h3>Prąd</h3>
+<dl><dt>stały (DC)</dt><dd>w jedną stronę: bateria, wyjście zasilacza komputera</dd>
+<dt>przemienny (AC)</dt><dd>zmienia kierunek: gniazdko 230 V, 50 Hz</dd></dl>
 <h3>Elementy</h3>
-<dl><dt>rezystor</dt><dd>ogranicza prąd. Na schemacie prostokąt.</dd>
-<dt>kondensator</dt><dd>gromadzi ładunek, wygładza napięcie. Jednostka: farad (F). Dwie równoległe kreski.</dd>
-<dt>cewka</dt><dd>gromadzi energię w polu magnetycznym. Jednostka: henr (H). Na schemacie zygzak pętelek.</dd>
-<dt>dioda</dt><dd>przepuszcza prąd tylko w jedną stronę (od anody do katody). Trójkąt z kreską.</dd>
-<dt>tranzystor</dt><dd>wzmacnia sygnał albo działa jak włącznik. Element <b>czynny</b> (aktywny), tak jak dioda i układy scalone. Rezystor, kondensator i cewka są bierne.</dd>
-<dt>transformator</dt><dd>zmienia napięcie przemienne, np. 230 V na niższe.</dd></dl>
+<dl><dt>rezystor</dt><dd>ogranicza prąd; prostokąt</dd>
+<dt>kondensator</dt><dd>gromadzi ładunek, farad (F); dwie kreski</dd>
+<dt>cewka</dt><dd>energia w polu magnetycznym, henr (H)</dd>
+<dt>dioda</dt><dd>prąd tylko w jedną stronę; trójkąt z kreską</dd>
+<dt>tranzystor</dt><dd>wzmacnia albo działa jak włącznik</dd></dl>
 <h3>Przyrządy</h3>
-<p><b>Multimetr</b> mierzy napięcie (V), prąd (A) i opór (Ω). Napięcie mierzysz równolegle, prąd szeregowo, a opór tylko przy wyłączonym zasilaniu. <b>Próbnik stanów logicznych</b> pokazuje 0 lub 1 w układzie cyfrowym. <b>Tester zasilacza</b> sprawdza napięcia ATX. <b>Oscyloskop</b> rysuje przebieg sygnału w czasie.</p>
-<h3>Napięcia pamięci RAM</h3>
-<p>DDR3: 1,5 V, DDR3L: 1,35 V (L jak low), DDR4: 1,2 V, DDR5: 1,1 V. Moc zasilacza dobierasz jako sumę poboru podzespołów plus 20–30% zapasu.</p>`,
-  trap: "Farad to jednostka pojemności (kondensator), henr indukcyjności (cewka), om oporu. Opór multimetrem mierzysz zawsze bez zasilania." }
+<dl><dt>multimetr</dt><dd>napięcie, prąd, opór</dd>
+<dt>tester zasilacza</dt><dd>sprawdza napięcia ATX</dd>
+<dt>próbnik stanów logicznych</dt><dd>pokazuje 0 lub 1</dd>
+<dt>oscyloskop</dt><dd>rysuje przebieg sygnału w czasie</dd></dl>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>elementy bierne</dt><dd>rezystor, kondensator, cewka</dd>
+<dt>elementy czynne</dt><dd>dioda, tranzystor, układy scalone</dd>
+<dt>transformator</dt><dd>zmienia napięcie przemienne</dd>
+<dt>napięcia RAM</dt><dd>DDR3 1,5 V, DDR3L 1,35 V, DDR4 1,2 V, DDR5 1,1 V</dd>
+<dt>moc zasilacza</dt><dd>suma poboru podzespołów + 20–30% zapasu</dd></dl></details>`,
+  trap: "Opór mierzysz tylko bez zasilania. Prąd mierzysz szeregowo, czyli przerywając obwód." }
 ]],
 ["Sprzęt i budowa komputera", "cpu", [
 { id: "plyta", w: "mobo", wt: "Płyta główna: kliknij i poznaj, potem znajdź", t: "Płyta główna i złącza", d: "Co jest na płycie, gniazda procesorów, sloty i złącza z tyłu obudowy.", u: ["u-s1", "u-s2", "u-s14"], qk: "gnieździe|złącze|Złącze|PS/2|EPS|gniazdo przedstawia|HDMI|złącze przedstawia", img: ["mb", "cpu", "psu", "hdmi", "dp", "vga", "dvi", "usbc", "ps2", "rj11"],
   why: "Co czwarte pytanie ma zdjęcie albo rysunek. Musisz rozpoznać złącze po kształcie i wiedzieć, do czego służy.",
-  body: `<p>Płyta główna łączy wszystkie podzespoły. Na niej znajdziesz:</p>
-<dl><dt>gniazdo procesora (socket)</dt><dd>Intel 12.–14. generacja: <b>LGA1700</b> (styki w gnieździe, nóżek nie ma na procesorze). Intel Core Ultra: LGA1851. AMD: <b>AM4</b> (Ryzen do serii 5000, nóżki na procesorze) i <b>AM5</b> (Ryzen 7000 i nowsze, styki LGA).</dd>
-<dt>sloty DIMM</dt><dd>na pamięć RAM, zwykle 2 lub 4.</dd>
-<dt>chipset</dt><dd>układ pod radiatorem, który łączy procesor z USB, SATA i resztą.</dd>
-<dt>PCI Express</dt><dd>x16 (długi, na kartę graficzną) i x1 (krótki, np. karta sieciowa).</dd>
-<dt>M.2</dt><dd>płaskie złącze na dyski SSD i karty Wi-Fi.</dd>
-<dt>SATA</dt><dd>małe złącze w kształcie litery L na dyski 2,5″ i 3,5″.</dd>
-<dt>ATX 24-pin i EPS 8-pin (4+4)</dt><dd>zasilanie płyty i osobno procesora.</dd>
-<dt>bateria CR2032</dt><dd>podtrzymuje ustawienia UEFI i zegar.</dd></dl>
-<h3>Złącza z tyłu komputera</h3>
-<dl><dt>VGA (D-Sub)</dt><dd>analogowe, niebieskie, 15 pinów w 3 rzędach.</dd>
-<dt>DVI</dt><dd>cyfrowe (DVI-D) albo cyfrowo-analogowe (DVI-I), białe, szerokie.</dd>
-<dt>HDMI</dt><dd>cyfrowy obraz i dźwięk, trapez ze ściętymi rogami.</dd>
-<dt>DisplayPort</dt><dd>cyfrowy obraz i dźwięk, jeden róg ścięty.</dd>
-<dt>USB-A, USB-C</dt><dd>USB-C jest symetryczne, wkładasz dowolną stroną.</dd>
-<dt>RJ-45</dt><dd>sieć Ethernet, 8 styków. RJ-11 jest węższe, 4 lub 6 styków, telefon i modem.</dd>
-<dt>PS/2</dt><dd>okrągłe: fioletowe klawiatura, zielone mysz.</dd>
-<dt>audio jack 3,5 mm</dt><dd>zielony wyjście na głośniki, różowy mikrofon, niebieski wejście liniowe.</dd></dl>`,
-  trap: "VGA to jedyne popularne złącze analogowe obrazu. Na teście pytają, które złącze przenosi też dźwięk (HDMI, DisplayPort), a które nie (VGA, DVI)." },
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>rozpoznać złącza: PCIe x16, M.2, SATA, DIMM, ATX 24-pin, EPS 8-pin</li><li>bateria <b>CR2032</b> trzyma ustawienia UEFI i zegar</li><li>złącza z tyłu: VGA, DVI, HDMI, DisplayPort, RJ-45</li></ul></div>
+<h3>Na płycie</h3>
+<dl><dt>socket</dt><dd>gniazdo procesora. Intel LGA1700/LGA1851, AMD AM4 (nóżki w procesorze), AM5 (LGA)</dd>
+<dt>DIMM</dt><dd>sloty na RAM, zwykle 2 lub 4</dd>
+<dt>chipset</dt><dd>układ pod radiatorem: łączy procesor z USB, SATA</dd>
+<dt>PCIe x16</dt><dd>długi slot na kartę graficzną</dd>
+<dt>PCIe x1</dt><dd>krótki, np. karta sieciowa</dd>
+<dt>M.2</dt><dd>płaskie złącze na SSD i karty Wi-Fi</dd>
+<dt>SATA</dt><dd>małe złącze w kształcie L na dyski 2,5″ i 3,5″</dd>
+<dt>ATX 24-pin, EPS 8-pin</dt><dd>zasilanie płyty i osobno procesora</dd></dl>
+<h3>Złącza z tyłu</h3>
+<dl><dt>VGA (D-Sub)</dt><dd>analogowe, niebieskie, 15 pinów w 3 rzędach</dd>
+<dt>DVI</dt><dd>białe, szerokie. DVI-D cyfrowe, DVI-I cyfrowo-analogowe</dd>
+<dt>HDMI</dt><dd>obraz i dźwięk, trapez</dd>
+<dt>DisplayPort</dt><dd>obraz i dźwięk, jeden róg ścięty</dd>
+<dt>USB-C</dt><dd>symetryczne, wkładasz dowolną stroną</dd>
+<dt>RJ-45</dt><dd>sieć, 8 styków. RJ-11 węższe: telefon</dd>
+<dt>PS/2</dt><dd>okrągłe: fioletowe klawiatura, zielone mysz</dd>
+<dt>audio 3,5 mm</dt><dd>zielony głośniki, różowy mikrofon, niebieski wejście liniowe</dd></dl>`,
+  trap: "VGA jest analogowe. HDMI i DisplayPort niosą też dźwięk, DVI nie." },
 { id: "ram", w: "dualch", wt: "Sloty RAM i dual channel", qc: "sprzet", t: "Pamięć RAM", d: "DDR3, DDR4, DDR5, SO-DIMM, ECC, opóźnienie CL i dual channel.", u: ["u-s3"], qk: "DDR|RAM|dual|ECC|rejestrowan", img: ["ram", "sodimm"],
   why: "Pytania o liczbę styków, napięcia, ECC i dual channel. W praktyce czasem wymiana pamięci.",
-  body: `<p>RAM to pamięć operacyjna: trzyma programy, które teraz działają. Po wyłączeniu prądu traci zawartość (jest ulotna).</p>
-<dl><dt>DIMM</dt><dd>moduł do komputera stacjonarnego. DDR3: 240 styków, DDR4 i DDR5: 288 styków.</dd>
-<dt>SO-DIMM</dt><dd>krótszy moduł do laptopa. DDR4 SO-DIMM: 260 styków.</dd>
-<dt>wycięcie (klucz)</dt><dd>każda generacja ma je w innym miejscu, więc DDR4 nie wejdzie w gniazdo DDR5.</dd>
-<dt>taktowanie</dt><dd>np. DDR4-3200 albo DDR5-6000, w MT/s. Im więcej, tym szybciej.</dd>
-<dt>CL</dt><dd>opóźnienie w cyklach zegara. Im mniej, tym lepiej przy tym samym taktowaniu.</dd>
-<dt>ECC</dt><dd>pamięć z korekcją błędów, do serwerów. <b>Reg</b> (RDIMM) to pamięć rejestrowana: ECC Reg pasuje tylko do płyt, które jej wymagają.</dd></dl>
-<h3>Dual channel</h3>
-<p>Dwa moduły włożone do właściwych gniazd (instrukcja płyty, zwykle co drugie gniazdo albo ten sam kolor) pracują jednocześnie i podwajają przepustowość. Najlepiej dwa identyczne moduły.</p>
-<div class="anal">dual channel to dwie kasy w sklepie zamiast jednej. Ludzi tyle samo, a obsługa dwa razy szybsza.</div>`,
-  trap: "BIOS pokazuje mniej pamięci, niż włożyłeś? Moduł źle siedzi, jest uszkodzony albo część pamięci zabiera zintegrowana grafika. 32-bitowy Windows widzi najwyżej ok. 4 GB." },
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>RAM jest <b>ulotny</b>: traci dane bez prądu</li><li>DIMM do PC, <b>SO-DIMM</b> do laptopa</li><li>generacje nie pasują do siebie (wycięcie w innym miejscu)</li><li>dual channel: dwa takie same moduły w gniazdach tego samego koloru</li></ul></div>
+<h3>Rodzaje</h3>
+<dl><dt>DIMM</dt><dd>PC. DDR3: 240 styków, DDR4 i DDR5: 288</dd>
+<dt>SO-DIMM</dt><dd>krótszy, do laptopa. DDR4 SO-DIMM: 260 styków</dd>
+<dt>DDR4-3200</dt><dd>taktowanie w MT/s: więcej = szybciej</dd>
+<dt>CL</dt><dd>opóźnienie: mniej = lepiej</dd>
+<dt>ECC</dt><dd>korekcja błędów, do serwerów</dd>
+<dt>RDIMM (Reg)</dt><dd>rejestrowana, tylko do płyt, które jej wymagają</dd></dl>
+<div class="anal">Dual channel to dwie kasy w sklepie zamiast jednej. Ludzi tyle samo, obsługa dwa razy szybsza.</div>
+<div class="ex"><p>dobierz pamięć do laptopa obsługującego DDR4 i zwiększ ją do 16 GB w trybie dwukanałowym</p>
+<p>Dwa moduły <b>SO-DIMM DDR4 po 8 GB</b>, ta sama częstotliwość. Sprawdzisz w Menedżerze zadań → Wydajność → Pamięć (sloty) albo w programie CPU-Z.</p></div>`,
+  trap: "Laptop = SO-DIMM. ECC Reg nie wejdzie do zwykłego PC." },
 { id: "dyski", w: "parts", wt: "Partycje na MBR i GPT", t: "Dyski, partycje i systemy plików", d: "HDD, SSD SATA i NVMe, MBR i GPT, NTFS, FAT32, exFAT, ext4.", u: ["u-s4", "u-s5"], qk: "MBR|GPT|SSD|NVMe|exFAT|FAT32|klaster|TRIM|AHCI|obr\\./min|1 TB", img: ["hdd", "ssd", "m2", "sata"],
   why: "Dyski i RAID to ok. 15% pytań testu. Pytają o MBR i GPT, systemy plików, różnice HDD i SSD.",
-  body: `<h3>Rodzaje dysków</h3>
-<dl><dt>HDD</dt><dd>talerze magnetyczne i głowica na ramieniu. Tani i pojemny, ale wolny i wrażliwy na wstrząsy. Typowo 7200 obr./min (laptop 5400).</dd>
-<dt>SSD SATA</dt><dd>pamięć flash, bez ruchomych części. Ograniczony przez SATA III do ok. 550 MB/s.</dd>
-<dt>SSD NVMe (M.2)</dt><dd>flash podłączony do PCI Express: kilka tysięcy MB/s.</dd></dl>
-<p>Dysku SSD <b>nie defragmentujesz</b>: nic to nie daje, a zużywa komórki. Windows wysyła mu polecenie <b>TRIM</b> (informacja, które bloki są wolne).</p>
-<h3>Tablica partycji: MBR czy GPT</h3>
-<dl><dt>MBR</dt><dd>stara: najwyżej 4 partycje podstawowe (albo 3 podstawowe i 1 rozszerzona z dyskami logicznymi), dysk do 2 TB.</dd>
-<dt>GPT</dt><dd>nowa: do 128 partycji w Windows, dyski powyżej 2 TB, wymaga UEFI do rozruchu. Windows 11 potrzebuje GPT i UEFI.</dd></dl>
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>HDD: talerze, wolny. SSD: flash, szybki</li><li>SSD <b>nie defragmentujesz</b></li><li>MBR: 4 partycje, 2 TB. GPT: 128 partycji, UEFI</li><li>FAT32: plik max <b>4 GB</b></li></ul></div>
+<h3>Rodzaje dysków</h3>
+<dl><dt>HDD</dt><dd>talerze i głowica. Tani, pojemny, wolny, wrażliwy na wstrząsy. 7200 obr./min (laptop 5400)</dd>
+<dt>SSD SATA</dt><dd>flash, do ok. 550 MB/s (limit SATA III)</dd>
+<dt>SSD NVMe (M.2)</dt><dd>flash na PCIe: kilka tysięcy MB/s</dd>
+<dt>TRIM</dt><dd>Windows mówi SSD, które bloki są wolne</dd></dl>
+<h3>Tablica partycji</h3>
+<dl><dt>MBR</dt><dd>4 podstawowe (albo 3 + rozszerzona z logicznymi), dysk do 2 TB</dd>
+<dt>GPT</dt><dd>do 128 partycji, dyski powyżej 2 TB, rozruch z UEFI. Wymaga go Windows 11</dd></dl>
 <h3>Systemy plików</h3>
-<dl><dt>NTFS</dt><dd>Windows: uprawnienia, szyfrowanie, kompresja, przydziały, duże pliki.</dd>
-<dt>FAT32</dt><dd>stary i prosty, czyta go wszystko. Limit <b>4 GB na plik</b>.</dd>
-<dt>exFAT</dt><dd>na pendrive'y i karty pamięci: bez limitu 4 GB, czytają go Windows, macOS i nowe Linuksy.</dd>
-<dt>ext4</dt><dd>domyślny w Ubuntu i Debianie. Windows bez dodatków go nie odczyta.</dd></dl>
-<p><b>Klaster</b> (jednostka alokacji) to najmniejsza porcja dysku dla pliku. Plik 1 bajt zajmie cały klaster, np. 4 KB.</p>`,
-  trap: "Formatowanie i diskpart clean kasują dane. Polecenie convert D: /fs:ntfs zmienia FAT32 na NTFS bez utraty danych, ale tylko w tę stronę." },
+<dl><dt>NTFS</dt><dd>Windows: uprawnienia, szyfrowanie, kompresja, przydziały</dd>
+<dt>FAT32</dt><dd>czyta go wszystko, plik max 4 GB</dd>
+<dt>exFAT</dt><dd>pendrive i karty, bez limitu 4 GB</dd>
+<dt>ext4</dt><dd>Linux (Ubuntu, Debian). Windows go nie odczyta bez dodatków</dd>
+<dt>klaster</dt><dd>najmniejsza porcja dysku dla pliku. Plik 1 bajt zajmie cały klaster (np. 4 KB)</dd></dl>
+<div class="ex"><p>na pendrive trzeba zapisać plik obrazu 6 GB, który ma odczytać Windows i macOS. Dobierz system plików</p>
+<p><b>exFAT</b>. FAT32 nie przyjmie pliku powyżej 4 GB, NTFS na macOS tylko do odczytu.</p></div>`,
+  trap: "Dysk z Windows 11 musi być GPT. Defragmentacja SSD tylko go zużywa." },
 { id: "raid", t: "RAID i dyski dynamiczne", d: "RAID 0, 1, 5, 6, 10: ile dysków, ile miejsca, ile awarii przeżyje.", u: ["u-s6", "u-ws9"], qk: "RAID|lustrzan", w: "raid", wt: "Zepsuj dysk i zobacz, co się stanie",
   why: "Prawie pewne pytanie: pojemność macierzy albo który RAID chroni dane.",
-  body: `<p>RAID łączy kilka dysków w jeden, żeby było szybciej, bezpieczniej albo jedno i drugie.</p>
-<dl><dt>RAID 0</dt><dd>paski (striping). Dane dzielone na dwa dyski. Szybko, pojemność = suma. Awaria jednego dysku = wszystko stracone. To nie jest ochrona danych.</dd>
-<dt>RAID 1</dt><dd>lustro (mirroring). Ta sama kopia na dwóch dyskach. Pojemność jednego dysku. Przeżyje awarię jednego.</dd>
-<dt>RAID 5</dt><dd>paski z parzystością rozłożoną na wszystkie dyski. Minimum 3 dyski, pojemność (n − 1). Przeżyje awarię jednego.</dd>
-<dt>RAID 6</dt><dd>podwójna parzystość. Minimum 4 dyski, pojemność (n − 2). Przeżyje dwa dyski.</dd>
-<dt>RAID 10</dt><dd>lustra połączone paskami. Minimum 4 dyski, połowa pojemności. Przeżyje jeden dysk w każdej parze.</dd></dl>
-<div class="anal">parzystość to suma kontrolna. Jeśli wiesz, że 3 + ? + 4 = 12, to brakującą liczbę policzysz. Tak RAID 5 odtwarza dane z brakującego dysku.</div>
-<h3>W Windows: dyski dynamiczne</h3>
-<p>W diskmgmt.msc tworzysz woluminy: <b>rozłożony</b> (= RAID 0), <b>lustrzany</b> (= RAID 1), <b>RAID-5</b> (= RAID 5) i <b>łączony</b> (dyski jeden po drugim, bez szybkości i bez ochrony, jak JBOD).</p>
-<p>Przykład: 4 dyski po 2 TB w RAID 5 → (4 − 1) · 2 = 6 TB.</p>`,
-  trap: "RAID to nie kopia zapasowa. Skasowany plik albo ransomware znika z obu dysków lustra naraz." },
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>RAID 0: szybko, <b>bez</b> ochrony</li><li>RAID 1: lustro, 2 dyski</li><li>RAID 5: min. 3 dyski, pojemność <b>n − 1</b></li><li>RAID 6: min. 4, <b>n − 2</b>. RAID 10: min. 4, połowa</li></ul></div>
+<dl><dt>RAID 0 (striping)</dt><dd>dane dzielone na dyski. Pojemność = suma. Padnie jeden = tracisz wszystko</dd>
+<dt>RAID 1 (mirroring)</dt><dd>ta sama kopia na dwóch. Pojemność jednego. Przeżyje 1 awarię</dd>
+<dt>RAID 5</dt><dd>paski z parzystością. Min. 3 dyski, n − 1. Przeżyje 1</dd>
+<dt>RAID 6</dt><dd>podwójna parzystość. Min. 4, n − 2. Przeżyje 2</dd>
+<dt>RAID 10</dt><dd>lustra połączone paskami. Min. 4, połowa pojemności</dd></dl>
+<div class="anal">Parzystość to suma kontrolna. Wiesz, że 3 + ? + 4 = 12, więc brakującą liczbę policzysz. Tak RAID 5 odtwarza dane z brakującego dysku.</div>
+<div class="ex"><p>oblicz pojemność macierzy RAID 5 z 4 dysków po 2 TB</p>
+<pre class="term">(4 − 1) · 2 TB = <b>6 TB</b></pre></div>
+<h3>W Windows (diskmgmt.msc, dyski dynamiczne)</h3>
+<dl><dt>wolumin rozłożony</dt><dd>= RAID 0</dd>
+<dt>wolumin lustrzany</dt><dd>= RAID 1</dd>
+<dt>wolumin RAID-5</dt><dd>= RAID 5 (tylko Windows Server)</dd>
+<dt>wolumin łączony</dt><dd>dyski jeden po drugim, bez szybkości i ochrony (JBOD)</dd></dl>`,
+  trap: "RAID 0 to nie kopia zapasowa. Żaden RAID nie zastępuje backupu." },
 { id: "montaz", w: "assembly", wt: "Złóż komputer w dobrej kolejności", qx: "Kabel kosztuje", t: "Montaż komputera, UEFI i BHP", d: "Kolejność składania, pasta, ESD, ustawienia UEFI i bezpieczna praca.", u: ["u-s7", "u-s8", "u-s12"], qk: "[Pp]astę|Przed wymianą|porażony|gaśnic|kosz|BHP|ESD|antystatycz", img: ["paste", "esd", "cmos"],
   why: "Na teście: BHP, pasta, ESD, UEFI. W praktyce: wymiana RAM i ocena BHP przy stanowisku.",
-  body: `<h3>Zanim otworzysz obudowę</h3>
-<ol><li>Wyłącz komputer i <b>odłącz kabel zasilający</b>. Wciśnij przycisk zasilania, żeby rozładować kondensatory.</li><li>Załóż <b>opaskę antystatyczną</b> (ESD) i podłącz ją do metalowej części obudowy. Wyładowanie elektrostatyczne, którego nawet nie poczujesz, potrafi uszkodzić pamięć.</li><li>Pracuj na macie antystatycznej, części trzymaj za krawędzie.</li></ol>
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>przed otwarciem: <b>odłącz zasilanie</b>, opaska antystatyczna</li><li>kolejność: procesor, pasta, chłodzenie, RAM, M.2, płyta do obudowy</li><li>UEFI: klawisz Del albo F2</li><li>porażenie: najpierw odłącz prąd</li></ul></div>
+<h3>Zanim otworzysz obudowę</h3>
+<ol class="steps"><li>Wyłącz komputer i wyjmij kabel zasilający.</li>
+<li>Wciśnij przycisk Power, żeby rozładować kondensatory.</li>
+<li>Załóż opaskę antystatyczną (ESD), podepnij do metalu obudowy. Części trzymaj za krawędzie.</li></ol>
 <h3>Kolejność składania</h3>
-<ol><li>Procesor do gniazda (trójkącik na rogu do trójkącika na gnieździe, bez siły).</li><li>Cienka warstwa <b>pasty termoprzewodzącej</b> na procesor (kropla wielkości ziarnka grochu) i chłodzenie.</li><li>RAM, aż klikną zatrzaski. Dysk M.2.</li><li>Płyta do obudowy na dystansach. Zasilacz, dyski SATA, karta graficzna.</li><li>Przewody: ATX 24-pin, EPS 8-pin, panel przedni (Power SW, Reset, LED), USB, audio.</li></ol>
-<h3>UEFI (dawniej BIOS)</h3>
-<p>Wchodzisz klawiszem Del albo F2 przy starcie. Ustawiasz: kolejność rozruchu (Boot), wirtualizację (Intel VT-x, AMD SVM, potrzebna do VirtualBox), Secure Boot, tryb SATA (AHCI), hasło. Aktualizacja UEFI naprawia błędy i dodaje obsługę nowych procesorów, ale przerwana może uszkodzić płytę.</p>
-<h3>BHP i porażenie</h3>
-<p>Gdy ktoś został porażony i dalej dotyka urządzenia: <b>najpierw odłącz prąd</b> (bezpiecznik, wtyczka), dopiero potem dotykaj poszkodowanego. Urządzenia pod napięciem gasisz gaśnicą proszkową albo śniegową (CO₂), nigdy wodą. Przekreślony kosz oznacza, że sprzętu nie wolno wyrzucić do zwykłych śmieci: elektroodpady i tonery oddajesz do punktu zbiórki.</p>`,
-  trap: "Opaska ESD chroni sprzęt, nie ciebie. Przed pracą w środku i tak odłączasz zasilanie." },
+<ol class="steps"><li>Procesor: trójkącik do trójkącika, bez siły.</li>
+<li>Pasta termoprzewodząca (kropla wielkości ziarnka grochu) i chłodzenie.</li>
+<li>RAM, aż klikną zatrzaski. Dysk M.2.</li>
+<li>Płyta do obudowy na dystansach.</li>
+<li>Zasilacz, dyski SATA, karta graficzna.</li>
+<li>Kable: ATX 24-pin, EPS 8-pin, panel przedni (Power SW, Reset, LED), USB, audio.</li></ol>
+<h3>UEFI (BIOS)</h3>
+<dl><dt>Boot</dt><dd>kolejność uruchamiania, np. pendrive pierwszy</dd>
+<dt>VT-x / SVM</dt><dd>wirtualizacja (potrzebna do VirtualBox)</dd>
+<dt>Secure Boot</dt><dd>tylko podpisane systemy</dd>
+<dt>SATA mode</dt><dd>AHCI</dd></dl>
+<h3>BHP</h3>
+<dl><dt>porażenie</dt><dd>najpierw odłącz prąd (bezpiecznik, wtyczka), dopiero potem dotykaj poszkodowanego</dd>
+<dt>pożar pod napięciem</dt><dd>gaśnica proszkowa albo śniegowa (CO₂), nigdy woda</dd>
+<dt>przekreślony kosz</dt><dd>elektroodpad: do punktu zbiórki, nie do śmieci</dd></dl>`,
+  trap: "Przerwana aktualizacja UEFI może uszkodzić płytę. Nie gaś elektroniki wodą." },
 { id: "diagnostyka", t: "Uruchamianie i diagnostyka usterek", d: "POST, sygnały BIOS, test pamięci, SMART, przegrzewanie.", u: ["u-s9", "u-s15"], qk: "POST|piszczy|zapomina|MemTest|S\\.M\\.A\\.R\\.T|ciemny ekran|zawiesza", w: "post", wt: "Od przycisku do pulpitu",
   why: "Pytania typu: komputer piszczy, nie ma obrazu, zapomina ustawień. Co sprawdzasz najpierw?",
-  body: `<p>Usterkę szukasz od najprostszej przyczyny: zasilanie, kable, potem podzespoły. Zmieniasz jedną rzecz naraz.</p>
-<dl><dt>nic się nie dzieje</dt><dd>zasilanie: kabel, przełącznik zasilacza, złącze 24-pin, przycisk Power na panelu.</dd>
-<dt>piszczy i brak obrazu</dt><dd>POST znalazł błąd. Odczytaj sygnały w instrukcji płyty (AMI, Award, Phoenix mają różne kody). Często RAM albo karta graficzna.</dd>
-<dt>zapomina ustawień i godziny</dt><dd>rozładowana bateria CR2032.</dd>
-<dt>losowe zawieszenia, niebieskie ekrany</dt><dd>test pamięci (MemTest86, Diagnostyka pamięci Windows), temperatury (HWMonitor), sterowniki.</dd>
-<dt>dysk stuka, pliki się psują</dt><dd>odczytaj S.M.A.R.T. (CrystalDiskInfo, smartctl). Od razu skopiuj dane.</dd>
-<dt>wyłącza się pod obciążeniem</dt><dd>przegrzanie (kurz, zaschnięta pasta) albo za słaby zasilacz.</dd></dl>
-<div class="anal">diagnostyka to jak u lekarza: najpierw pytasz, co się dzieje, mierzysz temperaturę, a dopiero na końcu robisz drogie badania.</div>`,
-  trap: "Po zawieszeniu przy starcie po instalacji sterownika: tryb awaryjny albo „ostatnia znana dobra konfiguracja” i wycofanie sterownika, nie formatowanie dysku." },
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>szukaj od najprostszego: zasilanie, kable, potem części</li><li>zmieniaj <b>jedną rzecz naraz</b></li><li>piski przy starcie = POST znalazł błąd</li><li>gubi godzinę = bateria CR2032</li></ul></div>
+<h3>Objaw → co sprawdzić</h3>
+<dl><dt>nic się nie dzieje</dt><dd>kabel, przełącznik zasilacza, złącze 24-pin, przycisk Power</dd>
+<dt>piszczy, brak obrazu</dt><dd>POST: sygnały w instrukcji płyty (AMI, Award, Phoenix). Najczęściej RAM albo grafika</dd>
+<dt>zapomina ustawień i godziny</dt><dd>bateria CR2032</dd>
+<dt>zawieszenia, niebieskie ekrany</dt><dd>test RAM (MemTest86, Diagnostyka pamięci Windows), temperatury (HWMonitor), sterowniki</dd>
+<dt>dysk stuka, pliki się psują</dt><dd>S.M.A.R.T. (CrystalDiskInfo). Od razu skopiuj dane</dd>
+<dt>wyłącza się pod obciążeniem</dt><dd>przegrzanie (kurz, sucha pasta) albo za słaby zasilacz</dd></dl>
+<div class="anal">Jak u lekarza: najpierw pytasz, co się dzieje, mierzysz temperaturę, dopiero na końcu drogie badania.</div>
+<div class="ex"><p>komputer po uruchomieniu wydaje sygnały dźwiękowe i nie wyświetla obrazu. Wskaż kolejność czynności</p>
+<ol class="steps"><li>Policz sygnały i sprawdź w instrukcji płyty, co oznaczają.</li>
+<li>Odłącz zasilanie, wyjmij i włóż ponownie RAM (albo zostaw jeden moduł).</li>
+<li>Sprawdź kartę graficzną i kabel monitora.</li></ol></div>`,
+  trap: "Najpierw kopia danych, potem naprawa dysku. Nie wymieniaj kilku części naraz." },
 { id: "peryferia", qc: "sprzet", t: "Drukarki, skanery i monitory", d: "Jak drukuje laserówka, atramentówka, igłówka, termiczna. Skaner, OCR, monitor.", u: ["u-s10", "u-s13"], qk: "[Dd]ruk|[Ss]kan|OCR|[Mm]onitor|QHD|matrycy|RAMDAC|dpi", w: "laser", wt: "Drukarka laserowa krok po kroku", img: ["laser", "inkjet", "dotmatrix", "thermal"],
   why: "2–3 pytania: typ drukarki do zadania, materiały eksploatacyjne, usterki wydruku, parametry monitora.",
-  body: `<h3>Drukarki</h3>
-<dl><dt>laserowa</dt><dd>toner (proszek), bęben światłoczuły, grzałka utrwalająca. Szybka i tania w druku tekstu. Blady wydruk: kończy się toner. Smugi w pionie: porysowany bęben.</dd>
-<dt>atramentowa</dt><dd>tusz w kropelkach. Termiczna (HP, Canon) podgrzewa tusz i wyrzuca kroplę pęcherzykiem pary, piezoelektryczna (Epson) wyrzuca ją drganiem kryształu. Dobra do zdjęć. Paski na wydruku: czyszczenie głowic, potem kalibracja (wyrównanie).</dd>
-<dt>igłowa</dt><dd>igły uderzają w taśmę barwiącą. Głośna, ale jako jedyna drukuje przez kalkę kilka kopii naraz (faktury).</dd>
-<dt>termiczna</dt><dd>papier ciemnieje od ciepła: paragony, etykiety. Bez tuszu i tonera.</dd>
-<dt>ploter</dt><dd>duże formaty: projekty, mapy, plakaty.</dd></dl>
-<p>Rozdzielczość drukarki i skanera podaje się w <b>dpi</b> (punkty na cal).</p>
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>laserowa: toner, bęben, grzałka</li><li>atramentowa: tusz, głowice</li><li>igłowa: kopie przez kalkę</li><li>termiczna: paragony, bez tuszu</li><li>dpi = rozdzielczość druku i skanu</li></ul></div>
+<h3>Drukarki</h3>
+<dl><dt>laserowa</dt><dd>toner, bęben światłoczuły, grzałka. Blady wydruk = toner. Pionowe smugi = bęben</dd>
+<dt>atramentowa</dt><dd>tusz w kropelkach. Termiczna (HP, Canon) albo piezoelektryczna (Epson). Paski = czyszczenie głowic, potem kalibracja</dd>
+<dt>igłowa</dt><dd>igły uderzają w taśmę. Głośna, drukuje kilka kopii przez kalkę</dd>
+<dt>termiczna</dt><dd>papier ciemnieje od ciepła: paragony, etykiety</dd>
+<dt>ploter</dt><dd>duże formaty: projekty, mapy</dd></dl>
 <h3>Skaner</h3>
-<p>W skanerze płaskim światło odbite od kartki trafia na przetwornik CCD albo CIS, który zamienia je na sygnał elektryczny. <b>ADF</b> to podajnik na wiele kartek. <b>OCR</b> to program, który zamienia skan tekstu na tekst do edycji.</p>
+<dl><dt>CCD / CIS</dt><dd>przetwornik światła na sygnał elektryczny</dd>
+<dt>ADF</dt><dd>podajnik wielu kartek</dd>
+<dt>OCR</dt><dd>zamienia skan tekstu na tekst do edycji</dd></dl>
 <h3>Monitor</h3>
-<p>Rozdzielczość: Full HD 1920 × 1080, QHD 2560 × 1440, 4K UHD 3840 × 2160. Odświeżanie w Hz (60, 144), czas reakcji w ms, jasność w cd/m². Matryce: TN (szybka, kiepskie kolory), IPS (dobre kolory i kąty), VA (głęboka czerń), OLED (każdy piksel świeci sam).</p>`,
-  trap: "Toner jest w laserowej, taśma w igłowej, tusz w atramentowej. Pytanie o kalkę to zawsze drukarka igłowa." },
+<dl><dt>Full HD / QHD / 4K</dt><dd>1920 × 1080 / 2560 × 1440 / 3840 × 2160</dd>
+<dt>Hz, ms, cd/m²</dt><dd>odświeżanie, czas reakcji, jasność</dd>
+<dt>TN / IPS / VA / OLED</dt><dd>szybka / dobre kolory / głęboka czerń / każdy piksel świeci sam</dd></dl>`,
+  trap: "Smugi w laserowej to bęben, paski w atramentowej to głowice." },
 { id: "zasilanie", w: "psu", wt: "Kalkulator zasilacza i UPS", w2: "ups", wt2: "Co robi UPS, gdy zabraknie prądu", qx: "Kabel kosztuje", t: "Zasilacz i UPS", d: "Moc zasilacza, sprawność 80 PLUS, W i VA, rodzaje UPS.", u: ["u-s11"], qk: "[Zz]asilacz|UPS|80 PLUS|VA", img: ["psu", "ups"],
   why: "Pytania o dobór mocy, oznaczenie 80 PLUS i typy UPS.",
-  body: `<p>Zasilacz ATX zamienia 230 V AC na napięcia stałe: 12 V (procesor, karta graficzna), 5 V i 3,3 V. Moc dobierasz z sumy poboru podzespołów plus 20–30% zapasu.</p>
-<p><b>80 PLUS</b> (Bronze, Silver, Gold, Platinum, Titanium) mówi o sprawności: ile prądu z gniazdka zamienia na prąd dla komputera, a ile traci na ciepło. Gold to ok. 90%.</p>
-<h3>W czy VA</h3>
-<p>Waty (W) to moc czynna, którą urządzenie naprawdę zużywa. Woltoampery (VA) to moc pozorna. UPS opisuje się zwykle w VA, a moc w W jest mniejsza (np. 1000 VA ≈ 600 W). Zasilacz 650 W to 0,65 kW.</p>
-<h3>UPS, czyli zasilacz awaryjny</h3>
-<dl><dt>offline (standby)</dt><dd>przełącza na baterię dopiero po zaniku prądu. Najtańszy, krótka przerwa przy przełączeniu.</dd>
-<dt>line-interactive</dt><dd>dodatkowo wyrównuje wahania napięcia (AVR). Typowy do biura.</dd>
-<dt>online (podwójna konwersja)</dt><dd>sprzęt zawsze zasilany z falownika, zero przerwy. Do serwerów.</dd></dl>
-<p>Listwa przeciwprzepięciowa chroni przed skokami napięcia (np. po burzy), ale nie podtrzyma zasilania.</p>
-<p>Pobór całego komputera z gniazdka zmierzysz watomierzem włożonym między gniazdko a wtyczkę.</p>`,
-  trap: "UPS 1000 VA nie da 1000 W. Do serwerowni wybierasz UPS online." }
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>zasilacz ATX: 230 V AC → 12 V, 5 V, 3,3 V DC</li><li>moc: suma podzespołów + 20–30%</li><li>UPS: offline &lt; line-interactive &lt; online</li><li>VA to nie W (1000 VA ≈ 600 W)</li></ul></div>
+<h3>Zasilacz</h3>
+<dl><dt>12 V</dt><dd>procesor, karta graficzna</dd>
+<dt>80 PLUS</dt><dd>sprawność: Bronze, Silver, Gold (ok. 90%), Platinum, Titanium</dd>
+<dt>W</dt><dd>moc czynna, naprawdę zużyta</dd>
+<dt>VA</dt><dd>moc pozorna; UPS opisuje się w VA</dd></dl>
+<div class="ex"><p>dobierz moc zasilacza dla zestawu pobierającego łącznie 450 W</p>
+<pre class="term">450 W + 30% = 585 W  <i>→ zasilacz 600–650 W</i></pre></div>
+<h3>UPS (zasilacz awaryjny)</h3>
+<dl><dt>offline (standby)</dt><dd>przełącza na baterię po zaniku prądu. Najtańszy, krótka przerwa</dd>
+<dt>line-interactive</dt><dd>wyrównuje wahania napięcia (AVR). Do biura</dd>
+<dt>online</dt><dd>zawsze z falownika, zero przerwy. Do serwerów</dd></dl>
+<dl><dt>listwa przeciwprzepięciowa</dt><dd>chroni przed skokami napięcia, ale nie podtrzyma zasilania</dd>
+<dt>watomierz</dt><dd>mierzy pobór całego komputera z gniazdka</dd></dl>`,
+  trap: "UPS 1000 VA nie uciągnie 1000 W. Listwa to nie UPS." }
 ]],
 ["Windows na stacji roboczej", "monitor", [
 { id: "win-instalacja", w: "wininst", wt: "Co instalator robi z dyskiem", t: "Instalacja, partycje i konta lokalne", d: "Instalacja Windows, partycje, konto lokalne, aktualizacje i sterowniki.", u: ["u-w1", "u-w2"], qk: "net user|lusrmgr|diskpart|[Pp]artycje z wiersza|Administrator w Windows|TPM",
