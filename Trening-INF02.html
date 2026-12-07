@@ -4703,8 +4703,8 @@ P = U · I = 12 · 25 = <b>300 W</b></pre></div>
 <ol class="steps"><li>Win + R → <code>lusrmgr.msc</code> → Użytkownicy → prawy klik → Nowy użytkownik.</li>
 <li>Nazwa, hasło. Odznacz „musi zmienić hasło”, zaznacz <b>Hasło nigdy nie wygasa</b>.</li>
 <li>Dwuklik na konto → karta <b>Członek grupy</b> → Dodaj → Administratorzy.</li></ol>
-<pre class="term"><b>C:\&gt;</b> net user uczen Haslo123 /add
-<b>C:\&gt;</b> net localgroup Administratorzy uczen /add
+<pre class="term"><b>C:\\&gt;</b> net user uczen Haslo123 /add
+<b>C:\\&gt;</b> net localgroup Administratorzy uczen /add
 <i>to samo w wierszu poleceń (jako administrator)</i></pre></div>
 <details class="more"><summary>Rzadziej, ale bywa na teście</summary>
 <dl><dt>Windows Home</dt><dd>nie dołączy do domeny, brak lusrmgr.msc i gpedit.msc</dd>
@@ -4722,8 +4722,8 @@ P = U · I = 12 · 25 = <b>300 W</b></pre></div>
 <li>Prawy klik na kartę (np. Ethernet) → Właściwości → <b>Protokół internetowy w wersji 4</b> → Właściwości.</li>
 <li>Użyj następującego adresu: 192.168.10.20, maska <b>255.255.255.0</b> (to jest /24), brama 192.168.10.1.</li>
 <li>Preferowany serwer DNS: 8.8.8.8 → OK.</li></ol>
-<pre class="term"><b>C:\&gt;</b> ipconfig /all
-<b>C:\&gt;</b> ping 192.168.10.1</pre></div>
+<pre class="term"><b>C:\\&gt;</b> ipconfig /all
+<b>C:\\&gt;</b> ping 192.168.10.1</pre></div>
 <h3>Polecenia do sieci</h3>
 <dl><dt>ipconfig</dt><dd>adres, maska, brama</dd>
 <dt>ipconfig /all</dt><dd>to samo plus MAC, DNS, DHCP</dd>
@@ -4749,12 +4749,12 @@ P = U · I = 12 · 25 = <b>300 W</b></pre></div>
 <dt>Odczyt i wykonanie</dt><dd>otwieranie i uruchamianie programów</dd>
 <dt>Odczyt</dt><dd>tylko oglądanie</dd>
 <dt>Zapis</dt><dd>tworzenie plików, bez usuwania</dd></dl>
-<div class="ex"><p>do folderu C:\Projekty grupa Projektanci ma mieć prawo modyfikacji, a grupa Goscie tylko odczyt; folder udostępnij w sieci jako Projekty</p>
+<div class="ex"><p>do folderu C:\\Projekty grupa Projektanci ma mieć prawo modyfikacji, a grupa Goscie tylko odczyt; folder udostępnij w sieci jako Projekty</p>
 <ol class="steps"><li>Prawy klik na folder → Właściwości → <b>Zabezpieczenia</b> → Edytuj.</li>
 <li>Dodaj → Projektanci → zaznacz <b>Modyfikacja</b>.</li>
 <li>Dodaj → Goscie → zostaw <b>Odczyt</b>.</li>
 <li>Karta <b>Udostępnianie</b> → Udostępnianie zaawansowane → Udostępnij ten folder → Uprawnienia → Wszyscy: Pełna kontrola (dokładne prawa robi NTFS).</li></ol>
-<p>Z innego komputera: Win + R → <code>\\SERWER\Projekty</code>.</p></div>
+<p>Z innego komputera: Win + R → <code>\\\\SERWER\\Projekty</code>.</p></div>
 <h3>Jak liczyć wynik</h3>
 <div class="anal">Udział daje Zmianę, NTFS daje Odczyt → przez sieć masz <b>Odczyt</b> (mniejsze). Siedząc przy komputerze liczy się tylko NTFS.</div>
 <details class="more"><summary>Rzadziej, ale bywa na teście</summary>
@@ -4812,8 +4812,8 @@ P = U · I = 12 · 25 = <b>300 W</b></pre></div>
 <ol class="steps"><li>Win + R → <code>sysdm.cpl</code> → karta <b>Ochrona systemu</b>.</li>
 <li>Jeśli ochrona dysku C: jest wyłączona: Konfiguruj → Włącz ochronę systemu.</li>
 <li><b>Utwórz</b> → wpisz Egzamin → Utwórz.</li></ol></div>
-<div class="ex"><p>wykonaj kopię folderu C:\Dane na dysk E:</p>
-<pre class="term"><b>C:\&gt;</b> robocopy C:\Dane E:\Kopia /E
+<div class="ex"><p>wykonaj kopię folderu C:\\Dane na dysk E:</p>
+<pre class="term"><b>C:\\&gt;</b> robocopy C:\\Dane E:\\Kopia /E
 <i>/E kopiuje też podfoldery, także puste</i></pre>
 <p>Na Windows Server: rola <b>Kopia zapasowa systemu Windows Server</b> → <code>wbadmin.msc</code>.</p></div>
 <details class="more"><summary>Rzadziej, ale bywa na teście</summary>
@@ -4849,7 +4849,7 @@ P = U · I = 12 · 25 = <b>300 W</b></pre></div>
 <h3>Komputer w domenie</h3>
 <ol class="steps"><li>Na kliencie jako DNS wpisz <b>adres serwera</b>. Bez tego domena się nie znajdzie.</li>
 <li>Win + R → <code>sysdm.cpl</code> → Zmień → <b>Domena</b> → firma.local → podaj login i hasło Administratora domeny → restart.</li>
-<li>Na ekranie logowania: Inny użytkownik → <code>FIRMA\jkowalski</code>.</li></ol>
+<li>Na ekranie logowania: Inny użytkownik → <code>FIRMA\\jkowalski</code>.</li></ol>
 <details class="more"><summary>Rzadziej, ale bywa na teście</summary>
 <dl><dt>grupa globalna</dt><dd>konta z tej domeny (na egzaminie prawie zawsze ta)</dd>
 <dt>grupa lokalna domeny</dt><dd>do nadawania uprawnień w domenie</dd>
@@ -4901,7 +4901,7 @@ P = U · I = 12 · 25 = <b>300 W</b></pre></div>
 <li>Prawy klik <b>Strefy wyszukiwania wstecznego</b> → Nowa strefa → Podstawowa → IPv4 → identyfikator sieci <b>192.168.10</b> → Dalej do końca.</li>
 <li>Rozwiń <b>Strefy wyszukiwania do przodu</b> → prawy klik na firma.local → <b>Nowy host (A)</b> → nazwa www, adres 192.168.10.1, zaznacz <b>Utwórz skojarzony rekord wskaźnika (PTR)</b>.</li>
 <li>Prawy klik na firma.local → <b>Nowy alias (CNAME)</b> → intranet → wskaż www.firma.local.</li></ol>
-<pre class="term"><b>C:\&gt;</b> nslookup intranet.firma.local
+<pre class="term"><b>C:\\&gt;</b> nslookup intranet.firma.local
 <i>Address: 192.168.10.1</i></pre></div>
 <details class="more"><summary>Rzadziej, ale bywa na teście</summary>
 <dl><dt>NS</dt><dd>serwer nazw strefy</dd>
@@ -4921,8 +4921,8 @@ P = U · I = 12 · 25 = <b>300 W</b></pre></div>
 <li>Prawy klik na nowe GPO → <b>Edytuj</b>.</li>
 <li><span class="path">Konfiguracja użytkownika → Zasady → Szablony administracyjne → Panel sterowania</span>.</li>
 <li>Dwuklik <b>Zabroń dostępu do Panelu sterowania i ustawień komputera</b> → Włączone → OK.</li></ol>
-<pre class="term"><b>C:\&gt;</b> gpupdate /force
-<b>C:\&gt;</b> gpresult /r</pre>
+<pre class="term"><b>C:\\&gt;</b> gpupdate /force
+<b>C:\\&gt;</b> gpresult /r</pre>
 <p>Po <code>gpupdate</code> wyloguj się i zaloguj. <code>gpresult /r</code> pokaże nazwę Twojego GPO.</p></div>
 <h3>Gdzie szukać ustawień z arkuszy</h3>
 <dl><dt>Panel sterowania</dt><dd>Konfiguracja użytkownika → Szablony administracyjne → Panel sterowania</dd>
@@ -4938,17 +4938,17 @@ P = U · I = 12 · 25 = <b>300 W</b></pre></div>
   why: "Arkusze z serwerem plików: udział z uprawnieniami, profil mobilny albo folder domowy, czasem limit miejsca.",
   body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>udział: Właściwości folderu → Udostępnianie → Udostępnianie zaawansowane</li><li>prawa: karta <b>Zabezpieczenia</b> (NTFS)</li><li>profil mobilny i folder macierzysty: dwuklik na konto w <code>dsa.msc</code> → karta <b>Profil</b></li></ul></div>
 <h3>Udział na serwerze</h3>
-<ol class="steps"><li>Utwórz folder, np. C:\Dane. Prawy klik → Właściwości → <b>Udostępnianie</b> → Udostępnianie zaawansowane.</li>
+<ol class="steps"><li>Utwórz folder, np. C:\\Dane. Prawy klik → Właściwości → <b>Udostępnianie</b> → Udostępnianie zaawansowane.</li>
 <li>Zaznacz <b>Udostępnij ten folder</b>, wpisz nazwę udziału. Znak <b>$</b> na końcu (Dane$) ukrywa udział.</li>
 <li>Uprawnienia udziału: daj szeroko (np. Użytkownicy uwierzytelnieni: Pełna kontrola).</li>
 <li>Dokładne prawa ustaw na karcie <b>Zabezpieczenia</b>: Edytuj → Dodaj grupę → zaznacz np. Modyfikacja.</li></ol>
 <h3>Profil mobilny i folder domowy</h3>
 <p><b>Profil mobilny</b>: pulpit i dokumenty użytkownika leżą na serwerze, więc ma je na każdym komputerze w domenie. <b>Folder macierzysty</b>: prywatny dysk sieciowy, np. H:.</p>
 <div class="ex"><p>dla konta anowak skonfiguruj profil mobilny w udziale profile$ oraz folder macierzysty w udziale domowe$, mapowany jako H:</p>
-<ol class="steps"><li>Utwórz C:\Profile i C:\Domowe, udostępnij jako <b>profile$</b> i <b>domowe$</b>. Użytkownicy domeny muszą mieć prawo zapisu.</li>
+<ol class="steps"><li>Utwórz C:\\Profile i C:\\Domowe, udostępnij jako <b>profile$</b> i <b>domowe$</b>. Użytkownicy domeny muszą mieć prawo zapisu.</li>
 <li><code>dsa.msc</code> → dwuklik anowak → karta <b>Profil</b>.</li>
-<li>Ścieżka profilu: <code>\\SERWER\profile$\%username%</code></li>
-<li>Folder macierzysty: <b>Połącz</b> H: <b>Do</b> <code>\\SERWER\domowe$\%username%</code> → OK.</li>
+<li>Ścieżka profilu: <code>\\\\SERWER\\profile$\\%username%</code></li>
+<li>Folder macierzysty: <b>Połącz</b> H: <b>Do</b> <code>\\\\SERWER\\domowe$\\%username%</code> → OK.</li>
 <li>Test: zaloguj się na kliencie jako anowak i wyloguj. Na serwerze pojawi się folder profilu.</li></ol></div>
 <h3>Przydział miejsca (limit)</h3>
 <p>Właściwości dysku → karta <b>Przydział</b> → włącz, wpisz limit i próg ostrzeżenia, zaznacz „Odmawiaj miejsca na dysku użytkownikom przekraczającym limit”.</p>
@@ -4963,11 +4963,11 @@ P = U · I = 12 · 25 = <b>300 W</b></pre></div>
   why: "Witryna IIS na porcie bywa w praktyce. Na teście: która rola serwera do czego.",
   body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>rola <b>Serwer sieci Web (IIS)</b></li><li><code>inetmgr</code> → Dodaj witrynę: folder i port</li><li>test w przeglądarce: <code>http://adres:port</code></li></ul></div>
 <h3>Strona WWW w IIS</h3>
-<div class="ex"><p>utwórz witrynę z folderu C:\www dostępną na porcie 8080, z plikiem index.html</p>
+<div class="ex"><p>utwórz witrynę z folderu C:\\www dostępną na porcie 8080, z plikiem index.html</p>
 <ol class="steps"><li>Menedżer serwera → Dodaj role i funkcje → <b>Serwer sieci Web (IIS)</b> → Instaluj.</li>
-<li>Utwórz C:\www. W Notatniku zapisz plik <b>index.html</b> (typ: Wszystkie pliki, żeby nie wyszło index.html.txt).</li>
+<li>Utwórz C:\\www. W Notatniku zapisz plik <b>index.html</b> (typ: Wszystkie pliki, żeby nie wyszło index.html.txt).</li>
 <li>Win + R → <code>inetmgr</code> → rozwiń serwer → prawy klik <b>Witryny</b> → Dodaj witrynę.</li>
-<li>Nazwa, ścieżka fizyczna C:\www, port <b>8080</b> → OK.</li>
+<li>Nazwa, ścieżka fizyczna C:\\www, port <b>8080</b> → OK.</li>
 <li>Test: przeglądarka → <code>http://192.168.10.1:8080</code>.</li></ol>
 <p>Na porcie 80 najpierw zatrzymaj Default Web Site, bo zajmuje ten port.</p></div>
 <h3>Która rola do czego</h3>
@@ -5364,7 +5364,7 @@ rozgłoszenie  192.168.10.95</pre>
 <dt>RIP</dt><dd>dynamiczny, liczy przeskoki, max 15</dd>
 <dt>OSPF</dt><dd>dynamiczny, liczy koszt łącza, większe sieci</dd></dl>
 <div class="ex"><p>dodaj na stacji trasę statyczną do sieci 10.0.0.0/24 przez ruter 192.168.10.254</p>
-<pre class="term"><b>C:\&gt;</b> route add 10.0.0.0 mask 255.255.255.0 192.168.10.254
+<pre class="term"><b>C:\\&gt;</b> route add 10.0.0.0 mask 255.255.255.0 192.168.10.254
 <b>$</b> sudo ip route add 10.0.0.0/24 via 192.168.10.254
 <i>pierwsza linia Windows, druga Linux</i></pre></div>
 <h3>NAT</h3>
@@ -5462,7 +5462,7 @@ rozgłoszenie  192.168.10.95</pre>
 <li>Wybierz sterownik → nazwa → <b>Drukuj stronę testową</b>.</li></ol></div>
 <h3>Udostępnienie drukarki</h3>
 <ol class="steps"><li>Drukarka → Właściwości drukarki → karta <b>Udostępnianie</b> → Udostępnij tę drukarkę → nazwa.</li>
-<li>Na innym komputerze: Win + R → <code>\\KOMPUTER</code> → dwuklik na drukarkę.</li></ol>
+<li>Na innym komputerze: Win + R → <code>\\\\KOMPUTER</code> → dwuklik na drukarkę.</li></ol>
 <details class="more"><summary>Rzadziej, ale bywa na teście</summary>
 <dl><dt>port 9100</dt><dd>druk bezpośredni (RAW)</dd>
 <dt>IPP</dt><dd>drukowanie przez HTTP, port 631</dd>
@@ -5500,60 +5500,156 @@ rozgłoszenie  192.168.10.95</pre>
 ["Praktyka: diagnostyka, kosztorys, skrypty", "file-text", [
 { id: "diag-praktyka", w: "cpuz", wt: "Odczytaj parametry z CPU-Z", t: "Diagnostyka komputera na egzaminie", d: "CPU-Z, GPU-Z, CrystalDiskInfo, smartctl, tabela parametrów i ocena wymagań.", u: ["u-d1", "u-d2", "u-d3", "u-d8"], qk: "dxdiag|CrystalDisk|MemTest|smartctl",
   why: "Od 2025 w każdej sesji: odczytaj parametry, wpisz do tabeli zgodnie ze zrzutami, oceń, czy komputer spełnia wymagania programu.",
-  body: `<h3>Programy</h3>
-<dl><dt>CPU-Z</dt><dd>karta CPU: nazwa procesora, rdzenie (Cores), wątki (Threads), gniazdo (Package), taktowanie. Mainboard: płyta i chipset. Memory: typ RAM (DDR4), rozmiar, tryb (Dual). SPD: każdy moduł osobno.</dd>
-<dt>GPU-Z</dt><dd>karta graficzna: model, pamięć, sterownik.</dd>
-<dt>CrystalDiskInfo</dt><dd>dyski: model, pojemność, interfejs, stan (Dobry), temperatura, godziny pracy.</dd>
-<dt>smartctl, lsblk, lscpu, free -h</dt><dd>to samo na Linuksie (<code>sudo smartctl -a /dev/sda</code>).</dd>
-<dt>msinfo32, dxdiag, Menedżer zadań</dt><dd>wbudowane w Windows.</dd></dl>
-<h3>Tabela</h3>
-<p>Wpisujesz dokładnie to, co pokazuje program i zrzut ekranu. Jedna niezgodna wartość może unieważnić cały punkt. Jeśli program czegoś nie odczyta, piszesz „brak danych”, jak każe zadanie.</p>
-<h3>Ocena wymagań</h3>
-<p>Porównujesz parametry z wymaganiami programu z zadania (np. RAM min. 16 GB, procesor min. 6 rdzeni, dysk SSD). Piszesz, czy komputer je spełnia, a jeśli nie, <b>co konkretnie wymienić albo dołożyć</b> i dlaczego (np. „dołożyć moduł DDR4 8 GB, bo program wymaga 16 GB, a jest 8 GB”).</p>
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li><b>CPU-Z</b>: procesor, płyta, RAM</li><li><b>CrystalDiskInfo</b>: dysk i jego stan</li><li>wpisuj do tabeli <b>dokładnie</b> to, co pokazuje program</li><li>ocena: spełnia / nie spełnia i co wymienić</li></ul></div>
+<h3>Gdzie co odczytać</h3>
+<dl><dt>CPU-Z → CPU</dt><dd>nazwa procesora, Cores (rdzenie), Threads (wątki), Package (gniazdo), taktowanie</dd>
+<dt>CPU-Z → Mainboard</dt><dd>model płyty i chipset</dd>
+<dt>CPU-Z → Memory</dt><dd>typ RAM (DDR4), rozmiar, Dual/Single</dd>
+<dt>CPU-Z → SPD</dt><dd>każdy moduł RAM osobno</dd>
+<dt>GPU-Z</dt><dd>karta graficzna, pamięć, sterownik</dd>
+<dt>CrystalDiskInfo</dt><dd>model dysku, pojemność, interfejs, stan (Dobry), temperatura</dd>
+<dt>msinfo32, Menedżer zadań</dt><dd>wbudowane w Windows, gdy brak programów</dd></dl>
+<pre class="term"><b>$</b> lscpu        <i>procesor w Linuksie</i>
+<b>$</b> free -h      <i>pamięć RAM</i>
+<b>$</b> lsblk        <i>dyski i partycje</i></pre>
+<div class="ex"><p>sprawdź, czy komputer spełnia wymagania programu: RAM min. 16 GB, procesor min. 6 rdzeni, dysk SSD. Jeśli nie, zaproponuj modernizację</p>
+<p>Przykład odpowiedzi: „RAM 8 GB – nie spełnia. Dołożyć moduł DDR4 8 GB, bo program wymaga 16 GB. Procesor 6 rdzeni – spełnia. Dysk SSD – spełnia.”</p></div>
 <h3>Wymiana pamięci</h3>
-<p>Wyłącz i odłącz zasilanie, opaska ESD, rozchyl zatrzaski, wyjmij moduł, nowy włóż zgodnie z wycięciem, aż zatrzaski się zamkną. Zgłoś egzaminatorowi, uruchom i sprawdź w UEFI albo CPU-Z, czy pamięć jest widoczna.</p>`,
-  trap: "Nie zaokrąglaj i nie tłumacz wartości z programu, chyba że zadanie tak każe. Zrzut ekranu musi pokazywać to, co wpisałeś." },
+<ol class="steps"><li>Wyłącz, odłącz zasilanie, opaska ESD.</li>
+<li>Rozchyl zatrzaski, wyjmij moduł.</li>
+<li>Nowy włóż zgodnie z wycięciem, aż zatrzaski się zamkną.</li>
+<li>Zgłoś egzaminatorowi, uruchom, sprawdź w UEFI albo CPU-Z.</li></ol>`,
+  trap: "Jedna przepisana źle wartość może zabrać cały punkt. Jeśli program czegoś nie pokazuje, wpisz „brak danych”." },
 { id: "skrypty", w: "batrun", wt: "Skrypt wykonywany linia po linii", t: "Skrypty .bat i bash", d: "echo, zmienne, pytanie o dane, parametry, if, pętla for, uruchamianie.", u: ["u-d5", "u-d6"], qk: "skrypcie|\\.bat",
   why: "Skrypty pojawiają się w arkuszach od 2026 coraz częściej: prosty .bat albo skrypt bash z parametrami.",
-  body: `<h3>Plik .bat (Windows)</h3>
-<p>Piszesz w Notatniku i zapisujesz z rozszerzeniem .bat (Zapisz jako → Wszystkie pliki, żeby nie powstało skrypt.bat.txt).</p>
-<dl><dt>@echo off</dt><dd>nie pokazuj poleceń, tylko wyniki.</dd><dt>echo tekst</dt><dd>wypisz tekst.</dd><dt>set /p imie=Podaj imie: </dt><dd>zapytaj i zapisz odpowiedź w zmiennej.</dd><dt>%imie%</dt><dd>użyj zmiennej. %1, %2 to parametry podane przy uruchomieniu.</dd><dt>if "%imie%"=="Jan" echo Czesc</dt><dd>warunek.</dd><dt>for /L %%i in (1,1,5) do echo %%i</dt><dd>pętla od 1 do 5 (w pliku %%i, w konsoli %i).</dd><dt>pause</dt><dd>czekaj na klawisz.</dd></dl>
-<p>Przykład: <code>mkdir "%USERPROFILE%\\Desktop\\%nazwa%"</code> i <code>ipconfig /all &gt; "%USERPROFILE%\\Desktop\\%nazwa%\\siec.txt"</code>.</p>
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>.bat: <code>@echo off</code>, <code>echo</code>, <code>set /p</code>, <code>%zmienna%</code>, <code>pause</code></li><li>bash: <code>#!/bin/bash</code>, <code>$1</code>, <code>echo</code>, <code>read</code></li><li>uruchom bash: <code>chmod +x skrypt.sh</code>, potem <code>./skrypt.sh</code></li></ul></div>
+<h3>Plik .bat (Windows)</h3>
+<p>Notatnik → Zapisz jako → typ <b>Wszystkie pliki</b> → nazwa.bat (inaczej wyjdzie .bat.txt).</p>
+<dl><dt>@echo off</dt><dd>nie pokazuj poleceń, tylko wyniki</dd>
+<dt>echo tekst</dt><dd>wypisz tekst</dd>
+<dt>set /p imie=Podaj imie:</dt><dd>zapytaj i zapisz w zmiennej</dd>
+<dt>%imie%</dt><dd>użyj zmiennej</dd>
+<dt>%1, %2</dt><dd>parametry podane przy uruchomieniu</dd>
+<dt>pause</dt><dd>czekaj na klawisz</dd></dl>
+<div class="ex"><p>napisz skrypt, który pyta o nazwę, tworzy na pulpicie folder o tej nazwie i zapisuje do niego konfigurację sieci w pliku siec.txt</p>
+<pre class="term">@echo off
+set /p nazwa=Podaj nazwe folderu:
+mkdir "%USERPROFILE%\\Desktop\\%nazwa%"
+ipconfig /all &gt; "%USERPROFILE%\\Desktop\\%nazwa%\\siec.txt"
+echo Gotowe
+pause</pre></div>
 <h3>Skrypt bash (Linux)</h3>
-<dl><dt>#!/bin/bash</dt><dd>pierwsza linia: którym programem uruchomić skrypt.</dd><dt>$1, $2, $#</dt><dd>parametry i ich liczba. $0 to nazwa skryptu.</dd><dt>read -p "Imie: " imie</dt><dd>zapytaj o dane.</dd><dt>echo "Czesc $imie"</dt><dd>wypisz.</dd><dt>if [ $# -ne 2 ]; then … fi</dt><dd>warunek (spacje przy nawiasach są obowiązkowe).</dd><dt>for i in $(seq 1 $2); do mkdir "$1$i"; done</dt><dd>pętla.</dd></dl>
-<p>Uruchomienie: <code>chmod +x skrypt.sh</code>, potem <code>./skrypt.sh projekt 3</code>. Gotowe przykłady masz w zakładce <a href="#lab">Lab</a> (ćwiczenia G i H).</p>`,
-  trap: "W bash nie ma spacji wokół znaku = przy przypisaniu: imie=Jan, nie imie = Jan." }
+<dl><dt>#!/bin/bash</dt><dd>pierwsza linia</dd>
+<dt>$1, $2</dt><dd>parametry. $# to ich liczba</dd>
+<dt>read -p "Imie: " imie</dt><dd>zapytaj o dane</dd>
+<dt>echo "Czesc $imie"</dt><dd>wypisz</dd></dl>
+<div class="ex"><p>napisz skrypt, który tworzy tyle katalogów, ile podano w drugim parametrze, o nazwie z pierwszego parametru i numerem (projekt1, projekt2…)</p>
+<pre class="term">#!/bin/bash
+for i in $(seq 1 $2); do
+  mkdir "$1$i"
+done
+<i>uruchomienie:</i>
+<b>$</b> chmod +x skrypt.sh
+<b>$</b> ./skrypt.sh projekt 3</pre></div>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>if "%imie%"=="Jan" echo Czesc</dt><dd>warunek w .bat</dd>
+<dt>for /L %%i in (1,1,5) do echo %%i</dt><dd>pętla 1–5 w .bat (w konsoli %i)</dd>
+<dt>if [ $# -ne 2 ]; then … fi</dt><dd>warunek w bash, spacje przy nawiasach obowiązkowe</dd>
+<dt>&gt; i &gt;&gt;</dt><dd>zapisz do pliku / dopisz na końcu</dd></dl></details>
+<p>Gotowe przykłady są w zakładce Lab (ćwiczenia G i H).</p>`,
+  trap: "W pliku .bat pętla używa %%i, w konsoli %i. Bez chmod +x skrypt bash się nie uruchomi." }
 ]],
 ["Bezpieczeństwo i licencje", "shield-check", [
 { id: "zagrozenia", w: "phish", wt: "Znajdź oznaki phishingu", w2: "threat", wt2: "Co to za zagrożenie?", t: "Zagrożenia i ochrona", d: "Wirus, robak, trojan, ransomware, phishing, DoS, ochrona i 2FA.", u: ["u-b1", "u-b2"], qk: "[Ss]zkodn|malware|[Aa]tak|phishing|[Zz]apora|cookie|2FA|brute|haseł|złożoności Windows",
   why: "2–3 pytania: rozpoznaj zagrożenie po opisie, wybierz sposób ochrony.",
-  body: `<dl><dt>malware</dt><dd>ogólna nazwa złośliwego oprogramowania.</dd><dt>wirus</dt><dd>dopisuje się do plików i rozprzestrzenia, gdy je uruchomisz.</dd><dt>robak (worm)</dt><dd>rozprzestrzenia się sam przez sieć, bez udziału człowieka.</dd><dt>trojan</dt><dd>udaje przydatny program, a w tle robi coś złego (np. otwiera tylne drzwi).</dd><dt>ransomware</dt><dd>szyfruje pliki i żąda okupu.</dd><dt>rootkit</dt><dd>ukrywa obecność intruza w systemie.</dd><dt>keylogger</dt><dd>zapisuje naciśnięcia klawiszy, np. hasła.</dd><dt>spyware, adware</dt><dd>szpieguje użytkownika, wyświetla reklamy.</dd><dt>phishing</dt><dd>fałszywy e-mail albo strona udająca bank, żeby wyłudzić hasło.</dd><dt>DoS, DDoS</dt><dd>zalewanie serwera ruchem, aż przestanie odpowiadać (DDoS z wielu komputerów naraz).</dd><dt>spoofing</dt><dd>podszywanie się (pod adres IP, MAC, e-mail).</dd><dt>man-in-the-middle</dt><dd>podsłuch i podmiana danych między dwiema stronami.</dd><dt>brute force</dt><dd>zgadywanie hasła po kolei.</dd></dl>
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>wirus potrzebuje uruchomienia, robak rozchodzi się sam</li><li>trojan udaje dobry program, ransomware szyfruje i żąda okupu</li><li>phishing: fałszywy mail albo strona</li><li>ochrona: aktualizacje, antywirus, zapora, silne hasła, 2FA, kopie</li></ul></div>
+<h3>Złośliwe programy</h3>
+<dl><dt>wirus</dt><dd>dopisuje się do plików, działa po uruchomieniu</dd>
+<dt>robak (worm)</dt><dd>rozprzestrzenia się sam przez sieć</dd>
+<dt>trojan</dt><dd>udaje przydatny program, w tle otwiera tylne drzwi</dd>
+<dt>ransomware</dt><dd>szyfruje pliki i żąda okupu</dd>
+<dt>keylogger</dt><dd>zapisuje naciśnięcia klawiszy</dd>
+<dt>rootkit</dt><dd>ukrywa intruza w systemie</dd>
+<dt>spyware / adware</dt><dd>szpieguje / wyświetla reklamy</dd></dl>
+<h3>Ataki</h3>
+<dl><dt>phishing</dt><dd>fałszywy e-mail lub strona, żeby wyłudzić hasło</dd>
+<dt>DoS / DDoS</dt><dd>zalewanie serwera ruchem (DDoS z wielu komputerów)</dd>
+<dt>spoofing</dt><dd>podszywanie się pod IP, MAC, e-mail</dd>
+<dt>man-in-the-middle</dt><dd>podsłuch i podmiana danych między dwiema stronami</dd>
+<dt>brute force</dt><dd>zgadywanie hasła po kolei</dd></dl>
 <h3>Ochrona</h3>
-<p>Aktualizacje systemu i programów, antywirus, zapora, silne i różne hasła (długie, z wielkimi i małymi literami, cyframi, znakami specjalnymi), uwierzytelnianie dwuskładnikowe (hasło + kod z telefonu), szyfrowanie (BitLocker, HTTPS, VPN), kopie zapasowe 3-2-1, konto bez uprawnień administratora na co dzień.</p>`,
-  trap: "Robak nie potrzebuje użytkownika, wirus tak. Pliki cookie to nie wirusy, tylko dane stron zapisane w przeglądarce." },
+<dl><dt>aktualizacje</dt><dd>systemu i programów</dd>
+<dt>antywirus i zapora</dt><dd>zawsze włączone</dd>
+<dt>silne hasło</dt><dd>długie, wielkie i małe litery, cyfry, znaki specjalne</dd>
+<dt>2FA</dt><dd>hasło + kod z telefonu</dd>
+<dt>szyfrowanie</dt><dd>BitLocker, HTTPS, VPN</dd>
+<dt>kopie 3-2-1</dt><dd>3 kopie, 2 nośniki, 1 poza firmą</dd>
+<dt>konto bez admina</dt><dd>na co dzień pracuj jako zwykły użytkownik</dd></dl>`,
+  trap: "Robak nie potrzebuje użytkownika, wirus tak. Antywirus nie chroni przed phishingiem, chroni ostrożność." },
 { id: "licencje", w: "lic", wt: "Rozpoznaj licencję", qx: "monitorem", t: "Licencje, prawo i normy", d: "OEM, BOX, GPL, freeware, shareware, CAL, prawo autorskie, RODO, WCAG, ergonomia.", u: ["u-b3", "u-b4", "u-b6"], qk: "[Ll]icencj|Program darmowy|Program działa|CE|monitorem górna",
   why: "1–2 pytania o rodzaje licencji, czasem o RODO, oznaczenia na sprzęcie i ergonomię.",
-  body: `<dl><dt>OEM</dt><dd>przypisana do komputera, z którym ją kupiono. Nie przeniesiesz jej na inny.</dd><dt>BOX (Retail)</dt><dd>pudełkowa, możesz przenieść na inny komputer (usuwając z poprzedniego).</dd><dt>GPL</dt><dd>wolne oprogramowanie: możesz używać, zmieniać i rozpowszechniać, ale zmiany udostępniasz na tej samej licencji z kodem.</dd><dt>freeware</dt><dd>darmowy, ale bez prawa do zmian w kodzie.</dd><dt>shareware</dt><dd>do wypróbowania, potem trzeba zapłacić (czasem z ograniczeniami).</dd><dt>trial</dt><dd>pełna wersja na określony czas.</dd><dt>adware</dt><dd>darmowy w zamian za reklamy.</dd><dt>donationware</dt><dd>darmowy, autor prosi o datek.</dd><dt>public domain</dt><dd>bez praw autorskich, do dowolnego użytku.</dd><dt>licencja grupowa (zbiorowa)</dt><dd>na wiele stanowisk w firmie lub szkole.</dd><dt>CAL</dt><dd>licencja dostępu klienta do serwera (na użytkownika albo urządzenie).</dd></dl>
-<h3>Prawo</h3>
-<p>Program komputerowy chroni prawo autorskie. Kopia zapasowa legalnie kupionego programu jest dozwolona. <b>RODO</b> chroni dane osobowe: przetwarzasz tylko potrzebne dane, zabezpieczasz je i usuwasz, gdy przestaną być potrzebne.</p>
-<h3>Oznaczenia i ergonomia</h3>
-<p><b>CE</b>: urządzenie spełnia wymagania Unii Europejskiej. Przekreślony kosz: elektroodpad. <b>Energy Star</b>: energooszczędność. Monitor: górna krawędź na wysokości oczu lub trochę niżej, 40–75 cm od oczu, światło z boku. Co godzinę przerwa. <b>WCAG</b> to zasady dostępności stron i programów dla osób z niepełnosprawnościami (np. kontrast, opisy obrazków).</p>`,
-  trap: "Freeware jest darmowy, ale nie jest open source. GPL wymaga udostępnienia kodu zmian." },
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li><b>OEM</b>: przypisana do komputera. <b>BOX</b>: można przenieść</li><li><b>GPL</b>: wolne, zmiany udostępniasz na tej samej licencji</li><li>freeware darmowy, shareware na próbę</li><li>RODO chroni dane osobowe</li></ul></div>
+<h3>Licencje</h3>
+<dl><dt>OEM</dt><dd>z komputerem, nie przeniesiesz na inny</dd>
+<dt>BOX (Retail)</dt><dd>pudełkowa, przeniesiesz (usuwając z poprzedniego)</dd>
+<dt>GPL</dt><dd>używasz, zmieniasz, rozpowszechniasz; zmiany z kodem na tej samej licencji</dd>
+<dt>freeware</dt><dd>darmowy, bez prawa do zmian w kodzie</dd>
+<dt>shareware</dt><dd>na próbę, potem płacisz</dd>
+<dt>trial</dt><dd>pełna wersja na określony czas</dd>
+<dt>adware</dt><dd>darmowy w zamian za reklamy</dd>
+<dt>licencja grupowa</dt><dd>na wiele stanowisk</dd>
+<dt>CAL</dt><dd>dostęp klienta do serwera (na użytkownika albo urządzenie)</dd></dl>
+<h3>Prawo i oznaczenia</h3>
+<dl><dt>prawo autorskie</dt><dd>chroni program. Kopia zapasowa legalnego programu jest dozwolona</dd>
+<dt>RODO</dt><dd>tylko potrzebne dane, zabezpieczone, usuwane gdy niepotrzebne</dd>
+<dt>CE</dt><dd>zgodność z wymaganiami UE</dd>
+<dt>przekreślony kosz</dt><dd>elektroodpad</dd>
+<dt>Energy Star</dt><dd>energooszczędność</dd></dl>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>donationware</dt><dd>darmowy, autor prosi o datek</dd>
+<dt>public domain</dt><dd>bez praw autorskich</dd>
+<dt>ergonomia</dt><dd>monitor 40–75 cm od oczu, górna krawędź na wysokości oczu, przerwa co godzinę</dd>
+<dt>WCAG</dt><dd>dostępność stron dla osób z niepełnosprawnościami</dd></dl></details>`,
+  trap: "OEM nie przeniesiesz na nowy komputer. Freeware to nie open source." },
 { id: "wirtualizacja", w: "vmnet", wt: "Tryby sieci w VirtualBox", t: "Wirtualizacja i odzyskiwanie danych", d: "Maszyny wirtualne, hiperwizor, migawki, tryby sieci, odzyskiwanie danych.", u: ["u-b8", "u-b7"], qk: "[Ww]irtual|Hyper-V|odzysk",
   why: "Na egzaminie pracujesz na maszynach wirtualnych. Na teście: typy sieci VM, hiperwizor, odzyskiwanie danych.",
-  body: `<p><b>Maszyna wirtualna</b> to komputer udawany przez program. <b>Hiperwizor</b> dzieli prawdziwy sprzęt między maszyny: typ 1 działa bezpośrednio na sprzęcie (Hyper-V, VMware ESXi), typ 2 jako program w systemie (VirtualBox, VMware Workstation).</p>
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>hiperwizor typ 1: na sprzęcie (Hyper-V, ESXi). Typ 2: program (VirtualBox)</li><li>karty w VirtualBox: <b>NAT, mostkowana, sieć wewnętrzna, host-only</b></li><li>migawka = zapisany stan maszyny</li><li>po skasowaniu pliku: <b>nie zapisuj</b> na ten dysk</li></ul></div>
 <h3>Tryby karty sieciowej (VirtualBox)</h3>
-<dl><dt>NAT</dt><dd>maszyna wychodzi do internetu przez gospodarza, ale nikt z zewnątrz jej nie widzi.</dd><dt>mostkowana (bridged)</dt><dd>maszyna jest w tej samej sieci co prawdziwe komputery, z własnym adresem.</dd><dt>sieć wewnętrzna</dt><dd>maszyny widzą tylko siebie nawzajem. Idealna do labu: serwer, klient i Linux.</dd><dt>tylko gospodarz (host-only)</dt><dd>maszyny i gospodarz, bez internetu.</dd></dl>
-<p><b>Migawka</b> (snapshot) zapisuje stan maszyny. Przed ćwiczeniem robisz migawkę i po nim wracasz do czystego systemu jednym kliknięciem.</p>
+<dl><dt>NAT</dt><dd>internet przez gospodarza, nikt z zewnątrz jej nie widzi</dd>
+<dt>mostkowana (bridged)</dt><dd>w tej samej sieci co prawdziwe komputery, własny adres</dd>
+<dt>sieć wewnętrzna</dt><dd>maszyny widzą tylko siebie. Idealna do labu: serwer, klient, Linux</dd>
+<dt>tylko gospodarz (host-only)</dt><dd>maszyny i gospodarz, bez internetu</dd></dl>
+<div class="ex"><p>połącz maszynę z serwerem i maszynę klienta tak, by widziały się wzajemnie, ale nie miały dostępu do sieci zewnętrznej</p>
+<ol class="steps"><li>Wyłącz obie maszyny. Ustawienia → <b>Sieć</b>.</li>
+<li>Karta 1: Podłączona do <b>Sieć wewnętrzna</b>, ta sama nazwa (np. intnet) w obu.</li>
+<li>Uruchom i nadaj adresy z jednej podsieci. Test: <code>ping</code>.</li></ol></div>
 <h3>Odzyskiwanie danych</h3>
-<p>Po skasowaniu pliku albo partycji <b>przestań zapisywać na ten dysk</b>: nowe dane nadpiszą stare. Programy (np. Recuva, TestDisk, PhotoRec) odzyskują dane, zapisując je na inny nośnik. Z dysku, który stuka albo ma złe sektory w SMART, najpierw rób kopię (obraz), a dopiero na kopii próbuj odzyskiwania. Fizycznie uszkodzony dysk oddaje się do specjalistycznej firmy.</p>`,
-  trap: "Wirtualizacja w UEFI (VT-x, AMD-V/SVM) musi być włączona, żeby 64-bitowe maszyny wirtualne działały." },
+<dl><dt>po skasowaniu</dt><dd>przestań zapisywać na dysk, nowe dane nadpiszą stare</dd>
+<dt>programy</dt><dd>Recuva, TestDisk, PhotoRec. Odzyskane zapisuj na inny nośnik</dd>
+<dt>stukający dysk</dt><dd>najpierw obraz (kopia), odzyskuj z kopii</dd>
+<dt>fizyczne uszkodzenie</dt><dd>do specjalistycznej firmy</dd></dl>`,
+  trap: "NAT w VirtualBox: maszyny nie widzą się nawzajem. Do labu używaj sieci wewnętrznej." },
 { id: "zespol", w: "dict", wt: "Panel rutera po angielsku", t: "Praca w zespole i angielski w panelach", d: "Kompetencje społeczne z informatora CKE i słownik pojęć z interfejsów.", u: ["u-b9", "u-b5"],
   why: "Podstawa programowa obejmuje kompetencje personalne i język obcy zawodowy. Pytania zdarzają się rzadko, ale angielski w panelach przyda się na praktyce.",
-  body: `<h3>Kompetencje, o które pyta CKE</h3>
-<ul><li><b>Etyka</b>: nie zaglądasz w cudze dane bez potrzeby, nie instalujesz nielegalnych programów, przyznajesz się do błędu.</li><li><b>Stres</b>: dzielisz pracę na kroki, zaczynasz od tego, co umiesz, robisz krótkie przerwy.</li><li><b>Komunikacja</b>: tłumaczysz klientowi bez żargonu, słuchasz, dopytujesz.</li><li><b>Planowanie</b>: najpierw zakres i harmonogram, potem praca, na końcu kontrola jakości i dokumentacja.</li><li><b>Zespół</b>: dzielisz zadania według umiejętności, ustalasz odpowiedzialność, informujesz o problemach.</li></ul>
-<h3>Angielski z paneli i programów</h3>
-<dl><dt>Subnet Mask</dt><dd>maska podsieci</dd><dt>Default Gateway</dt><dd>brama domyślna</dd><dt>Primary / Secondary DNS</dt><dd>główny i zapasowy serwer DNS</dd><dt>Lease Time</dt><dd>czas dzierżawy DHCP</dd><dt>Address Reservation</dt><dd>rezerwacja adresu</dd><dt>Port Forwarding / Virtual Server</dt><dd>przekierowanie portów</dd><dt>Wireless Security</dt><dd>zabezpieczenia Wi-Fi</dd><dt>Firmware Upgrade</dt><dd>aktualizacja oprogramowania urządzenia</dd><dt>Factory Defaults</dt><dd>ustawienia fabryczne</dd><dt>Shared Folder</dt><dd>folder udostępniony</dd><dt>Tagged / Untagged</dt><dd>port ze znacznikiem VLAN / bez</dd><dt>Apply / Save / Reboot</dt><dd>zastosuj / zapisz / uruchom ponownie</dd></dl>`,
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>etyka: nie zaglądasz w cudze dane, legalne programy</li><li>klientowi tłumaczysz bez żargonu</li><li>angielskie słowa z paneli rutera (niżej)</li></ul></div>
+<h3>Kompetencje, o które pyta CKE</h3>
+<dl><dt>etyka</dt><dd>nie zaglądasz w cudze dane, nie instalujesz nielegalnych programów, przyznajesz się do błędu</dd>
+<dt>stres</dt><dd>dzielisz pracę na kroki, zaczynasz od tego, co umiesz</dd>
+<dt>komunikacja</dt><dd>tłumaczysz bez żargonu, słuchasz, dopytujesz</dd>
+<dt>planowanie</dt><dd>zakres i harmonogram, praca, kontrola, dokumentacja</dd>
+<dt>zespół</dt><dd>zadania według umiejętności, jasna odpowiedzialność</dd></dl>
+<h3>Angielski z paneli</h3>
+<dl><dt>Subnet Mask</dt><dd>maska podsieci</dd>
+<dt>Default Gateway</dt><dd>brama domyślna</dd>
+<dt>Primary / Secondary DNS</dt><dd>główny i zapasowy DNS</dd>
+<dt>Lease Time</dt><dd>czas dzierżawy DHCP</dd>
+<dt>Address Reservation</dt><dd>rezerwacja adresu</dd>
+<dt>Port Forwarding / Virtual Server</dt><dd>przekierowanie portów</dd>
+<dt>Wireless Security</dt><dd>zabezpieczenia Wi-Fi</dd>
+<dt>Firmware Upgrade</dt><dd>aktualizacja oprogramowania urządzenia</dd>
+<dt>Factory Defaults</dt><dd>ustawienia fabryczne</dd>
+<dt>Tagged / Untagged</dt><dd>port ze znacznikiem VLAN / bez</dd>
+<dt>Apply / Save / Reboot</dt><dd>zastosuj / zapisz / uruchom ponownie</dd></dl>`,
   trap: "Apply na niektórych urządzeniach nie zapisuje konfiguracji na stałe. Szukaj też przycisku Save albo Save Config." }
 ]]
 ];
