@@ -276,6 +276,13 @@ button .ci .ic, button .mi .ic, button.theme .ic { margin-left: 0; }
 .week dt { font: 600 13px var(--f-body); color: var(--muted); }
 .week dd { margin: 0 0 4px; }
 .week.past { opacity: .6; }
+.pdays { display: grid; gap: 8px; }
+.pday { display: grid; gap: 2px; padding: 8px 12px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); font-size: 15px; line-height: 1.45; }
+.pday b { font-weight: 700; color: var(--muted); }
+.pday .pdd { font: 700 13px var(--f-mono); text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+.pday.today { border: 2px solid var(--accent); }
+.pday.exam { background: var(--accent-soft); border-color: var(--accent); }
+.pday.exam .pdd { color: var(--accent-deep, var(--accent)); }
 
 .sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 24px; margin-top: 6px; }
 .task { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line); }
@@ -391,9 +398,46 @@ section.in, .qcard.in .qtext, .qcard.in .ans, .expl, .score { animation: fade .2
   .task input:checked { animation: pop .25s ease-out; }
   .score { animation: rise .5s cubic-bezier(.16, 1, .3, 1) both; }
 }
-/* ---------- nauka ---------- */
+/* ---------- podsieci: liczenie w głowie ---------- */
+.subtab-wrap { overflow-x: auto; margin: 12px 0 6px; }
+.subtab { border-collapse: collapse; font-size: 15px; min-width: 520px; }
+.subtab th, .subtab td { border: 1px solid var(--line); padding: 6px 9px; text-align: center; }
+.subtab tbody th { text-align: left; font-weight: 700; white-space: nowrap; }
+.subtab thead th { background: var(--bg); }
+.subtab td { font-family: var(--f-mono); }
+.subtab tr.hl td, .subtab tr.hl th { background: var(--accent-soft); font-weight: 800; }
+.subex { padding: 14px 18px; margin: 14px 0; }
+.subex-h { font-weight: 800; margin: 0 0 6px; }
+.subex ol { margin: 0; padding-left: 22px; }
+.subex li { margin-bottom: 6px; }
 /* ---------- nauka ---------- */
 .nch { display: flex; align-items: center; gap: 10px; }
+.nch small { margin-left: auto; font: 600 14px var(--f-body); color: var(--muted); }
+.nhero { display: grid; gap: 14px 24px; grid-template-columns: 1fr auto; align-items: end; padding: 20px clamp(16px, 3vw, 26px); }
+.nhero h2 { margin-top: 0; }
+.nhero p { margin: 0 0 12px; max-width: 64ch; }
+@media (max-width: 720px) { .nhero { grid-template-columns: 1fr; } }
+.nprog { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.nprog .track { flex: 1; max-width: 360px; height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.nprog .track i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+a.btn.primary, .ncont { background: var(--accent); border-color: var(--accent-deep, var(--accent)); color: var(--accent-ink); }
+.ncont { white-space: normal; text-align: left; }
+.nsearch { width: 100%; margin: 18px 0 10px; font: 500 16px var(--f-body); padding: 11px 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); }
+.nsearch:focus { outline: none; border-color: var(--accent); }
+.nchips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.nchips a { padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--paper); font-size: 14px; font-weight: 700; text-decoration: none; color: var(--ink); }
+.nchips a:hover { border-color: var(--accent); }
+.nchips small { color: var(--muted); font-weight: 600; }
+.nchap { scroll-margin-top: 120px; }
+.nitem .nok .ic { width: 16px; height: 16px; color: var(--accent); margin-right: 6px; vertical-align: -2px; }
+.nmeta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: -8px 0 14px; font-size: 14px; color: var(--muted); }
+.nmeta .ok { color: var(--accent); font-weight: 700; display: inline-flex; gap: 4px; align-items: center; }
+.ntoc:empty { display: none; }
+.ntoc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 20px; padding: 10px 12px; border-radius: 12px; background: var(--paper); border: 1px dashed var(--line); font-size: 14px; }
+.ntoc b { margin-right: 4px; }
+.ntoc button { font: 600 14px var(--f-body); padding: 4px 10px; min-height: 0; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+.ntoc button:hover { border-color: var(--accent); color: var(--accent); }
+.lesson h3, .ntrap { scroll-margin-top: 120px; }
 .nlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
 .nitem { display: grid; gap: 4px; padding: 16px 18px; text-decoration: none; color: var(--ink); border-bottom-width: 4px; transition: border-color .15s; }
 .nitem:hover { border-color: var(--accent); }
@@ -448,6 +492,10 @@ a.btn:hover { background: var(--bg); }
 .wbox button { min-height: 40px; padding: 6px 14px; font-size: 15px; }
 .chip { border-width: 2px; border-radius: 999px; }
 .labg h3 { margin: 22px 0 4px; }
+.cke { white-space: pre-line; margin: 8px 0 6px; padding: 12px 14px; border-left: 4px solid var(--accent); background: var(--paper); border-radius: 0 10px 10px 0; font-size: 15px; line-height: 1.55; }
+ul.krit { margin: 8px 0 4px; padding-left: 0; list-style: none; font-size: 15px; }
+ul.krit li { padding-left: 24px; position: relative; margin-bottom: 4px; }
+ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(--accent); }
 .chip.on { background: var(--accent); border-color: var(--accent-deep); color: var(--accent-ink); }
 .wtab { border-collapse: collapse; width: 100%; margin: 10px 0; }
 .wtab th, .wtab td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -880,12 +928,40 @@ a.btn:hover { background: var(--bg); }
       <div class="solution" id="sub-sol" hidden></div>
     </div>
     <h2>Jak liczyć w głowie</h2>
-    <ol>
-      <li>Znajdź oktet, w którym maska nie jest 255 ani 0. Dla /27 to czwarty oktet: 224.</li>
-      <li>Policz blok: 256 − 224 = 32. Sieci zaczynają się co 32: 0, 32, 64, 96…</li>
-      <li>Znajdź blok, w który wpada adres. 77 wpada w 64–95, więc sieć to .64, a rozgłoszenie .95.</li>
-      <li>Pierwszy host to sieć + 1, ostatni to rozgłoszenie − 1. Hostów jest 2^(32 − prefiks) − 2.</li>
-    </ol>
+    <p>Wystarczy jedna tabelka i trzy kroki. Tabelkę zapisz sobie na kartce zaraz po wejściu na salę.</p>
+    <div class="subtab-wrap"><table class="subtab">
+      <thead><tr><th>Jedynek w oktecie</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
+      <tbody>
+        <tr><th>Prefiks w 4. oktecie</th><td>/25</td><td>/26</td><td>/27</td><td>/28</td><td>/29</td><td>/30</td><td>/31</td><td>/32</td></tr>
+        <tr><th>Maska (ten oktet)</th><td>128</td><td>192</td><td>224</td><td>240</td><td>248</td><td>252</td><td>254</td><td>255</td></tr>
+        <tr class="hl"><th>Blok (skok)</th><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+        <tr><th>Hostów w /2x</th><td>126</td><td>62</td><td>30</td><td>14</td><td>6</td><td>2</td><td>–</td><td>–</td></tr>
+      </tbody></table></div>
+    <p class="small muted">Jak zbudować tabelkę z pamięci: blok to 128 dzielone na pół (128, 64, 32, 16, 8, 4…). Maska = 256 − blok. Hosty = blok − 2. W 3. oktecie to samo dla /17–/24, w 2. dla /9–/16.</p>
+    <div class="card subex">
+      <p class="subex-h">Przykład: <code>192.168.10.77/27</code></p>
+      <ol>
+        <li><b>Który oktet?</b> 27 to więcej niż 24, więc liczysz w 4. oktecie. Jedynek w nim: 27 − 24 = <b>3</b>. Z tabelki: maska 224, <b>blok 32</b>.</li>
+        <li><b>Adres sieci:</b> zaokrąglij 77 w dół do wielokrotności 32. Wielokrotności: 0, 32, 64, 96… 77 leży między 64 a 96, więc sieć to <b>192.168.10.64</b>.</li>
+        <li><b>Rozgłoszenie:</b> następna sieć minus 1: 96 − 1 = <b>192.168.10.95</b>. Hosty od .65 do .94, jest ich 32 − 2 = <b>30</b>. Maska 255.255.255.224.</li>
+      </ol>
+    </div>
+    <div class="card subex">
+      <p class="subex-h">Przykład w 3. oktecie: <code>172.16.77.10/20</code></p>
+      <ol>
+        <li>20 jest między 16 a 24, więc liczysz w 3. oktecie. Jedynek: 20 − 16 = <b>4</b>. Maska tego oktetu 240, <b>blok 16</b>. Cała maska: 255.255.240.0.</li>
+        <li>77 zaokrąglone w dół do wielokrotności 16 (…, 48, 64, 80) to 64. Sieć: <b>172.16.64.0</b>. Wszystko na prawo od liczonego oktetu to 0.</li>
+        <li>Rozgłoszenie: 80 − 1 = 79, a oktety na prawo to 255: <b>172.16.79.255</b>. Hostów: 2<sup>32−20</sup> − 2 = 4096 − 2 = <b>4094</b>.</li>
+      </ol>
+    </div>
+    <h3>Pytania odwrotne</h3>
+    <ul>
+      <li><b>„Ile hostów ma /26?”</b> Blok 64, minus 2: 62.</li>
+      <li><b>„Potrzeba 50 komputerów, jaka maska?”</b> Do 50 dodaj 2 (sieć i rozgłoszenie) = 52. Najmniejszy blok ≥ 52 to 64, czyli /26 (255.255.255.192).</li>
+      <li><b>„Sieć /24 podziel na 4 podsieci.”</b> 4 = 2², pożyczasz 2 bity: /24 + 2 = /26. Każda ma blok 64: .0, .64, .128, .192.</li>
+      <li><b>„Czy dwa adresy są w tej samej sieci?”</b> Policz adres sieci dla obu. Ten sam wynik oznacza tę samą sieć.</li>
+    </ul>
+    <p class="small muted">Szybka kontrola: adres sieci zawsze dzieli się przez blok, rozgłoszenie jest o 1 mniejsze od następnej sieci. Adres hosta nie może być równy ani jednemu, ani drugiemu.</p>
   </section>
 
   <!-- LICZBY I BRAMKI -->
@@ -963,9 +1039,10 @@ a.btn:hover { background: var(--bg); }
       <p><strong>Harmonogram CKE, zima 2027:</strong> część pisemna 7–13 stycznia, praktyczna 15–19 stycznia (dodatkowy termin 29 stycznia), wyniki 31 marca. Dokładny dzień poda szkoła.</p>
       <p>Teoria: próg 20 z 40, Twój cel 30. Praktyka: próg 75%, na ćwiczeniach mierz w 85–90%.</p>
       <div class="datebox"><label for="examdate">Twój dzień teorii:</label><input type="date" id="examdate" min="2026-11-01" max="2027-12-31"></div>
+      <div class="datebox"><label for="pracdate">Twój dzień praktyki:</label><input type="date" id="pracdate" min="2026-11-01" max="2027-12-31"></div>
     </div>
-    <p>W tygodniu: 20 minut quizu i godzina labu. W weekend: jedno dłuższe ćwiczenie albo cały arkusz na czas.</p>
-    <h2>Tydzień po tygodniu</h2>
+    <h2>Plan dzień po dniu</h2>
+    <p>Plan układa się sam od dzisiaj. Teoria zaczyna od Twoich najsłabszych działów, a lab bierze kolejne zadania, których jeszcze nie odhaczyłeś. Gdy coś zrobisz albo zmienisz datę, plan się przelicza. Bez wpisanych dat liczy do 7 stycznia (teoria) i 15 stycznia (praktyka).</p>
     <div class="weeks" id="weeks"></div>
 
     <h2>Co sprawdza praktyka</h2>
@@ -1526,17 +1603,6 @@ const SHEETS = [
   ["ark-2021-06","czerwiec 2021","https://arkusze.pl/egzamin-zawodowy-inf-02-2021-czerwiec/"],
 ];
 
-// [od, do (włącznie), lab, teoria]
-const WEEKS = [
-  ["2026-11-20","2026-11-26","Lab stoi. Przed próbnymi zrób raz na czas A1–A3 (konta, grupy, OU na Serwerze) i C (Ubuntu). Śr i czw: próbne w szkole.","Piątek: kalibracja. Weekend: dwa najsłabsze działy z kalibracji. Poniedziałek: jeden egzamin próbny na stronie."],
-  ["2026-11-27","2026-12-03","Popraw to, czego nie zrobiłeś na próbnej praktyce. Potem GPO i reszta A1–A3.","Pytania z próbnej teorii, których nie umiałeś, przerób w „Moich błędach”. Dział Serwery do 70%."],
-  ["2026-12-04","2026-12-10","Udział z uprawnieniami, DHCP, DNS, klient w domenie (A4–A6, B).","Porty, protokoły i polecenia Windows."],
-  ["2026-12-11","2026-12-17","Ubuntu Server: konta, prawa, netplan, ping, SSH (C).","Polecenia Linuksa i chmod."],
-  ["2026-12-18","2026-12-24","Router i Wi-Fi w emulatorze TP-Link (D). Kabel RJ45 na lekcji (E).","Sprzęt, drukarki, RAID, systemy liczbowe."],
-  ["2026-12-25","2026-12-31","Dwa pełne arkusze praktyczne na czas: 150 minut bez podglądania.","Dwa egzaminy próbne i dwie sesje z zakładki Arkusze CKE."],
-  ["2027-01-01","2027-01-06","Jeszcze 2–3 arkusze. Po każdym spisz, czego nie zrobiłeś, i powtórz tylko to.","Egzamin próbny co drugi dzień, „Moje błędy” codziennie."],
-  ["2027-01-07","2027-01-14","Po teorii do praktyki: jeden arkusz praktyczny dziennie na czas.","Dzień przed teorią tylko „Moje błędy”, bez nowego materiału."],
-];
 
 const LAB_SETUP = [
   ["s1","Sprawdź wirtualizację w UEFI","ASUS PRIME H610M-K: Advanced → CPU Configuration → Intel (VMX) Virtualization Technology = Enabled. Zwykle już jest włączona."],
@@ -1629,6 +1695,33 @@ const LAB_TASKS = [
   ["R", "Linux: diagnostyka do tabeli jak w styczniu 2024. Wersja jądra, system, procesor, pamięć RAM, dyski, karta sieciowa (nazwa, MAC, adres IP) i stan SMART dysku.", "ok. 15 min", ["Przygotuj tabelę: parametr, polecenie, wynik. Wyniki przepisuj dokładnie, z jednostkami.", "PRE:uname -r                 # wersja jądra\ncat /etc/os-release      # nazwa i wersja systemu\nlscpu                    # Model name, CPU(s)\nfree -h                  # pamięć RAM\nlsblk                    # dyski i partycje\ndf -h                    # zajęte i wolne miejsce\nip a                     # karty: nazwa, MAC (link/ether), adres (inet)\nlspci | grep -i ethernet # model karty sieciowej", "SMART: `sudo apt install smartmontools`, potem `sudo smartctl -a /dev/sda`. W maszynie wirtualnej dysk zwykle nie podaje danych SMART. Wtedy w tabeli wpisujesz „brak danych”, tak jak każą zasady oceniania CKE.", "Zrzut ekranu okna maszyny: w VirtualBox menu Widok → Zrób zrzut ekranu (Host+E). Nazwij plik tak, jak każe zadanie.", "Na egzaminie jedna niezgodność w wierszu tabeli może kosztować punkt za cały wiersz. Porównaj tabelę ze zrzutami przed oddaniem."]],
   ["S", "Linux: wspólny katalog działu. Grupa ksiegowosc, użytkownicy anna i piotr w tej grupie, katalog /srv/ksiegowosc z prawami 2770: grupa pisze, inni nic nie widzą, nowe pliki dostają grupę ksiegowosc.", "ok. 15 min", ["PRE:sudo groupadd ksiegowosc\nsudo useradd -m -s /bin/bash -G ksiegowosc anna\nsudo passwd anna\nsudo adduser piotr\nsudo usermod -aG ksiegowosc piotr", "`useradd -G` przy tworzeniu konta, `usermod -aG` przy dopisywaniu istniejącego. Bez `-a` usuniesz go z innych grup.", "PRE:sudo mkdir -p /srv/ksiegowosc\nsudo chown root:ksiegowosc /srv/ksiegowosc\nsudo chmod 2770 /srv/ksiegowosc\nls -ld /srv/ksiegowosc", "Wynik `drwxrws---`: litera `s` w miejscu x grupy to bit setgid (cyfra 2 z przodu). Dzięki niemu pliki utworzone w katalogu należą do grupy ksiegowosc, a nie do grupy autora.", "Test: `su - anna`, `touch /srv/ksiegowosc/faktura.txt`, `ls -l /srv/ksiegowosc` (grupa ksiegowosc), `exit`. Potem jako egzamin: `ls /srv/ksiegowosc` powinno dać „Brak dostępu”.", "Członkostwo sprawdzisz poleceniem `id anna`. Nowa grupa działa dopiero po ponownym zalogowaniu, dlatego test robisz przez `su -`."]]
 ];
+// Treść w stylu arkusza CKE i to, co sprawdza egzaminator. Klucz = id zadania z LAB_TASKS.
+const LAB_CKE = {
+  A1: ["Na serwerze skonfiguruj interfejs sieciowy połączony z siecią lokalną według zaleceń:\n– nazwa komputera: SERWER\n– adres IP: 192.168.10.1/24\n– serwer DNS: 127.0.0.1\nZainstaluj usługę Active Directory i promuj serwer do roli kontrolera nowej domeny w nowym lesie. Nazwa domeny: firma.local.\nUwaga: hasło trybu przywracania usług katalogowych: Zaq1@wsx", ["nazwa komputera to SERWER", "adres 192.168.10.1, maska 255.255.255.0, DNS 127.0.0.1", "serwer jest kontrolerem domeny firma.local", "logowanie jako FIRMA\\Administrator działa"]],
+  A2: ["Na serwerze w domenie firma.local utwórz jednostkę organizacyjną Biuro, a w niej:\n– konto użytkownika: imię Jan, nazwisko Kowalski, nazwa logowania jkowalski, hasło Zaq1@wsx\n– konto użytkownika: imię Anna, nazwisko Nowak, nazwa logowania anowak, hasło Zaq1@wsx\n– grupę globalną zabezpieczeń Ksiegowosc, której członkami są oba konta.\nDla konta jkowalski ustaw: hasło nigdy nie wygasa, logowanie dozwolone od poniedziałku do piątku w godzinach 8:00–16:00.", ["OU Biuro w domenie firma.local", "konta jkowalski i anowak w OU Biuro, nazwy bez literówek", "grupa Ksiegowosc: globalna, zabezpieczeń, oba konta są członkami", "jkowalski: zaznaczone „Hasło nigdy nie wygasa”", "godziny logowania pn–pt 8–16, pozostałe zabronione"]],
+  A3: ["Utwórz i połącz z jednostką organizacyjną Biuro obiekt zasad grupy o nazwie Biuro-zasady. Zasady mają:\n– zablokować dostęp do Panelu sterowania i aplikacji Ustawienia,\n– ustawić tapetę pulpitu z pliku \\\\SERWER\\tapeta$\\tlo.jpg.\nPo zalogowaniu użytkownika jkowalski na stacji roboczej sprawdź działanie zasad.", ["GPO Biuro-zasady połączone z OU Biuro (nie z całą domeną)", "zasada blokady Panelu sterowania: Włączone", "tapeta ustawiona na ścieżkę sieciową, udział tapeta$ czytelny dla użytkowników", "na kliencie po zalogowaniu jkowalski Panel sterowania jest zablokowany"]],
+  A4: ["Na serwerze utwórz folder C:\\Dane i udostępnij go jako udział ukryty o nazwie Dane$. Skonfiguruj uprawnienia NTFS tak, aby:\n– członkowie grupy Ksiegowosc mieli uprawnienie Modyfikacja,\n– grupa Użytkownicy domeny miała wyłącznie uprawnienie Odczyt i wykonanie.", ["udział nazywa się Dane$ (ze znakiem $)", "Ksiegowosc: Modyfikacja w zakładce Zabezpieczenia", "Użytkownicy domeny: tylko Odczyt i wykonanie, bez dziedziczonego zapisu"]],
+  A5: ["Na serwerze zainstaluj i skonfiguruj usługę DHCP:\n– nazwa zakresu: LAN\n– pula adresów: 192.168.10.100–192.168.10.150, maska 255.255.255.0\n– wykluczenie: 192.168.10.120–192.168.10.125\n– brama domyślna (opcja 003): 192.168.10.1\n– serwer DNS (opcja 006): 192.168.10.1\n– zastrzeżenie adresu 192.168.10.110 dla karty sieciowej stacji roboczej.\nAutoryzuj serwer DHCP w usłudze Active Directory.", ["zakres aktywny, pula .100–.150, maska /24", "wykluczenie .120–.125", "opcje 003 i 006 = 192.168.10.1", "rezerwacja .110 na MAC stacji (zgodny z ipconfig /all)", "serwer autoryzowany (zielona strzałka przy IPv4)"]],
+  A6: ["Na serwerze skonfiguruj usługę DNS:\n– utwórz strefę wyszukiwania wstecznego dla sieci 192.168.10.0/24,\n– w strefie firma.local utwórz rekord hosta (A) www wskazujący na adres 192.168.10.1 wraz z rekordem wskaźnika (PTR),\n– utwórz alias (CNAME) intranet wskazujący na www.firma.local.", ["strefa wsteczna 10.168.192.in-addr.arpa", "rekord A www → 192.168.10.1", "rekord PTR dla 192.168.10.1", "CNAME intranet → www.firma.local", "nslookup intranet.firma.local zwraca 192.168.10.1"]],
+  B: ["Na stacji roboczej z systemem Windows 11 skonfiguruj interfejs sieciowy tak, aby adres IP i adres serwera DNS były pobierane automatycznie. Przyłącz stację do domeny firma.local. Zaloguj się na konto jkowalski i podłącz udział \\\\SERWER\\Dane$ jako dysk sieciowy Z:, przyłączany przy każdym logowaniu.", ["karta w trybie automatycznym, adres 192.168.10.110 z rezerwacji", "stacja jest członkiem domeny firma.local", "logowanie jako FIRMA\\jkowalski", "dysk Z: na \\\\SERWER\\Dane$, trwały", "gpresult /r pokazuje GPO Biuro-zasady"]],
+  C: ["Na serwerze z systemem Linux skonfiguruj interfejs sieciowy:\n– adres IP: 192.168.10.20/24\n– brama domyślna: 192.168.10.1\n– serwer DNS: 192.168.10.1\nUtwórz konto użytkownika egzamin z hasłem Zaq1@wsx i nadaj mu uprawnienia administracyjne (grupa sudo). Utwórz katalog /srv/projekt, którego właścicielem i grupą jest egzamin. Właściciel ma pełne prawa, grupa odczyt i wykonanie, pozostali brak praw. Sprawdź komunikację z serwerem Windows poleceniem ping.", ["ip a: 192.168.10.20/24 na właściwej karcie", "ip route: brama 192.168.10.1", "egzamin w grupie sudo (id egzamin)", "ls -ld /srv/projekt: drwxr-x--- egzamin egzamin", "ping do 192.168.10.1 działa"]],
+  D: ["Skonfiguruj ruter bezprzewodowy według zaleceń:\n– adres IP interfejsu LAN: 192.168.1.1/24\n– serwer DHCP: pula 192.168.1.50–192.168.1.99\n– sieć bezprzewodowa: SSID Pracownia, zabezpieczenie WPA2-PSK, hasło Egzamin2027\n– hasło administratora rutera: Ruter2027\n– filtrowanie adresów MAC: dostęp do sieci bezprzewodowej tylko dla stacji roboczej\n– przekierowanie portu TCP 3389 na adres 192.168.1.10.\nZapisz konfigurację urządzenia.", ["LAN 192.168.1.1 maska 255.255.255.0", "pula DHCP .50–.99", "SSID Pracownia, WPA2-PSK, hasło dokładnie jak w treści", "nowe hasło administratora działa", "filtr MAC włączony w trybie zezwalania", "virtual server: port 3389 TCP → 192.168.1.10", "konfiguracja zapisana"]],
+  E: ["Wykonaj połączenie kablem UTP kat. 5e zakończonym z obu stron wtykami 8P8C (RJ45) według sekwencji T568B. Sprawdź poprawność wykonania testerem okablowania.\nUwaga: zgłoś przewodniczącemu ZN gotowość do sprawdzenia testerem. Wykonanie połączenia jest oceniane przez egzaminatora.", ["obie końcówki w sekwencji T568B", "izolacja zewnętrzna pod zatrzaskiem wtyku", "tester: 1–1 … 8–8, wszystkie żyły ciągłe", "kabel nadaje się do użycia przy dalszych zadaniach"]],
+  F: ["Uruchom stację roboczą i przeprowadź jej diagnostykę. Odczytane parametry zapisz w tabeli 1 w arkuszu egzaminacyjnym: model procesora, liczba rdzeni i wątków, ilość i typ pamięci RAM, liczba kanałów pamięci, producent i model płyty głównej, model karty graficznej i ilość jej pamięci, model dysku i jego stan SMART. Na podstawie odczytanych parametrów oceń, czy komputer spełnia wymagania programu podane w tabeli 2. Wykonaj zrzuty ekranu potwierdzające odczyt i zapisz je na pulpicie w folderze EGZAMIN.", ["każda wartość w tabeli zgodna ze zrzutem", "jednostki podane (GB, MHz, rdzenie)", "ocena dla każdego wymagania: spełnia / nie spełnia", "zrzuty w folderze EGZAMIN"]],
+  G: ["Na stacji roboczej utwórz plik wsadowy skrypt.bat, który:\n– wyświetli prośbę o podanie nazwy folderu,\n– utworzy na pulpicie folder o podanej nazwie, jeśli nie istnieje,\n– zapisze do pliku siec.txt w tym folderze pełną konfigurację interfejsów sieciowych,\n– wyświetli komunikat o zakończeniu i poczeka na naciśnięcie klawisza.", ["plik ma rozszerzenie .bat, nie .bat.txt", "set /p pyta o nazwę", "folder powstaje na pulpicie", "siec.txt zawiera wynik ipconfig /all", "pause na końcu"]],
+  H: ["Na serwerze z systemem Linux w katalogu domowym użytkownika utwórz skrypt katalogi.sh, który przyjmuje dwa parametry: prefiks nazwy i liczbę. Skrypt tworzy w bieżącym katalogu podaną liczbę katalogów o nazwach prefiks1, prefiks2… Gdy liczba parametrów jest inna niż 2, skrypt wyświetla informację o sposobie użycia i kończy działanie. Nadaj plikowi prawo wykonania i uruchom go poleceniem ./katalogi.sh projekt 3.", ["pierwsza linia #!/bin/bash", "sprawdzanie liczby parametrów ($#)", "pętla tworzy projekt1, projekt2, projekt3", "plik ma prawo x"]],
+  I: ["Wykonaj kosztorys materiałów potrzebnych do wykonania okablowania. Wykorzystaj arkusz kalkulacyjny. Kosztorys ma zawierać: nazwę, ilość, jednostkę miary, cenę jednostkową netto i wartość netto każdej pozycji, sumę netto, podatek VAT 23% i wartość brutto. Ceny: kabel UTP kat. 5e – 1,20 zł/m (25 m), wtyk RJ45 – 0,80 zł/szt. (10 szt.), gniazdo natynkowe 2xRJ45 – 12,00 zł/szt. (2 szt.). Wartości oblicz formułami. Plik zapisz na pulpicie w folderze EGZAMIN pod nazwą kosztorys.", ["tylko pozycje z treści, ilości zgodne", "wartości liczone formułami", "suma netto 62,00 zł, VAT 14,26 zł, brutto 76,26 zł", "plik kosztorys w folderze EGZAMIN"]],
+  J: ["Skonfiguruj przełącznik według zaleceń:\n– adres IP: 172.31.3.2, maska 255.255.255.0\n– VLAN o identyfikatorze 2 i nazwie Ksiegowosc obejmujący porty 1–3 (porty nieoznaczone, untagged)\n– pozostałe porty w VLAN 1\n– hasło administratora: Switch2027\nZapisz konfigurację przełącznika w pamięci nieulotnej.", ["adres zarządzania 172.31.3.2/24", "VLAN 2 Ksiegowosc, porty 1–3 untagged", "PVID portów 1–3 = 2", "hasło zmienione", "konfiguracja zapisana (działa po restarcie)"]],
+  K: ["Na serwerze zainstaluj usługę serwera WWW (IIS). Utwórz witrynę o nazwie Egzamin, której katalogiem jest C:\\www, dostępną na porcie 8080. W katalogu witryny utwórz plik index.html z tekstem: Egzamin INF.02. W usłudze DNS utwórz strefę egzamin.local i rekord www wskazujący na adres serwera. Sprawdź działanie witryny ze stacji roboczej, wpisując w przeglądarce http://www.egzamin.local:8080.", ["rola IIS zainstalowana", "witryna Egzamin: ścieżka C:\\www, port 8080", "index.html (nie index.html.txt) z właściwym tekstem", "rekord A www.egzamin.local", "strona otwiera się na kliencie"]],
+  L: ["Na serwerze z systemem Linux utwórz grupę symulatorzy o identyfikatorze GID 2222 oraz konto użytkownika tester z identyfikatorem UID 7777. Grupą podstawową użytkownika ma być symulatorzy, katalogiem domowym /home/user, a powłoką /bin/sh. Polecenia użyte do wykonania zadania zapisz w tabeli 3 w arkuszu egzaminacyjnym.", ["getent group symulatorzy: GID 2222", "id tester: uid=7777 gid=2222", "katalog /home/user, powłoka /bin/sh", "polecenia w tabeli zgodne z wykonanymi"]],
+  M: ["Skonfiguruj ruter według zaleceń:\n– interfejs WAN: adres IP 90.0.0.3/28, brama domyślna 90.0.0.2, serwer DNS 90.0.0.2\n– interfejs LAN: adres IP 10.10.0.1/24\n– serwer DHCP: pula 10.10.0.2–10.10.0.20\n– zastrzeżenie adresu 10.10.0.20 dla karty sieciowej serwera.\nSkonfiguruj interfejs sieciowy serwera tak, aby adres IP był pobierany automatycznie.", ["WAN: 90.0.0.3, maska 255.255.255.240, brama i DNS 90.0.0.2", "LAN 10.10.0.1/24", "pula .2–.20", "rezerwacja .20 na MAC serwera", "serwer dostał 10.10.0.20 (ipconfig /all)"]],
+  N: ["Na serwerze utwórz foldery C:\\Profile i C:\\Domowe i udostępnij je odpowiednio jako profile$ i domowe$. Dla użytkownika anowak skonfiguruj profil mobilny przechowywany w udziale profile$ oraz folder macierzysty w udziale domowe$, mapowany jako dysk H:. Wykorzystaj zmienną %username%.", ["udziały profile$ i domowe$", "ścieżka profilu \\\\SERWER\\profile$\\anowak", "folder macierzysty H: → \\\\SERWER\\domowe$\\anowak", "po zalogowaniu i wylogowaniu w C:\\Profile jest folder anowak.V6"]],
+  O: ["Na serwerze z systemem Linux zainstaluj i uruchom serwer SSH. Usługa ma uruchamiać się automatycznie przy starcie systemu. Ze stacji roboczej z systemem Windows 11 połącz się z serwerem na konto egzamin i wykonaj polecenie wyświetlające nazwę komputera. Wykonaj zrzut ekranu potwierdzający połączenie.", ["systemctl is-enabled ssh: enabled", "port 22 nasłuchuje", "logowanie z Windows na egzamin@192.168.10.20", "zrzut z wynikiem hostname"]],
+  P: ["Na serwerze z systemem Linux zainstaluj usługę Samba. Udostępnij katalog /srv/wspolny jako zasób sieciowy wspolny, dostępny wyłącznie dla użytkownika egzamin z prawem odczytu i zapisu. Na stacji roboczej podłącz zasób jako dysk sieciowy Z: i utwórz w nim plik test.txt.", ["sekcja [wspolny] w smb.conf, path /srv/wspolny", "valid users = egzamin, read only = no", "użytkownik dodany przez smbpasswd -a", "na Windows dysk Z:, test.txt widoczny w /srv/wspolny"]],
+  Q: ["Do serwera z systemem Linux dołączono nowy dysk o pojemności 5 GB. Utwórz na nim jedną partycję zajmującą cały dysk, sformatuj ją w systemie plików ext4 z etykietą DANE i skonfiguruj jej automatyczne montowanie w katalogu /mnt/dane przy starcie systemu.", ["partycja sdb1 na całym dysku", "ext4, etykieta DANE (blkid)", "wpis w /etc/fstab po UUID", "po restarcie df -h pokazuje /mnt/dane"]],
+  R: ["Na serwerze z systemem Linux odczytaj parametry i zapisz je w tabeli 4 w arkuszu egzaminacyjnym: wersja jądra systemu, nazwa i wersja dystrybucji, model procesora i liczba rdzeni, ilość pamięci RAM, nazwa i pojemność dysku, nazwa interfejsu sieciowego, jego adres MAC i adres IP, stan SMART dysku. Przy każdym parametrze podaj polecenie, którego użyłeś.", ["każdy wiersz: parametr, polecenie, wynik", "wyniki zgodne z systemem, z jednostkami", "MAC z ip a (link/ether)", "SMART: wynik albo „brak danych”"]],
+  S: ["Na serwerze z systemem Linux utwórz grupę ksiegowosc oraz konta anna i piotr należące do tej grupy (grupa dodatkowa). Utwórz katalog /srv/ksiegowosc, którego grupą jest ksiegowosc. Członkowie grupy mają mieć pełne prawa do katalogu, pozostali użytkownicy brak praw. Pliki tworzone w katalogu mają automatycznie należeć do grupy ksiegowosc.", ["id anna i id piotr pokazują grupę ksiegowosc", "ls -ld: drwxrws--- root ksiegowosc", "plik utworzony przez annę ma grupę ksiegowosc", "inny użytkownik dostaje Brak dostępu"]]
+};
 
 const CHEAT = [
   ["s-liczby","Liczby od 0 do 15",["Dziesiętnie","Dwójkowo","Ósemkowo","Szesnastkowo"],[["0","0000","0","0"],["1","0001","1","1"],["2","0010","2","2"],["3","0011","3","3"],["4","0100","4","4"],["5","0101","5","5"],["6","0110","6","6"],["7","0111","7","7"],["8","1000","10","8"],["9","1001","11","9"],["10","1010","12","A"],["11","1011","13","B"],["12","1100","14","C"],["13","1101","15","D"],["14","1110","16","E"],["15","1111","17","F"]]],
@@ -1695,7 +1788,7 @@ function lsRead() { try { return JSON.parse(localStorage.getItem(lsKey()) || "nu
 function lsWrite() { try { localStorage.setItem(lsKey(), JSON.stringify(stats)); } catch (e) {} }
 function normalize(s) {
   if (!s || typeof s !== "object") s = {};
-  return { q: s.q || {}, s: Array.isArray(s.s) ? s.s : [], lab: s.lab || {}, d: s.d || {}, exam: typeof s.exam === "string" ? s.exam : "", sub: Array.isArray(s.sub) ? s.sub : [0, 0], lic: Array.isArray(s.lic) ? s.lic : [0, 0], gate: s.gate && typeof s.gate === "object" ? s.gate : {}, prac: s.prac && s.prac.start ? s.prac : null, pr: Array.isArray(s.pr) ? s.pr : [] };
+  return { q: s.q || {}, s: Array.isArray(s.s) ? s.s : [], lab: s.lab || {}, d: s.d || {}, exam: typeof s.exam === "string" ? s.exam : "", sub: Array.isArray(s.sub) ? s.sub : [0, 0], lic: Array.isArray(s.lic) ? s.lic : [0, 0], gate: s.gate && typeof s.gate === "object" ? s.gate : {}, prac: s.prac && s.prac.start ? s.prac : null, pr: Array.isArray(s.pr) ? s.pr : [], pd: typeof s.pd === "string" ? s.pd : "" };
 }
 const amount = s => Object.values(s.q).reduce((a, v) => a + v[0] + v[1], 0) + Object.keys(s.lab).length;
 
@@ -1909,6 +2002,7 @@ function renderStats() {
       <span class="hbar${cls}" role="img" aria-label="${x.ok} z 40"><i style="width:${x.ok / 40 * 100}%"></i><b style="left:50%"></b><b style="left:75%"></b></span>
       <span class="r">${x.ok}/40</span></div>`;
   }).join("");
+  renderWeeks();
 }
 
 function renderCatSelect() {
@@ -2127,7 +2221,12 @@ function renderLab() {
   }
   box.querySelectorAll(".labf .chip").forEach(b => b.classList.toggle("on", +b.dataset.g === labGroup));
   box.querySelectorAll(".labg").forEach(d => { d.hidden = labGroup >= 0 && +d.dataset.g !== labGroup; });
-  groups.forEach((g, i) => renderTasks("lab-g" + i, "lab-c" + i, g[1].map(byId).filter(Boolean), row, howTo));
+  const extra = t => {
+    const c = LAB_CKE[t[0]];
+    return (c ? `<details class="how cke-d" data-id="cke-${t[0]}"><summary>${ico("chevron-right")}Treść jak na egzaminie</summary><div class="cke">${esc(c[0])}</div></details>` : "") + howTo(t) +
+      (c ? `<details class="how" data-id="kr-${t[0]}"><summary>${ico("chevron-right")}Co sprawdzi egzaminator</summary><ul class="krit">${c[1].map(k => `<li>${esc(k)}</li>`).join("")}</ul></details>` : "");
+  };
+  groups.forEach((g, i) => renderTasks("lab-g" + i, "lab-c" + i, g[1].map(byId).filter(Boolean), row, extra));
   const total = () => { document.getElementById("lab-count").textContent = `Zrobione: ${LAB_TASKS.filter(t => stats.lab[t[0]]).length} z ${LAB_TASKS.length}`; };
   total();
   box.onchange = total;
@@ -2147,15 +2246,47 @@ function umiecTotal() {
   document.getElementById("umiec-total").textContent = `Umiesz: ${all.filter(t => stats.lab[t[0]]).length} z ${all.length}`;
 }
 
+// plan liczony na żywo: od dziś do Twojego dnia teorii i praktyki, według Twoich wyników i odhaczonego labu
+const LAB_ORDER = ["A1", "A2", "A3", "A4", "A5", "A6", "B", "C", "L", "S", "D", "M", "J", "K", "N", "O", "P", "Q", "R", "H", "G", "F", "I", "E"];
+const LAB_SHORT = { A1: "serwer, IP i domena AD", A2: "OU, konta i grupa", A3: "GPO", A4: "udział i uprawnienia NTFS", A5: "DHCP", A6: "DNS", B: "klient Windows 11 w domenie", C: "Ubuntu: IP, sudo, chmod", D: "ruter Wi-Fi w emulatorze", E: "kabel RJ45", F: "diagnostyka sprzętu do tabeli", G: "skrypt .bat", H: "skrypt bash", I: "kosztorys", J: "przełącznik i VLAN", K: "IIS i strona WWW", L: "Linux: GID i UID", M: "ruter WAN/LAN jak w 01.2025", N: "profil mobilny i folder domowy", O: "Linux: SSH", P: "Linux: Samba", Q: "Linux: nowy dysk i fstab", R: "Linux: diagnostyka", S: "Linux: grupa i setgid" };
+const DNI_TYG = ["nd", "pn", "wt", "śr", "cz", "pt", "sb"];
+function isoAdd(iso, n) { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function dow(iso) { return new Date(iso + "T12:00:00Z").getUTCDay(); }
+function planDays() {
+  const start = today(), theory = stats.exam || "2027-01-07", prac = stats.pd || "2027-01-15";
+  const cats = Object.keys(CATS).map(c => ({ c, p: catStats(c).pct ?? -1 })).sort((a, b) => a.p - b.p);
+  const todo = LAB_ORDER.filter(id => !stats.lab[id] && LAB_TASKS.some(t => t[0] === id));
+  const name = id => `${id}: ${LAB_SHORT[id] || ""}`;
+  const days = [];
+  let ci = 0, li = 0, n = 0;
+  for (let d = start; d <= prac && n < 120; d = isoAdd(d, 1), n++) {
+    const wd = dow(d), weekend = wd === 0 || wd === 6;
+    let teoria, lab, tag = "";
+    if (d === theory) { tag = "teoria"; teoria = "Egzamin pisemny. Rano tylko przejrzyj ściągę, bez nowych pytań."; lab = "Wolne."; }
+    else if (d === prac) { tag = "praktyka"; teoria = "—"; lab = "Egzamin praktyczny. 10 minut czytania: zaznacz w treści każdą nazwę, adres i hasło."; }
+    else if (d === isoAdd(theory, -1)) { teoria = "Tylko „Moje błędy” i ściąga. Wcześnie spać."; lab = "Wolne albo 30 minut powtórki z Ubuntu."; }
+    else if (d < theory) {
+      const left = Math.round((new Date(theory) - new Date(d)) / 864e5);
+      if (left <= 7 && left % 2 === 0) teoria = "Egzamin próbny 40 pytań na czas, potem „Moje błędy”.";
+      else if (weekend) teoria = "Egzamin próbny 40 pytań + jedna sesja z Arkuszy.";
+      else { const c = cats[ci++ % cats.length]; teoria = `20 pytań: ${CATS[c.c]}${c.p >= 0 ? ` (teraz ${c.p}%)` : " (jeszcze nie ćwiczony)"} + „Moje błędy”.`; }
+      lab = weekend ? "Próbna praktyka na czas (150 minut), na końcu sprawdź listę kontrolną."
+        : li < todo.length ? `Zadanie ${name(todo[li++])}.` : "Powtórz na czas zadanie, które szło najwolniej.";
+    } else {
+      teoria = "10 minut „Moje błędy”, żeby nie wypaść z rytmu.";
+      lab = li < todo.length && !weekend ? `Zadanie ${name(todo[li++])}, potem próbna praktyka na czas.` : "Próbna praktyka na czas (150 minut).";
+    }
+    days.push({ d, wd, teoria, lab, tag });
+  }
+  return days;
+}
 function renderWeeks() {
-  const today = new Date().toISOString().slice(0, 10);
-  const fmt = s => { const [y, m, d] = s.split("-"); return `${+d}.${m}`; };
-  document.getElementById("weeks").innerHTML = WEEKS.map(w => {
-    const cur = today >= w[0] && today <= w[1], past = today > w[1];
-    return `<div class="week${cur ? " current" : ""}${past ? " past" : ""}">
-      <div class="when">${fmt(w[0])}–${fmt(w[1])}${cur ? `<br><span class="now">ten tydzień</span>` : ""}</div>
-      <dl><dt>Lab</dt><dd>${esc(w[2])}</dd><dt>Teoria</dt><dd>${esc(w[3])}</dd></dl></div>`;
-  }).join("");
+  const days = planDays(), fmt = s => { const [, m, d] = s.split("-"); return `${+d}.${m}`; };
+  const weeks = [];
+  days.forEach((x, i) => { if (i === 0 || x.wd === 1) weeks.push([]); weeks[weeks.length - 1].push(x); });
+  document.getElementById("weeks").innerHTML = weeks.map((w, k) => `<div class="week${k === 0 ? " current" : ""}">
+    <div class="when">${fmt(w[0].d)}–${fmt(w[w.length - 1].d)}${k === 0 ? `<br><span class="now">ten tydzień</span>` : ""}</div>
+    <div class="pdays">${w.map(x => `<div class="pday${x.d === today() ? " today" : ""}${x.tag ? " exam" : ""}"><span class="pdd">${DNI_TYG[x.wd]} ${fmt(x.d)}${x.d === today() ? " · dziś" : ""}</span><span><b>Teoria:</b> ${esc(x.teoria)}</span><span><b>Lab:</b> ${esc(x.lab)}</span></div>`).join("")}</div></div>`).join("");
 }
 
 // kroki: `kod` w linii, "PRE:" jako blok kodu
@@ -2262,7 +2393,12 @@ document.getElementById("sub-fields").addEventListener("keydown", e => { if (e.k
 const examInput = document.getElementById("examdate");
 examInput.addEventListener("change", () => {
   stats.exam = /^\d{4}-\d{2}-\d{2}$/.test(examInput.value) ? examInput.value : "";
-  renderStats(); scheduleSave();
+  renderStats(); renderWeeks(); scheduleSave();
+});
+const pracInput = document.getElementById("pracdate");
+pracInput.addEventListener("change", () => {
+  stats.pd = /^\d{4}-\d{2}-\d{2}$/.test(pracInput.value) ? pracInput.value : "";
+  renderWeeks(); scheduleSave();
 });
 
 // ---------- trener liczb i bramek ----------
@@ -4776,25 +4912,51 @@ function figure(key) {
   return `<figure class="nfig"><img src="${f[0]}" alt="${esc(f[1])}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>${esc(f[1])}<span class="credit">Zdjęcie: <a href="${f[4]}" target="_blank" rel="noopener">${esc(f[2])}, ${esc(f[3])}</a>, Wikimedia Commons</span></figcaption></figure>`;
 }
 
+const lessonTextCache = {};
+function lessonText(id) {
+  if (!(id in lessonTextCache)) { const L = LESSONS.find(l => l.id === id); lessonTextCache[id] = L ? (L.body + " " + (L.trap || "") + " " + (L.why || "")).replace(/<[^>]+>/g, " ").toLowerCase() : ""; }
+  return lessonTextCache[id];
+}
 function renderNauka() {
   const el = document.getElementById("nauka-view");
   const id = location.hash.split("/")[1];
   const L = LESSONS.find(l => l.id === id);
   const read = LESSONS.filter(l => stats.lab["n-" + l.id]).length;
   if (!L) {
-    el.innerHTML = `<h2>Nauka</h2><p>Wszystko z listy „Co umieć” opisane po ludzku, jak w podręczniku: krótko, z obrazkami i rzeczami do poklikania. Na końcu każdej lekcji są pytania z bazy, żeby sprawdzić, czy zostało w głowie.</p>
-      <div class="counter">Przeczytane: ${read} z ${LESSONS.length}</div>` +
-      NAUKA.map(ch => `<h2 class="nch">${ico(ch[1])}${esc(ch[0])}</h2><div class="nlist">${ch[2].map(l => `<a class="card nitem${stats.lab["n-" + l.id] ? " done" : ""}" href="#nauka/${l.id}"><span class="nt">${esc(l.t)}</span><span class="nd">${esc(l.d || "")}</span><span class="nm">${l.w ? `<span>${ico("zap")}interaktywne</span>` : ""}${(l.img || []).length ? `<span>${ico("image")}zdjęcia</span>` : ""}${stats.lab["n-" + l.id] ? `<span>${ico("check")}przeczytane</span>` : ""}</span></a>`).join("")}</div>`).join("");
+    const nxt = LESSONS.find(l => !stats.lab["n-" + l.id]);
+    const card = l => `<a class="card nitem${stats.lab["n-" + l.id] ? " done" : ""}" href="#nauka/${l.id}" data-s="${esc((l.t + " " + (l.d || "")).toLowerCase())}"><span class="nt">${stats.lab["n-" + l.id] ? `<span class="nok">${ico("check")}</span>` : ""}${esc(l.t)}</span><span class="nd">${esc(l.d || "")}</span><span class="nm">${l.w ? `<span>${ico("zap")}${l.w2 ? "2 animacje" : "animacja"}</span>` : ""}${(l.img || []).length ? `<span>${ico("image")}${l.img.length} zdj.</span>` : ""}</span></a>`;
+    el.innerHTML = `<div class="nhero card">
+        <div><h2>Nauka</h2><p>Cały materiał z „Co umieć” w ${LESSONS.length} krótkich lekcjach. Każda ma: po co to na egzaminie, wyjaśnienie, zdjęcia, animację do poklikania, pułapki z testu i 4 pytania na koniec.</p>
+        <div class="nprog"><span class="track"><i style="width:${100 * read / LESSONS.length}%"></i></span><b>${read} z ${LESSONS.length} przeczytanych</b></div></div>
+        ${nxt ? `<a class="btn primary ncont" href="#nauka/${nxt.id}">${read ? "Kontynuuj" : "Zacznij"}: ${esc(nxt.t)} →</a>` : `<p><b>Wszystko przeczytane.</b> Teraz quiz i lab.</p>`}
+      </div>
+      <input type="search" class="nsearch" id="nsearch" placeholder="Szukaj lekcji, np. DHCP, RAID, chmod…" aria-label="Szukaj lekcji">
+      <nav class="nchips">${NAUKA.map((ch, i) => { const r = ch[2].filter(l => stats.lab["n-" + l.id]).length; return `<a href="#" data-ch="${i}">${esc(ch[0])} <small>${r}/${ch[2].length}</small></a>`; }).join("")}</nav>` +
+      NAUKA.map((ch, i) => { const r = ch[2].filter(l => stats.lab["n-" + l.id]).length; return `<section class="nchap" id="nch-${i}"><h2 class="nch">${ico(ch[1])}${esc(ch[0])}<small>${r} z ${ch[2].length}</small></h2><div class="nlist">${ch[2].map(card).join("")}</div></section>`; }).join("") +
+      `<p class="nempty muted" hidden>Nic nie pasuje. Spróbuj innego słowa.</p>`;
+    el.querySelectorAll(".nchips a").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.getElementById("nch-" + a.dataset.ch).scrollIntoView({ behavior: "smooth", block: "start" }); }));
+    el.querySelector("#nsearch").addEventListener("input", e => {
+      const v = e.target.value.trim().toLowerCase();
+      let any = false;
+      el.querySelectorAll(".nchap").forEach(s => {
+        let n = 0;
+        s.querySelectorAll(".nitem").forEach(a => { const ok = !v || a.dataset.s.includes(v) || lessonText(a.getAttribute("href").split("/")[1]).includes(v); a.hidden = !ok; if (ok) n++; });
+        s.hidden = !n; if (n) any = true;
+      });
+      el.querySelector(".nempty").hidden = any;
+    });
     return;
   }
   const i = LESSONS.indexOf(L), prev = LESSONS[i - 1], next = LESSONS[i + 1];
   const qs = L.qk ? shuffle(Q.filter(q => (!L.qc || q[1] === L.qc) && new RegExp(L.qk).test(q[2]) && !(L.qx && new RegExp(L.qx).test(q[2])))).slice(0, 4) : [];
   el.innerHTML = `<p class="ncrumb"><a href="#nauka">${ico("book-open")}Nauka</a> › ${esc(L.ch)}</p>
     <article class="lesson"><h1>${esc(L.t)}</h1>
+    <p class="nmeta"><span>Lekcja ${i + 1} z ${LESSONS.length}</span><span>ok. ${Math.max(2, Math.round(lessonText(L.id).split(/\s+/).length / 180))} min czytania</span>${stats.lab["n-" + L.id] ? `<span class="ok">${ico("check")}przeczytana</span>` : ""}</p>
+    <nav class="ntoc" aria-label="W tej lekcji"></nav>
     ${L.why ? `<div class="nwhy">${ico("target")}<div><b>Na egzaminie:</b> ${L.why}</div></div>` : ""}
     <div class="nbody">${L.body}</div>
-    ${(L.img || []).length ? `<div class="nfigs">${L.img.map(figure).join("")}</div>` : ""}
     ${[[L.w, L.wt], [L.w2, L.wt2]].filter(x => x[0]).map((x, k) => `<section class="card nwidget"><h3>${ico("zap")}${esc(x[1] || "Pokliknij i zobacz")}</h3><div class="wbox" id="nw${k}" data-w="${x[0]}"></div></section>`).join("")}
+    ${(L.img || []).length ? `<div class="nfigs">${L.img.map(figure).join("")}</div>` : ""}
     ${L.trap ? `<div class="ntrap">${ico("lightbulb")}<div><b>Pułapki na teście:</b> ${L.trap}</div></div>` : ""}
     ${qs.length ? `<section class="ncheck"><h3>Sprawdź się</h3>${qs.map((q, k) => nq(q, k)).join("")}</section>` : ""}
     ${(L.u || []).length ? `<section class="ncover"><h3>Ta lekcja obejmuje punkty z „Co umieć”</h3><ul>${L.u.filter(u => UMIEC_TXT[u]).map(u => `<li>${esc(UMIEC_TXT[u])}</li>`).join("")}</ul><p><a href="#umiec">Odhacz je w „Co umieć”</a>, gdy umiesz je bez podglądania.</p></section>` : ""}
@@ -4802,6 +4964,13 @@ function renderNauka() {
       <button class="${stats.lab["n-" + L.id] ? "" : "primary "}nread">${stats.lab["n-" + L.id] ? ico("check") + "Przeczytane" : "Oznacz jako przeczytane"}</button>
       ${next ? `<a class="btn" href="#nauka/${next.id}">${esc(next.t)} →</a>` : ""}</div></article>`;
   el.querySelectorAll(".wbox[data-w]").forEach(b => { if (W[b.dataset.w]) W[b.dataset.w](b); });
+  // spis treści: nagłówki z treści, animacje, pułapki i pytania; przewijanie bez zmiany adresu
+  const toc = [...el.querySelectorAll(".nbody h3, .nwidget h3, .ntrap, .ncheck h3")];
+  el.querySelector(".ntoc").innerHTML = toc.length > 1 ? `<b>W tej lekcji:</b>` + toc.map((h, k) => {
+    const t = h.classList.contains("ntrap") ? "Pułapki" : h.closest(".nwidget") ? "▶ " + h.textContent.trim() : h.textContent.trim();
+    return `<button type="button" data-k="${k}">${esc(t)}</button>`;
+  }).join("") : "";
+  el.querySelectorAll(".ntoc button").forEach(b => b.addEventListener("click", () => toc[+b.dataset.k].scrollIntoView({ behavior: "smooth", block: "start" })));
   el.querySelector(".nread").addEventListener("click", () => {
     const k = "n-" + L.id;
     if (stats.lab[k]) delete stats.lab[k]; else stats.lab[k] = new Date().toISOString().slice(0, 10);
@@ -4882,6 +5051,7 @@ function renderAll() {
   renderGateScore();
   renderPrac();
   examInput.value = stats.exam || "";
+  pracInput.value = stats.pd || "";
 }
 
 // kontrola bazy: 4 odpowiedzi, znany dział, unikalne id
