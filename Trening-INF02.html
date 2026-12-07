@@ -398,6 +398,43 @@ section.in, .qcard.in .qtext, .qcard.in .ans, .expl, .score { animation: fade .2
   .task input:checked { animation: pop .25s ease-out; }
   .score { animation: rise .5s cubic-bezier(.16, 1, .3, 1) both; }
 }
+
+/* ---------- arkusze ---------- */
+.qfig img { display: block; max-width: 100%; height: auto; margin: 0 auto; background: #fff; border-radius: 8px; }
+.ark-pis { display: grid; gap: 14px; padding: 18px clamp(16px, 3vw, 24px); }
+.ark-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.ark-big > b { font: 900 40px/1 var(--f-head); color: var(--accent); }
+.ark-pis .row-btns { margin: 0; }
+.ark-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.ark-cat { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left; padding: 12px 14px; cursor: pointer; color: var(--ink); font: inherit; }
+.ark-cat .ci { grid-row: span 2; color: var(--accent); }
+.ark-cat small { color: var(--muted); font-size: 13px; }
+.ark-cat:hover { border-color: var(--accent); }
+.ark-ses h3 { margin: 18px 0 8px; font-size: 17px; text-transform: capitalize; }
+.ark-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.ark-sh { min-height: 40px; padding: 6px 14px; border-radius: 10px; border: 2px solid var(--line); background: var(--paper); color: var(--ink); font: 700 15px var(--f-body); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.ark-sh:hover { border-color: var(--accent); }
+.ark-sh.done { border-color: var(--accent); background: var(--accent-soft); }
+.ark-sh .ic { width: 16px; height: 16px; color: var(--accent); }
+.ark-bar { position: sticky; top: var(--navh, 100px); z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.ark-timer { margin-left: auto; font: 800 18px var(--f-mono); }
+.ark-timer.late { color: var(--warn); }
+.ark-doc { max-width: 860px; margin-top: 16px; font-size: 16px; line-height: 1.6; }
+.ark-doc h1 { font-size: clamp(26px, 4vw, 34px); margin: 4px 0 14px; }
+.ark-doc .ark-code { font: 600 13px var(--f-mono); color: var(--muted); text-transform: uppercase; margin: 0; }
+.ark-doc h3 { margin-top: 26px; }
+.ark-doc img { display: block; max-width: 100%; height: auto; margin: 12px auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.ark-doc code { font: 600 0.92em var(--f-mono); background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+.ark-doc ul.circled, .ark-doc ul.circledin { padding-left: 22px; }
+.ark-doc li { margin-bottom: 4px; }
+.ark-doc dl { margin: 12px 0; padding: 10px 14px; border-left: 4px solid var(--warn); background: var(--paper); border-radius: 0 10px 10px 0; }
+.ark-doc dt { font-weight: 800; }
+.ark-doc dd { margin: 4px 0 0; }
+.ark-doc dfn { font-style: normal; }
+.ark-doc table { border-collapse: collapse; display: block; overflow-x: auto; max-width: 100%; }
+.ark-doc td, .ark-doc th { border: 1px solid var(--line); padding: 6px 8px; }
+.ark-end { margin: 26px 0; padding: 16px 18px; }
+.ark-end label { font-weight: 700; display: flex; gap: 10px; align-items: center; }
 /* ---------- podsieci: liczenie w głowie ---------- */
 .subtab-wrap { overflow-x: auto; margin: 12px 0 6px; }
 .subtab { border-collapse: collapse; font-size: 15px; min-width: 520px; }
@@ -452,15 +489,38 @@ a.btn.primary, .ncont { background: var(--accent); border-color: var(--accent-de
 .lesson { max-width: 820px; }
 .lesson h1 { font-size: clamp(28px, 4.4vw, 40px); margin-bottom: 18px; }
 .lesson h3 { display: flex; align-items: center; gap: 8px; font: 900 20px/1.25 var(--f-head); margin: 0 0 10px; }
-.nbody h3 { margin-top: 26px; }
-.nbody p, .nbody li { max-width: 72ch; }
+/* lekcja: czytelne bloki zamiast ściany tekstu */
+.nbody { font-size: 17px; line-height: 1.65; }
+.nbody h3 { margin: 34px 0 12px; padding-left: 12px; border-left: 4px solid var(--accent); font-size: 21px; }
+.nbody p, .nbody li { max-width: 68ch; }
+.nbody p { margin: 0 0 14px; }
+.nbody code { font: 600 .9em var(--f-mono); background: var(--paper); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
 .nbody .anal { padding: 12px 16px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; margin: 14px 0; }
 .nbody .anal::before { content: "Po ludzku: "; font-weight: 800; }
-.nbody dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
-.nbody dt, .nbody dd { min-width: 0; overflow-wrap: anywhere; }
-@media (max-width: 640px) { .nbody dl { grid-template-columns: 1fr; gap: 0; } .nbody dd { margin: 0 0 10px; } }
-.nbody dt { font-weight: 800; font-family: var(--f-mono); font-size: 15px; }
-.nbody dd { margin: 0; }
+/* lista pojęć i poleceń: każda para to osobna karta */
+.nbody dl { display: grid; gap: 10px; margin: 12px 0 18px; }
+.nbody dt { margin: 0; padding: 9px 14px; background: var(--paper); border: 2px solid var(--line); border-bottom: 0; border-radius: 12px 12px 0 0; font: 700 16px/1.4 var(--f-mono); color: var(--accent-deep, var(--accent)); overflow-wrap: anywhere; }
+.nbody dd { margin: -10px 0 0; padding: 8px 14px 11px; background: var(--paper); border: 2px solid var(--line); border-top: 1px dashed var(--line); border-radius: 0 0 12px 12px; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.nbody dt + dt { border-radius: 0; margin-top: -10px; border-top: 1px dashed var(--line); }
+.nbody dd code { font-size: .88em; }
+/* okno terminala z przykładem */
+.nbody pre.term { margin: 10px 0 16px; padding: 12px 14px; border-radius: 12px; background: #16211b; color: #e6f2ea; font: 500 15px/1.55 var(--f-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.nbody pre.term b { color: #7ee2a8; font-weight: 700; }
+.nbody pre.term i { color: #a9bdb2; font-style: normal; font-family: var(--f-body); }
+/* zadanie z arkusza i jak je zrobić */
+.nbody .ex { margin: 16px 0 20px; border: 2px solid var(--accent); border-radius: 14px; overflow: hidden; }
+.nbody .ex > p:first-child { margin: 0; padding: 10px 14px; background: var(--accent-soft); font-weight: 600; }
+.nbody .ex > p:first-child::before { content: "Zadanie jak w arkuszu: "; font-weight: 800; color: var(--accent-deep, var(--accent)); }
+.nbody .ex > pre.term { margin: 0; border-radius: 0; }
+.nbody .ex > p:not(:first-child) { margin: 0; padding: 10px 14px; font-size: 15px; }
+/* krótka ramka z najważniejszym */
+.nbody .must { margin: 0 0 22px; padding: 14px 16px; border-radius: 14px; background: var(--accent-soft); border: 2px solid color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.nbody .must b:first-child { display: block; margin-bottom: 6px; }
+.nbody .must ul { margin: 0; padding-left: 20px; }
+.nbody .must li { margin-bottom: 4px; }
+.nbody details.more { margin: 18px 0; padding: 10px 14px; border-radius: 12px; border: 1px dashed var(--line); }
+.nbody details.more summary { cursor: pointer; font-weight: 700; color: var(--muted); }
+@media (max-width: 640px) { .nbody { font-size: 16.5px; } .nbody h3 { font-size: 19px; } }
 .nwhy, .ntrap { display: flex; gap: 12px; padding: 14px 16px; border-radius: 12px; margin: 0 0 18px; background: var(--paper); border: 2px solid var(--line); }
 .nwhy .ic, .ntrap .ic { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--accent); }
 .ntrap { border-color: color-mix(in srgb, var(--warn) 60%, var(--line)); margin-top: 22px; }
@@ -889,6 +949,13 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
       <div class="filter">
         <label for="catsel" class="muted">Dział:</label>
         <select id="catsel"></select>
+        <label for="srcsel" class="muted">Pytania:</label>
+        <select id="srcsel">
+          <option value="all">wszystkie</option>
+          <option value="cke">tylko prawdziwe z arkuszy CKE</option>
+          <option value="site">tylko z wyjaśnieniami</option>
+          <option value="img">tylko z rysunkami</option>
+        </select>
       </div>
     </div>
     <div id="quiz-run" hidden></div>
@@ -1021,16 +1088,21 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
 
   <!-- ARKUSZE -->
   <section id="tab-arkusze" hidden>
-    <h2>Prawdziwe arkusze CKE</h2>
-    <p>Pytania się powtarzają. Odhacz sesję, gdy zrobisz ją na czas i sprawdzisz wynik.</p>
-    <div class="callout">
-      <p><strong>Test z całej bazy CKE:</strong> <a href="https://egzamin-informatyk.pl/testy-inf02-ee08-sprzet-systemy-sieci/" target="_blank" rel="noopener">egzamin-informatyk.pl</a>, jeden dziennie.</p>
-      <p><strong>Całe sesje CKE (2018–2026):</strong> <a href="https://kwalifikacjewzawodzie.pl/kwalifikacja-inf02-administracja-i-eksploatacja-systemow-komputerowych-urzadzen-peryferyjnych-i-lokalnych-sieci-komputerowych/" target="_blank" rel="noopener">kwalifikacjewzawodzie.pl</a>, te same co na lekcjach.</p>
-      <p><strong>Generator testu:</strong> <a href="https://arkusze.pl/egzamin-zawodowy-inf-02-egzamin-pisemny/" target="_blank" rel="noopener">arkusze.pl, egzamin pisemny INF.02</a>.</p>
+    <div id="ark-home">
+      <h2>Część pisemna: prawdziwe pytania CKE</h2>
+      <p>Pytania z dawnych arkuszy INF.02 i EE.08, z oryginalnymi rysunkami i słowami jak na egzaminie. Pytania się powtarzają, więc im więcej przerobisz, tym więcej rozpoznasz na sali.</p>
+      <div class="ark-pis card">
+        <div class="ark-big"><b id="ark-n">0</b><span>prawdziwych pytań, w tym <b id="ark-img">0</b> z rysunkiem</span></div>
+        <div class="row-btns"><button class="primary" id="ark-exam"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg>Arkusz: 40 pytań, 60 minut</button><button id="ark-imgq"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>Tylko pytania z rysunkami</button></div>
+      </div>
+      <h3>Ćwicz dział (20 pytań CKE)</h3>
+      <div class="ark-cats" id="ark-cats"></div>
+      <h2>Część praktyczna: arkusze CKE</h2>
+      <p>Prawdziwe zadania praktyczne INF.02 z ostatnich sesji. Otwórz arkusz, włącz czas i rób na maszynach wirtualnych. Odhacz arkusz, gdy zrobisz go w 150 minut.</p>
+      <div class="counter" id="ark-count"></div>
+      <div id="ark-list"></div>
     </div>
-    <div class="counter" id="sheet-count"></div>
-    <div class="sheets" id="sheets"></div>
-    <p class="small muted" style="margin-top:14px">Klucz odpowiedzi do praktyki (zasady oceniania) czytaj dopiero po zrobieniu zadania. Pokazuje, za co dokładnie egzaminator daje punkty.</p>
+    <div id="ark-view" hidden></div>
   </section>
 
   <!-- PLAN -->
@@ -1066,6 +1138,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
   </section>
 </div>
 
+<script src="arkusze/pisemne.js"></script>
 <script>
 // [id, dział, pytanie, [POPRAWNA, zła, zła, zła], wyjaśnienie]. Id nie zmieniać: po nich zapisują się postępy.
 const CATS = { sprzet: "Sprzęt", windows: "Windows", linux: "Linux", sieci: "Sieci", serwer: "Serwery", bezp: "Bezpieczeństwo i BHP", podstawy: "Liczby, bramki, elektronika", dyski: "Dyski, RAID, kopie" };
@@ -1075,6 +1148,9 @@ const ico = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>
 const MARK_OK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg>`;
 const MARK_NO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M18 6 6 18"/><path pathLength="1" d="m6 6 12 12"/></svg>`;
 const Q = [
+[797,"sieci","Program do skanowania sieci i wykrywania otwartych portów na hostach to:",["nmap (Zenmap)","tracert","nslookup","arp"],"Zenmap to okienkowa nakładka na nmap. tracert pokazuje trasę, nslookup pyta DNS, arp pokazuje tablicę adresów MAC."],
+[798,"linux","Domyślny katalog ze stronami serwera Apache2 w Ubuntu to:",["/var/www/html","/etc/apache2/www","/home/www","/srv/http"],"Konfiguracja Apache leży w /etc/apache2, a pliki strony w /var/www/html."],
+[799,"sieci","Polecenie nmap -sn 192.168.1.0/24:",["wyszukuje działające hosty w sieci bez skanowania portów","skanuje wszystkie porty UDP","zmienia adres sieci","blokuje ruch z sieci 192.168.1.0"],"-sn to ping scan. Porty skanujesz bez -sn, np. nmap -sS adres."],
 [1,"sprzet","Procesor Intel Core i5-14400F montuje się w gnieździe:",["LGA1700","AM5","LGA1200","AM4"],"Intel 12., 13. i 14. generacji to LGA1700. AM4 i AM5 to gniazda AMD."],
 [2,"sprzet","Ile styków ma moduł pamięci DDR4 DIMM do komputera stacjonarnego?",["288","240","260","184"],"DDR4 i DDR5 DIMM mają 288 styków, DDR3 240, DDR4 SO-DIMM (laptop) 260."],
 [3,"sprzet","Aby dwa moduły RAM pracowały w trybie dual channel, należy:",["włożyć je do gniazd wskazanych w instrukcji płyty (zwykle tego samego koloru)","włożyć je do dwóch sąsiednich gniazd","włączyć tryb RAID w UEFI","użyć modułów o różnej pojemności"],"Dual channel wymaga par gniazd z różnych kanałów, zwykle A2 i B2. Instrukcja płyty mówi które."],
@@ -1449,6 +1525,11 @@ const Q = [
 [795,"bezp","Licencja CAL do Windows Server:",["uprawnia użytkownika lub urządzenie do korzystania z usług serwera", "pozwala zainstalować serwer na dowolnej liczbie komputerów", "jest licencją open source", "dotyczy tylko gier"],"CAL to Client Access License. Kupujesz ją na użytkownika albo na urządzenie."],
 [796,"bezp","Przy stanowisku z monitorem górna krawędź ekranu powinna być:",["na wysokości oczu lub trochę niżej, w odległości ok. 40–75 cm", "30 cm nad oczami", "na wysokości klawiatury", "jak najbliżej oczu"],"Do tego krzesło z regulacją, stopy na podłodze, przerwa od ekranu co godzinę."],
 ];
+// prawdziwe pytania z arkuszy CKE (arkusze/pisemne.js): id od 100000, bez własnego wyjaśnienia
+const CKE_BASE = 100000;
+if (Array.isArray(window.CKE_Q)) window.CKE_Q.forEach(c => Q.push([CKE_BASE + c[0], c[1], c[2], c[3], "Prawdziwe pytanie z arkusza CKE (INF.02 / EE.08).", c[4] ? `<img src="arkusze/img/p/${c[4]}" alt="Rysunek do pytania" loading="lazy">` : ""]));
+const isCke = q => q[0] >= CKE_BASE;
+
 
 // grupa: [tytuł, ikona Lucide, punkty]; punkt: [id, co umieć, teoria/praktyka, gdzie ćwiczyć]. Id nie zmieniać: po nich zapisuje się odhaczenie.
 const UMIEC = [
@@ -1589,25 +1670,52 @@ const UMIEC = [
   ]]
 ];
 
-const SHEETS = [
-  ["ark-2026-06","czerwiec 2026","https://arkusze.pl/egzamin-zawodowy-inf-02-2026-czerwiec/"],
-  ["ark-2026-01","styczeń 2026","https://arkusze.pl/egzamin-zawodowy-inf-02-2026-styczen/"],
-  ["ark-2025-06","czerwiec 2025","https://arkusze.pl/egzamin-zawodowy-inf-02-2025-czerwiec/"],
-  ["ark-2025-01","styczeń 2025","https://arkusze.pl/egzamin-zawodowy-inf-02-2025-styczen/"],
-  ["ark-2024-06","czerwiec 2024","https://arkusze.pl/egzamin-zawodowy-inf-02-2024-czerwiec/"],
-  ["ark-2024-01","styczeń 2024","https://arkusze.pl/egzamin-zawodowy-inf-02-2024-styczen/"],
-  ["ark-2023-06","czerwiec 2023","https://arkusze.pl/egzamin-zawodowy-inf-02-2023-czerwiec/"],
-  ["ark-2023-01","styczeń 2023","https://arkusze.pl/egzamin-zawodowy-inf-02-2023-styczen/"],
-  ["ark-2022-06","czerwiec 2022","https://arkusze.pl/egzamin-zawodowy-inf-02-2022-czerwiec/"],
-  ["ark-2022-01","styczeń 2022","https://arkusze.pl/egzamin-zawodowy-inf-02-2022-styczen/"],
-  ["ark-2021-06","czerwiec 2021","https://arkusze.pl/egzamin-zawodowy-inf-02-2021-czerwiec/"],
+const PRAKT_LIST = [
+  ["inf02-2025-06-10", "czerwiec 2025", 10, "INF.02-10-25.06-SG"],
+  ["inf02-2025-06-09", "czerwiec 2025", 9, "INF.02-09-25.06-SG"],
+  ["inf02-2025-06-08", "czerwiec 2025", 8, "INF.02-08-25.06-SG"],
+  ["inf02-2025-06-07", "czerwiec 2025", 7, "INF.02-07-25.06-SG"],
+  ["inf02-2025-06-06", "czerwiec 2025", 6, "INF.02-06-25.06-SG"],
+  ["inf02-2025-06-05", "czerwiec 2025", 5, "INF.02-05-25.06-SG"],
+  ["inf02-2025-06-04", "czerwiec 2025", 4, "INF.02-04-25.06-SG"],
+  ["inf02-2025-06-03", "czerwiec 2025", 3, "INF.02-03-25.06-SG"],
+  ["inf02-2025-06-02", "czerwiec 2025", 2, "INF.02-02-25.06-SG"],
+  ["inf02-2025-06-01", "czerwiec 2025", 1, "INF.02-01-25.06-SG"],
+  ["inf02-2025-01-04", "styczeń 2025", 4, "INF.02-04-25.01-SG"],
+  ["inf02-2025-01-03", "styczeń 2025", 3, "INF.02-03-25.01-SG"],
+  ["inf02-2025-01-02", "styczeń 2025", 2, "INF.02-02-25.01-SG"],
+  ["inf02-2025-01-01", "styczeń 2025", 1, "INF.02-01-25.01-SG"],
+  ["inf02-2024-06-06", "czerwiec 2024", 6, "INF.02-06-24.06-SG"],
+  ["inf02-2024-06-05", "czerwiec 2024", 5, "INF.02-05-24.06-SG"],
+  ["inf02-2024-06-04", "czerwiec 2024", 4, "INF.02-04-24.06-SG"],
+  ["inf02-2024-06-03", "czerwiec 2024", 3, "INF.02-03-24.06-SG"],
+  ["inf02-2024-06-02", "czerwiec 2024", 2, "INF.02-02-24.06-SG"],
+  ["inf02-2024-06-01", "czerwiec 2024", 1, "INF.02-01-24.06-SG"],
+  ["inf02-2024-01-04", "styczeń 2024", 4, "INF.02-04-24.01-SG"],
+  ["inf02-2024-01-03", "styczeń 2024", 3, "INF.02-03-24.01-SG"],
+  ["inf02-2024-01-02", "styczeń 2024", 2, "INF.02-02-24.01-SG"],
+  ["inf02-2024-01-01", "styczeń 2024", 1, "INF.02-01-24.01-SG"],
+  ["inf02-2023-06-04", "czerwiec 2023", 4, "INF.02-04-23.06-SG"],
+  ["inf02-2023-06-03", "czerwiec 2023", 3, "INF.02-03-23.06-SG"],
+  ["inf02-2023-06-02", "czerwiec 2023", 2, "INF.02-02-23.06-SG"],
+  ["inf02-2023-06-01", "czerwiec 2023", 1, "INF.02-01-23.06-SG"],
+  ["inf02-2023-01-04", "styczeń 2023", 4, "INF.02-04-23.01-SG"],
+  ["inf02-2023-01-03", "styczeń 2023", 3, "INF.02-03-23.01-SG"],
+  ["inf02-2023-01-02", "styczeń 2023", 2, "INF.02-02-23.01-SG"],
+  ["inf02-2023-01-01", "styczeń 2023", 1, "INF.02-01-23.01-SG"],
+  ["inf02-2022-06-04", "czerwiec 2022", 4, "INF.02-04-22.06-SG"],
+  ["inf02-2022-06-03", "czerwiec 2022", 3, "INF.02-03-22.06-SG"],
+  ["inf02-2022-06-02", "czerwiec 2022", 2, "INF.02-02-22.06-SG"],
+  ["inf02-2022-06-01", "czerwiec 2022", 1, "INF.02-01-22.06-SG"],
+  ["inf02-2022-01-01", "styczeń 2022", 1, "INF.02-01-22.01-SG"],
+  ["inf02-2021-06-01", "czerwiec 2021", 1, "INF.02-01-21.06-SG"]
 ];
 
 
 const LAB_SETUP = [
   ["s1","Sprawdź wirtualizację w UEFI","ASUS PRIME H610M-K: Advanced → CPU Configuration → Intel (VMX) Virtualization Technology = Enabled. Zwykle już jest włączona."],
   ["s2","Zainstaluj VirtualBox","W PowerShell wpisz: winget install Oracle.VirtualBox"],
-  ["s3","Pobierz obrazy ISO","Windows Server 2022 albo 2025 Evaluation (180 dni) i Windows 11 Enterprise Evaluation z Microsoft Evaluation Center. Ubuntu Server 24.04 LTS z ubuntu.com/download/server. CKE dopuszcza w 2026 r. Windows Server 2019, 2022 i 2025, Windows 11 w wersji 24H2 lub nowszej, Ubuntu 22.04 i 24.04 oraz openSUSE Leap. Wersję w Twojej szkole sprawdź u nauczyciela."],
+  ["s3","Pobierz obrazy ISO","Windows Server 2022 albo 2025 Evaluation (180 dni) i Windows 11 Enterprise Evaluation z Microsoft Evaluation Center. Ubuntu Server 24.04 LTS z ubuntu.com/download/server. Na sesje 2027 (rok szkolny 2026/2027) strony z przygotowaniem do egzaminu podają: Windows Server 2019, 2022 lub 2025, aktualny Windows 11 (24H2 albo 25H2), Ubuntu 24.04 lub 26.04 LTS albo openSUSE. Ubuntu 24.04 wystarczy, bo polecenia są te same. Wersję w Twojej szkole sprawdź u nauczyciela."],
   ["s4","Utwórz trzy maszyny","SERWER: 4 GB RAM, 2 CPU, dysk 60 GB. KLIENT (Windows 11): 4 GB, 2 CPU, 64 GB, w VirtualBox 7 zaznacz EFI i TPM 2.0. UBUNTU: 2 GB, 1 CPU, 25 GB. Każdej ustaw kartę sieciową na Sieć wewnętrzna o nazwie „egzamin”, jak izolowana sieć na egzaminie."],
   ["s5","Zrób migawkę po instalacji","Maszyna → Migawki → Zrób. Przed każdym ćwiczeniem wracasz do czystego systemu jednym kliknięciem."],
 ];
@@ -1674,11 +1782,14 @@ const LAB_TASKS = [
     "System Tools → Administration (lub Password): nowe hasło administratora.",
     "Wireless MAC Filtering → włącz, dodaj adres → Forwarding/NAT → Virtual Servers: port 3389, IP 192.168.1.10, protokół TCP → Save."
   ]],
-  ["E","W szkole: kabel prosty T568B na obu końcach, sprawdzony testerem. Potem jeden kabel krosowy.","ok. 15 min",[
+  ["E","W szkole: kabel prosty T568B na obu końcach, gniazdo keystone i port panelu krosowego. Wszystko sprawdzone testerem.","ok. 15 min",[
     "Zdejmij ok. 3 cm izolacji, rozplot pary i ułóż żyły według T568B (kolory w zakładce Ściąga).",
     "Wyprostuj żyły, utnij równo na ok. 1,2 cm i wsuń do wtyku tak, żeby każda żyła doszła do czoła wtyku, a izolacja weszła pod zatrzask.",
     "Zaciśnij zaciskarką. Tester ma pokazać kolejno 1–1, 2–2 … 8–8.",
-    "Kabel krosowy: jeden koniec T568A, drugi T568B. Tester pokaże 1–3, 2–6, 3–1, 6–2."
+    "Gniazdo keystone (albo natynkowe): zdejmij ok. 3 cm izolacji, nie rozplataj par dalej niż 1,3 cm. Ułóż żyły według kolorów schematu B na naklejce gniazda.",
+    "Wciśnij każdą żyłę narzędziem uderzeniowym (LSA, ostrzem do zewnątrz, żeby obcięło nadmiar). Załóż osłonkę i zamknij klapki. Panel krosowy robisz tak samo, port po porcie.",
+    "Test połączenia gniazdo–panel: z obu stron wepnij krótkie kable krosowe (patchcordy) i tester. Wynik 1–1 … 8–8 znaczy, że jest dobrze.",
+    "Kabel krosowy (z przeplotem): jeden koniec T568A, drugi T568B. Tester pokaże 1–3, 2–6, 3–1, 6–2. Na egzaminie robisz prawie zawsze kabel prosty T568B."
   ]],
   ["F","Diagnostyka jak od 2025: tabela z parametrami komputera, zrzuty ekranu i ocena, czy sprzęt spełnia wymagania programu.","ok. 25 min",["CPU-Z: zakładka CPU (Name, Cores, Threads, Max TDP), Memory (Type, Size, kanały), Mainboard (producent, model). GPU-Z: nazwa karty i Memory Size. CrystalDiskInfo: model dysku, stan (Dobry), liczba godzin pracy.","Bez tych programów: `msinfo32` (procesor, RAM, płyta), `dxdiag` (karta graficzna), w Linuksie `lscpu`, `free -h`, `lsblk`, `sudo smartctl -a /dev/sda`.","Każdą wartość wpisz do tabeli dokładnie tak, jak pokazuje program, i zrób zrzut: Win + Shift + S, potem Ctrl + V do dokumentu. Jedna niezgodność tabeli ze zrzutem kasuje punkt.","Ocena: porównaj z wymaganiami z zadania (np. 16 GB RAM, dysk SSD, 4 rdzenie). Napisz jedno zdanie na element: spełnia albo nie spełnia, i co wymienić. Przykład: „RAM 8 GB nie spełnia wymagania 16 GB, dołożyć drugi moduł 8 GB DDR4 3200”."]],
   ["G","Skrypt .bat: pyta o nazwę folderu, tworzy go na pulpicie i zapisuje tam wynik ipconfig /all.","ok. 15 min",["Otwórz Notatnik i wpisz:","PRE:@echo off\ncls\nset /p nazwa=Podaj nazwe folderu: \nif not exist \"%USERPROFILE%\\Desktop\\%nazwa%\" mkdir \"%USERPROFILE%\\Desktop\\%nazwa%\"\nipconfig /all > \"%USERPROFILE%\\Desktop\\%nazwa%\\siec.txt\"\necho Zapisano do %nazwa%\\siec.txt\npause","Zapisz jako `skrypt.bat`: Typ pliku „Wszystkie pliki”, bez polskich znaków w treści. Uruchom dwuklikiem.","`@echo off` ukrywa wypisywanie poleceń, `cls` czyści ekran, `set /p` czyta tekst od użytkownika do zmiennej, `%nazwa%` wstawia jej wartość, `>` zapisuje wynik polecenia do pliku (`>>` dopisuje), `pause` czeka na klawisz."]],
@@ -1693,7 +1804,9 @@ const LAB_TASKS = [
   ["P", "Linux: udział Samba „wspolny” z katalogu /srv/wspolny, dostęp tylko dla użytkownika egzamin z prawem zapisu. Z Windows 11 podłączasz go jako dysk Z:.", "ok. 20 min", ["`sudo apt install samba` (potrzebny internet, jak w zadaniu O).", "PRE:sudo mkdir -p /srv/wspolny\nsudo chown egzamin:egzamin /srv/wspolny\nsudo chmod 770 /srv/wspolny", "`sudo nano /etc/samba/smb.conf` i dopisz na samym końcu:", "PRE:[wspolny]\n   path = /srv/wspolny\n   valid users = egzamin\n   read only = no\n   browseable = yes", "Samba ma własne hasła. `sudo smbpasswd -a egzamin` ustawia hasło do udziału (może być takie samo jak do konta).", "`testparm` sprawdza plik konfiguracji i wypisze błędy. Potem `sudo systemctl restart smbd`. Jeśli ufw jest aktywny: `sudo ufw allow samba`.", "Na Windows 11: Win+R → `\\\\192.168.10.20\\wspolny`, zaloguj się jako egzamin. Albo w wierszu poleceń:", "PRE:net use Z: \\\\192.168.10.20\\wspolny /user:egzamin", "Test: utwórz plik na Z:, a na Linuksie sprawdź `ls -l /srv/wspolny`."]],
   ["Q", "Linux: nowy dysk 5 GB. Jedna partycja ext4 z etykietą DANE, zamontowana w /mnt/dane na stałe przez /etc/fstab, tak żeby została po restarcie.", "ok. 20 min", ["Wyłącz maszynę. VirtualBox → Ustawienia → Pamięć → Kontroler SATA → ikona dodawania dysku twardego → Utwórz → VDI, 5 GB → Wybierz. Uruchom Ubuntu.", "`lsblk` pokaże nowy dysk bez partycji, zwykle `sdb`. Sprawdź rozmiar, żeby nie pomylić go z dyskiem systemowym.", "`sudo fdisk /dev/sdb`, potem kolejno: `g` (nowa tablica GPT), `n` (nowa partycja), trzy razy Enter (cały dysk), `w` (zapisz i wyjdź).", "PRE:sudo mkfs.ext4 -L DANE /dev/sdb1\nsudo mkdir -p /mnt/dane\nsudo blkid /dev/sdb1", "Skopiuj UUID z wyniku `blkid`. `sudo nano /etc/fstab` i dopisz linię (pola rozdzielone spacjami):", "PRE:UUID=tu-wklej-uuid  /mnt/dane  ext4  defaults  0  2", "`sudo systemctl daemon-reload`, potem `sudo mount -a`. Brak komunikatu oznacza, że linia jest poprawna. `df -h /mnt/dane` pokaże zamontowany dysk.", "Sprawdź po restarcie (`sudo reboot`), czy `df -h` dalej pokazuje /mnt/dane. Literówka w fstab może zatrzymać start systemu, dlatego zawsze najpierw `mount -a`."]],
   ["R", "Linux: diagnostyka do tabeli jak w styczniu 2024. Wersja jądra, system, procesor, pamięć RAM, dyski, karta sieciowa (nazwa, MAC, adres IP) i stan SMART dysku.", "ok. 15 min", ["Przygotuj tabelę: parametr, polecenie, wynik. Wyniki przepisuj dokładnie, z jednostkami.", "PRE:uname -r                 # wersja jądra\ncat /etc/os-release      # nazwa i wersja systemu\nlscpu                    # Model name, CPU(s)\nfree -h                  # pamięć RAM\nlsblk                    # dyski i partycje\ndf -h                    # zajęte i wolne miejsce\nip a                     # karty: nazwa, MAC (link/ether), adres (inet)\nlspci | grep -i ethernet # model karty sieciowej", "SMART: `sudo apt install smartmontools`, potem `sudo smartctl -a /dev/sda`. W maszynie wirtualnej dysk zwykle nie podaje danych SMART. Wtedy w tabeli wpisujesz „brak danych”, tak jak każą zasady oceniania CKE.", "Zrzut ekranu okna maszyny: w VirtualBox menu Widok → Zrób zrzut ekranu (Host+E). Nazwij plik tak, jak każe zadanie.", "Na egzaminie jedna niezgodność w wierszu tabeli może kosztować punkt za cały wiersz. Porównaj tabelę ze zrzutami przed oddaniem."]],
-  ["S", "Linux: wspólny katalog działu. Grupa ksiegowosc, użytkownicy anna i piotr w tej grupie, katalog /srv/ksiegowosc z prawami 2770: grupa pisze, inni nic nie widzą, nowe pliki dostają grupę ksiegowosc.", "ok. 15 min", ["PRE:sudo groupadd ksiegowosc\nsudo useradd -m -s /bin/bash -G ksiegowosc anna\nsudo passwd anna\nsudo adduser piotr\nsudo usermod -aG ksiegowosc piotr", "`useradd -G` przy tworzeniu konta, `usermod -aG` przy dopisywaniu istniejącego. Bez `-a` usuniesz go z innych grup.", "PRE:sudo mkdir -p /srv/ksiegowosc\nsudo chown root:ksiegowosc /srv/ksiegowosc\nsudo chmod 2770 /srv/ksiegowosc\nls -ld /srv/ksiegowosc", "Wynik `drwxrws---`: litera `s` w miejscu x grupy to bit setgid (cyfra 2 z przodu). Dzięki niemu pliki utworzone w katalogu należą do grupy ksiegowosc, a nie do grupy autora.", "Test: `su - anna`, `touch /srv/ksiegowosc/faktura.txt`, `ls -l /srv/ksiegowosc` (grupa ksiegowosc), `exit`. Potem jako egzamin: `ls /srv/ksiegowosc` powinno dać „Brak dostępu”.", "Członkostwo sprawdzisz poleceniem `id anna`. Nowa grupa działa dopiero po ponownym zalogowaniu, dlatego test robisz przez `su -`."]]
+  ["S", "Linux: wspólny katalog działu. Grupa ksiegowosc, użytkownicy anna i piotr w tej grupie, katalog /srv/ksiegowosc z prawami 2770: grupa pisze, inni nic nie widzą, nowe pliki dostają grupę ksiegowosc.", "ok. 15 min", ["PRE:sudo groupadd ksiegowosc\nsudo useradd -m -s /bin/bash -G ksiegowosc anna\nsudo passwd anna\nsudo adduser piotr\nsudo usermod -aG ksiegowosc piotr", "`useradd -G` przy tworzeniu konta, `usermod -aG` przy dopisywaniu istniejącego. Bez `-a` usuniesz go z innych grup.", "PRE:sudo mkdir -p /srv/ksiegowosc\nsudo chown root:ksiegowosc /srv/ksiegowosc\nsudo chmod 2770 /srv/ksiegowosc\nls -ld /srv/ksiegowosc", "Wynik `drwxrws---`: litera `s` w miejscu x grupy to bit setgid (cyfra 2 z przodu). Dzięki niemu pliki utworzone w katalogu należą do grupy ksiegowosc, a nie do grupy autora.", "Test: `su - anna`, `touch /srv/ksiegowosc/faktura.txt`, `ls -l /srv/ksiegowosc` (grupa ksiegowosc), `exit`. Potem jako egzamin: `ls /srv/ksiegowosc` powinno dać „Brak dostępu”.", "Członkostwo sprawdzisz poleceniem `id anna`. Nowa grupa działa dopiero po ponownym zalogowaniu, dlatego test robisz przez `su -`."]],
+  ["T", "Linux: serwer WWW Apache2. Strona z plikiem index.html o treści z zadania, dostępna z Windows 11 pod adresem serwera.", "ok. 15 min", ["`sudo apt install apache2` (internet przez drugą kartę NAT, jak w zadaniu O). Sprawdź: `systemctl status apache2`.", "Domyślne pliki strony leżą w /var/www/html. Podmień stronę startową:", "PRE:echo '<h1>Egzamin INF.02</h1>' | sudo tee /var/www/html/index.html\nsudo systemctl restart apache2", "Zapora: jeśli `sudo ufw status` pokazuje „active”, wpisz `sudo ufw allow 'Apache'` (port 80).", "Test na Linuksie: `curl http://localhost`. Test na Windows 11: przeglądarka http://192.168.10.20.", "Port inny niż 80 (np. 8080): w /etc/apache2/ports.conf dopisz `Listen 8080`, w /etc/apache2/sites-enabled/000-default.conf zmień `<VirtualHost *:80>` na `<VirtualHost *:8080>`, potem `sudo systemctl restart apache2`."]],
+  ["U", "Skan sieci nmap (Zenmap): znajdź komputery w sieci 192.168.10.0/24 i otwarte porty na serwerze. Wynik zapisz do pliku.", "ok. 10 min", ["Linux: `sudo apt install nmap`. Windows: instalator nmap z nmap.org ma w zestawie Zenmap (okienkowy).", "PRE:nmap -sn 192.168.10.0/24           # które komputery odpowiadają (bez skanu portów)\nsudo nmap -sS 192.168.10.1            # otwarte porty TCP na serwerze\nnmap -sV -p 22,53,80,445 192.168.10.1  # wersje usług na wybranych portach\nnmap -sn 192.168.10.0/24 -oN skan.txt  # wynik do pliku", "W Zenmapie: Target 192.168.10.0/24, Profile „Ping scan” albo „Quick scan” → Scan. Zakładka „Ports / Hosts” pokazuje porty.", "Odczyt: 53 = DNS, 88 i 389 = kontroler domeny (Kerberos, LDAP), 445 = udziały SMB, 3389 = pulpit zdalny, 22 = SSH, 80 = WWW.", "Windows Server odpowiada na ping dopiero po włączeniu reguły „Żądanie echa ICMPv4-In” w wf.msc. Bez niej skan -sn może go nie pokazać."]]
 ];
 // Treść w stylu arkusza CKE i to, co sprawdza egzaminator. Klucz = id zadania z LAB_TASKS.
 const LAB_CKE = {
@@ -1706,7 +1819,7 @@ const LAB_CKE = {
   B: ["Na stacji roboczej z systemem Windows 11 skonfiguruj interfejs sieciowy tak, aby adres IP i adres serwera DNS były pobierane automatycznie. Przyłącz stację do domeny firma.local. Zaloguj się na konto jkowalski i podłącz udział \\\\SERWER\\Dane$ jako dysk sieciowy Z:, przyłączany przy każdym logowaniu.", ["karta w trybie automatycznym, adres 192.168.10.110 z rezerwacji", "stacja jest członkiem domeny firma.local", "logowanie jako FIRMA\\jkowalski", "dysk Z: na \\\\SERWER\\Dane$, trwały", "gpresult /r pokazuje GPO Biuro-zasady"]],
   C: ["Na serwerze z systemem Linux skonfiguruj interfejs sieciowy:\n– adres IP: 192.168.10.20/24\n– brama domyślna: 192.168.10.1\n– serwer DNS: 192.168.10.1\nUtwórz konto użytkownika egzamin z hasłem Zaq1@wsx i nadaj mu uprawnienia administracyjne (grupa sudo). Utwórz katalog /srv/projekt, którego właścicielem i grupą jest egzamin. Właściciel ma pełne prawa, grupa odczyt i wykonanie, pozostali brak praw. Sprawdź komunikację z serwerem Windows poleceniem ping.", ["ip a: 192.168.10.20/24 na właściwej karcie", "ip route: brama 192.168.10.1", "egzamin w grupie sudo (id egzamin)", "ls -ld /srv/projekt: drwxr-x--- egzamin egzamin", "ping do 192.168.10.1 działa"]],
   D: ["Skonfiguruj ruter bezprzewodowy według zaleceń:\n– adres IP interfejsu LAN: 192.168.1.1/24\n– serwer DHCP: pula 192.168.1.50–192.168.1.99\n– sieć bezprzewodowa: SSID Pracownia, zabezpieczenie WPA2-PSK, hasło Egzamin2027\n– hasło administratora rutera: Ruter2027\n– filtrowanie adresów MAC: dostęp do sieci bezprzewodowej tylko dla stacji roboczej\n– przekierowanie portu TCP 3389 na adres 192.168.1.10.\nZapisz konfigurację urządzenia.", ["LAN 192.168.1.1 maska 255.255.255.0", "pula DHCP .50–.99", "SSID Pracownia, WPA2-PSK, hasło dokładnie jak w treści", "nowe hasło administratora działa", "filtr MAC włączony w trybie zezwalania", "virtual server: port 3389 TCP → 192.168.1.10", "konfiguracja zapisana"]],
-  E: ["Wykonaj połączenie kablem UTP kat. 5e zakończonym z obu stron wtykami 8P8C (RJ45) według sekwencji T568B. Sprawdź poprawność wykonania testerem okablowania.\nUwaga: zgłoś przewodniczącemu ZN gotowość do sprawdzenia testerem. Wykonanie połączenia jest oceniane przez egzaminatora.", ["obie końcówki w sekwencji T568B", "izolacja zewnętrzna pod zatrzaskiem wtyku", "tester: 1–1 … 8–8, wszystkie żyły ciągłe", "kabel nadaje się do użycia przy dalszych zadaniach"]],
+  E: ["Wykonaj okablowanie: podłącz kabel UTP kat. 5e z jednej strony do modułu keystone (gniazda), a z drugiej do panelu krosowego, według sekwencji T568B. Wykonaj też kabel krosowy zakończony z obu stron wtykami 8P8C (RJ45) według T568B. Sprawdź poprawność połączeń testerem okablowania.\nUwaga: zgłoś przewodniczącemu ZN gotowość do sprawdzenia testerem. Wykonanie połączenia jest oceniane przez egzaminatora.", ["gniazdo, panel i wtyki w sekwencji T568B", "pary rozplecione najwyżej na 1,3 cm, żyły wciśnięte do końca", "izolacja zewnętrzna pod zatrzaskiem wtyku", "tester: 1–1 … 8–8, wszystkie żyły ciągłe", "kabel nadaje się do użycia przy dalszych zadaniach"]],
   F: ["Uruchom stację roboczą i przeprowadź jej diagnostykę. Odczytane parametry zapisz w tabeli 1 w arkuszu egzaminacyjnym: model procesora, liczba rdzeni i wątków, ilość i typ pamięci RAM, liczba kanałów pamięci, producent i model płyty głównej, model karty graficznej i ilość jej pamięci, model dysku i jego stan SMART. Na podstawie odczytanych parametrów oceń, czy komputer spełnia wymagania programu podane w tabeli 2. Wykonaj zrzuty ekranu potwierdzające odczyt i zapisz je na pulpicie w folderze EGZAMIN.", ["każda wartość w tabeli zgodna ze zrzutem", "jednostki podane (GB, MHz, rdzenie)", "ocena dla każdego wymagania: spełnia / nie spełnia", "zrzuty w folderze EGZAMIN"]],
   G: ["Na stacji roboczej utwórz plik wsadowy skrypt.bat, który:\n– wyświetli prośbę o podanie nazwy folderu,\n– utworzy na pulpicie folder o podanej nazwie, jeśli nie istnieje,\n– zapisze do pliku siec.txt w tym folderze pełną konfigurację interfejsów sieciowych,\n– wyświetli komunikat o zakończeniu i poczeka na naciśnięcie klawisza.", ["plik ma rozszerzenie .bat, nie .bat.txt", "set /p pyta o nazwę", "folder powstaje na pulpicie", "siec.txt zawiera wynik ipconfig /all", "pause na końcu"]],
   H: ["Na serwerze z systemem Linux w katalogu domowym użytkownika utwórz skrypt katalogi.sh, który przyjmuje dwa parametry: prefiks nazwy i liczbę. Skrypt tworzy w bieżącym katalogu podaną liczbę katalogów o nazwach prefiks1, prefiks2… Gdy liczba parametrów jest inna niż 2, skrypt wyświetla informację o sposobie użycia i kończy działanie. Nadaj plikowi prawo wykonania i uruchom go poleceniem ./katalogi.sh projekt 3.", ["pierwsza linia #!/bin/bash", "sprawdzanie liczby parametrów ($#)", "pętla tworzy projekt1, projekt2, projekt3", "plik ma prawo x"]],
@@ -1720,6 +1833,8 @@ const LAB_CKE = {
   P: ["Na serwerze z systemem Linux zainstaluj usługę Samba. Udostępnij katalog /srv/wspolny jako zasób sieciowy wspolny, dostępny wyłącznie dla użytkownika egzamin z prawem odczytu i zapisu. Na stacji roboczej podłącz zasób jako dysk sieciowy Z: i utwórz w nim plik test.txt.", ["sekcja [wspolny] w smb.conf, path /srv/wspolny", "valid users = egzamin, read only = no", "użytkownik dodany przez smbpasswd -a", "na Windows dysk Z:, test.txt widoczny w /srv/wspolny"]],
   Q: ["Do serwera z systemem Linux dołączono nowy dysk o pojemności 5 GB. Utwórz na nim jedną partycję zajmującą cały dysk, sformatuj ją w systemie plików ext4 z etykietą DANE i skonfiguruj jej automatyczne montowanie w katalogu /mnt/dane przy starcie systemu.", ["partycja sdb1 na całym dysku", "ext4, etykieta DANE (blkid)", "wpis w /etc/fstab po UUID", "po restarcie df -h pokazuje /mnt/dane"]],
   R: ["Na serwerze z systemem Linux odczytaj parametry i zapisz je w tabeli 4 w arkuszu egzaminacyjnym: wersja jądra systemu, nazwa i wersja dystrybucji, model procesora i liczba rdzeni, ilość pamięci RAM, nazwa i pojemność dysku, nazwa interfejsu sieciowego, jego adres MAC i adres IP, stan SMART dysku. Przy każdym parametrze podaj polecenie, którego użyłeś.", ["każdy wiersz: parametr, polecenie, wynik", "wyniki zgodne z systemem, z jednostkami", "MAC z ip a (link/ether)", "SMART: wynik albo „brak danych”"]],
+  T: ["Na serwerze z systemem Linux zainstaluj serwer WWW Apache2. Zastąp domyślną stronę plikiem index.html zawierającym tekst: Egzamin INF.02. Sprawdź działanie strony z przeglądarki na stacji roboczej, wpisując adres IP serwera. Wykonaj zrzut ekranu.", ["usługa apache2 działa i jest włączona", "/var/www/html/index.html z właściwym tekstem", "strona otwiera się z Windows 11", "zrzut ekranu z przeglądarki"]],
+  U: ["Za pomocą programu nmap lub Zenmap przeskanuj sieć 192.168.10.0/24 i ustal adresy IP działających urządzeń. Następnie sprawdź, jakie porty TCP są otwarte na serwerze 192.168.10.1. Wyniki zapisz w tabeli: adres IP, otwarty port, nazwa usługi.", ["wszystkie działające hosty znalezione", "porty serwera odczytane poprawnie", "nazwy usług zgodne z numerami portów"]],
   S: ["Na serwerze z systemem Linux utwórz grupę ksiegowosc oraz konta anna i piotr należące do tej grupy (grupa dodatkowa). Utwórz katalog /srv/ksiegowosc, którego grupą jest ksiegowosc. Członkowie grupy mają mieć pełne prawa do katalogu, pozostali użytkownicy brak praw. Pliki tworzone w katalogu mają automatycznie należeć do grupy ksiegowosc.", ["id anna i id piotr pokazują grupę ksiegowosc", "ls -ld: drwxrws--- root ksiegowosc", "plik utworzony przez annę ma grupę ksiegowosc", "inny użytkownik dostaje Brak dostępu"]]
 };
 
@@ -1990,7 +2105,7 @@ function renderStats() {
     row("#umiec", "list-checks", "Co umieć", done(umiec), umiec.length) +
     row("#liczby", "binary", "Bramki na pamięć", GNAMES.filter(gMastered).length, GNAMES.length) +
     row("#lab", "flask-conical", "Lab", done(lab), lab.length) +
-    row("#arkusze", "file-text", "Arkusze CKE", done(SHEETS), SHEETS.length);
+    row("#arkusze", "file-text", "Arkusze praktyczne", PRAKT_LIST.filter(a => stats.lab["ark-" + a[0]]).length, PRAKT_LIST.length);
 
   const ex = stats.s.filter(x => x.m === "egzamin" && x.n === 40).slice(-8);
   document.getElementById("hist-box").hidden = !ex.length;
@@ -2032,12 +2147,14 @@ function weightedPick(pool, n) {
 const EXAM_MIX = { sieci: 12, windows: 7, sprzet: 6, dyski: 4, serwer: 4, linux: 4, podstawy: 2, bezp: 1 };
 function examDraw() {
   const out = [];
-  Object.entries(EXAM_MIX).forEach(([c, n]) => out.push(...shuffle(Q.filter(q => q[1] === c)).slice(0, n)));
-  const rest = shuffle(Q.filter(q => !out.includes(q)));
+  const src = Q.filter(srcOk);
+  Object.entries(EXAM_MIX).forEach(([c, n]) => out.push(...shuffle(src.filter(q => q[1] === c)).slice(0, n)));
+  const rest = shuffle(src.filter(q => !out.includes(q)));
   while (out.length < 40 && rest.length) out.push(rest.pop());
   return shuffle(out);
 }
-function pool() { const c = document.getElementById("catsel").value; return c ? Q.filter(q => q[1] === c) : Q; }
+function srcOk(q) { const s = document.getElementById("srcsel").value; return s === "cke" ? isCke(q) : s === "site" ? !isCke(q) : s === "img" ? !!q[5] : true; }
+function pool() { const c = document.getElementById("catsel").value; return Q.filter(q => (!c || q[1] === c) && srcOk(q)); }
 
 function startRun(mode) {
   let qs;
@@ -2202,8 +2319,8 @@ function renderTasks(elId, countId, list, render, extra) {
 const LAB_GROUPS = [
   ["Windows Server", ["A1", "A2", "A3", "A4", "A5", "A6", "K", "N"]],
   ["Windows 11", ["B"]],
-  ["Linux (Ubuntu)", ["C", "L", "S", "O", "P", "Q", "R", "H"]],
-  ["Sieć i urządzenia", ["D", "M", "J", "E"]],
+  ["Linux (Ubuntu)", ["C", "L", "S", "O", "P", "T", "Q", "R", "H"]],
+  ["Sieć i urządzenia", ["D", "M", "J", "E", "U"]],
   ["Sprzęt, skrypty, kosztorys", ["F", "G", "I"]]
 ];
 let labGroup = -1;
@@ -2247,8 +2364,8 @@ function umiecTotal() {
 }
 
 // plan liczony na żywo: od dziś do Twojego dnia teorii i praktyki, według Twoich wyników i odhaczonego labu
-const LAB_ORDER = ["A1", "A2", "A3", "A4", "A5", "A6", "B", "C", "L", "S", "D", "M", "J", "K", "N", "O", "P", "Q", "R", "H", "G", "F", "I", "E"];
-const LAB_SHORT = { A1: "serwer, IP i domena AD", A2: "OU, konta i grupa", A3: "GPO", A4: "udział i uprawnienia NTFS", A5: "DHCP", A6: "DNS", B: "klient Windows 11 w domenie", C: "Ubuntu: IP, sudo, chmod", D: "ruter Wi-Fi w emulatorze", E: "kabel RJ45", F: "diagnostyka sprzętu do tabeli", G: "skrypt .bat", H: "skrypt bash", I: "kosztorys", J: "przełącznik i VLAN", K: "IIS i strona WWW", L: "Linux: GID i UID", M: "ruter WAN/LAN jak w 01.2025", N: "profil mobilny i folder domowy", O: "Linux: SSH", P: "Linux: Samba", Q: "Linux: nowy dysk i fstab", R: "Linux: diagnostyka", S: "Linux: grupa i setgid" };
+const LAB_ORDER = ["A1", "A2", "A3", "A4", "A5", "A6", "B", "C", "L", "S", "D", "M", "J", "K", "N", "O", "P", "T", "Q", "R", "U", "H", "G", "F", "I", "E"];
+const LAB_SHORT = { A1: "serwer, IP i domena AD", A2: "OU, konta i grupa", A3: "GPO", A4: "udział i uprawnienia NTFS", A5: "DHCP", A6: "DNS", B: "klient Windows 11 w domenie", C: "Ubuntu: IP, sudo, chmod", D: "ruter Wi-Fi w emulatorze", E: "kabel RJ45", F: "diagnostyka sprzętu do tabeli", G: "skrypt .bat", H: "skrypt bash", I: "kosztorys", J: "przełącznik i VLAN", K: "IIS i strona WWW", L: "Linux: GID i UID", M: "ruter WAN/LAN jak w 01.2025", N: "profil mobilny i folder domowy", O: "Linux: SSH", P: "Linux: Samba", Q: "Linux: nowy dysk i fstab", R: "Linux: diagnostyka", S: "Linux: grupa i setgid", T: "Linux: Apache2", U: "skan sieci nmap" };
 const DNI_TYG = ["nd", "pn", "wt", "śr", "cz", "pt", "sb"];
 function isoAdd(iso, n) { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
 function dow(iso) { return new Date(iso + "T12:00:00Z").getUTCDay(); }
@@ -2680,7 +2797,7 @@ function renderPrac() {
     el.innerHTML = `<div class="prac-row"><button class="primary" id="prac-start">${ico("timer")}Start: 150 minut</button><button id="prac-sheet">${ico("file-text")}Losuj arkusz CKE</button></div>
       ${hist ? `<p class="small muted" style="margin:12px 0 0">Ostatnie wyniki: ${hist}</p>` : ""}`;
     document.getElementById("prac-start").onclick = () => { stats.prac = { start: Date.now(), marks: {} }; scheduleSave(); renderPrac(); };
-    document.getElementById("prac-sheet").onclick = () => { const sh = SHEETS[rnd(SHEETS.length)]; window.open(sh[2], "_blank", "noopener"); };
+    document.getElementById("prac-sheet").onclick = () => { const sh = PRAKT_LIST[rnd(PRAKT_LIST.length)]; location.hash = "#arkusze"; openSheet(sh[0]); };
     return;
   }
   const left = pracLeft(), sc = pracScore();
@@ -4612,70 +4729,196 @@ const NAUKA = [
   trap: "Serwer WWW w Windows to IIS, a w Linuksie Apache albo nginx. Na stanowisku na egzaminie przeglądarka może być tekstowa (lynx)." }
 ]],
 ["Linux", "terminal", [
-{ id: "linux-start", w: "term", wt: "Terminal Linuksa do ćwiczeń", qx: "Użytkownika|[Kk]onto|umask", t: "Pierwsze kroki w Linuksie", d: "Terminal, sudo, katalogi systemu, praca z plikami, montowanie.", u: ["u-l1", "u-l5", "u-l8"], qc: "linux", qk: "katalog|Katalog|cd ~|ukryty|fstab|GRUB|instrukcję|error|archiwum|Ścieżkę|tail -f|ls -l|lista\\.txt",
-  why: "Na teście kilka pytań o polecenia i katalogi. Na praktyce coraz częściej zadanie na Ubuntu albo openSUSE.",
-  body: `<p>Linux to rodzina systemów. Na egzaminie spotkasz <b>Ubuntu</b> (22.04, 24.04), <b>Debiana</b> albo <b>openSUSE Leap</b>. Serwer zwykle nie ma okienek: wszystko robisz w terminalu.</p>
-<h3>Kim jestem i gdzie jestem</h3>
-<p>Znak zachęty <code>jan@serwer:~$</code> mówi: użytkownik jan, komputer serwer, katalog ~ (domowy), $ zwykły użytkownik (# to root). Polecenia administratora poprzedzasz <code>sudo</code>. Wielkość liter ma znaczenie: Plik.txt i plik.txt to dwa różne pliki.</p>
-<h3>Najważniejsze katalogi</h3>
-<dl><dt>/</dt><dd>korzeń, wszystko zaczyna się tutaj (nie ma liter dysków).</dd><dt>/home</dt><dd>katalogi domowe użytkowników. /root to dom roota.</dd><dt>/etc</dt><dd>pliki konfiguracyjne.</dd><dt>/var/log</dt><dd>logi systemu.</dd><dt>/dev</dt><dd>urządzenia, np. /dev/sda (pierwszy dysk), /dev/sda1 (jego pierwsza partycja).</dd><dt>/proc</dt><dd>informacje o procesach i sprzęcie, tworzone na bieżąco.</dd><dt>/boot</dt><dd>jądro i GRUB. Czas menu GRUB zmieniasz w /etc/default/grub.</dd><dt>/bin, /usr/bin</dt><dd>programy.</dd><dt>/tmp</dt><dd>pliki tymczasowe.</dd></dl>
+{ id: "linux-start", w: "term", wt: "Terminal Linuksa do ćwiczeń", qx: "Użytkownika|[Kk]onto|umask", t: "Pierwsze kroki w Linuksie", d: "Terminal, sudo, poruszanie się po katalogach, pliki, katalogi i dowiązanie.", u: ["u-l1", "u-l5", "u-l8"], qc: "linux", qk: "katalog|Katalog|cd ~|ukryty|fstab|GRUB|instrukcję|error|archiwum|Ścieżkę|tail -f|ls -l|lista\\.txt",
+  why: "Na praktyce Linux to zwykle kilka poleceń: utwórz katalog, nadaj prawa, zrób dowiązanie, załóż konto. Na teście parę pytań o polecenia.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li><code>sudo</code> przed poleceniem administratora</li><li><code>pwd</code>, <code>ls -l</code>, <code>cd</code> – gdzie jestem, co tu jest, idź gdzie indziej</li><li><code>mkdir</code>, <code>nano</code>, <code>cp</code>, <code>mv</code>, <code>rm</code> – katalogi i pliki</li><li><code>ln -s</code> – dowiązanie (skrót)</li></ul></div>
+<h3>Jak czytać terminal</h3>
+<pre class="term"><b>jan@serwer:~$</b> ls -l</pre>
+<p><b>jan</b> to użytkownik, <b>serwer</b> to nazwa komputera, <b>~</b> to Twój katalog domowy, a <b>$</b> oznacza zwykłego użytkownika. Root ma na końcu <b>#</b>.</p>
+<p>Polecenia administratora zaczynasz od <code>sudo</code>. System zapyta o Twoje hasło. Litery w haśle się nie wyświetlają, to normalne.</p>
+<p>Wielkość liter ma znaczenie: <code>Test</code> i <code>test</code> to dwa różne katalogi.</p>
+<h3>Poruszanie się</h3>
+<dl><dt>pwd</dt><dd>pokaż, w którym katalogu jesteś</dd>
+<dt>ls -l</dt><dd>lista plików ze szczegółami (prawa, właściciel, rozmiar)</dd>
+<dt>ls -a</dt><dd>pokaż też pliki ukryte (zaczynają się od kropki)</dd>
+<dt>cd /etc</dt><dd>przejdź do katalogu /etc</dd>
+<dt>cd ~</dt><dd>wróć do katalogu domowego (samo <code>cd</code> działa tak samo)</dd>
+<dt>cd ..</dt><dd>piętro wyżej</dd></dl>
 <h3>Pliki i katalogi</h3>
-<dl><dt>ls -l, ls -a</dt><dd>lista plików ze szczegółami; -a pokazuje ukryte (nazwy zaczynające się od kropki).</dd><dt>cd, pwd</dt><dd>zmień katalog (cd ~ albo samo cd to katalog domowy, cd .. piętro wyżej), pokaż, gdzie jesteś.</dd><dt>mkdir -p, rmdir</dt><dd>utwórz katalog (z rodzicami), usuń pusty.</dd><dt>cp, mv, rm -r</dt><dd>kopiuj, przenieś lub zmień nazwę, usuń katalog z zawartością.</dd><dt>cat, less, head, tail -f</dt><dd>pokaż plik, przewijaj, początek, koniec na żywo.</dd><dt>nano plik</dt><dd>prosty edytor: Ctrl + O zapis, Ctrl + X wyjście.</dd><dt>find / -name "*.conf"</dt><dd>szukaj plików.</dd><dt>grep error log.txt</dt><dd>szukaj tekstu w pliku.</dd><dt>tar -czvf a.tar.gz katalog</dt><dd>spakuj do archiwum gzip; -xzvf rozpakuj.</dd><dt>ln -s cel skrot</dt><dd>dowiązanie symboliczne.</dd><dt>man polecenie</dt><dd>instrukcja.</dd></dl>
-<p>Znak <code>&gt;</code> zapisuje wynik do pliku (nadpisuje), <code>&gt;&gt;</code> dopisuje, a <code>|</code> przekazuje wynik do kolejnego polecenia: <code>ls -l | grep txt</code>.</p>
-<h3>Montowanie</h3>
-<p>Dysk albo pendrive podpinasz do katalogu: <code>sudo mount /dev/sdb1 /mnt</code>. Na stałe, przy starcie systemu, wpisujesz go do <code>/etc/fstab</code>.</p>`,
-  trap: "rm nie ma kosza: usunięty plik znika. rmdir usuwa tylko pusty katalog, z zawartością potrzebujesz rm -r." },
-{ id: "linux-siec", t: "Sieć w Linuksie", d: "ip a, ip route, netplan w Ubuntu, /etc/network/interfaces w Debianie, DNS.", u: ["u-l2", "u-l12"], qk: "netplan|ip addr|ip route|resolv|ip a|hostname|Adresy IP interfejsów|Adres 192.168.1.10/24", w: "netplan", wt: "Wygeneruj konfigurację",
-  why: "Stały adres IP na Linuksie jest w wielu arkuszach z serwerem Linux. Literówka w YAML = brak sieci.",
-  body: `<h3>Sprawdzenie</h3>
-<p><code>ip a</code> pokazuje karty i adresy (nazwa karty to np. enp0s3, ens33; lo to pętla zwrotna). <code>ip route</code> pokazuje trasy i bramę (default via …). Starsze polecenie <code>ifconfig</code> często już nie jest zainstalowane.</p>
-<h3>Na chwilę (do restartu)</h3>
-<p><code>sudo ip addr add 192.168.1.10/24 dev enp0s3</code>, <code>sudo ip link set enp0s3 up</code>, <code>sudo ip route add default via 192.168.1.1</code>.</p>
-<h3>Na stałe w Ubuntu: netplan</h3>
-<p>Plik YAML w katalogu /etc/netplan (np. 50-cloud-init.yaml albo 00-installer-config.yaml). Wcięcia robisz <b>spacjami</b>, nigdy tabulatorem, a każdy poziom to 2 spacje. Potem <code>sudo netplan try</code> (cofnie zmiany po 120 s, jeśli stracisz łączność) i <code>sudo netplan apply</code>.</p>
-<h3>Na stałe w Debianie</h3>
-<p>Plik <code>/etc/network/interfaces</code> i <code>sudo systemctl restart networking</code>. W openSUSE sieć ustawisz w YaST albo nmcli.</p>
-<h3>DNS i nazwa</h3>
-<p>Serwery DNS siedzą w <code>/etc/resolv.conf</code> (w Ubuntu zarządza nim systemd-resolved, więc DNS wpisujesz w netplan). Ręczne pary nazwa-adres: <code>/etc/hosts</code>. Nazwa komputera: <code>/etc/hostname</code> albo <code>hostnamectl set-hostname serwer1</code>.</p>`,
-  trap: "Stary zapis gateway4: w netplan jest przestarzały; nowy to routes: - to: default, via: adres. Prefiks /24 piszesz w netplan, a maskę kropkowo w Debianie (netmask)." },
-{ id: "linux-konta", t: "Użytkownicy i grupy w Linuksie", d: "useradd z UID, GID, katalogiem i powłoką, /etc/passwd, /etc/shadow, /etc/group.", u: ["u-l3", "u-l10", "u-l11"], qk: "useradd|groupadd|usermod|userdel|passwd|UID|grupy sudo|groups|root|/etc/passwd", w: "useradd", wt: "Zbuduj polecenie i zobacz /etc/passwd",
-  why: "W arkuszach z Linuksem: grupa z podanym GID, konto z UID, katalogiem i powłoką, a polecenia wpisane do tabeli.",
-  body: `<h3>Pliki z kontami</h3>
-<dl><dt>/etc/passwd</dt><dd>lista kont: <code>login:x:UID:GID:opis:katalog:powłoka</code>. x oznacza, że hasło jest gdzie indziej.</dd><dt>/etc/shadow</dt><dd>zahaszowane hasła, czyta je tylko root.</dd><dt>/etc/group</dt><dd>grupy: <code>grupa:x:GID:członkowie</code>.</dd></dl>
-<p>UID 0 to root. Konta systemowe mają UID poniżej 1000, zwykli użytkownicy od 1000 w górę.</p>
-<h3>Polecenia</h3>
-<dl><dt>groupadd -g 2222 grupa</dt><dd>nowa grupa z GID.</dd>
-<dt>useradd -u 7777 -g grupa -d /home/user -m -s /bin/sh login</dt><dd>-u UID, -g grupa podstawowa, -G grupy dodatkowe, -d katalog domowy, -m utwórz go, -s powłoka, -c opis.</dd>
-<dt>adduser login</dt><dd>w Debianie i Ubuntu wersja z pytaniami: sama tworzy katalog i pyta o hasło.</dd>
-<dt>passwd login</dt><dd>ustaw hasło.</dd>
-<dt>usermod -aG sudo login</dt><dd>dodaj do grupy dodatkowej; bez -a usuniesz z pozostałych. -g zmienia grupę podstawową, -s powłokę, -L blokuje konto.</dd>
-<dt>userdel -r login</dt><dd>usuń konto z katalogiem domowym.</dd>
-<dt>id login, groups login</dt><dd>sprawdź UID, GID i grupy.</dd></dl>
-<p>Na egzaminie <b>każde wykonane polecenie wpisujesz do tabeli w arkuszu</b>, dokładnie tak, jak je wpisałeś. Samo wykonanie nie daje punktu.</p>`,
-  trap: "-g (małe) to grupa podstawowa, -G (duże) to dodatkowe. useradd bez -m nie tworzy katalogu domowego." },
-{ id: "linux-prawa", t: "Prawa dostępu: chmod, chown, umask", d: "rwx dla właściciela, grupy i reszty, zapis liczbowy i literowy.", u: ["u-l4"], qk: "chmod|chown|umask|rwx|Pierwszy znak d", w: "chmod", wt: "Kalkulator chmod",
-  why: "Pewniak na teście: zamiana chmod na rwx albo odwrotnie. W praktyce prawa do katalogu.",
-  body: `<p>Każdy plik ma <b>właściciela</b> (u), <b>grupę</b> (g) i <b>pozostałych</b> (o). Każdy z nich może mieć trzy prawa:</p>
-<dl><dt>r = 4</dt><dd>czytanie (plik: odczyt treści, katalog: lista plików).</dd><dt>w = 2</dt><dd>zapis (plik: zmiana, katalog: tworzenie i usuwanie plików).</dd><dt>x = 1</dt><dd>wykonanie (plik: uruchomienie, katalog: wejście do niego).</dd></dl>
-<p>Prawa jednej osoby to suma: rwx = 4 + 2 + 1 = 7, r-x = 5, rw- = 6, r-- = 4. Trzy cyfry to kolejno u, g, o: <code>chmod 750 katalog</code> → rwxr-x---.</p>
+<dl><dt>mkdir test</dt><dd>utwórz katalog test</dd>
+<dt>nano plik.txt</dt><dd>edytor tekstu. Zapis: Ctrl + O, potem Enter. Wyjście: Ctrl + X</dd>
+<dt>cp a.txt b.txt</dt><dd>kopiuj plik</dd>
+<dt>mv a.txt b.txt</dt><dd>przenieś albo zmień nazwę</dd>
+<dt>rm plik.txt</dt><dd>usuń plik (nie ma kosza!)</dd>
+<dt>rm -r katalog</dt><dd>usuń katalog razem z zawartością</dd></dl>
+<h3>Dowiązanie symboliczne</h3>
+<p>To skrót do innego pliku albo katalogu. Najpierw piszesz <b>cel</b>, potem <b>nazwę skrótu</b>.</p>
+<div class="ex"><p>w katalogu domowym utwórz dowiązanie symboliczne do katalogu /dev o nazwie dowiazanie_dev oraz katalog test (styczeń 2023)</p>
+<pre class="term"><b>$</b> cd ~
+<b>$</b> ln -s /dev dowiazanie_dev
+<b>$</b> mkdir test
+<b>$</b> ls -l
+<i>lrwxrwxrwx ... dowiazanie_dev -> /dev
+drwxrwxr-x ... test</i></pre>
+<p>Litera <b>l</b> na początku linii oznacza dowiązanie, <b>d</b> katalog.</p></div>
+<h3>Najważniejsze katalogi</h3>
+<dl><dt>/home</dt><dd>katalogi domowe użytkowników, np. /home/jan</dd>
+<dt>/etc</dt><dd>pliki konfiguracyjne (sieć, konta, usługi)</dd>
+<dt>/dev</dt><dd>urządzenia, np. /dev/sda to pierwszy dysk</dd>
+<dt>/var/log</dt><dd>logi systemu</dd></dl>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>cat plik</dt><dd>wyświetl zawartość pliku</dd>
+<dt>grep słowo plik</dt><dd>znajdź linie z tym słowem</dd>
+<dt>polecenie &gt; plik</dt><dd>zapisz wynik do pliku (&gt;&gt; dopisuje na końcu)</dd>
+<dt>tar -czvf a.tar.gz katalog</dt><dd>spakuj katalog do archiwum</dd>
+<dt>sudo mount /dev/sdb1 /mnt</dt><dd>podłącz pendrive albo dysk do katalogu /mnt</dd>
+<dt>/root, /tmp, /boot</dt><dd>dom roota, pliki tymczasowe, jądro i GRUB</dd></dl></details>`,
+  trap: "ln -s: najpierw cel, potem nazwa skrótu. rm nie ma kosza. rmdir usuwa tylko pusty katalog." },
+{ id: "linux-siec", t: "Sieć w Linuksie", d: "Sprawdzenie adresu, stały IP przez netplan albo w ustawieniach, ping.", u: ["u-l2", "u-l12"], qk: "netplan|ip addr|ip route|resolv|ip a|hostname|Adresy IP interfejsów|Adres 192.168.1.10/24", w: "netplan", wt: "Wygeneruj konfigurację",
+  why: "W arkuszach: ustaw adres IP na Linuksie (stały albo automatyczny) i serwer DNS, potem sprawdź łączność.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li><code>ip a</code> – jaki mam adres i jak nazywa się karta</li><li>plik w <code>/etc/netplan</code> + <code>sudo netplan apply</code> – stały adres w Ubuntu Server</li><li>w Ubuntu z pulpitem: Ustawienia → Sieć</li><li><code>ping</code> – czy jest łączność</li></ul></div>
+<h3>Sprawdź, co masz</h3>
+<pre class="term"><b>$</b> ip a
+<i>2: enp0s3: ...
+    inet 192.168.10.20/24 ...</i></pre>
+<p><b>enp0s3</b> to nazwa karty (u Ciebie może być inna, np. ens33). Zapamiętaj ją, wpiszesz ją do pliku. <b>lo</b> pomijasz, to pętla zwrotna.</p>
+<h3>Stały adres w Ubuntu Server (netplan)</h3>
+<div class="ex"><p>adres IP 192.168.10.20/24, brama 192.168.10.1, serwer DNS 192.168.10.1</p>
+<pre class="term"><b>$</b> ls /etc/netplan
+<b>$</b> sudo nano /etc/netplan/50-cloud-init.yaml</pre>
+<p>Wpisz (każde wcięcie to 2 spacje, nigdy Tab):</p>
+<pre class="term">network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      addresses: [192.168.10.20/24]
+      routes:
+        - to: default
+          via: 192.168.10.1
+      nameservers:
+        addresses: [192.168.10.1]</pre>
+<pre class="term"><b>$</b> sudo netplan apply
+<b>$</b> ip a
+<b>$</b> ping -c 4 192.168.10.1</pre>
+<p>Adres automatyczny (DHCP): zostaw tylko <code>dhcp4: true</code> pod nazwą karty.</p></div>
+<h3>Ubuntu z pulpitem</h3>
+<p>Gdy zadanie każe nazwać połączenie (np. NET2) albo stanowisko ma okienka: Ustawienia → Sieć → koło zębate przy karcie → IPv4 → Ręcznie. Wpisz adres, maskę, bramę, DNS i kliknij Zastosuj. Potem wyłącz i włącz kartę przełącznikiem.</p>
+<h3>Sprawdzanie łączności</h3>
+<dl><dt>ping -c 4 192.168.10.1</dt><dd>4 pakiety do adresu. Odpowiedzi „bytes from” oznaczają, że jest łączność</dd>
+<dt>ip route</dt><dd>pokazuje bramę: linia default via …</dd></dl>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>/etc/network/interfaces</dt><dd>tu ustawia się sieć w Debianie (zamiast netplan)</dd>
+<dt>/etc/resolv.conf</dt><dd>serwery DNS</dd>
+<dt>/etc/hosts</dt><dd>ręczne pary nazwa – adres</dd>
+<dt>/etc/hostname</dt><dd>nazwa komputera</dd>
+<dt>ifconfig</dt><dd>stare polecenie, dziś zamiast niego ip a</dd></dl></details>`,
+  trap: "W netplan wcięcia tylko spacjami. Maskę piszesz jako /24 przy adresie. Stary zapis gateway4 już nie działa w nowym Ubuntu, brama idzie w routes." },
+{ id: "linux-konta", t: "Użytkownicy i grupy w Linuksie", d: "Nowe konto, hasło, grupa i dodanie do grupy. Wersja z UID i GID, gdy zadanie ją podaje.", u: ["u-l3", "u-l10", "u-l11"], qk: "useradd|groupadd|usermod|userdel|passwd|UID|grupy sudo|groups|root|/etc/passwd", w: "useradd", wt: "Zbuduj polecenie i zobacz /etc/passwd",
+  why: "Prawie w każdym arkuszu z Linuksem: utwórz grupę, utwórz konto z hasłem, dodaj je do grupy. Czasem z podanym UID i GID.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li><code>sudo groupadd</code> – nowa grupa</li><li><code>sudo adduser</code> – nowe konto (od razu pyta o hasło)</li><li><code>sudo usermod -aG</code> – dodaj konto do grupy</li><li><code>id</code> – sprawdź, czy się udało</li></ul></div>
+<h3>Typowe zadanie krok po kroku</h3>
+<div class="ex"><p>utwórz grupę Kierownictwo, konto Kierownik z hasłem Kier0wnik1 i dodaj je do grupy Kierownictwo (styczeń 2023)</p>
+<pre class="term"><b>$</b> sudo groupadd Kierownictwo
+<b>$</b> sudo adduser Kierownik
+<i>  (dwa razy wpisz hasło Kier0wnik1, resztę pytań pomiń Enterem)</i>
+<b>$</b> sudo usermod -aG Kierownictwo Kierownik
+<b>$</b> id Kierownik
+<i>uid=1001(Kierownik) gid=1001(Kierownik) groups=1001(Kierownik),1002(Kierownictwo)</i></pre>
+<p>W wyniku <code>id</code> musi być nazwa grupy. Jeśli jest, zadanie zrobione.</p></div>
+<h3>Co robi każde polecenie</h3>
+<dl><dt>sudo groupadd nazwa</dt><dd>tworzy grupę</dd>
+<dt>sudo adduser login</dt><dd>tworzy konto z katalogiem domowym i od razu pyta o hasło. Najprostsza droga w Ubuntu</dd>
+<dt>sudo passwd login</dt><dd>ustawia albo zmienia hasło</dd>
+<dt>sudo usermod -aG grupa login</dt><dd>dopisuje konto do grupy. Literę <b>a</b> zostaw zawsze, bez niej konto wypadnie z innych grup</dd>
+<dt>sudo usermod -aG sudo login</dt><dd>daje kontu prawa administratora</dd>
+<dt>id login</dt><dd>pokazuje UID, grupę podstawową i wszystkie grupy</dd></dl>
+<h3>Gdy zadanie poda UID, GID, katalog albo powłokę</h3>
+<p>Wtedy zamiast <code>adduser</code> używasz <code>useradd</code> i wpisujesz każdą rzecz osobną literą:</p>
+<dl><dt>-u 7777</dt><dd>numer konta (UID)</dd>
+<dt>-g grupa</dt><dd>grupa podstawowa (małe g)</dd>
+<dt>-d /home/user -m</dt><dd>katalog domowy i <b>m</b> = utwórz go</dd>
+<dt>-s /bin/sh</dt><dd>powłoka</dd></dl>
+<div class="ex"><p>grupa symulatorzy z GID 2222, konto tester z UID 7777, w grupie symulatorzy, katalog /home/user, powłoka /bin/sh (czerwiec 2023)</p>
+<pre class="term"><b>$</b> sudo groupadd -g 2222 symulatorzy
+<b>$</b> sudo useradd -u 7777 -g symulatorzy -d /home/user -m -s /bin/sh tester
+<b>$</b> sudo passwd tester
+<b>$</b> id tester
+<i>uid=7777(tester) gid=2222(symulatorzy)</i></pre>
+<p>Każde polecenie przepisz do tabeli w arkuszu dokładnie tak, jak je wpisałeś. Bez tego nie ma punktu.</p></div>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>/etc/passwd</dt><dd>lista kont, w każdej linii: login:x:UID:GID:opis:katalog:powłoka</dd>
+<dt>/etc/shadow</dt><dd>hasła (zaszyfrowane), czyta je tylko root</dd>
+<dt>/etc/group</dt><dd>lista grup</dd>
+<dt>sudo userdel -r login</dt><dd>usuń konto razem z katalogiem domowym</dd>
+<dt>UID 0</dt><dd>to zawsze root. Zwykłe konta mają UID od 1000</dd></dl></details>`,
+  trap: "-g (małe) to grupa podstawowa, -G (duże) to dodatkowe. usermod -G bez -a wyrzuca konto z innych grup. useradd bez -m nie tworzy katalogu domowego." },
+{ id: "linux-prawa", t: "Prawa dostępu: chmod, chown, umask", d: "chmod liczbami (750, 711), chown, czytanie rwx z ls -l.", u: ["u-l4"], qk: "chmod|chown|umask|rwx|Pierwszy znak d", w: "chmod", wt: "Kalkulator chmod",
+  why: "Pewniak na teście: zamiana rwx na liczbę i odwrotnie. Na praktyce: nadaj katalogowi prawa 750 albo 711.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>r = 4, w = 2, x = 1, dodajesz je</li><li>trzy cyfry: właściciel, grupa, pozostali</li><li><code>sudo chmod 750 katalog</code> i <code>sudo chown jan:grupa katalog</code></li></ul></div>
+<h3>Liczby praw</h3>
+<dl><dt>r = 4</dt><dd>czytanie</dd><dt>w = 2</dt><dd>zapis</dd><dt>x = 1</dt><dd>wykonanie (dla katalogu: wejście do niego)</dd></dl>
+<p>Dodajesz to, co ktoś ma mieć:</p>
+<dl><dt>7 = rwx</dt><dd>wszystko (4 + 2 + 1)</dd>
+<dt>6 = rw-</dt><dd>czytanie i zapis (4 + 2)</dd>
+<dt>5 = r-x</dt><dd>czytanie i wejście (4 + 1)</dd>
+<dt>4 = r--</dt><dd>tylko czytanie</dd>
+<dt>1 = --x</dt><dd>tylko wejście</dd>
+<dt>0 = ---</dt><dd>nic</dd></dl>
+<h3>Trzy cyfry: kto dostaje co</h3>
+<pre class="term"><b>chmod 750 katalog</b>
+<i>  7 → właściciel  rwx
+  5 → grupa       r-x
+  0 → pozostali   ---</i></pre>
 <div class="anal">to jak klucze do pokoju: właściciel ma komplet, współlokatorzy (grupa) mogą wejść i się rozejrzeć, a goście (pozostali) nie wchodzą wcale.</div>
-<p>Literowo: <code>chmod u+x skrypt.sh</code> dodaje właścicielowi wykonanie, <code>chmod g-w plik</code> zabiera grupie zapis, <code>chmod o=r plik</code> ustawia pozostałym tylko odczyt, <code>chmod a+r</code> dodaje odczyt wszystkim.</p>
+<div class="ex"><p>w katalogu domowym utwórz katalog test i ustaw do niego prawa o wartości 711 (styczeń 2023)</p>
+<pre class="term"><b>$</b> mkdir ~/test
+<b>$</b> chmod 711 ~/test
+<b>$</b> ls -ld ~/test
+<i>drwx--x--x ... test</i></pre>
+<p>Pierwsza litera <b>d</b> to „katalog”. Prawa czytasz od drugiego znaku, po trzy: rwx, --x, --x.</p></div>
 <h3>Właściciel i grupa</h3>
-<p><code>chown jan:biuro plik</code> zmienia właściciela i grupę, <code>chgrp biuro plik</code> tylko grupę, <code>-R</code> działa na całe drzewo katalogów.</p>
-<h3>umask</h3>
-<p>Maska odejmowana od praw nowych plików (666) i katalogów (777). Przy umask 022 nowy plik ma 644, a katalog 755.</p>`,
-  trap: "Pierwszy znak w ls -l to typ (- plik, d katalog, l dowiązanie), nie prawo. Liczysz dopiero 9 znaków po nim." },
-{ id: "linux-uslugi", w: "systemd", wt: "systemctl: działa teraz i po restarcie", t: "Pakiety, usługi i procesy", d: "apt, zypper, systemctl, journalctl, ps, top, df, free, SSH, Samba.", u: ["u-l6", "u-l7", "u-l9"], qc: "linux", qk: "apt|systemctl|usług|Samba|Procesy|[Ww]olne miejsce|journalctl|zypper|PuTTY|Drukowaniem|ssh",
-  why: "Na teście: polecenia do pakietów, usług i stanu systemu. Na praktyce: instalacja i uruchomienie usługi, połączenie SSH.",
-  body: `<h3>Pakiety</h3>
-<p>Ubuntu i Debian: <code>sudo apt update</code> (odśwież listę), <code>sudo apt upgrade</code> (aktualizuj), <code>sudo apt install openssh-server</code>, <code>sudo apt remove</code>. openSUSE: <code>sudo zypper install</code>. Red Hat i Fedora: dnf (dawniej yum).</p>
-<h3>Usługi (systemd)</h3>
-<p><code>systemctl status ssh</code>, <code>start</code>, <code>stop</code>, <code>restart</code>, <code>enable</code> (autostart przy uruchomieniu systemu), <code>disable</code>. Logi usługi: <code>journalctl -u ssh</code>.</p>
-<h3>Stan systemu</h3>
-<dl><dt>ps aux, top, htop</dt><dd>procesy; <code>kill PID</code> kończy proces.</dd><dt>df -h</dt><dd>wolne miejsce na dyskach.</dd><dt>du -sh katalog</dt><dd>ile zajmuje katalog.</dd><dt>free -h</dt><dd>pamięć RAM.</dd><dt>ss -tuln</dt><dd>otwarte porty (dawniej netstat).</dd><dt>dmesg</dt><dd>komunikaty jądra, np. po podłączeniu pendrive'a.</dd><dt>uname -a, lsblk, lscpu</dt><dd>jądro, dyski, procesor.</dd></dl>
-<h3>Usługi sieciowe na Linuksie</h3>
-<dl><dt>SSH (openssh-server)</dt><dd>zdalny terminal, port 22. Z Windows łączysz się PuTTY albo poleceniem ssh jan@192.168.1.20.</dd><dt>Samba</dt><dd>udziały dla Windows, plik /etc/samba/smb.conf, hasła przez smbpasswd -a.</dd><dt>Apache, nginx</dt><dd>serwer WWW.</dd><dt>isc-dhcp-server, bind9</dt><dd>DHCP i DNS na Linuksie.</dd><dt>CUPS</dt><dd>drukowanie.</dd></dl>`,
-  trap: "start uruchamia usługę teraz, enable tylko ustawia autostart. Potrzebujesz zwykle obu: systemctl enable --now usługa." }
+<dl><dt>sudo chown jan plik</dt><dd>właścicielem zostaje jan</dd>
+<dt>sudo chown jan:biuro katalog</dt><dd>właściciel jan, grupa biuro</dd>
+<dt>-R</dt><dd>dopisz, żeby zmienić też wszystko w środku: <code>sudo chown -R jan:biuro katalog</code></dd></dl>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>chmod u+x skrypt.sh</dt><dd>literami: u właściciel, g grupa, o pozostali, a wszyscy; + dodaj, - zabierz</dd>
+<dt>umask 022</dt><dd>nowe pliki dostaną 644, nowe katalogi 755 (maskę odejmujesz od 666 i 777)</dd>
+<dt>chmod 2770</dt><dd>cyfra 2 z przodu (setgid): nowe pliki w katalogu dostają grupę katalogu</dd></dl></details>`,
+  trap: "Pierwszy znak w ls -l to typ (d katalog, - plik, l dowiązanie), a nie prawo. Liczysz 9 znaków po nim, po trzy." },
+{ id: "linux-uslugi", w: "systemd", wt: "systemctl: działa teraz i po restarcie", t: "Pakiety, usługi i procesy", d: "Instalacja programu, włączenie usługi, odczyt parametrów sprzętu do tabeli.", u: ["u-l6", "u-l7", "u-l9"], qc: "linux", qk: "apt|systemctl|usług|Samba|Procesy|[Ww]olne miejsce|journalctl|zypper|PuTTY|Drukowaniem|ssh",
+  why: "Na praktyce: zainstaluj i uruchom usługę albo odczytaj parametry komputera do tabeli. Na teście: do czego służy apt i systemctl.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li><code>sudo apt install</code> – instalacja programu</li><li><code>sudo systemctl enable --now</code> – usługa działa teraz i po restarcie</li><li><code>lscpu</code>, <code>free -h</code>, <code>lsblk</code>, <code>ip a</code> – parametry sprzętu do tabeli</li></ul></div>
+<h3>Instalacja programu</h3>
+<pre class="term"><b>$</b> sudo apt update
+<b>$</b> sudo apt install openssh-server</pre>
+<p><code>update</code> odświeża listę programów, <code>install</code> instaluje. W openSUSE zamiast apt jest <code>zypper install</code>.</p>
+<h3>Usługa: włącz i sprawdź</h3>
+<div class="ex"><p>uruchom serwer SSH tak, aby startował razem z systemem</p>
+<pre class="term"><b>$</b> sudo systemctl enable --now ssh
+<b>$</b> systemctl status ssh
+<i>Active: active (running)</i></pre>
+<p>Zielone <b>active (running)</b> oznacza, że działa. Wyjście z podglądu: klawisz q.</p></div>
+<dl><dt>systemctl status usługa</dt><dd>czy działa</dd>
+<dt>sudo systemctl restart usługa</dt><dd>uruchom od nowa (po zmianie konfiguracji)</dd>
+<dt>sudo systemctl enable --now usługa</dt><dd>włącz teraz i przy każdym starcie</dd></dl>
+<h3>Parametry komputera do tabeli</h3>
+<dl><dt>lscpu</dt><dd>procesor: Model name, liczba rdzeni (CPU(s))</dd>
+<dt>free -h</dt><dd>pamięć RAM (kolumna total)</dd>
+<dt>lsblk</dt><dd>dyski i partycje z rozmiarami</dd>
+<dt>df -h</dt><dd>ile miejsca zajęte i wolne</dd>
+<dt>ip a</dt><dd>karta sieciowa: nazwa, adres MAC (link/ether), adres IP (inet)</dd>
+<dt>uname -r</dt><dd>wersja jądra</dd>
+<dt>sudo lshw -short</dt><dd>cały sprzęt w skrócie, w tym pamięć RAM</dd></dl>
+<p>Wartości przepisuj dokładnie, z jednostkami, i zrób zrzut ekranu.</p>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>ps aux, top</dt><dd>lista uruchomionych procesów</dd>
+<dt>kill 1234</dt><dd>zakończ proces o numerze 1234</dd>
+<dt>Samba</dt><dd>udostępnianie folderów dla Windows</dd>
+<dt>Apache</dt><dd>serwer stron WWW</dd>
+<dt>CUPS</dt><dd>drukowanie</dd>
+<dt>journalctl -u ssh</dt><dd>logi usługi</dd></dl></details>`,
+  trap: "start uruchamia usługę tylko teraz, enable tylko ustawia autostart. Na egzaminie potrzebujesz obu: enable --now." }
 ]],
 ["Sieci: teoria", "network", [
 { id: "osi", w2: "encap", wt2: "Kapsułkowanie: dane dostają nagłówki", t: "Model OSI i TCP/IP", d: "Siedem warstw, jednostki danych, gdzie pracuje który protokół i urządzenie.", u: ["u-n1"], qk: "warstw|OSI|Jednostka danych|three-way|SYN", w: "osi", wt: "Przeglądaj warstwy",
@@ -4948,7 +5191,7 @@ function renderNauka() {
     return;
   }
   const i = LESSONS.indexOf(L), prev = LESSONS[i - 1], next = LESSONS[i + 1];
-  const qs = L.qk ? shuffle(Q.filter(q => (!L.qc || q[1] === L.qc) && new RegExp(L.qk).test(q[2]) && !(L.qx && new RegExp(L.qx).test(q[2])))).slice(0, 4) : [];
+  const qs = L.qk ? shuffle(Q.filter(q => !isCke(q) && (!L.qc || q[1] === L.qc) && new RegExp(L.qk).test(q[2]) && !(L.qx && new RegExp(L.qx).test(q[2])))).slice(0, 4) : [];
   el.innerHTML = `<p class="ncrumb"><a href="#nauka">${ico("book-open")}Nauka</a> › ${esc(L.ch)}</p>
     <article class="lesson"><h1>${esc(L.t)}</h1>
     <p class="nmeta"><span>Lekcja ${i + 1} z ${LESSONS.length}</span><span>ok. ${Math.max(2, Math.round(lessonText(L.id).split(/\s+/).length / 180))} min czytania</span>${stats.lab["n-" + L.id] ? `<span class="ok">${ico("check")}przeczytana</span>` : ""}</p>
@@ -4988,6 +5231,80 @@ function renderNauka() {
 function nq(q, k) {
   const order = shuffle([0, 1, 2, 3]);
   return `<div class="nq" data-q="${q[0]}">${q[5] ? `<figure class="qfig">${q[5]}</figure>` : ""}<p class="qtext">${k + 1}. ${esc(q[2])}</p><div class="nans">${order.map((a, i) => `<button class="ans" data-a="${a}"><span class="key">${"ABCD"[i]}</span><span>${esc(q[3][a])}</span></button>`).join("")}</div></div>`;
+}
+
+// ---------- arkusze ----------
+function renderArkusze() {
+  const cke = Q.filter(isCke);
+  document.getElementById("ark-n").textContent = cke.length;
+  document.getElementById("ark-img").textContent = cke.filter(q => q[5]).length;
+  const go = (cat, src, mode) => { document.getElementById("catsel").value = cat; document.getElementById("srcsel").value = src; location.hash = "#quiz"; startRun(mode); };
+  document.getElementById("ark-exam").onclick = () => go("", "cke", "egzamin");
+  document.getElementById("ark-imgq").onclick = () => go("", "img", "losowe");
+  const cats = document.getElementById("ark-cats");
+  cats.innerHTML = Object.keys(CATS).map(c => { const all = cke.filter(q => q[1] === c), seen = all.filter(q => stats.q[q[0]]).length;
+    return `<button class="card ark-cat" data-c="${c}"><span class="ci">${ico(CAT_ICON[c] || "binary")}</span><b>${CATS[c]}</b><small>${seen} z ${all.length} przerobionych</small></button>`; }).join("");
+  cats.querySelectorAll("button").forEach(b => b.onclick = () => go(b.dataset.c, "cke", "losowe"));
+  // arkusze praktyczne pogrupowane według sesji
+  const groups = {};
+  PRAKT_LIST.forEach(a => (groups[a[1]] = groups[a[1]] || []).push(a));
+  const list = document.getElementById("ark-list");
+  list.innerHTML = Object.entries(groups).map(([s, arr]) => `<div class="ark-ses"><h3>${esc(s)}</h3><div class="ark-row">${arr.sort((x, y) => x[2] - y[2]).map(a =>
+    `<button class="ark-sh${stats.lab["ark-" + a[0]] ? " done" : ""}" data-id="${a[0]}">${stats.lab["ark-" + a[0]] ? ico("check") : ""}zad. ${String(a[2]).padStart(2, "0")}</button>`).join("")}</div></div>`).join("");
+  list.querySelectorAll(".ark-sh").forEach(b => b.onclick = () => openSheet(b.dataset.id));
+  document.getElementById("ark-count").textContent = `Zrobione: ${PRAKT_LIST.filter(a => stats.lab["ark-" + a[0]]).length} z ${PRAKT_LIST.length}`;
+}
+// treść arkuszy ładuje się dopiero przy pierwszym otwarciu (plik ok. 400 kB)
+function loadPrakt(cb) {
+  if (window.CKE_PRAKT) return cb();
+  const s = document.createElement("script");
+  s.src = "arkusze/praktyczne.js";
+  s.onload = cb;
+  s.onerror = () => { document.getElementById("ark-view").innerHTML = `<p>Nie udało się wczytać arkusza. Sprawdź internet i spróbuj jeszcze raz.</p>`; };
+  document.head.appendChild(s);
+}
+let arkTick = null;
+function openSheet(id) {
+  const a = PRAKT_LIST.find(x => x[0] === id); if (!a) return;
+  const home = document.getElementById("ark-home"), view = document.getElementById("ark-view");
+  home.hidden = true; view.hidden = false;
+  view.innerHTML = `<p class="muted">Wczytuję arkusz…</p>`;
+  window.scrollTo(0, 0);
+  loadPrakt(() => {
+    const k = "ark-" + id, mine = stats.prac && stats.prac.sheet === id;
+    view.innerHTML = `<div class="ark-bar"><button id="ark-back">← Wszystkie arkusze</button><span class="ark-timer" id="ark-timer"></span>
+        <button class="primary" id="ark-start">${ico("timer")}${mine ? "Czas leci" : "Start: 150 minut"}</button></div>
+      <article class="ark-doc"><p class="ark-code">INF.02 · ${esc(a[1])} · zadanie ${String(a[2]).padStart(2, "0")}${a[3] ? " · " + esc(a[3]) : ""}</p>
+      <h1>Arkusz praktyczny</h1>${window.CKE_PRAKT[id] || "<p>Brak treści.</p>"}</article>
+      <div class="ark-end card"><label><input type="checkbox" id="ark-done" ${stats.lab[k] ? "checked" : ""}> Zrobiłem ten arkusz w 150 minut</label>
+      <p class="small muted">Po skończeniu oceń się kryteriami w zakładce Lab → „Próbna praktyka na czas”. Próg zdania to 75%.</p></div>`;
+    document.getElementById("ark-back").onclick = closeSheet;
+    document.getElementById("ark-done").onchange = e => { if (e.target.checked) stats.lab[k] = today(); else delete stats.lab[k]; scheduleSave(); renderStats(); };
+    document.getElementById("ark-start").onclick = () => {
+      if (!(stats.prac && stats.prac.sheet === id) && (!stats.prac || confirm("Trwa inna próbna praktyka. Zacząć od nowa z tym arkuszem?"))) {
+        stats.prac = { start: Date.now(), marks: {}, sheet: id }; scheduleSave(); renderPrac();
+      }
+      arkClock(id);
+    };
+    arkClock(id);
+  });
+}
+function arkClock(id) {
+  clearTimeout(arkTick);
+  const el = document.getElementById("ark-timer"); if (!el) return;
+  if (!(stats.prac && stats.prac.sheet === id)) { el.textContent = ""; return; }
+  const left = pracLeft();
+  el.textContent = left ? "Zostało " + mmss(left) : "Koniec czasu";
+  el.classList.toggle("late", left < 900000);
+  document.getElementById("ark-start").innerHTML = ico("timer") + "Czas leci";
+  if (left) arkTick = setTimeout(() => arkClock(id), 1000);
+}
+function closeSheet() {
+  clearTimeout(arkTick);
+  document.getElementById("ark-view").hidden = true;
+  document.getElementById("ark-home").hidden = false;
+  renderArkusze();
+  window.scrollTo(0, 0);
 }
 
 // ---------- zakładki ----------
@@ -5040,7 +5357,7 @@ function renderAll() {
   renderCatSelect();
   renderStats();
   renderWeeks();
-  renderTasks("sheets", "sheet-count", SHEETS, t => `<span class="title"><a href="${t[2]}" target="_blank" rel="noopener">INF.02 ${t[1]}${ico("external-link")}</a></span><span class="meta">test i zadanie praktyczne</span>`);
+  renderArkusze();
   renderTasks("setup-tasks", "setup-count", LAB_SETUP, t => `<span class="title"><strong>${esc(t[1])}</strong></span><span class="meta">${esc(t[2])}</span>`);
   renderLab();
   renderUmiec();

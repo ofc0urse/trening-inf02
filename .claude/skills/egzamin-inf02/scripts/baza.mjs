@@ -9,7 +9,7 @@
 //   node baza.mjs umiec [--szukaj tekst]       lista „Co umieć” z lekcją do każdego punktu
 //   node baza.mjs lekcja <id> | --szukaj tekst treść lekcji z zakładki Nauka
 //   node baza.mjs lab [A1]                     zadania labu krok po kroku
-//   node baza.mjs arkusze                      linki do arkuszy CKE
+//   node baza.mjs arkusze [id]                 lista arkuszy praktycznych CKE albo treść jednego (tekst)
 
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -33,7 +33,8 @@ function findHtml() {
   console.error("Nie znalazłem Trening-INF02.html. Uruchom w katalogu repozytorium albo ustaw INF02_HTML.");
   process.exit(1);
 }
-const html = readFileSync(findHtml(), "utf8");
+const HTML_PATH = findHtml();
+const html = readFileSync(HTML_PATH, "utf8");
 
 // wycina literał po „const NAZWA = ” z pominięciem nawiasów w napisach i komentarzach
 function literal(name) {
@@ -67,7 +68,7 @@ const text = h => String(h)
   .replace(/<li>/g, "\n- ").replace(/<\/(p|h3|h4|ul|ol|table|tr|pre|div|dl)>/g, "\n").replace(/<br\s*\/?>/g, "\n")
   .replace(/<dt>/g, "\n- ").replace(/<dd>/g, ": ").replace(/<t[dh][^>]*>/g, " | ")
   .replace(/<\/?(b|strong)>/g, "**").replace(/<\/?code>/g, "`").replace(/<[^>]+>/g, "")
-  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&quot;/g, '"')
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&oacute;/g, "ó").replace(/&Oacute;/g, "Ó").replace(/&ndash;/g, "–").replace(/&bdquo;/g, "„").replace(/&rdquo;/g, "”").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&quot;/g, '"')
   .replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 
 // pytanie: [id, kategoria, treść, [4 odpowiedzi, pierwsza dobra], wyjaśnienie, opcjonalnie rysunek SVG]
@@ -128,7 +129,15 @@ switch (cmd) {
     break;
   }
   case "arkusze":
-    out(literal("SHEETS").map(s => ({ sesja: s[1], link: s[2] })));
+    {
+      const list = literal("PRAKT_LIST");
+      if (!args[1]) { out(list.map(a => ({ id: a[0], sesja: a[1], zadanie: a[2], oznaczenie: a[3] }))); break; }
+      const src = readFileSync(join(dirname(HTML_PATH), "arkusze", "praktyczne.js"), "utf8");
+      const all = vm.runInNewContext(src.replace(/^window\.CKE_PRAKT\s*=/m, "CKE_PRAKT =") + ";CKE_PRAKT", {});
+      const html = all[args[1]];
+      if (!html) { console.error("Nie ma arkusza " + args[1]); process.exit(1); }
+      console.log(html.replace(/<li>/g, "\n- ").replace(/<\/(p|h3|h4|dd|dt)>/g, "\n").replace(/<img[^>]*>/g, "[rysunek]").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&oacute;/g, "ó").replace(/&Oacute;/g, "Ó").replace(/&ndash;/g, "–").replace(/&bdquo;/g, "„").replace(/&rdquo;/g, "”").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\n{3,}/g, "\n\n").trim());
+    }
     break;
   default:
     out(readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(1, 14).map(l => l.replace(/^\/\/ ?/, "")).join("\n"));

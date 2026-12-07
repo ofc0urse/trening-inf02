@@ -25,7 +25,7 @@ node .claude/skills/egzamin-inf02/scripts/baza.mjs <polecenie>
 | `umiec [--szukaj tekst]` | lista „Co umieć” z linkiem do lekcji przy każdym punkcie |
 | `lekcja <id>` albo `lekcja --szukaj tekst` | treść lekcji z zakładki Nauka i link do niej |
 | `lab` / `lab A5` | zadania labu i kroki rozwiązania |
-| `arkusze` | linki do arkuszy CKE |
+| `arkusze [id]` | lista prawdziwych arkuszy praktycznych CKE albo pełna treść jednego, np. `arkusze inf02-2025-06-01` |
 
 Kategorie: `sprzet`, `windows`, `linux`, `sieci`, `serwer`, `bezp`, `podstawy`, `dyski`. Pytania z rysunkiem są domyślnie pominięte, bo w terminalu ich nie widać. Do zadań praktycznych czytaj [references/praktyka.md](references/praktyka.md).
 
