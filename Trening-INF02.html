@@ -520,6 +520,11 @@ a.btn.primary, .ncont { background: var(--accent); border-color: var(--accent-de
 .nbody .must li { margin-bottom: 4px; }
 .nbody details.more { margin: 18px 0; padding: 10px 14px; border-radius: 12px; border: 1px dashed var(--line); }
 .nbody details.more summary { cursor: pointer; font-weight: 700; color: var(--muted); }
+/* ponumerowane kroki w okienkach */
+.nbody ol.steps { list-style: none; counter-reset: st; padding: 0; margin: 10px 0 18px; display: grid; gap: 8px; }
+.nbody ol.steps > li { counter-increment: st; position: relative; padding: 10px 14px 10px 50px; background: var(--paper); border: 2px solid var(--line); border-radius: 12px; line-height: 1.5; max-width: none; }
+.nbody ol.steps > li::before { content: counter(st); position: absolute; left: 12px; top: 9px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 800 14px/26px var(--f-body); text-align: center; }
+.nbody .path { font-weight: 700; }
 @media (max-width: 640px) { .nbody { font-size: 16.5px; } .nbody h3 { font-size: 19px; } }
 .nwhy, .ntrap { display: flex; gap: 12px; padding: 14px 16px; border-radius: 12px; margin: 0 0 18px; background: var(--paper); border: 2px solid var(--line); }
 .nwhy .ic, .ntrap .ic { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--accent); }
@@ -4649,84 +4654,164 @@ const NAUKA = [
   trap: "Przyrostowa: od ostatniej DOWOLNEJ kopii. Różnicowa: od ostatniej PEŁNEJ. Pytanie zwykle podmienia te dwa słowa." }
 ]],
 ["Windows Server", "server", [
-{ id: "ad", w: "adtree", wt: "Drzewo domeny i działanie GPO", t: "Active Directory: domena, OU, konta i grupy", d: "Kontroler domeny, nowy las, jednostki organizacyjne, użytkownicy, grupy, dołączenie klienta.", u: ["u-ws1", "u-ws2", "u-ws3", "u-w10", "u-ws12"], qc: "serwer", qk: "Active Directory|kontroler domeny|Grupa|grupy|AD\\b|New-ADUser|kontenera|godzinach",
-  why: "Serce praktyki z Windows Server: domena, OU, konta z ustawieniami, grupy, klient w domenie.",
-  body: `<p><b>Active Directory</b> to książka adresowa całej firmy: kto jest użytkownikiem, jakie ma hasło, do jakich grup należy, jakie komputery są w firmie. Serwer, który ją przechowuje, to <b>kontroler domeny</b>.</p>
-<h3>Przed instalacją</h3>
-<ol><li>Statyczny adres IP serwera, a jako DNS jego własny adres albo 127.0.0.1 (ncpa.cpl).</li><li>Nazwa serwera z zadania (sysdm.cpl → Zmień) i restart.</li></ol>
-<h3>Instalacja i promocja</h3>
-<p>Menedżer serwera → Zarządzaj → Dodaj role i funkcje → <b>Usługi domenowe Active Directory</b>. Po instalacji flaga u góry → „Podnieś poziom tego serwera do kontrolera domeny” → <b>Dodaj nowy las</b> → nazwa domeny, np. firma.local → hasło DSRM → restart. Logujesz się potem jako FIRMA\\Administrator.</p>
-<h3>Konta i grupy w dsa.msc</h3>
-<p><b>OU</b> (jednostka organizacyjna) to folder na konta, do którego podepniesz zasady grupy. Prawy klik na domenę → Nowy → Jednostka organizacyjna. W niej Nowy → Użytkownik. We Właściwościach konta, karta <b>Konto</b>: godziny logowania, „hasło nigdy nie wygasa”, data wygaśnięcia konta, „zaloguj do” (konkretne komputery). Karta <b>Profil</b>: ścieżka profilu i folder macierzysty.</p>
-<dl><dt>zakres grupy</dt><dd><b>globalna</b> (konta z tej domeny, najczęściej na egzaminie), <b>lokalna domeny</b> (do uprawnień w domenie), <b>uniwersalna</b> (cały las).</dd>
-<dt>typ grupy</dt><dd><b>zabezpieczenia</b> (nadaje uprawnienia) albo <b>dystrybucyjna</b> (tylko lista poczty).</dd></dl>
-<h3>Klient w domenie</h3>
-<p>Na kliencie DNS musi wskazywać kontroler domeny. Potem sysdm.cpl → Zmień → Członek: Domena → firma.local → konto administratora domeny → restart. Konto komputera trafi do kontenera Computers.</p>
-<p>Wszystko to zrobisz też w PowerShellu: <code>Install-WindowsFeature AD-Domain-Services -IncludeManagementTools</code>, <code>New-ADOrganizationalUnit</code>, <code>New-ADUser</code>, <code>New-ADGroup</code>, <code>Add-ADGroupMember</code>.</p>`,
-  trap: "Bez DNS wskazującego kontroler domeny klient nie znajdzie domeny. Computers i Users to kontenery, nie OU: nie podepniesz do nich GPO." },
-{ id: "dhcp", t: "Serwer DHCP", d: "Zakres, wykluczenia, rezerwacje, opcje 003 i 006, autoryzacja.", u: ["u-ws4"], qk: "DHCP", w: "dora", wt: "DORA krok po kroku",
-  why: "Częsta część praktyki: zakres z wykluczeniem i rezerwacją, opcje routera i DNS.",
-  body: `<p>DHCP automatycznie rozdaje komputerom adres IP, maskę, bramę i DNS. Bez niego każdy komputer trzeba ustawiać ręcznie.</p>
-<dl><dt>zakres</dt><dd>pula adresów do rozdania, np. 192.168.10.100–192.168.10.150.</dd>
-<dt>wykluczenie</dt><dd>adresy w zakresie, których serwer nie rozda (np. dla drukarek ustawionych ręcznie).</dd>
-<dt>rezerwacja</dt><dd>konkretny adres zawsze dla konkretnego adresu MAC. Drukarka zawsze dostanie ten sam IP.</dd>
-<dt>dzierżawa</dt><dd>czas, na jaki komputer dostaje adres (domyślnie 8 dni).</dd>
-<dt>opcja 003</dt><dd>router, czyli brama domyślna.</dd>
-<dt>opcja 006</dt><dd>serwery DNS. Opcja 015: nazwa domeny DNS.</dd></dl>
-<h3>Na serwerze</h3>
-<ol><li>Dodaj rolę Serwer DHCP, potem flaga → Ukończ konfigurację DHCP (to autoryzuje serwer w AD).</li><li><code>dhcpmgmt.msc</code> → IPv4 → Nowy zakres: nazwa, początek i koniec, maska, wykluczenia, czas dzierżawy, opcje 003 i 006.</li><li>Na końcu kreatora: <b>aktywuj zakres</b>.</li><li>Rezerwacja: zakres → Rezerwacje → Nowa rezerwacja → IP i adres MAC (z ipconfig /all klienta, bez myślników).</li></ol>`,
-  trap: "Nieautoryzowany albo nieaktywny zakres nie rozdaje adresów. DHCP używa UDP: serwer port 67, klient port 68." },
-{ id: "dns", t: "Serwer DNS", d: "Strefy wyszukiwania do przodu i wstecz, rekordy A, AAAA, CNAME, MX, PTR, NS, SOA.", u: ["u-ws5"], qk: "DNS|[Rr]ekord", w: "dns", wt: "Zapytaj serwer DNS",
-  why: "Na praktyce: strefa, rekord A z PTR, alias. Na teście: co oznacza który rekord.",
-  body: `<p>DNS to książka telefoniczna internetu: zamienia nazwę (www.firma.local) na adres IP. Działa na porcie 53.</p>
-<dl><dt>strefa wyszukiwania do przodu</dt><dd>nazwa → adres. Np. firma.local.</dd>
-<dt>strefa wyszukiwania wstecznego</dt><dd>adres → nazwa. Dla sieci 192.168.10.0/24 nazywa się 10.168.192.in-addr.arpa.</dd></dl>
-<h3>Rekordy</h3>
-<dl><dt>A</dt><dd>nazwa → adres IPv4.</dd><dt>AAAA</dt><dd>nazwa → adres IPv6.</dd><dt>CNAME</dt><dd>alias: inna nazwa tego samego hosta.</dd><dt>MX</dt><dd>serwer poczty domeny.</dd><dt>PTR</dt><dd>adres → nazwa (w strefie wstecznej).</dd><dt>NS</dt><dd>serwer nazw strefy.</dd><dt>SOA</dt><dd>pierwszy rekord strefy, informacje o niej.</dd><dt>SRV</dt><dd>gdzie jest usługa, np. kontroler domeny.</dd></dl>
-<h3>Na serwerze</h3>
-<p><code>dnsmgmt.msc</code> → Strefy wyszukiwania wstecznego → Nowa strefa → Podstawowa → identyfikator sieci (np. 192.168.10). Potem w strefie do przodu → Nowy host (A) → zaznacz „Utwórz skojarzony rekord wskaźnika (PTR)”. Alias: Nowy alias (CNAME). Test: <code>nslookup www.firma.local</code>.</p>`,
-  trap: "PTR żyje w strefie wyszukiwania wstecznego, A w strefie do przodu. MX wskazuje na nazwę serwera poczty, nie na adres IP." },
-{ id: "gpo", t: "Zasady grupy (GPO)", d: "gpmc.msc, zasady haseł i blokady, tapeta, Panel sterowania, kolejność LSDOU.", u: ["u-ws6"], qk: "GPO|zasad grupy|złożoności|gpupdate|LSDOU", w: "lsdou", wt: "Która zasada wygrywa",
-  why: "Na praktyce: GPO podpięte do OU z zadania. Na teście: gpupdate, kolejność stosowania, zasady haseł.",
-  body: `<p>GPO to paczka ustawień, którą serwer wymusza na wielu komputerach i użytkownikach naraz: tapeta, blokada Panelu sterowania, zasady haseł, mapowanie dysków.</p>
-<h3>Jak zrobić GPO</h3>
-<ol><li><code>gpmc.msc</code> → prawy klik na OU z zadania → „Utwórz obiekt GPO w tej domenie i połącz go tutaj” → nazwa.</li><li>Prawy klik na GPO → Edytuj.</li><li><b>Konfiguracja komputera</b> dotyczy komputerów w OU, <b>Konfiguracja użytkownika</b> kont w OU.</li></ol>
-<h3>Najczęstsze ustawienia z arkuszy</h3>
-<dl><dt>zasady haseł</dt><dd>Konfiguracja komputera → Zasady → Ustawienia systemu Windows → Ustawienia zabezpieczeń → Zasady konta → Zasady haseł: minimalna długość, złożoność, maksymalny okres ważności, historia. Dla całej domeny ustawiasz je w Default Domain Policy.</dd>
-<dt>blokada konta</dt><dd>obok: Zasady blokady konta, np. 3 błędne próby.</dd>
-<dt>Panel sterowania</dt><dd>Konfiguracja użytkownika → Zasady → Szablony administracyjne → Panel sterowania → „Zabroń dostępu do Panelu sterowania i ustawień komputera”.</dd>
-<dt>tapeta</dt><dd>Konfiguracja użytkownika → … → Pulpit → Pulpit → Tapeta pulpitu, ścieżka sieciowa do pliku.</dd></dl>
-<p>Na kliencie <code>gpupdate /force</code> stosuje zasady od razu, a <code>gpresult /r</code> pokazuje, które działają.</p>`,
-  trap: "Zasady haseł podpięte do zwykłej OU nie działają dla kont domenowych: działają z poziomu domeny." },
-{ id: "pliki-profile", w: "roaming", wt: "Profil mobilny krok po kroku", t: "Serwer plików, przydziały i profile", d: "Udziały na serwerze, przydziały dyskowe, kopie w tle, profil mobilny, folder macierzysty.", u: ["u-ws7", "u-ws11"], qk: "[Pp]rofil|przydział|Limit miejsca|[Kk]opie w tle|Przekierowanie|przekierowan|DFS",
-  why: "Arkusze z serwerem plików: udział z uprawnieniami, czasem przydział, profil mobilny albo folder domowy.",
-  body: `<h3>Udział na serwerze</h3>
-<p>Tak samo jak na stacji (karta Udostępnianie i Zabezpieczenia) albo przez Menedżer serwera → Usługi plików i magazynowania → Udziały. Zasada: w udziale szeroko, w NTFS dokładnie.</p>
-<h3>Przydziały dyskowe (quota)</h3>
-<p>Ograniczają, ile miejsca zajmie użytkownik. Proste: Właściwości dysku → Przydział → włącz, ustaw limit i poziom ostrzeżenia, zaznacz „Odmawiaj miejsca na dysku użytkownikom przekraczającym limit”. Dokładniejsze, na folder: rola Menedżer zasobów serwera plików (FSRM).</p>
-<h3>Kopie w tle</h3>
-<p>Shadow Copies robią migawki udziału kilka razy dziennie. Użytkownik sam przywróci wcześniejszą wersję pliku: Właściwości → Poprzednie wersje.</p>
-<h3>Profil mobilny i folder macierzysty</h3>
-<p><b>Profil mobilny</b>: pulpit, dokumenty i ustawienia użytkownika leżą na serwerze i ładują się na każdym komputerze w domenie. Właściwości konta → Profil → ścieżka <code>\\\\SERWER\\profile$\\%username%</code>. <b>Profil obowiązkowy</b> to profil, którego zmiany nie zapisują się po wylogowaniu (plik NTUSER.MAN).</p>
-<p><b>Folder macierzysty</b> (domowy): ta sama karta → Połącz: H: → <code>\\\\SERWER\\domowe$\\%username%</code>. Windows sam utworzy folder z uprawnieniami.</p>
-<p><b>Przekierowanie folderów</b> w GPO przenosi np. Dokumenty wszystkich użytkowników na serwer.</p>`,
-  trap: "Użytkownicy domeny muszą mieć prawo zapisu do folderu profili, inaczej profil się nie utworzy. Profil zapisuje się przy wylogowaniu." },
-{ id: "role", w: "rolepick", wt: "Dobierz rolę serwera", t: "IIS i pozostałe role serwera", d: "Witryna IIS na porcie, serwer wydruku, FTP, RRAS, WSUS, Hyper-V, WDS, RDS.", u: ["u-ws8", "u-ws10"], qk: "IIS|[Rr]ola|rolą|WSUS|Hyper-V|PXE|RADIUS|certyfikat|RODC|tylko do odczytu|pulpity",
-  why: "Witryna IIS na porcie bywa w praktyce. Na teście: która rola do czego.",
-  body: `<h3>Witryna IIS</h3>
-<ol><li>Dodaj rolę <b>Serwer sieci Web (IIS)</b>.</li><li>Utwórz folder (np. C:\\www) i plik index.html.</li><li><code>inetmgr</code> → Witryny → Dodaj witrynę: nazwa, ścieżka fizyczna, powiązanie: typ http, adres IP, port (np. 8080), opcjonalnie nazwa hosta.</li><li>Test: <code>http://adres:8080</code>. Na porcie 80 najpierw zatrzymaj Default Web Site.</li></ol>
-<h3>Pozostałe role</h3>
-<dl><dt>Usługi drukowania i zarządzania dokumentami</dt><dd>serwer wydruku: drukarki udostępnione dla całej sieci.</dd>
-<dt>FTP</dt><dd>w ramach IIS, przesyłanie plików (porty 20 i 21).</dd>
-<dt>Dostęp zdalny (RRAS)</dt><dd>routing, NAT i VPN. Serwer z dwiema kartami może być routerem.</dd>
-<dt>WSUS</dt><dd>centralne zarządzanie aktualizacjami Windows w firmie.</dd>
-<dt>Hyper-V</dt><dd>maszyny wirtualne.</dd>
-<dt>WDS</dt><dd>instalacja systemów przez sieć (PXE).</dd>
-<dt>RDS</dt><dd>usługi pulpitu zdalnego dla wielu użytkowników.</dd>
-<dt>NPS</dt><dd>serwer RADIUS: logowanie do Wi-Fi i VPN kontem domenowym.</dd>
-<dt>AD CS</dt><dd>urząd certyfikacji.</dd>
-<dt>RODC</dt><dd>kontroler domeny tylko do odczytu, do oddziałów firmy.</dd></dl>`,
-  trap: "Serwer WWW w Windows to IIS, a w Linuksie Apache albo nginx. Na stanowisku na egzaminie przeglądarka może być tekstowa (lynx)." }
+{ id: "ad", w: "adtree", wt: "Drzewo domeny i działanie GPO", t: "Active Directory: domena, OU, konta i grupy", d: "Domena, OU, konta z ustawieniami, grupy i komputer w domenie.", u: ["u-ws1", "u-ws2", "u-ws3", "u-w10", "u-ws12"], qc: "serwer", qk: "Active Directory|kontroler domeny|Grupa|grupy|AD\\b|New-ADUser|kontenera|godzinach",
+  why: "Najwięcej punktów na praktyce z Windows Server: domena, OU, konto z ustawieniami, grupa, klient w domenie.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>rola <b>Usługi domenowe Active Directory</b> i nowy las (np. firma.local)</li><li><code>dsa.msc</code>: OU, użytkownik, grupa</li><li>karta <b>Konto</b>: godziny logowania, hasło nigdy nie wygasa</li><li>klient: DNS = adres serwera, potem dołączenie do domeny</li></ul></div>
+<p><b>Active Directory</b> to spis całej firmy: konta, hasła, grupy i komputery. Serwer, który go trzyma, to <b>kontroler domeny</b>.</p>
+<h3>Postaw domenę</h3>
+<ol class="steps"><li>Ustaw serwerowi stały adres IP, a jako DNS jego własny adres (Win + R → <code>ncpa.cpl</code>).</li>
+<li>Zmień nazwę serwera, jeśli zadanie ją podaje (Win + R → <code>sysdm.cpl</code> → Zmień) i zrestartuj.</li>
+<li>Menedżer serwera → <span class="path">Zarządzaj → Dodaj role i funkcje</span> → zaznacz <b>Usługi domenowe Active Directory</b> → Instaluj.</li>
+<li>Kliknij żółty trójkąt (flagę) u góry → <span class="path">Podnieś poziom tego serwera do kontrolera domeny</span> → <b>Dodaj nowy las</b> → wpisz nazwę domeny.</li>
+<li>Wpisz hasło DSRM (dowolne, zapamiętaj), klikaj Dalej, na końcu Instaluj. Serwer sam się zrestartuje.</li></ol>
+<h3>OU, konto i grupa</h3>
+<div class="ex"><p>w domenie utwórz jednostkę organizacyjną Biuro, a w niej konto jkowalski z hasłem i grupę globalną Ksiegowosc, do której należy to konto</p>
+<ol class="steps"><li>Win + R → <code>dsa.msc</code>. Prawy klik na domenę → <span class="path">Nowy → Jednostka organizacyjna</span> → Biuro.</li>
+<li>Prawy klik na Biuro → <span class="path">Nowy → Użytkownik</span> → imię, nazwisko, nazwa logowania jkowalski → hasło. Odznacz „musi zmienić hasło”, jeśli zadanie tego nie każe.</li>
+<li>Prawy klik na Biuro → <span class="path">Nowy → Grupa</span> → Ksiegowosc, zakres <b>Globalna</b>, typ <b>Zabezpieczenia</b>.</li>
+<li>Dwuklik na grupę → karta <b>Członkowie</b> → Dodaj → jkowalski → OK.</li></ol></div>
+<h3>Ustawienia konta (dwuklik na konto)</h3>
+<dl><dt>karta Konto → Godziny logowania</dt><dd>zaznacz dozwolone dni i godziny, np. pn–pt 8–16</dd>
+<dt>karta Konto → Hasło nigdy nie wygasa</dt><dd>zaznacz, gdy zadanie tak mówi</dd>
+<dt>karta Konto → Konto wygasa</dt><dd>data, po której konto przestaje działać</dd>
+<dt>karta Profil</dt><dd>ścieżka profilu mobilnego i folder macierzysty (osobna lekcja)</dd></dl>
+<h3>Komputer w domenie</h3>
+<ol class="steps"><li>Na kliencie jako DNS wpisz <b>adres serwera</b>. Bez tego domena się nie znajdzie.</li>
+<li>Win + R → <code>sysdm.cpl</code> → Zmień → <b>Domena</b> → firma.local → podaj login i hasło Administratora domeny → restart.</li>
+<li>Na ekranie logowania: Inny użytkownik → <code>FIRMA\jkowalski</code>.</li></ol>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>grupa globalna</dt><dd>konta z tej domeny (na egzaminie prawie zawsze ta)</dd>
+<dt>grupa lokalna domeny</dt><dd>do nadawania uprawnień w domenie</dd>
+<dt>grupa uniwersalna</dt><dd>dla całego lasu</dd>
+<dt>grupa dystrybucyjna</dt><dd>tylko lista mailowa, nie nadaje uprawnień</dd>
+<dt>Users, Computers</dt><dd>to kontenery, nie OU: nie podepniesz do nich GPO</dd>
+<dt>New-ADUser</dt><dd>tworzenie konta w PowerShellu</dd></dl></details>`,
+  trap: "Klient z DNS innym niż kontroler domeny nie dołączy do domeny. Users i Computers to kontenery, nie OU." },
+{ id: "dhcp", t: "Serwer DHCP", d: "Zakres adresów, wykluczenie, rezerwacja, brama i DNS dla klientów.", u: ["u-ws4"], qk: "DHCP", w: "dora", wt: "DORA krok po kroku",
+  why: "Częsta część praktyki: zakres z wykluczeniem i rezerwacją, opcje 003 (brama) i 006 (DNS).",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>rola <b>Serwer DHCP</b> i „Ukończ konfigurację DHCP”</li><li><code>dhcpmgmt.msc</code> → Nowy zakres</li><li>opcja <b>003</b> = brama, opcja <b>006</b> = DNS</li><li>rezerwacja = stały adres dla jednego MAC</li></ul></div>
+<p>DHCP sam rozdaje komputerom adres IP, maskę, bramę i DNS.</p>
+<h3>Słowa z zadania</h3>
+<dl><dt>zakres</dt><dd>od którego do którego adresu rozdawać, np. 192.168.10.100–192.168.10.150</dd>
+<dt>wykluczenie</dt><dd>adresy w środku zakresu, których serwer nie rozda</dd>
+<dt>rezerwacja</dt><dd>ten sam adres zawsze dla jednego komputera (po adresie MAC)</dd>
+<dt>opcja 003</dt><dd>router, czyli brama domyślna</dd>
+<dt>opcja 006</dt><dd>serwer DNS</dd></dl>
+<h3>Zrób to</h3>
+<div class="ex"><p>zakres 192.168.10.100–150, wykluczenie .120–.125, brama i DNS 192.168.10.1, rezerwacja .110 dla stacji roboczej</p>
+<ol class="steps"><li>Menedżer serwera → Dodaj role i funkcje → <b>Serwer DHCP</b> → Instaluj. Potem flaga u góry → <b>Ukończ konfigurację DHCP</b>.</li>
+<li>Win + R → <code>dhcpmgmt.msc</code> → rozwiń serwer → prawy klik na <b>IPv4</b> → Nowy zakres.</li>
+<li>Nazwa, adres początkowy i końcowy, maska 255.255.255.0.</li>
+<li>Wykluczenia: od .120 do .125 → Dodaj.</li>
+<li>Router (brama): 192.168.10.1 → Dodaj. Serwer DNS: 192.168.10.1 → Dodaj.</li>
+<li>Na końcu wybierz <b>Tak, chcę teraz aktywować ten zakres</b>.</li>
+<li>Rezerwacja: na kliencie <code>ipconfig /all</code> → przepisz Adres fizyczny. Na serwerze zakres → Rezerwacje → Nowa rezerwacja → adres .110 i MAC.</li></ol>
+<p>Test na kliencie: <code>ipconfig /renew</code>, potem <code>ipconfig /all</code>.</p></div>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>DORA</dt><dd>kolejność komunikatów: Discover, Offer, Request, Acknowledge</dd>
+<dt>porty</dt><dd>serwer UDP 67, klient UDP 68</dd>
+<dt>dzierżawa</dt><dd>na ile dni komputer dostaje adres (domyślnie 8)</dd>
+<dt>opcja 015</dt><dd>nazwa domeny DNS</dd>
+<dt>169.254.x.x</dt><dd>adres APIPA: komputer nie dostał adresu z DHCP</dd></dl></details>`,
+  trap: "Nieaktywny albo nieautoryzowany zakres nic nie rozdaje. MAC w rezerwacji wpisujesz bez myślników." },
+{ id: "dns", t: "Serwer DNS", d: "Strefa do przodu i wsteczna, rekord A z PTR, alias CNAME.", u: ["u-ws5"], qk: "DNS|[Rr]ekord", w: "dns", wt: "Zapytaj serwer DNS",
+  why: "Na praktyce: strefa wsteczna, rekord A z PTR, alias. Na teście: co oznacza który rekord.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li><code>dnsmgmt.msc</code></li><li>rekord <b>A</b> = nazwa → adres, <b>PTR</b> = adres → nazwa, <b>CNAME</b> = druga nazwa</li><li>przy rekordzie A zaznacz „Utwórz rekord PTR”</li><li>test: <code>nslookup</code></li></ul></div>
+<p>DNS zamienia nazwę (www.firma.local) na adres IP. Działa na porcie 53.</p>
+<h3>Rekordy, które trzeba znać</h3>
+<dl><dt>A</dt><dd>nazwa → adres IPv4</dd>
+<dt>AAAA</dt><dd>nazwa → adres IPv6</dd>
+<dt>CNAME</dt><dd>alias, czyli druga nazwa tego samego komputera</dd>
+<dt>PTR</dt><dd>adres → nazwa (siedzi w strefie wstecznej)</dd>
+<dt>MX</dt><dd>serwer poczty domeny</dd></dl>
+<h3>Zrób to</h3>
+<div class="ex"><p>utwórz strefę wyszukiwania wstecznego dla sieci 192.168.10.0/24, rekord A www → 192.168.10.1 z rekordem PTR i alias intranet</p>
+<ol class="steps"><li>Win + R → <code>dnsmgmt.msc</code>.</li>
+<li>Prawy klik <b>Strefy wyszukiwania wstecznego</b> → Nowa strefa → Podstawowa → IPv4 → identyfikator sieci <b>192.168.10</b> → Dalej do końca.</li>
+<li>Rozwiń <b>Strefy wyszukiwania do przodu</b> → prawy klik na firma.local → <b>Nowy host (A)</b> → nazwa www, adres 192.168.10.1, zaznacz <b>Utwórz skojarzony rekord wskaźnika (PTR)</b>.</li>
+<li>Prawy klik na firma.local → <b>Nowy alias (CNAME)</b> → intranet → wskaż www.firma.local.</li></ol>
+<pre class="term"><b>C:\&gt;</b> nslookup intranet.firma.local
+<i>Address: 192.168.10.1</i></pre></div>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>NS</dt><dd>serwer nazw strefy</dd>
+<dt>SOA</dt><dd>pierwszy rekord strefy, dane o niej</dd>
+<dt>SRV</dt><dd>gdzie jest usługa, np. kontroler domeny</dd>
+<dt>10.168.192.in-addr.arpa</dt><dd>tak naprawdę nazywa się strefa wsteczna sieci 192.168.10.0</dd>
+<dt>ipconfig /flushdns</dt><dd>czyści pamięć podręczną DNS na kliencie</dd></dl></details>`,
+  trap: "PTR jest w strefie wstecznej, A w strefie do przodu. MX wskazuje nazwę serwera poczty, nie adres IP." },
+{ id: "gpo", t: "Zasady grupy (GPO)", d: "Obiekt zasad grupy podpięty do OU: blokada Panelu sterowania, tapeta, zasady haseł.", u: ["u-ws6"], qk: "GPO|zasad grupy|złożoności|gpupdate|LSDOU", w: "lsdou", wt: "Która zasada wygrywa",
+  why: "Na praktyce: GPO podpięte do OU z zadania. Na teście: gpupdate i gdzie są zasady haseł.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li><code>gpmc.msc</code> → prawy klik na OU → „Utwórz obiekt GPO i połącz go tutaj”</li><li>ustawienia dla ludzi: <b>Konfiguracja użytkownika</b></li><li>na kliencie: <code>gpupdate /force</code> i <code>gpresult /r</code></li></ul></div>
+<p>GPO to paczka ustawień, którą serwer wymusza na wielu kontach naraz: tapeta, zakaz Panelu sterowania, zasady haseł.</p>
+<h3>Zrób GPO</h3>
+<div class="ex"><p>dla użytkowników jednostki Biuro zablokuj dostęp do Panelu sterowania</p>
+<ol class="steps"><li>Win + R → <code>gpmc.msc</code> → rozwiń domenę.</li>
+<li>Prawy klik na <b>Biuro</b> → <b>Utwórz obiekt GPO w tej domenie i połącz go tutaj</b> → wpisz nazwę.</li>
+<li>Prawy klik na nowe GPO → <b>Edytuj</b>.</li>
+<li><span class="path">Konfiguracja użytkownika → Zasady → Szablony administracyjne → Panel sterowania</span>.</li>
+<li>Dwuklik <b>Zabroń dostępu do Panelu sterowania i ustawień komputera</b> → Włączone → OK.</li></ol>
+<pre class="term"><b>C:\&gt;</b> gpupdate /force
+<b>C:\&gt;</b> gpresult /r</pre>
+<p>Po <code>gpupdate</code> wyloguj się i zaloguj. <code>gpresult /r</code> pokaże nazwę Twojego GPO.</p></div>
+<h3>Gdzie szukać ustawień z arkuszy</h3>
+<dl><dt>Panel sterowania</dt><dd>Konfiguracja użytkownika → Szablony administracyjne → Panel sterowania</dd>
+<dt>tapeta</dt><dd>Konfiguracja użytkownika → Szablony administracyjne → Pulpit → Pulpit → Tapeta pulpitu (ścieżka sieciowa do obrazka)</dd>
+<dt>zasady haseł</dt><dd>Konfiguracja komputera → Zasady → Ustawienia systemu Windows → Ustawienia zabezpieczeń → Zasady konta → Zasady haseł</dd>
+<dt>blokada konta</dt><dd>obok zasad haseł: Zasady blokady konta (np. 3 błędne próby)</dd></dl>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>LSDOU</dt><dd>kolejność stosowania: lokalne, lokacja, domena, OU. Ostatnie (OU) wygrywa</dd>
+<dt>Default Domain Policy</dt><dd>GPO całej domeny. Tu ustawiasz zasady haseł dla wszystkich kont domenowych</dd>
+<dt>gpedit.msc</dt><dd>zasady lokalne jednego komputera (bez domeny)</dd></dl></details>`,
+  trap: "Zasady haseł podpięte do zwykłej OU nie działają dla kont domenowych, tylko z poziomu domeny (Default Domain Policy)." },
+{ id: "pliki-profile", w: "roaming", wt: "Profil mobilny krok po kroku", t: "Serwer plików, przydziały i profile", d: "Udział na serwerze, profil mobilny, folder macierzysty, przydział miejsca.", u: ["u-ws7", "u-ws11"], qk: "[Pp]rofil|przydział|Limit miejsca|[Kk]opie w tle|Przekierowanie|przekierowan|DFS",
+  why: "Arkusze z serwerem plików: udział z uprawnieniami, profil mobilny albo folder domowy, czasem limit miejsca.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>udział: Właściwości folderu → Udostępnianie → Udostępnianie zaawansowane</li><li>prawa: karta <b>Zabezpieczenia</b> (NTFS)</li><li>profil mobilny i folder macierzysty: dwuklik na konto w <code>dsa.msc</code> → karta <b>Profil</b></li></ul></div>
+<h3>Udział na serwerze</h3>
+<ol class="steps"><li>Utwórz folder, np. C:\Dane. Prawy klik → Właściwości → <b>Udostępnianie</b> → Udostępnianie zaawansowane.</li>
+<li>Zaznacz <b>Udostępnij ten folder</b>, wpisz nazwę udziału. Znak <b>$</b> na końcu (Dane$) ukrywa udział.</li>
+<li>Uprawnienia udziału: daj szeroko (np. Użytkownicy uwierzytelnieni: Pełna kontrola).</li>
+<li>Dokładne prawa ustaw na karcie <b>Zabezpieczenia</b>: Edytuj → Dodaj grupę → zaznacz np. Modyfikacja.</li></ol>
+<h3>Profil mobilny i folder domowy</h3>
+<p><b>Profil mobilny</b>: pulpit i dokumenty użytkownika leżą na serwerze, więc ma je na każdym komputerze w domenie. <b>Folder macierzysty</b>: prywatny dysk sieciowy, np. H:.</p>
+<div class="ex"><p>dla konta anowak skonfiguruj profil mobilny w udziale profile$ oraz folder macierzysty w udziale domowe$, mapowany jako H:</p>
+<ol class="steps"><li>Utwórz C:\Profile i C:\Domowe, udostępnij jako <b>profile$</b> i <b>domowe$</b>. Użytkownicy domeny muszą mieć prawo zapisu.</li>
+<li><code>dsa.msc</code> → dwuklik anowak → karta <b>Profil</b>.</li>
+<li>Ścieżka profilu: <code>\\SERWER\profile$\%username%</code></li>
+<li>Folder macierzysty: <b>Połącz</b> H: <b>Do</b> <code>\\SERWER\domowe$\%username%</code> → OK.</li>
+<li>Test: zaloguj się na kliencie jako anowak i wyloguj. Na serwerze pojawi się folder profilu.</li></ol></div>
+<h3>Przydział miejsca (limit)</h3>
+<p>Właściwości dysku → karta <b>Przydział</b> → włącz, wpisz limit i próg ostrzeżenia, zaznacz „Odmawiaj miejsca na dysku użytkownikom przekraczającym limit”.</p>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>profil obowiązkowy</dt><dd>zmiany nie zapisują się po wylogowaniu (plik NTUSER.MAN)</dd>
+<dt>kopie w tle</dt><dd>migawki udziału; użytkownik przywraca plik: Właściwości → Poprzednie wersje</dd>
+<dt>FSRM</dt><dd>Menedżer zasobów serwera plików: limity na folder, blokada typów plików</dd>
+<dt>przekierowanie folderów</dt><dd>w GPO: Dokumenty wszystkich użytkowników na serwerze</dd>
+<dt>DFS</dt><dd>jedna ścieżka sieciowa do udziałów z wielu serwerów</dd></dl></details>`,
+  trap: "Bez prawa zapisu do folderu profili profil się nie utworzy. Profil zapisuje się dopiero przy wylogowaniu." },
+{ id: "role", w: "rolepick", wt: "Dobierz rolę serwera", t: "IIS i pozostałe role serwera", d: "Strona WWW w IIS na wybranym porcie i do czego służą inne role.", u: ["u-ws8", "u-ws10"], qk: "IIS|[Rr]ola|rolą|WSUS|Hyper-V|PXE|RADIUS|certyfikat|RODC|tylko do odczytu|pulpity",
+  why: "Witryna IIS na porcie bywa w praktyce. Na teście: która rola serwera do czego.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>rola <b>Serwer sieci Web (IIS)</b></li><li><code>inetmgr</code> → Dodaj witrynę: folder i port</li><li>test w przeglądarce: <code>http://adres:port</code></li></ul></div>
+<h3>Strona WWW w IIS</h3>
+<div class="ex"><p>utwórz witrynę z folderu C:\www dostępną na porcie 8080, z plikiem index.html</p>
+<ol class="steps"><li>Menedżer serwera → Dodaj role i funkcje → <b>Serwer sieci Web (IIS)</b> → Instaluj.</li>
+<li>Utwórz C:\www. W Notatniku zapisz plik <b>index.html</b> (typ: Wszystkie pliki, żeby nie wyszło index.html.txt).</li>
+<li>Win + R → <code>inetmgr</code> → rozwiń serwer → prawy klik <b>Witryny</b> → Dodaj witrynę.</li>
+<li>Nazwa, ścieżka fizyczna C:\www, port <b>8080</b> → OK.</li>
+<li>Test: przeglądarka → <code>http://192.168.10.1:8080</code>.</li></ol>
+<p>Na porcie 80 najpierw zatrzymaj Default Web Site, bo zajmuje ten port.</p></div>
+<h3>Która rola do czego</h3>
+<dl><dt>Usługi drukowania</dt><dd>serwer wydruku: wspólne drukarki dla sieci</dd>
+<dt>Dostęp zdalny (RRAS)</dt><dd>routing, NAT, VPN</dd>
+<dt>WSUS</dt><dd>aktualizacje Windows dla całej firmy</dd>
+<dt>Hyper-V</dt><dd>maszyny wirtualne</dd>
+<dt>WDS</dt><dd>instalacja Windows przez sieć (PXE)</dd></dl>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>FTP</dt><dd>przesyłanie plików, porty 20 i 21 (część IIS)</dd>
+<dt>RDS</dt><dd>pulpit zdalny dla wielu użytkowników</dd>
+<dt>NPS</dt><dd>serwer RADIUS: logowanie do Wi-Fi kontem domenowym</dd>
+<dt>AD CS</dt><dd>urząd certyfikacji</dd>
+<dt>RODC</dt><dd>kontroler domeny tylko do odczytu, dla oddziałów</dd></dl></details>`,
+  trap: "Serwer WWW w Windows to IIS, w Linuksie Apache albo nginx. Default Web Site zajmuje port 80." }
 ]],
 ["Linux", "terminal", [
 { id: "linux-start", w: "term", wt: "Terminal Linuksa do ćwiczeń", qx: "Użytkownika|[Kk]onto|umask", t: "Pierwsze kroki w Linuksie", d: "Terminal, sudo, poruszanie się po katalogach, pliki, katalogi i dowiązanie.", u: ["u-l1", "u-l5", "u-l8"], qc: "linux", qk: "katalog|Katalog|cd ~|ukryty|fstab|GRUB|instrukcję|error|archiwum|Ścieżkę|tail -f|ls -l|lista\\.txt",
