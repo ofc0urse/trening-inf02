@@ -489,15 +489,38 @@ a.btn.primary, .ncont { background: var(--accent); border-color: var(--accent-de
 .lesson { max-width: 820px; }
 .lesson h1 { font-size: clamp(28px, 4.4vw, 40px); margin-bottom: 18px; }
 .lesson h3 { display: flex; align-items: center; gap: 8px; font: 900 20px/1.25 var(--f-head); margin: 0 0 10px; }
-.nbody h3 { margin-top: 26px; }
-.nbody p, .nbody li { max-width: 72ch; }
+/* lekcja: czytelne bloki zamiast ściany tekstu */
+.nbody { font-size: 17px; line-height: 1.65; }
+.nbody h3 { margin: 34px 0 12px; padding-left: 12px; border-left: 4px solid var(--accent); font-size: 21px; }
+.nbody p, .nbody li { max-width: 68ch; }
+.nbody p { margin: 0 0 14px; }
+.nbody code { font: 600 .9em var(--f-mono); background: var(--paper); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
 .nbody .anal { padding: 12px 16px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; margin: 14px 0; }
 .nbody .anal::before { content: "Po ludzku: "; font-weight: 800; }
-.nbody dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
-.nbody dt, .nbody dd { min-width: 0; overflow-wrap: anywhere; }
-@media (max-width: 640px) { .nbody dl { grid-template-columns: 1fr; gap: 0; } .nbody dd { margin: 0 0 10px; } }
-.nbody dt { font-weight: 800; font-family: var(--f-mono); font-size: 15px; }
-.nbody dd { margin: 0; }
+/* lista pojęć i poleceń: każda para to osobna karta */
+.nbody dl { display: grid; gap: 10px; margin: 12px 0 18px; }
+.nbody dt { margin: 0; padding: 9px 14px; background: var(--paper); border: 2px solid var(--line); border-bottom: 0; border-radius: 12px 12px 0 0; font: 700 16px/1.4 var(--f-mono); color: var(--accent-deep, var(--accent)); overflow-wrap: anywhere; }
+.nbody dd { margin: -10px 0 0; padding: 8px 14px 11px; background: var(--paper); border: 2px solid var(--line); border-top: 1px dashed var(--line); border-radius: 0 0 12px 12px; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.nbody dt + dt { border-radius: 0; margin-top: -10px; border-top: 1px dashed var(--line); }
+.nbody dd code { font-size: .88em; }
+/* okno terminala z przykładem */
+.nbody pre.term { margin: 10px 0 16px; padding: 12px 14px; border-radius: 12px; background: #16211b; color: #e6f2ea; font: 500 15px/1.55 var(--f-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.nbody pre.term b { color: #7ee2a8; font-weight: 700; }
+.nbody pre.term i { color: #a9bdb2; font-style: normal; font-family: var(--f-body); }
+/* zadanie z arkusza i jak je zrobić */
+.nbody .ex { margin: 16px 0 20px; border: 2px solid var(--accent); border-radius: 14px; overflow: hidden; }
+.nbody .ex > p:first-child { margin: 0; padding: 10px 14px; background: var(--accent-soft); font-weight: 600; }
+.nbody .ex > p:first-child::before { content: "Zadanie jak w arkuszu: "; font-weight: 800; color: var(--accent-deep, var(--accent)); }
+.nbody .ex > pre.term { margin: 0; border-radius: 0; }
+.nbody .ex > p:not(:first-child) { margin: 0; padding: 10px 14px; font-size: 15px; }
+/* krótka ramka z najważniejszym */
+.nbody .must { margin: 0 0 22px; padding: 14px 16px; border-radius: 14px; background: var(--accent-soft); border: 2px solid color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.nbody .must b:first-child { display: block; margin-bottom: 6px; }
+.nbody .must ul { margin: 0; padding-left: 20px; }
+.nbody .must li { margin-bottom: 4px; }
+.nbody details.more { margin: 18px 0; padding: 10px 14px; border-radius: 12px; border: 1px dashed var(--line); }
+.nbody details.more summary { cursor: pointer; font-weight: 700; color: var(--muted); }
+@media (max-width: 640px) { .nbody { font-size: 16.5px; } .nbody h3 { font-size: 19px; } }
 .nwhy, .ntrap { display: flex; gap: 12px; padding: 14px 16px; border-radius: 12px; margin: 0 0 18px; background: var(--paper); border: 2px solid var(--line); }
 .nwhy .ic, .ntrap .ic { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--accent); }
 .ntrap { border-color: color-mix(in srgb, var(--warn) 60%, var(--line)); margin-top: 22px; }
@@ -4706,70 +4729,196 @@ const NAUKA = [
   trap: "Serwer WWW w Windows to IIS, a w Linuksie Apache albo nginx. Na stanowisku na egzaminie przeglądarka może być tekstowa (lynx)." }
 ]],
 ["Linux", "terminal", [
-{ id: "linux-start", w: "term", wt: "Terminal Linuksa do ćwiczeń", qx: "Użytkownika|[Kk]onto|umask", t: "Pierwsze kroki w Linuksie", d: "Terminal, sudo, katalogi systemu, praca z plikami, montowanie.", u: ["u-l1", "u-l5", "u-l8"], qc: "linux", qk: "katalog|Katalog|cd ~|ukryty|fstab|GRUB|instrukcję|error|archiwum|Ścieżkę|tail -f|ls -l|lista\\.txt",
-  why: "Na teście kilka pytań o polecenia i katalogi. Na praktyce coraz częściej zadanie na Ubuntu albo openSUSE.",
-  body: `<p>Linux to rodzina systemów. Na egzaminie spotkasz <b>Ubuntu</b> (24.04, w 2027 także 26.04), <b>Debiana</b> albo <b>openSUSE Leap</b>. Serwer zwykle nie ma okienek: wszystko robisz w terminalu.</p>
-<h3>Kim jestem i gdzie jestem</h3>
-<p>Znak zachęty <code>jan@serwer:~$</code> mówi: użytkownik jan, komputer serwer, katalog ~ (domowy), $ zwykły użytkownik (# to root). Polecenia administratora poprzedzasz <code>sudo</code>. Wielkość liter ma znaczenie: Plik.txt i plik.txt to dwa różne pliki.</p>
-<h3>Najważniejsze katalogi</h3>
-<dl><dt>/</dt><dd>korzeń, wszystko zaczyna się tutaj (nie ma liter dysków).</dd><dt>/home</dt><dd>katalogi domowe użytkowników. /root to dom roota.</dd><dt>/etc</dt><dd>pliki konfiguracyjne.</dd><dt>/var/log</dt><dd>logi systemu.</dd><dt>/dev</dt><dd>urządzenia, np. /dev/sda (pierwszy dysk), /dev/sda1 (jego pierwsza partycja).</dd><dt>/proc</dt><dd>informacje o procesach i sprzęcie, tworzone na bieżąco.</dd><dt>/boot</dt><dd>jądro i GRUB. Czas menu GRUB zmieniasz w /etc/default/grub.</dd><dt>/bin, /usr/bin</dt><dd>programy.</dd><dt>/tmp</dt><dd>pliki tymczasowe.</dd></dl>
+{ id: "linux-start", w: "term", wt: "Terminal Linuksa do ćwiczeń", qx: "Użytkownika|[Kk]onto|umask", t: "Pierwsze kroki w Linuksie", d: "Terminal, sudo, poruszanie się po katalogach, pliki, katalogi i dowiązanie.", u: ["u-l1", "u-l5", "u-l8"], qc: "linux", qk: "katalog|Katalog|cd ~|ukryty|fstab|GRUB|instrukcję|error|archiwum|Ścieżkę|tail -f|ls -l|lista\\.txt",
+  why: "Na praktyce Linux to zwykle kilka poleceń: utwórz katalog, nadaj prawa, zrób dowiązanie, załóż konto. Na teście parę pytań o polecenia.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li><code>sudo</code> przed poleceniem administratora</li><li><code>pwd</code>, <code>ls -l</code>, <code>cd</code> – gdzie jestem, co tu jest, idź gdzie indziej</li><li><code>mkdir</code>, <code>nano</code>, <code>cp</code>, <code>mv</code>, <code>rm</code> – katalogi i pliki</li><li><code>ln -s</code> – dowiązanie (skrót)</li></ul></div>
+<h3>Jak czytać terminal</h3>
+<pre class="term"><b>jan@serwer:~$</b> ls -l</pre>
+<p><b>jan</b> to użytkownik, <b>serwer</b> to nazwa komputera, <b>~</b> to Twój katalog domowy, a <b>$</b> oznacza zwykłego użytkownika. Root ma na końcu <b>#</b>.</p>
+<p>Polecenia administratora zaczynasz od <code>sudo</code>. System zapyta o Twoje hasło. Litery w haśle się nie wyświetlają, to normalne.</p>
+<p>Wielkość liter ma znaczenie: <code>Test</code> i <code>test</code> to dwa różne katalogi.</p>
+<h3>Poruszanie się</h3>
+<dl><dt>pwd</dt><dd>pokaż, w którym katalogu jesteś</dd>
+<dt>ls -l</dt><dd>lista plików ze szczegółami (prawa, właściciel, rozmiar)</dd>
+<dt>ls -a</dt><dd>pokaż też pliki ukryte (zaczynają się od kropki)</dd>
+<dt>cd /etc</dt><dd>przejdź do katalogu /etc</dd>
+<dt>cd ~</dt><dd>wróć do katalogu domowego (samo <code>cd</code> działa tak samo)</dd>
+<dt>cd ..</dt><dd>piętro wyżej</dd></dl>
 <h3>Pliki i katalogi</h3>
-<dl><dt>ls -l, ls -a</dt><dd>lista plików ze szczegółami; -a pokazuje ukryte (nazwy zaczynające się od kropki).</dd><dt>cd, pwd</dt><dd>zmień katalog (cd ~ albo samo cd to katalog domowy, cd .. piętro wyżej), pokaż, gdzie jesteś.</dd><dt>mkdir -p, rmdir</dt><dd>utwórz katalog (z rodzicami), usuń pusty.</dd><dt>cp, mv, rm -r</dt><dd>kopiuj, przenieś lub zmień nazwę, usuń katalog z zawartością.</dd><dt>cat, less, head, tail -f</dt><dd>pokaż plik, przewijaj, początek, koniec na żywo.</dd><dt>nano plik</dt><dd>prosty edytor: Ctrl + O zapis, Ctrl + X wyjście.</dd><dt>find / -name "*.conf"</dt><dd>szukaj plików.</dd><dt>grep error log.txt</dt><dd>szukaj tekstu w pliku.</dd><dt>tar -czvf a.tar.gz katalog</dt><dd>spakuj do archiwum gzip; -xzvf rozpakuj.</dd><dt>ln -s cel skrot</dt><dd>dowiązanie symboliczne.</dd><dt>man polecenie</dt><dd>instrukcja.</dd></dl>
-<p>Znak <code>&gt;</code> zapisuje wynik do pliku (nadpisuje), <code>&gt;&gt;</code> dopisuje, a <code>|</code> przekazuje wynik do kolejnego polecenia: <code>ls -l | grep txt</code>.</p>
-<h3>Montowanie</h3>
-<p>Dysk albo pendrive podpinasz do katalogu: <code>sudo mount /dev/sdb1 /mnt</code>. Na stałe, przy starcie systemu, wpisujesz go do <code>/etc/fstab</code>.</p>`,
-  trap: "rm nie ma kosza: usunięty plik znika. rmdir usuwa tylko pusty katalog, z zawartością potrzebujesz rm -r." },
-{ id: "linux-siec", t: "Sieć w Linuksie", d: "ip a, ip route, netplan w Ubuntu, /etc/network/interfaces w Debianie, DNS.", u: ["u-l2", "u-l12"], qk: "netplan|ip addr|ip route|resolv|ip a|hostname|Adresy IP interfejsów|Adres 192.168.1.10/24", w: "netplan", wt: "Wygeneruj konfigurację",
-  why: "Stały adres IP na Linuksie jest w wielu arkuszach z serwerem Linux. Literówka w YAML = brak sieci.",
-  body: `<h3>Sprawdzenie</h3>
-<p><code>ip a</code> pokazuje karty i adresy (nazwa karty to np. enp0s3, ens33; lo to pętla zwrotna). <code>ip route</code> pokazuje trasy i bramę (default via …). Starsze polecenie <code>ifconfig</code> często już nie jest zainstalowane.</p>
-<h3>Na chwilę (do restartu)</h3>
-<p><code>sudo ip addr add 192.168.1.10/24 dev enp0s3</code>, <code>sudo ip link set enp0s3 up</code>, <code>sudo ip route add default via 192.168.1.1</code>.</p>
-<h3>Na stałe w Ubuntu: netplan</h3>
-<p>Plik YAML w katalogu /etc/netplan (np. 50-cloud-init.yaml albo 00-installer-config.yaml). Wcięcia robisz <b>spacjami</b>, nigdy tabulatorem, a każdy poziom to 2 spacje. Potem <code>sudo netplan try</code> (cofnie zmiany po 120 s, jeśli stracisz łączność) i <code>sudo netplan apply</code>.</p>
-<h3>Na stałe w Debianie</h3>
-<p>Plik <code>/etc/network/interfaces</code> i <code>sudo systemctl restart networking</code>. W openSUSE sieć ustawisz w YaST albo nmcli.</p>
-<h3>DNS i nazwa</h3>
-<p>Serwery DNS siedzą w <code>/etc/resolv.conf</code> (w Ubuntu zarządza nim systemd-resolved, więc DNS wpisujesz w netplan). Ręczne pary nazwa-adres: <code>/etc/hosts</code>. Nazwa komputera: <code>/etc/hostname</code> albo <code>hostnamectl set-hostname serwer1</code>.</p>`,
-  trap: "Stary zapis gateway4: w netplan jest przestarzały; nowy to routes: - to: default, via: adres. Prefiks /24 piszesz w netplan, a maskę kropkowo w Debianie (netmask)." },
-{ id: "linux-konta", t: "Użytkownicy i grupy w Linuksie", d: "useradd z UID, GID, katalogiem i powłoką, /etc/passwd, /etc/shadow, /etc/group.", u: ["u-l3", "u-l10", "u-l11"], qk: "useradd|groupadd|usermod|userdel|passwd|UID|grupy sudo|groups|root|/etc/passwd", w: "useradd", wt: "Zbuduj polecenie i zobacz /etc/passwd",
-  why: "W arkuszach z Linuksem: grupa z podanym GID, konto z UID, katalogiem i powłoką, a polecenia wpisane do tabeli.",
-  body: `<h3>Pliki z kontami</h3>
-<dl><dt>/etc/passwd</dt><dd>lista kont: <code>login:x:UID:GID:opis:katalog:powłoka</code>. x oznacza, że hasło jest gdzie indziej.</dd><dt>/etc/shadow</dt><dd>zahaszowane hasła, czyta je tylko root.</dd><dt>/etc/group</dt><dd>grupy: <code>grupa:x:GID:członkowie</code>.</dd></dl>
-<p>UID 0 to root. Konta systemowe mają UID poniżej 1000, zwykli użytkownicy od 1000 w górę.</p>
-<h3>Polecenia</h3>
-<dl><dt>groupadd -g 2222 grupa</dt><dd>nowa grupa z GID.</dd>
-<dt>useradd -u 7777 -g grupa -d /home/user -m -s /bin/sh login</dt><dd>-u UID, -g grupa podstawowa, -G grupy dodatkowe, -d katalog domowy, -m utwórz go, -s powłoka, -c opis.</dd>
-<dt>adduser login</dt><dd>w Debianie i Ubuntu wersja z pytaniami: sama tworzy katalog i pyta o hasło.</dd>
-<dt>passwd login</dt><dd>ustaw hasło.</dd>
-<dt>usermod -aG sudo login</dt><dd>dodaj do grupy dodatkowej; bez -a usuniesz z pozostałych. -g zmienia grupę podstawową, -s powłokę, -L blokuje konto.</dd>
-<dt>userdel -r login</dt><dd>usuń konto z katalogiem domowym.</dd>
-<dt>id login, groups login</dt><dd>sprawdź UID, GID i grupy.</dd></dl>
-<p>Na egzaminie <b>każde wykonane polecenie wpisujesz do tabeli w arkuszu</b>, dokładnie tak, jak je wpisałeś. Samo wykonanie nie daje punktu.</p>`,
-  trap: "-g (małe) to grupa podstawowa, -G (duże) to dodatkowe. useradd bez -m nie tworzy katalogu domowego." },
-{ id: "linux-prawa", t: "Prawa dostępu: chmod, chown, umask", d: "rwx dla właściciela, grupy i reszty, zapis liczbowy i literowy.", u: ["u-l4"], qk: "chmod|chown|umask|rwx|Pierwszy znak d", w: "chmod", wt: "Kalkulator chmod",
-  why: "Pewniak na teście: zamiana chmod na rwx albo odwrotnie. W praktyce prawa do katalogu.",
-  body: `<p>Każdy plik ma <b>właściciela</b> (u), <b>grupę</b> (g) i <b>pozostałych</b> (o). Każdy z nich może mieć trzy prawa:</p>
-<dl><dt>r = 4</dt><dd>czytanie (plik: odczyt treści, katalog: lista plików).</dd><dt>w = 2</dt><dd>zapis (plik: zmiana, katalog: tworzenie i usuwanie plików).</dd><dt>x = 1</dt><dd>wykonanie (plik: uruchomienie, katalog: wejście do niego).</dd></dl>
-<p>Prawa jednej osoby to suma: rwx = 4 + 2 + 1 = 7, r-x = 5, rw- = 6, r-- = 4. Trzy cyfry to kolejno u, g, o: <code>chmod 750 katalog</code> → rwxr-x---.</p>
+<dl><dt>mkdir test</dt><dd>utwórz katalog test</dd>
+<dt>nano plik.txt</dt><dd>edytor tekstu. Zapis: Ctrl + O, potem Enter. Wyjście: Ctrl + X</dd>
+<dt>cp a.txt b.txt</dt><dd>kopiuj plik</dd>
+<dt>mv a.txt b.txt</dt><dd>przenieś albo zmień nazwę</dd>
+<dt>rm plik.txt</dt><dd>usuń plik (nie ma kosza!)</dd>
+<dt>rm -r katalog</dt><dd>usuń katalog razem z zawartością</dd></dl>
+<h3>Dowiązanie symboliczne</h3>
+<p>To skrót do innego pliku albo katalogu. Najpierw piszesz <b>cel</b>, potem <b>nazwę skrótu</b>.</p>
+<div class="ex"><p>w katalogu domowym utwórz dowiązanie symboliczne do katalogu /dev o nazwie dowiazanie_dev oraz katalog test (styczeń 2023)</p>
+<pre class="term"><b>$</b> cd ~
+<b>$</b> ln -s /dev dowiazanie_dev
+<b>$</b> mkdir test
+<b>$</b> ls -l
+<i>lrwxrwxrwx ... dowiazanie_dev -> /dev
+drwxrwxr-x ... test</i></pre>
+<p>Litera <b>l</b> na początku linii oznacza dowiązanie, <b>d</b> katalog.</p></div>
+<h3>Najważniejsze katalogi</h3>
+<dl><dt>/home</dt><dd>katalogi domowe użytkowników, np. /home/jan</dd>
+<dt>/etc</dt><dd>pliki konfiguracyjne (sieć, konta, usługi)</dd>
+<dt>/dev</dt><dd>urządzenia, np. /dev/sda to pierwszy dysk</dd>
+<dt>/var/log</dt><dd>logi systemu</dd></dl>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>cat plik</dt><dd>wyświetl zawartość pliku</dd>
+<dt>grep słowo plik</dt><dd>znajdź linie z tym słowem</dd>
+<dt>polecenie &gt; plik</dt><dd>zapisz wynik do pliku (&gt;&gt; dopisuje na końcu)</dd>
+<dt>tar -czvf a.tar.gz katalog</dt><dd>spakuj katalog do archiwum</dd>
+<dt>sudo mount /dev/sdb1 /mnt</dt><dd>podłącz pendrive albo dysk do katalogu /mnt</dd>
+<dt>/root, /tmp, /boot</dt><dd>dom roota, pliki tymczasowe, jądro i GRUB</dd></dl></details>`,
+  trap: "ln -s: najpierw cel, potem nazwa skrótu. rm nie ma kosza. rmdir usuwa tylko pusty katalog." },
+{ id: "linux-siec", t: "Sieć w Linuksie", d: "Sprawdzenie adresu, stały IP przez netplan albo w ustawieniach, ping.", u: ["u-l2", "u-l12"], qk: "netplan|ip addr|ip route|resolv|ip a|hostname|Adresy IP interfejsów|Adres 192.168.1.10/24", w: "netplan", wt: "Wygeneruj konfigurację",
+  why: "W arkuszach: ustaw adres IP na Linuksie (stały albo automatyczny) i serwer DNS, potem sprawdź łączność.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li><code>ip a</code> – jaki mam adres i jak nazywa się karta</li><li>plik w <code>/etc/netplan</code> + <code>sudo netplan apply</code> – stały adres w Ubuntu Server</li><li>w Ubuntu z pulpitem: Ustawienia → Sieć</li><li><code>ping</code> – czy jest łączność</li></ul></div>
+<h3>Sprawdź, co masz</h3>
+<pre class="term"><b>$</b> ip a
+<i>2: enp0s3: ...
+    inet 192.168.10.20/24 ...</i></pre>
+<p><b>enp0s3</b> to nazwa karty (u Ciebie może być inna, np. ens33). Zapamiętaj ją, wpiszesz ją do pliku. <b>lo</b> pomijasz, to pętla zwrotna.</p>
+<h3>Stały adres w Ubuntu Server (netplan)</h3>
+<div class="ex"><p>adres IP 192.168.10.20/24, brama 192.168.10.1, serwer DNS 192.168.10.1</p>
+<pre class="term"><b>$</b> ls /etc/netplan
+<b>$</b> sudo nano /etc/netplan/50-cloud-init.yaml</pre>
+<p>Wpisz (każde wcięcie to 2 spacje, nigdy Tab):</p>
+<pre class="term">network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      addresses: [192.168.10.20/24]
+      routes:
+        - to: default
+          via: 192.168.10.1
+      nameservers:
+        addresses: [192.168.10.1]</pre>
+<pre class="term"><b>$</b> sudo netplan apply
+<b>$</b> ip a
+<b>$</b> ping -c 4 192.168.10.1</pre>
+<p>Adres automatyczny (DHCP): zostaw tylko <code>dhcp4: true</code> pod nazwą karty.</p></div>
+<h3>Ubuntu z pulpitem</h3>
+<p>Gdy zadanie każe nazwać połączenie (np. NET2) albo stanowisko ma okienka: Ustawienia → Sieć → koło zębate przy karcie → IPv4 → Ręcznie. Wpisz adres, maskę, bramę, DNS i kliknij Zastosuj. Potem wyłącz i włącz kartę przełącznikiem.</p>
+<h3>Sprawdzanie łączności</h3>
+<dl><dt>ping -c 4 192.168.10.1</dt><dd>4 pakiety do adresu. Odpowiedzi „bytes from” oznaczają, że jest łączność</dd>
+<dt>ip route</dt><dd>pokazuje bramę: linia default via …</dd></dl>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>/etc/network/interfaces</dt><dd>tu ustawia się sieć w Debianie (zamiast netplan)</dd>
+<dt>/etc/resolv.conf</dt><dd>serwery DNS</dd>
+<dt>/etc/hosts</dt><dd>ręczne pary nazwa – adres</dd>
+<dt>/etc/hostname</dt><dd>nazwa komputera</dd>
+<dt>ifconfig</dt><dd>stare polecenie, dziś zamiast niego ip a</dd></dl></details>`,
+  trap: "W netplan wcięcia tylko spacjami. Maskę piszesz jako /24 przy adresie. Stary zapis gateway4 już nie działa w nowym Ubuntu, brama idzie w routes." },
+{ id: "linux-konta", t: "Użytkownicy i grupy w Linuksie", d: "Nowe konto, hasło, grupa i dodanie do grupy. Wersja z UID i GID, gdy zadanie ją podaje.", u: ["u-l3", "u-l10", "u-l11"], qk: "useradd|groupadd|usermod|userdel|passwd|UID|grupy sudo|groups|root|/etc/passwd", w: "useradd", wt: "Zbuduj polecenie i zobacz /etc/passwd",
+  why: "Prawie w każdym arkuszu z Linuksem: utwórz grupę, utwórz konto z hasłem, dodaj je do grupy. Czasem z podanym UID i GID.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li><code>sudo groupadd</code> – nowa grupa</li><li><code>sudo adduser</code> – nowe konto (od razu pyta o hasło)</li><li><code>sudo usermod -aG</code> – dodaj konto do grupy</li><li><code>id</code> – sprawdź, czy się udało</li></ul></div>
+<h3>Typowe zadanie krok po kroku</h3>
+<div class="ex"><p>utwórz grupę Kierownictwo, konto Kierownik z hasłem Kier0wnik1 i dodaj je do grupy Kierownictwo (styczeń 2023)</p>
+<pre class="term"><b>$</b> sudo groupadd Kierownictwo
+<b>$</b> sudo adduser Kierownik
+<i>  (dwa razy wpisz hasło Kier0wnik1, resztę pytań pomiń Enterem)</i>
+<b>$</b> sudo usermod -aG Kierownictwo Kierownik
+<b>$</b> id Kierownik
+<i>uid=1001(Kierownik) gid=1001(Kierownik) groups=1001(Kierownik),1002(Kierownictwo)</i></pre>
+<p>W wyniku <code>id</code> musi być nazwa grupy. Jeśli jest, zadanie zrobione.</p></div>
+<h3>Co robi każde polecenie</h3>
+<dl><dt>sudo groupadd nazwa</dt><dd>tworzy grupę</dd>
+<dt>sudo adduser login</dt><dd>tworzy konto z katalogiem domowym i od razu pyta o hasło. Najprostsza droga w Ubuntu</dd>
+<dt>sudo passwd login</dt><dd>ustawia albo zmienia hasło</dd>
+<dt>sudo usermod -aG grupa login</dt><dd>dopisuje konto do grupy. Literę <b>a</b> zostaw zawsze, bez niej konto wypadnie z innych grup</dd>
+<dt>sudo usermod -aG sudo login</dt><dd>daje kontu prawa administratora</dd>
+<dt>id login</dt><dd>pokazuje UID, grupę podstawową i wszystkie grupy</dd></dl>
+<h3>Gdy zadanie poda UID, GID, katalog albo powłokę</h3>
+<p>Wtedy zamiast <code>adduser</code> używasz <code>useradd</code> i wpisujesz każdą rzecz osobną literą:</p>
+<dl><dt>-u 7777</dt><dd>numer konta (UID)</dd>
+<dt>-g grupa</dt><dd>grupa podstawowa (małe g)</dd>
+<dt>-d /home/user -m</dt><dd>katalog domowy i <b>m</b> = utwórz go</dd>
+<dt>-s /bin/sh</dt><dd>powłoka</dd></dl>
+<div class="ex"><p>grupa symulatorzy z GID 2222, konto tester z UID 7777, w grupie symulatorzy, katalog /home/user, powłoka /bin/sh (czerwiec 2023)</p>
+<pre class="term"><b>$</b> sudo groupadd -g 2222 symulatorzy
+<b>$</b> sudo useradd -u 7777 -g symulatorzy -d /home/user -m -s /bin/sh tester
+<b>$</b> sudo passwd tester
+<b>$</b> id tester
+<i>uid=7777(tester) gid=2222(symulatorzy)</i></pre>
+<p>Każde polecenie przepisz do tabeli w arkuszu dokładnie tak, jak je wpisałeś. Bez tego nie ma punktu.</p></div>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>/etc/passwd</dt><dd>lista kont, w każdej linii: login:x:UID:GID:opis:katalog:powłoka</dd>
+<dt>/etc/shadow</dt><dd>hasła (zaszyfrowane), czyta je tylko root</dd>
+<dt>/etc/group</dt><dd>lista grup</dd>
+<dt>sudo userdel -r login</dt><dd>usuń konto razem z katalogiem domowym</dd>
+<dt>UID 0</dt><dd>to zawsze root. Zwykłe konta mają UID od 1000</dd></dl></details>`,
+  trap: "-g (małe) to grupa podstawowa, -G (duże) to dodatkowe. usermod -G bez -a wyrzuca konto z innych grup. useradd bez -m nie tworzy katalogu domowego." },
+{ id: "linux-prawa", t: "Prawa dostępu: chmod, chown, umask", d: "chmod liczbami (750, 711), chown, czytanie rwx z ls -l.", u: ["u-l4"], qk: "chmod|chown|umask|rwx|Pierwszy znak d", w: "chmod", wt: "Kalkulator chmod",
+  why: "Pewniak na teście: zamiana rwx na liczbę i odwrotnie. Na praktyce: nadaj katalogowi prawa 750 albo 711.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>r = 4, w = 2, x = 1, dodajesz je</li><li>trzy cyfry: właściciel, grupa, pozostali</li><li><code>sudo chmod 750 katalog</code> i <code>sudo chown jan:grupa katalog</code></li></ul></div>
+<h3>Liczby praw</h3>
+<dl><dt>r = 4</dt><dd>czytanie</dd><dt>w = 2</dt><dd>zapis</dd><dt>x = 1</dt><dd>wykonanie (dla katalogu: wejście do niego)</dd></dl>
+<p>Dodajesz to, co ktoś ma mieć:</p>
+<dl><dt>7 = rwx</dt><dd>wszystko (4 + 2 + 1)</dd>
+<dt>6 = rw-</dt><dd>czytanie i zapis (4 + 2)</dd>
+<dt>5 = r-x</dt><dd>czytanie i wejście (4 + 1)</dd>
+<dt>4 = r--</dt><dd>tylko czytanie</dd>
+<dt>1 = --x</dt><dd>tylko wejście</dd>
+<dt>0 = ---</dt><dd>nic</dd></dl>
+<h3>Trzy cyfry: kto dostaje co</h3>
+<pre class="term"><b>chmod 750 katalog</b>
+<i>  7 → właściciel  rwx
+  5 → grupa       r-x
+  0 → pozostali   ---</i></pre>
 <div class="anal">to jak klucze do pokoju: właściciel ma komplet, współlokatorzy (grupa) mogą wejść i się rozejrzeć, a goście (pozostali) nie wchodzą wcale.</div>
-<p>Literowo: <code>chmod u+x skrypt.sh</code> dodaje właścicielowi wykonanie, <code>chmod g-w plik</code> zabiera grupie zapis, <code>chmod o=r plik</code> ustawia pozostałym tylko odczyt, <code>chmod a+r</code> dodaje odczyt wszystkim.</p>
+<div class="ex"><p>w katalogu domowym utwórz katalog test i ustaw do niego prawa o wartości 711 (styczeń 2023)</p>
+<pre class="term"><b>$</b> mkdir ~/test
+<b>$</b> chmod 711 ~/test
+<b>$</b> ls -ld ~/test
+<i>drwx--x--x ... test</i></pre>
+<p>Pierwsza litera <b>d</b> to „katalog”. Prawa czytasz od drugiego znaku, po trzy: rwx, --x, --x.</p></div>
 <h3>Właściciel i grupa</h3>
-<p><code>chown jan:biuro plik</code> zmienia właściciela i grupę, <code>chgrp biuro plik</code> tylko grupę, <code>-R</code> działa na całe drzewo katalogów.</p>
-<h3>umask</h3>
-<p>Maska odejmowana od praw nowych plików (666) i katalogów (777). Przy umask 022 nowy plik ma 644, a katalog 755.</p>`,
-  trap: "Pierwszy znak w ls -l to typ (- plik, d katalog, l dowiązanie), nie prawo. Liczysz dopiero 9 znaków po nim." },
-{ id: "linux-uslugi", w: "systemd", wt: "systemctl: działa teraz i po restarcie", t: "Pakiety, usługi i procesy", d: "apt, zypper, systemctl, journalctl, ps, top, df, free, SSH, Samba.", u: ["u-l6", "u-l7", "u-l9"], qc: "linux", qk: "apt|systemctl|usług|Samba|Procesy|[Ww]olne miejsce|journalctl|zypper|PuTTY|Drukowaniem|ssh",
-  why: "Na teście: polecenia do pakietów, usług i stanu systemu. Na praktyce: instalacja i uruchomienie usługi, połączenie SSH.",
-  body: `<h3>Pakiety</h3>
-<p>Ubuntu i Debian: <code>sudo apt update</code> (odśwież listę), <code>sudo apt upgrade</code> (aktualizuj), <code>sudo apt install openssh-server</code>, <code>sudo apt remove</code>. openSUSE: <code>sudo zypper install</code>. Red Hat i Fedora: dnf (dawniej yum).</p>
-<h3>Usługi (systemd)</h3>
-<p><code>systemctl status ssh</code>, <code>start</code>, <code>stop</code>, <code>restart</code>, <code>enable</code> (autostart przy uruchomieniu systemu), <code>disable</code>. Logi usługi: <code>journalctl -u ssh</code>.</p>
-<h3>Stan systemu</h3>
-<dl><dt>ps aux, top, htop</dt><dd>procesy; <code>kill PID</code> kończy proces.</dd><dt>df -h</dt><dd>wolne miejsce na dyskach.</dd><dt>du -sh katalog</dt><dd>ile zajmuje katalog.</dd><dt>free -h</dt><dd>pamięć RAM.</dd><dt>ss -tuln</dt><dd>otwarte porty (dawniej netstat).</dd><dt>dmesg</dt><dd>komunikaty jądra, np. po podłączeniu pendrive'a.</dd><dt>uname -a, lsblk, lscpu</dt><dd>jądro, dyski, procesor.</dd></dl>
-<h3>Usługi sieciowe na Linuksie</h3>
-<dl><dt>SSH (openssh-server)</dt><dd>zdalny terminal, port 22. Z Windows łączysz się PuTTY albo poleceniem ssh jan@192.168.1.20.</dd><dt>Samba</dt><dd>udziały dla Windows, plik /etc/samba/smb.conf, hasła przez smbpasswd -a.</dd><dt>Apache, nginx</dt><dd>serwer WWW.</dd><dt>isc-dhcp-server, bind9</dt><dd>DHCP i DNS na Linuksie.</dd><dt>CUPS</dt><dd>drukowanie.</dd></dl>`,
-  trap: "start uruchamia usługę teraz, enable tylko ustawia autostart. Potrzebujesz zwykle obu: systemctl enable --now usługa." }
+<dl><dt>sudo chown jan plik</dt><dd>właścicielem zostaje jan</dd>
+<dt>sudo chown jan:biuro katalog</dt><dd>właściciel jan, grupa biuro</dd>
+<dt>-R</dt><dd>dopisz, żeby zmienić też wszystko w środku: <code>sudo chown -R jan:biuro katalog</code></dd></dl>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>chmod u+x skrypt.sh</dt><dd>literami: u właściciel, g grupa, o pozostali, a wszyscy; + dodaj, - zabierz</dd>
+<dt>umask 022</dt><dd>nowe pliki dostaną 644, nowe katalogi 755 (maskę odejmujesz od 666 i 777)</dd>
+<dt>chmod 2770</dt><dd>cyfra 2 z przodu (setgid): nowe pliki w katalogu dostają grupę katalogu</dd></dl></details>`,
+  trap: "Pierwszy znak w ls -l to typ (d katalog, - plik, l dowiązanie), a nie prawo. Liczysz 9 znaków po nim, po trzy." },
+{ id: "linux-uslugi", w: "systemd", wt: "systemctl: działa teraz i po restarcie", t: "Pakiety, usługi i procesy", d: "Instalacja programu, włączenie usługi, odczyt parametrów sprzętu do tabeli.", u: ["u-l6", "u-l7", "u-l9"], qc: "linux", qk: "apt|systemctl|usług|Samba|Procesy|[Ww]olne miejsce|journalctl|zypper|PuTTY|Drukowaniem|ssh",
+  why: "Na praktyce: zainstaluj i uruchom usługę albo odczytaj parametry komputera do tabeli. Na teście: do czego służy apt i systemctl.",
+  body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li><code>sudo apt install</code> – instalacja programu</li><li><code>sudo systemctl enable --now</code> – usługa działa teraz i po restarcie</li><li><code>lscpu</code>, <code>free -h</code>, <code>lsblk</code>, <code>ip a</code> – parametry sprzętu do tabeli</li></ul></div>
+<h3>Instalacja programu</h3>
+<pre class="term"><b>$</b> sudo apt update
+<b>$</b> sudo apt install openssh-server</pre>
+<p><code>update</code> odświeża listę programów, <code>install</code> instaluje. W openSUSE zamiast apt jest <code>zypper install</code>.</p>
+<h3>Usługa: włącz i sprawdź</h3>
+<div class="ex"><p>uruchom serwer SSH tak, aby startował razem z systemem</p>
+<pre class="term"><b>$</b> sudo systemctl enable --now ssh
+<b>$</b> systemctl status ssh
+<i>Active: active (running)</i></pre>
+<p>Zielone <b>active (running)</b> oznacza, że działa. Wyjście z podglądu: klawisz q.</p></div>
+<dl><dt>systemctl status usługa</dt><dd>czy działa</dd>
+<dt>sudo systemctl restart usługa</dt><dd>uruchom od nowa (po zmianie konfiguracji)</dd>
+<dt>sudo systemctl enable --now usługa</dt><dd>włącz teraz i przy każdym starcie</dd></dl>
+<h3>Parametry komputera do tabeli</h3>
+<dl><dt>lscpu</dt><dd>procesor: Model name, liczba rdzeni (CPU(s))</dd>
+<dt>free -h</dt><dd>pamięć RAM (kolumna total)</dd>
+<dt>lsblk</dt><dd>dyski i partycje z rozmiarami</dd>
+<dt>df -h</dt><dd>ile miejsca zajęte i wolne</dd>
+<dt>ip a</dt><dd>karta sieciowa: nazwa, adres MAC (link/ether), adres IP (inet)</dd>
+<dt>uname -r</dt><dd>wersja jądra</dd>
+<dt>sudo lshw -short</dt><dd>cały sprzęt w skrócie, w tym pamięć RAM</dd></dl>
+<p>Wartości przepisuj dokładnie, z jednostkami, i zrób zrzut ekranu.</p>
+<details class="more"><summary>Rzadziej, ale bywa na teście</summary>
+<dl><dt>ps aux, top</dt><dd>lista uruchomionych procesów</dd>
+<dt>kill 1234</dt><dd>zakończ proces o numerze 1234</dd>
+<dt>Samba</dt><dd>udostępnianie folderów dla Windows</dd>
+<dt>Apache</dt><dd>serwer stron WWW</dd>
+<dt>CUPS</dt><dd>drukowanie</dd>
+<dt>journalctl -u ssh</dt><dd>logi usługi</dd></dl></details>`,
+  trap: "start uruchamia usługę tylko teraz, enable tylko ustawia autostart. Na egzaminie potrzebujesz obu: enable --now." }
 ]],
 ["Sieci: teoria", "network", [
 { id: "osi", w2: "encap", wt2: "Kapsułkowanie: dane dostają nagłówki", t: "Model OSI i TCP/IP", d: "Siedem warstw, jednostki danych, gdzie pracuje który protokół i urządzenie.", u: ["u-n1"], qk: "warstw|OSI|Jednostka danych|three-way|SYN", w: "osi", wt: "Przeglądaj warstwy",
