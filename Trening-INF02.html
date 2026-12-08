@@ -263,6 +263,7 @@ button .ci .ic, button .mi .ic, button.theme .ic { margin-left: 0; }
 .mistake .line.yours .val { color: var(--bad); text-decoration: line-through; text-decoration-thickness: 1px; }
 .mistake .line.good .val { color: var(--accent); font-weight: 600; }
 .mistake .why { margin-top: 8px; font-size: 15px; color: var(--muted); }
+.expl .nlink, .mistake .nlink { display: flex; align-items: center; gap: 6px; width: fit-content; margin-top: 10px; font-size: 15px; }
 
 /* plan */
 .callout { padding: 16px 18px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); margin-bottom: 18px; }
@@ -1606,9 +1607,9 @@ const Q = [
 [795,"bezp","Licencja CAL do Windows Server:",["uprawnia użytkownika lub urządzenie do korzystania z usług serwera", "pozwala zainstalować serwer na dowolnej liczbie komputerów", "jest licencją open source", "dotyczy tylko gier"],"CAL to Client Access License. Kupujesz ją na użytkownika albo na urządzenie."],
 [796,"bezp","Przy stanowisku z monitorem górna krawędź ekranu powinna być:",["na wysokości oczu lub trochę niżej, w odległości ok. 40–75 cm", "30 cm nad oczami", "na wysokości klawiatury", "jak najbliżej oczu"],"Do tego krzesło z regulacją, stopy na podłodze, przerwa od ekranu co godzinę."],
 ];
-// prawdziwe pytania z arkuszy CKE (arkusze/pisemne.js): id od 100000, bez własnego wyjaśnienia
+// prawdziwe pytania z arkuszy CKE (arkusze/pisemne.js): id od 100000; wyjaśnienie w c[5], na razie tylko przy części pytań
 const CKE_BASE = 100000;
-if (Array.isArray(window.CKE_Q)) window.CKE_Q.forEach(c => Q.push([CKE_BASE + c[0], c[1], c[2], c[3], "Prawdziwe pytanie z arkusza CKE (INF.02 / EE.08).", c[4] ? `<img src="arkusze/img/p/${c[4]}" alt="Rysunek do pytania" loading="lazy">` : ""]));
+if (Array.isArray(window.CKE_Q)) window.CKE_Q.forEach(c => Q.push([CKE_BASE + c[0], c[1], c[2], c[3], c[5] || "", c[4] ? `<img src="arkusze/img/p/${c[4]}" alt="Rysunek do pytania" loading="lazy">` : ""]));
 const isCke = q => q[0] >= CKE_BASE;
 
 
@@ -2398,7 +2399,7 @@ function renderRun() {
   const label = { losowe: "Losowe", egzamin: "Egzamin próbny", bledy: "Moje błędy" }[run.mode];
   const fresh = run.shown !== run.i; run.shown = run.i;
   let html = `<div class="qcard${fresh ? " in" : ""}">
-    <div class="qhead"><span>${label} · ${CATS[q[1]]}</span><span>${exam ? `<span class="timer" id="timer"></span> · ` : ""}${run.i + 1} z ${run.items.length}</span></div>
+    <div class="qhead"><span>${label} · ${CATS[q[1]]}${isCke(q) ? " · pytanie z CKE" : ""}</span><span>${exam ? `<span class="timer" id="timer"></span> · ` : ""}${run.i + 1} z ${run.items.length}</span></div>
     <div class="qprog" aria-hidden="true"><i style="width:${100 * (run.i + (answered ? 1 : 0)) / run.items.length}%"></i></div>
     ${q[5] ? `<figure class="qfig" role="img" aria-label="Rysunek do pytania">${q[5]}</figure>` : ""}<p class="qtext">${esc(q[2])}</p><div class="answers">`;
   it.order.forEach((ai, pos) => {
@@ -2413,7 +2414,7 @@ function renderRun() {
     html += `<button class="${cls}" data-a="${ai}" ${answered && !exam ? "disabled" : ""} aria-label="${L[pos]}: ${esc(q[3][ai])}"><span class="key">${key}</span><span>${esc(q[3][ai])}</span></button>`;
   });
   html += `</div>`;
-  if (answered && !exam) html += `<div class="expl" role="status">${it.pick === 0 ? `<b class="ok">${ico("check")}Dobrze.</b>` : `<b class="no">${ico("x")}Źle.</b>`}${esc(q[4])}</div>`;
+  if (answered && !exam) html += `<div class="expl" role="status">${it.pick === 0 ? `<b class="ok">${ico("check")}Dobrze.</b>` : `<b class="no">${ico("x")}Źle.</b>`}${esc(q[4])}${it.pick === 0 ? "" : lessonLink(q)}</div>`;
   const canGo = exam || answered;
   html += `<div class="qnav"><button id="btn-quit">Przerwij</button><span class="right">
       ${exam && run.i > 0 ? `<button id="btn-prev">Wstecz</button>` : ""}
@@ -2476,7 +2477,7 @@ function renderResult() {
       html += `<div class="mistake">${it.q[5] ? `<figure class="qfig small">${it.q[5]}</figure>` : ""}<div class="q">${esc(it.q[2])}</div>
         <div class="line yours"><span class="lab">Twoja</span><span class="val">${it.pick === null ? "bez odpowiedzi" : esc(it.q[3][it.pick])}</span></div>
         <div class="line good"><span class="lab">Poprawna</span><span class="val">${esc(it.q[3][0])}</span></div>
-        <div class="why">${esc(it.q[4])}</div></div>`;
+        ${it.q[4] ? `<div class="why">${esc(it.q[4])}</div>` : ""}${lessonLink(it.q)}</div>`;
     });
     html += `</div>`;
   }
@@ -5904,6 +5905,22 @@ function showShots(box) {
 const LESSONS = NAUKA.flatMap(ch => ch[2].map(l => Object.assign(l, { ch: ch[0], chIcon: ch[1] })));
 const LESSON_OF = {};
 LESSONS.forEach(l => (l.u || []).forEach(u => { if (!LESSON_OF[u]) LESSON_OF[u] = l.id; }));
+// lekcja do pytania po wzorcu qk: najpierw sama treść, potem treść z odpowiedziami (pokrywa ok. 2/3 bazy)
+const LESSON_Q = {};
+// rozdział Nauki (albo id lekcji), który pasuje do działu pytania: ma pierwszeństwo przy kilku trafieniach
+const CAT_HOME = { sprzet: /^Sprzęt/, windows: /^Windows na/, linux: /^Linux/, sieci: /^Sieci/, serwer: /^Windows Server/, bezp: /^Bezpiecz/, podstawy: /^Podstawy/, dyski: /^(dyski|raid|kopie)$/ };
+function lessonFor(q) {
+  if (q[0] in LESSON_Q) return LESSON_Q[q[0]];
+  const fits = (L, s) => L.qk && new RegExp(L.qk).test(s) && !(L.qx && new RegExp(L.qx).test(s));
+  const home = L => CAT_HOME[q[1]] && (CAT_HOME[q[1]].test(L.ch) || CAT_HOME[q[1]].test(L.id));
+  let hit = null;
+  for (const s of [q[2], q[2] + " " + q[3].join(" ")]) {
+    hit = LESSONS.find(L => fits(L, s) && L.qc === q[1]) || LESSONS.find(L => fits(L, s) && home(L)) || LESSONS.find(L => fits(L, s) && (!L.qc || L.qc === q[1]));
+    if (hit) break;
+  }
+  return (LESSON_Q[q[0]] = hit);
+}
+const lessonLink = q => { const L = lessonFor(q); return L ? `<a class="nlink" href="#nauka/${L.id}">${ico("lightbulb")}Powiązana lekcja: ${esc(L.t)}</a>` : ""; };
 const UMIEC_TXT = Object.fromEntries(UMIEC.flatMap(g => g[2]).map(t => [t[0], t[1]]));
 
 function figure(key) {
