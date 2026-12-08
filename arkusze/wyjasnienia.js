@@ -871,5 +871,9 @@ window.CKE_W = {
   2219: "Trackpoint to mały drążek między klawiszami G, H i B. Czujniki tensometryczne mierzą siłę i kierunek nacisku, a kursor jedzie w tę stronę. Pojemność wykrywa touchpad.",
   2223: "Sonda logiczna odczytuje stan na wyjściu układu cyfrowego: wysoki, niski albo impulsy. Impulsator robi odwrotnie: podaje stan na wejście.",
   2230: "129 = 128 + 1, czyli jedynka na pozycji 2^7 i na pozycji 2^0. Wynik to 10000001.",
-  2246: "Tester okablowania sprawdza mapę połączeń kabla U/UTP: czy każda żyła trafia na właściwy pin i czy nie ma przerw, zwarć ani zamian par. OTDR służy do światłowodów."
+  2246: "Tester okablowania sprawdza mapę połączeń kabla U/UTP: czy każda żyła trafia na właściwy pin i czy nie ma przerw, zwarć ani zamian par. OTDR służy do światłowodów.",
+
+  // Sprzęt, dwa pominięte
+  2134: "Napędy 5,25 cala przykręca się śrubami metrycznymi M3 z drobnym gwintem, jak B. A ma grubszy gwint, taki jak w śrubach do dysków i obudowy. C i D to wkręty samogwintujące, które zniszczyłyby gwint w napędzie.",
+  2143: "Na tylnym panelu są gniazda KB_USB56, USB34 i LAN1_USB12, po 2 porty USB, czyli 6. Na płycie są jeszcze złącza USB78, USB910 i USB1112, po 2 porty dla panelu przedniego. Razem 12."
 };
