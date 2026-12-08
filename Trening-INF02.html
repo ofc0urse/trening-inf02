@@ -563,6 +563,41 @@ ol.shots p { margin: 0; padding: 10px 14px; line-height: 1.45; }
 .rjlamp { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; font: 800 14px var(--f-body); border: 2px solid var(--line); }
 .rjlamp.on { background: #39c05a; color: #fff; border-color: #2a9a46; box-shadow: 0 0 10px #39c05a; }
 .rjlamp.off { background: color-mix(in srgb, #d0403a 18%, var(--paper)); color: #b0302a; }
+/* nagrody */
+.lvlchip { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); text-decoration: none; font: 800 15px var(--f-body); }
+.lvlchip b::before { content: "⚡"; margin-right: 2px; }
+.lvlring { display: block; width: 34px; height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.lvlring i { display: block; height: 100%; background: linear-gradient(90deg, #f2c14e, #e8892b); border-radius: 4px; transition: width .6s; }
+.lvlcard { margin: 0 0 18px; padding: 16px 18px; background: linear-gradient(135deg, color-mix(in srgb, #f2c14e 18%, var(--paper)), color-mix(in srgb, #9b59d0 10%, var(--paper))); }
+.lvltop { display: flex; align-items: center; gap: 12px; }
+.lvltop > div { flex: 1; min-width: 0; }
+.lvltop small { display: block; color: var(--muted); font-size: 13px; }
+.lvltop b { font: 800 19px var(--f-head, var(--f-body)); }
+.lvlbadge { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 14px; background: linear-gradient(135deg, #f2c14e, #e8892b); color: #3a2400; font: 900 22px var(--f-body); box-shadow: 0 3px 0 #b5651d; }
+.sndbtn { flex: none; padding: 6px 10px; border: 2px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: 600 13px var(--f-body); cursor: pointer; }
+.lvlbar { height: 14px; margin: 12px 0 6px; border-radius: 8px; background: color-mix(in srgb, var(--line) 80%, transparent); overflow: hidden; }
+.lvlbar i { display: block; height: 100%; border-radius: 8px; background: repeating-linear-gradient(135deg, #f2c14e 0 10px, #f5cd6a 10px 20px); transition: width .8s cubic-bezier(.16, 1, .3, 1); }
+.lvlnext { margin: 0 0 10px; font-size: 15px; }
+.lvlhow { display: flex; flex-wrap: wrap; gap: 6px; }
+.lvlhow span { padding: 3px 8px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 12.5px; }
+.xpfloat { position: fixed; z-index: 9999; pointer-events: none; padding: 4px 10px; border-radius: 999px; background: #f2c14e; color: #3a2400; font: 900 15px var(--f-body); box-shadow: 0 4px 14px rgba(0,0,0,.2); animation: xpup 1.2s cubic-bezier(.16, 1, .3, 1) forwards; white-space: nowrap; }
+@keyframes xpup { 0% { transform: translateY(8px) scale(.6); opacity: 0; } 20% { transform: translateY(0) scale(1.15); opacity: 1; } 100% { transform: translateY(-60px) scale(1); opacity: 0; } }
+#toasts { position: fixed; z-index: 9998; left: 50%; top: 70px; transform: translateX(-50%); display: grid; gap: 8px; width: min(92vw, 420px); pointer-events: none; }
+.toast { padding: 10px 14px; border-radius: 14px; background: var(--ink); color: var(--bg, #fff); font-size: 15px; box-shadow: 0 8px 24px rgba(0,0,0,.25); animation: tin .35s cubic-bezier(.16, 1, .3, 1); transition: opacity .4s, transform .4s; }
+.toast b { display: block; font-size: 16px; } .toast span { display: block; opacity: .85; font-size: 14px; }
+.toast.big { padding: 14px 18px; background: linear-gradient(135deg, #2e9e48, #3a6fd8); color: #fff; text-align: center; }
+.toast.big b { font-size: 20px; }
+.toast.out { opacity: 0; transform: translateY(-10px); }
+@keyframes tin { from { opacity: 0; transform: translateY(-20px) scale(.95); } }
+#combo { position: fixed; z-index: 9997; right: 14px; bottom: 80px; padding: 8px 14px; border-radius: 999px; background: linear-gradient(135deg, #e8892b, #d0403a); color: #fff; font: 700 15px var(--f-body); box-shadow: 0 6px 18px rgba(208,64,58,.35); }
+#combo b { font-size: 19px; }
+#combo.pop { animation: cpop .35s cubic-bezier(.16, 1, .3, 1); }
+@keyframes cpop { 0% { transform: scale(1.4); } 100% { transform: scale(1); } }
+.confetti { position: fixed; inset: 0; z-index: 9996; pointer-events: none; overflow: hidden; }
+.confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: cfall 1.6s cubic-bezier(.3, .6, .5, 1) forwards; }
+@keyframes cfall { to { transform: translate(var(--dx), 105vh) rotate(var(--r)); opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .xpfloat, .toast, #combo.pop { animation: none; } }
+@media (max-width: 640px) { .lvlring { display: none; } .lvlchip { padding: 0 8px; font-size: 14px; } }
 @media (max-width: 640px) { .nbody { font-size: 16.5px; } .nbody h3 { font-size: 19px; } }
 .nwhy, .ntrap { display: flex; gap: 12px; padding: 14px 16px; border-radius: 12px; margin: 0 0 18px; background: var(--paper); border: 2px solid var(--line); }
 .nwhy .ic, .ntrap .ic { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--accent); }
@@ -947,6 +982,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
       <a href="#plan" data-tab="plan"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg>Plan</a>
       <a href="#lab" data-tab="lab"><svg class="ic" aria-hidden="true"><use href="#i-flask-conical"/></svg>Lab</a>
     </nav>
+    <a class="lvlchip" id="lvlchip" href="#przeglad" aria-label="Twój poziom"><b id="lvl-n">1</b><span class="lvlring"><i id="lvl-bar"></i></span></a>
     <button class="theme" id="logout" aria-label="Wyloguj"><svg class="ic" aria-hidden="true"><use href="#i-log-out"/></svg></button>
     <button class="theme" id="theme" aria-label="Przełącz jasny i ciemny wygląd"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
 </div></div>
@@ -966,6 +1002,8 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
         <div id="weak"></div>
       </div>
     </div>
+
+    <div class="card lvlcard" id="lvlcard"></div>
 
     <h2>Działy</h2>
     <div class="cats" id="cats"></div>
@@ -1946,7 +1984,7 @@ function lsRead() { try { return JSON.parse(localStorage.getItem(lsKey()) || "nu
 function lsWrite() { try { localStorage.setItem(lsKey(), JSON.stringify(stats)); } catch (e) {} }
 function normalize(s) {
   if (!s || typeof s !== "object") s = {};
-  return { q: s.q || {}, s: Array.isArray(s.s) ? s.s : [], lab: s.lab || {}, d: s.d || {}, exam: typeof s.exam === "string" ? s.exam : "", sub: Array.isArray(s.sub) ? s.sub : [0, 0], lic: Array.isArray(s.lic) ? s.lic : [0, 0], gate: s.gate && typeof s.gate === "object" ? s.gate : {}, prac: s.prac && s.prac.start ? s.prac : null, pr: Array.isArray(s.pr) ? s.pr : [], pd: typeof s.pd === "string" ? s.pd : "" };
+  return { q: s.q || {}, s: Array.isArray(s.s) ? s.s : [], lab: s.lab || {}, d: s.d || {}, exam: typeof s.exam === "string" ? s.exam : "", sub: Array.isArray(s.sub) ? s.sub : [0, 0], lic: Array.isArray(s.lic) ? s.lic : [0, 0], gate: s.gate && typeof s.gate === "object" ? s.gate : {}, prac: s.prac && s.prac.start ? s.prac : null, pr: Array.isArray(s.pr) ? s.pr : [], pd: typeof s.pd === "string" ? s.pd : "", x: +s.x > 0 ? +s.x : 0 };
 }
 const amount = s => Object.values(s.q).reduce((a, v) => a + v[0] + v[1], 0) + Object.keys(s.lab).length;
 
@@ -2067,6 +2105,118 @@ function streak() {
     n++; d.setDate(d.getDate() - 1);
   }
 }
+
+// ---------- nagrody: XP, poziomy, serie, konfetti ----------
+// XP liczone z postępów (nie zgubi się przy synchronizacji) + stats.x za bonusy (serie, gry)
+const XP_Q_OK = 10, XP_Q_BAD = 2, XP_LESSON = 50, XP_TICK = 25, XP_ARK = 120;
+const LVL_NAMES = ["Świeżak w serwerowni", "Odkurzacz klawiatur", "Zaciskacz wtyków", "Pingownik", "Pan od kabelków", "Łowca adresów IP", "Pogromca masek", "Strażnik DHCP", "Zaklinacz DNS", "Szef OU", "Władca GPO", "Admin domeny", "Mistrz Linuksa", "Technik in spe", "Technik informatyk", "Legenda INF.02"];
+function xpTotal() {
+  let x = stats.x || 0;
+  for (const v of Object.values(stats.q)) x += v[0] * XP_Q_OK + v[1] * XP_Q_BAD;
+  for (const k of Object.keys(stats.lab)) x += k.startsWith("n-") ? XP_LESSON : k.startsWith("ark-") ? XP_ARK : XP_TICK;
+  return x;
+}
+const lvlNeed = n => 100 + 50 * (n - 1); // ile XP na przejście z poziomu n na n+1
+function lvlInfo(x = xpTotal()) {
+  let n = 1, rest = x;
+  while (rest >= lvlNeed(n)) { rest -= lvlNeed(n); n++; }
+  return { n, rest, need: lvlNeed(n), name: LVL_NAMES[Math.min(n - 1, LVL_NAMES.length - 1)], next: LVL_NAMES[Math.min(n, LVL_NAMES.length - 1)] };
+}
+let combo = 0, lastLvl = 0;
+const sndOn = () => { try { return localStorage.getItem("inf02-snd") === "1"; } catch (e) { return false; } };
+let actx = null;
+function beep(kind) {
+  if (!sndOn()) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = { ok: [660, 880], combo: [660, 880, 1100], lvl: [523, 659, 784, 1047], bad: [220] }[kind] || [660];
+    notes.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.09;
+      o.type = kind === "bad" ? "triangle" : "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.25);
+    });
+  } catch (e) {}
+}
+function floatXp(txt, at) {
+  const r = at && at.getBoundingClientRect ? at.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0 };
+  const s = document.createElement("div");
+  s.className = "xpfloat"; s.textContent = txt;
+  s.style.left = Math.min(innerWidth - 90, Math.max(10, r.left + r.width / 2 - 30)) + "px";
+  s.style.top = Math.max(60, r.top - 10) + "px";
+  document.body.appendChild(s); setTimeout(() => s.remove(), 1200);
+}
+function toast(html, big) {
+  let box = document.getElementById("toasts");
+  if (!box) { box = document.createElement("div"); box.id = "toasts"; box.setAttribute("aria-live", "polite"); document.body.appendChild(box); }
+  box.querySelectorAll(".toast").forEach(o => o.remove());
+  const t = document.createElement("div"); t.className = "toast" + (big ? " big" : ""); t.innerHTML = html;
+  box.appendChild(t); setTimeout(() => t.classList.add("out"), big ? 3200 : 2000); setTimeout(() => t.remove(), big ? 3700 : 2500);
+}
+function confetti(n = 60) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const C = ["#f2c14e", "#2e9e48", "#3a6fd8", "#e8892b", "#d0403a", "#9b59d0"];
+  const box = document.createElement("div"); box.className = "confetti";
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("i");
+    c.style.left = Math.random() * 100 + "vw"; c.style.background = C[i % C.length];
+    c.style.setProperty("--dx", (Math.random() * 160 - 80) + "px"); c.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+    c.style.animationDelay = Math.random() * 0.3 + "s"; c.style.animationDuration = 1.2 + Math.random() * 0.9 + "s";
+    box.appendChild(c);
+  }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 2600);
+}
+// po każdej zdobyczy: pokaż XP, sprawdź awans
+function gained(xp, at, label) {
+  if (xp > 0) floatXp(`+${xp} XP${label ? " " + label : ""}`, at);
+  const L = lvlInfo();
+  if (lastLvl && L.n > lastLvl) {
+    beep("lvl"); confetti(90);
+    toast(`<b>Poziom ${L.n}!</b><span>Nowy tytuł: ${esc(L.name)}</span>`, true);
+  }
+  lastLvl = L.n; drawLvl();
+}
+// odpowiedź w quizie albo w lekcji
+const COMBO_MSG = { 3: "Trzy z rzędu!", 5: "Seria 5! Grzejesz się", 10: "10 z rzędu! Maszyna", 15: "15! Egzaminator płacze", 20: "20 z rzędu! Legenda", 30: "30! To już nie fart" };
+function reward(ok, at) {
+  if (ok) {
+    combo++;
+    let bonus = combo >= 3 ? Math.min(10, combo - 2) : 0;
+    stats.x = (stats.x || 0) + bonus;
+    beep(COMBO_MSG[combo] ? "combo" : "ok");
+    if (COMBO_MSG[combo]) { toast(`<b>🔥 ${COMBO_MSG[combo]}</b><span>bonus +${bonus} XP za każdą kolejną</span>`); if (combo >= 5) confetti(30 + combo * 2); }
+    gained(XP_Q_OK + bonus, at, combo >= 3 ? "🔥" + combo : "");
+  } else {
+    if (combo >= 3) toast(`Seria ${combo} przerwana. Nic się nie stało, lecimy dalej.`);
+    combo = 0; beep("bad"); gained(XP_Q_BAD, at, "za próbę");
+  }
+  drawCombo();
+  if ((stats.d[today()] || 0) === GOAL) { confetti(110); beep("lvl"); toast(`<b>🎯 Cel dnia zrobiony!</b><span>${GOAL} odpowiedzi. Seria dni rośnie.</span>`, true); }
+}
+function drawCombo() {
+  let c = document.getElementById("combo");
+  if (!c) { c = document.createElement("div"); c.id = "combo"; document.body.appendChild(c); }
+  c.hidden = combo < 2;
+  c.innerHTML = `🔥 <b>${combo}</b> z rzędu`;
+  c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop");
+}
+function drawLvl() {
+  const L = lvlInfo(), pct = Math.round(100 * L.rest / L.need);
+  const n = document.getElementById("lvl-n"), bar = document.getElementById("lvl-bar");
+  if (n) { n.textContent = L.n; bar.style.width = pct + "%"; document.getElementById("lvlchip").title = `Poziom ${L.n}: ${L.name}`; }
+  const c = document.getElementById("lvlcard");
+  if (c) c.innerHTML = `<div class="lvltop"><span class="lvlbadge">${L.n}</span><div><small>Poziom ${L.n}</small><b>${esc(L.name)}</b></div><button class="sndbtn" type="button" aria-pressed="${sndOn()}">${sndOn() ? "🔊 dźwięk" : "🔇 dźwięk"}</button></div>
+    <div class="lvlbar" aria-hidden="true"><i style="width:${pct}%"></i></div>
+    <p class="lvlnext">Jeszcze <b>${L.need - L.rest} XP</b> do: ${esc(L.next)}</p>
+    <div class="lvlhow"><span>✅ dobra odpowiedź +10</span><span>🔥 seria +bonus</span><span>📖 lekcja +50</span><span>☑️ zadanie +25</span><span>📝 arkusz +120</span></div>`;
+}
+addEventListener("hashchange", () => { const c = document.getElementById("combo"); if (c) c.hidden = true; });
+document.addEventListener("click", e => {
+  const b = e.target.closest(".sndbtn"); if (!b) return;
+  try { localStorage.setItem("inf02-snd", sndOn() ? "0" : "1"); } catch (x) {}
+  drawLvl(); if (sndOn()) beep("ok");
+});
+
 // część pisemna według harmonogramu CKE: 7–13 stycznia 2027; bez wpisanej daty liczymy do pierwszego dnia
 const EXAM_DEFAULT = "2027-01-07";
 function examDate() { return /^\d{4}-\d{2}-\d{2}$/.test(stats.exam) ? stats.exam : EXAM_DEFAULT; }
@@ -2138,6 +2288,8 @@ function renderStats() {
   document.getElementById("ov-today").innerHTML = `${Math.min(dzis, 999)}<small> z ${GOAL}</small>`;
   document.getElementById("ov-today-bar").style.width = Math.min(100, 100 * dzis / GOAL) + "%";
   document.getElementById("ov-streak").textContent = `${st} ${dni(st)}`;
+  if (!lastLvl) lastLvl = lvlInfo().n;
+  drawLvl();
 
   // pozostałe postępy
   const done = list => list.filter(t => stats.lab[t[0]]).length;
@@ -2231,6 +2383,7 @@ function answer(ai) {
   if (run.mode === "egzamin") { it.pick = ai; renderRun(); return; }
   if (it.pick !== null) return;
   it.pick = ai; it.now = true; record(it.q[0], ai === 0); scheduleSave(); renderRun(); it.now = false;
+  reward(ai === 0, document.querySelector("#run .ans.right, .ans.right"));
   const nx = document.getElementById("btn-next") || document.getElementById("btn-finish");
   if (nx) nx.focus();
 }
@@ -2299,6 +2452,8 @@ function finishRun() {
   scheduleSave();
   run.done = true; run.ok = ok;
   renderResult();
+  if (run.mode === "egzamin") { if (ok >= 30) { confetti(120); beep("lvl"); toast(`<b>${ok}/40! Zdane z zapasem</b><span>Tak trzymaj.</span>`, true); } else if (ok >= 20) { confetti(50); toast(`<b>${ok}/40: zdane!</b><span>Próg to 20. Celuj w 30.</span>`, true); } gained(0); }
+  else if (ok === run.items.length && ok >= 10) { confetti(80); toast(`<b>Bezbłędnie ${ok}/${ok}!</b>`, true); }
   window.scrollTo({ top: 0 });
 }
 
@@ -2352,6 +2507,7 @@ function renderTasks(elId, countId, list, render, extra) {
     d.querySelector("input").addEventListener("change", e => {
       if (e.target.checked) stats.lab[id] = new Date().toISOString().slice(0, 10); else delete stats.lab[id];
       d.classList.toggle("done", e.target.checked);
+      if (e.target.checked) { beep("ok"); gained(XP_TICK, e.target); } else drawLvl();
       count(); renderStats(); scheduleSave();
     });
     el.appendChild(d);
@@ -3395,7 +3551,7 @@ W.cable = el => {
       if (sel) { slots[i] = sel; sel = null; }
       return draw();
     }
-    if (t.closest(".rjcrimp")) { done = true; return draw(); }
+    if (t.closest(".rjcrimp")) { done = true; draw(); const T = target(); if (slots.every((w, i) => w === T[i])) { stats.x = (stats.x || 0) + 40; scheduleSave(); confetti(70); beep("combo"); gained(40, el.querySelector(".tester"), "kabel"); } else beep("bad"); return; }
     if (t.closest(".rjclear") || t.closest(".rjagain")) { reset(); return draw(); }
   });
   draw();
@@ -5820,8 +5976,10 @@ function renderNauka() {
   el.querySelectorAll(".ntoc button").forEach(b => b.addEventListener("click", () => toc[+b.dataset.k].scrollIntoView({ behavior: "smooth", block: "start" })));
   el.querySelector(".nread").addEventListener("click", () => {
     const k = "n-" + L.id;
-    if (stats.lab[k]) delete stats.lab[k]; else stats.lab[k] = new Date().toISOString().slice(0, 10);
+    const was = !!stats.lab[k];
+    if (was) delete stats.lab[k]; else stats.lab[k] = new Date().toISOString().slice(0, 10);
     scheduleSave(); renderStats(); renderNauka();
+    if (!was) { const ch = NAUKA.find(c => c[2].includes(L)), all = ch && ch[2].every(l => stats.lab["n-" + l.id]); confetti(all ? 120 : 45); beep(all ? "lvl" : "combo"); if (all) toast(`<b>Cały dział „${esc(L.ch)}” przeczytany!</b>`, true); gained(XP_LESSON); } else drawLvl();
   });
   el.querySelectorAll(".nq").forEach(box => box.addEventListener("click", e => {
     const b = e.target.closest("button[data-a]"); if (!b || box.classList.contains("answered")) return;
@@ -5829,7 +5987,7 @@ function renderNauka() {
     box.classList.add("answered");
     box.querySelectorAll("button[data-a]").forEach(x => { x.disabled = true; x.classList.add(x.dataset.a === "0" ? "right" : x === b ? "wrong" : "dim"); });
     box.insertAdjacentHTML("beforeend", `<div class="expl">${ok ? `<b class="ok">${ico("check")}Dobrze.</b>` : `<b class="no">${ico("x")}Źle.</b>`}${esc(q[4])}</div>`);
-    record(q[0], ok); scheduleSave();
+    record(q[0], ok); scheduleSave(); reward(ok, b);
   }));
 }
 function nq(q, k) {
@@ -5883,7 +6041,7 @@ function openSheet(id) {
       <div class="ark-end card"><label><input type="checkbox" id="ark-done" ${stats.lab[k] ? "checked" : ""}> Zrobiłem ten arkusz w 150 minut</label>
       <p class="small muted">Po skończeniu oceń się kryteriami w zakładce Lab → „Próbna praktyka na czas”. Próg zdania to 75%.</p></div>`;
     document.getElementById("ark-back").onclick = closeSheet;
-    document.getElementById("ark-done").onchange = e => { if (e.target.checked) stats.lab[k] = today(); else delete stats.lab[k]; scheduleSave(); renderStats(); };
+    document.getElementById("ark-done").onchange = e => { if (e.target.checked) stats.lab[k] = today(); else delete stats.lab[k]; scheduleSave(); renderStats(); if (e.target.checked) { confetti(120); beep("lvl"); toast("<b>Arkusz zrobiony! +120 XP</b><span>Tak wygląda prawdziwy egzamin.</span>", true); gained(0); } else drawLvl(); };
     document.getElementById("ark-start").onclick = () => {
       if (!(stats.prac && stats.prac.sheet === id) && (!stats.prac || confirm("Trwa inna próbna praktyka. Zacząć od nowa z tym arkuszem?"))) {
         stats.prac = { start: Date.now(), marks: {}, sheet: id }; scheduleSave(); renderPrac();
