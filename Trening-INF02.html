@@ -1221,6 +1221,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
 </div>
 
 <script src="arkusze/pisemne.js"></script>
+<script src="arkusze/wyjasnienia.js"></script>
 <script>
 // [id, dział, pytanie, [POPRAWNA, zła, zła, zła], wyjaśnienie]. Id nie zmieniać: po nich zapisują się postępy.
 const CATS = { sprzet: "Sprzęt", windows: "Windows", linux: "Linux", sieci: "Sieci", serwer: "Serwery", bezp: "Bezpieczeństwo i BHP", podstawy: "Liczby, bramki, elektronika", dyski: "Dyski, RAID, kopie" };
@@ -1607,9 +1608,10 @@ const Q = [
 [795,"bezp","Licencja CAL do Windows Server:",["uprawnia użytkownika lub urządzenie do korzystania z usług serwera", "pozwala zainstalować serwer na dowolnej liczbie komputerów", "jest licencją open source", "dotyczy tylko gier"],"CAL to Client Access License. Kupujesz ją na użytkownika albo na urządzenie."],
 [796,"bezp","Przy stanowisku z monitorem górna krawędź ekranu powinna być:",["na wysokości oczu lub trochę niżej, w odległości ok. 40–75 cm", "30 cm nad oczami", "na wysokości klawiatury", "jak najbliżej oczu"],"Do tego krzesło z regulacją, stopy na podłodze, przerwa od ekranu co godzinę."],
 ];
-// prawdziwe pytania z arkuszy CKE (arkusze/pisemne.js): id od 100000; wyjaśnienie w c[5], na razie tylko przy części pytań
+// prawdziwe pytania z arkuszy CKE (arkusze/pisemne.js): id od 100000; wyjaśnienia w arkusze/wyjasnienia.js, na razie przy części pytań
 const CKE_BASE = 100000;
-if (Array.isArray(window.CKE_Q)) window.CKE_Q.forEach(c => Q.push([CKE_BASE + c[0], c[1], c[2], c[3], c[5] || "", c[4] ? `<img src="arkusze/img/p/${c[4]}" alt="Rysunek do pytania" loading="lazy">` : ""]));
+const CKE_EXPL = window.CKE_W || {};
+if (Array.isArray(window.CKE_Q)) window.CKE_Q.forEach(c => Q.push([CKE_BASE + c[0], c[1], c[2], c[3], CKE_EXPL[c[0]] || "", c[4] ? `<img src="arkusze/img/p/${c[4]}" alt="Rysunek do pytania" loading="lazy">` : ""]));
 const isCke = q => q[0] >= CKE_BASE;
 
 
