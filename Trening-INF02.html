@@ -498,10 +498,22 @@ a.btn.primary, .ncont { background: var(--accent); border-color: var(--accent-de
 .nbody .anal { padding: 12px 16px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; margin: 14px 0; }
 .nbody .anal::before { content: "Po ludzku: "; font-weight: 800; }
 /* lista pojęć i poleceń: każda para to osobna karta */
-.nbody dl { display: grid; gap: 10px; margin: 12px 0 18px; }
-.nbody dt { margin: 0; padding: 9px 14px; background: var(--paper); border: 2px solid var(--line); border-bottom: 0; border-radius: 12px 12px 0 0; font: 700 16px/1.4 var(--f-mono); color: var(--accent-deep, var(--accent)); overflow-wrap: anywhere; }
-.nbody dd { margin: -10px 0 0; padding: 8px 14px 11px; background: var(--paper); border: 2px solid var(--line); border-top: 1px dashed var(--line); border-radius: 0 0 12px 12px; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
-.nbody dt + dt { border-radius: 0; margin-top: -10px; border-top: 1px dashed var(--line); }
+.nbody dl { display: grid; gap: 8px; margin: 12px 0 18px; }
+.nbody dt { margin: 0; padding: 8px 14px 0; background: var(--paper); border: 2px solid var(--line); border-bottom: 0; border-radius: 12px 12px 0 0; font: 700 15.5px/1.35 var(--f-mono); color: var(--accent-deep, var(--accent)); overflow-wrap: anywhere; }
+.nbody dd { margin: -8px 0 0; padding: 2px 14px 9px; background: var(--paper); border: 2px solid var(--line); border-top: 0; border-radius: 0 0 12px 12px; font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+.nbody dt + dt { border-radius: 0; margin-top: -8px; }
+.nbody .slowa { margin: 0 0 18px; padding: 14px 16px 10px; border-radius: 14px; background: color-mix(in srgb, #f2c14e 16%, var(--paper)); border: 2px solid color-mix(in srgb, #d9a21b 45%, var(--line)); }
+.nbody .slowa h3 { margin: 0 0 8px; padding: 0; border: 0; font-size: 17px; }
+.nbody .slowa h3::before { display: none; }
+.nbody .slowa ul { list-style: none; margin: 0; padding: 0; }
+.nbody .slowa li { margin: 0 0 7px; padding: 0 0 7px; border-bottom: 1px dashed color-mix(in srgb, #d9a21b 35%, var(--line)); line-height: 1.45; max-width: none; }
+.nbody .slowa li:last-child { border-bottom: 0; margin-bottom: 0; }
+.nbody .slowa b { display: block; font-size: 16px; }
+.nbody .slowa span { font-size: 15.5px; }
+ol.shots { list-style: none; padding: 0; margin: 8px 0 22px; display: grid; gap: 14px; }
+ol.shots li { background: var(--paper); border: 2px solid var(--line); border-radius: 14px; overflow: hidden; }
+ol.shots img { display: block; width: 100%; height: auto; border-bottom: 2px solid var(--line); background: #222; }
+ol.shots p { margin: 0; padding: 10px 14px; line-height: 1.45; }
 .nbody dd code { font-size: .88em; }
 /* okno terminala z przykładem */
 .nbody pre.term { margin: 10px 0 16px; padding: 12px 14px; border-radius: 12px; background: #16211b; color: #e6f2ea; font: 500 15px/1.55 var(--f-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -515,7 +527,7 @@ a.btn.primary, .ncont { background: var(--accent); border-color: var(--accent-de
 .nbody .ex > p:not(:first-child) { margin: 0; padding: 10px 14px; font-size: 15px; }
 /* krótka ramka z najważniejszym */
 .nbody .must { margin: 0 0 22px; padding: 14px 16px; border-radius: 14px; background: var(--accent-soft); border: 2px solid color-mix(in srgb, var(--accent) 40%, var(--line)); }
-.nbody .must b:first-child { display: block; margin-bottom: 6px; }
+.nbody .must > b:first-child { display: block; margin-bottom: 6px; }
 .nbody .must ul { margin: 0; padding-left: 20px; }
 .nbody .must li { margin-bottom: 4px; }
 .nbody details.more { margin: 18px 0; padding: 10px 14px; border-radius: 12px; border: 1px dashed var(--line); }
@@ -530,6 +542,27 @@ a.btn.primary, .ncont { background: var(--accent); border-color: var(--accent-de
 .nbody .pins span::before { content: ""; width: 100%; height: 64px; border-radius: 6px; border: 2px solid var(--line); background: var(--c); }
 .nbody .pins span.s::before { background: repeating-linear-gradient(135deg, #fff 0 6px, var(--c) 6px 12px); }
 .nbody .pins small { font: 600 11px var(--f-body); color: var(--ink-2, inherit); text-align: center; line-height: 1.15; }
+.rjg .rjhelp { min-height: 3em; }
+.rjplug { max-width: 460px; margin: 10px 0 14px; padding: 10px 10px 0; border: 3px solid color-mix(in srgb, #9fc4d8 70%, var(--line)); border-radius: 16px 16px 6px 6px; background: color-mix(in srgb, #cfe6f2 35%, var(--paper)); }
+.rjlabel, .rjjack { font-size: 12.5px; color: var(--muted); text-align: center; }
+.rjjack { margin: 0 -10px; padding: 6px; border-top: 2px dashed var(--line); background: color-mix(in srgb, #9aa 18%, var(--paper)); border-radius: 0 0 4px 4px; }
+.rjslots { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; padding: 6px 0 10px; }
+.rjslot { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 4px 1px; border: 2px dashed var(--line); border-radius: 8px; background: var(--paper); font: 600 11px/1.1 var(--f-body); color: var(--ink); cursor: pointer; }
+.rjslot .rjn { font: 800 14px var(--f-body); }
+.rjslot i { display: block; width: 22px; flex: none; height: 74px; border-radius: 4px; background: repeating-linear-gradient(0deg, transparent 0 6px, color-mix(in srgb, var(--line) 60%, transparent) 6px 7px); border: 1px solid var(--line); }
+.rjslot small { width: 100%; font-size: 9.5px; line-height: 1.15; color: var(--muted); text-align: center; word-break: normal; }
+.rjslot.full { border-style: solid; }
+.rjslot.ok { border-color: #2e9e48; background: color-mix(in srgb, #2e9e48 14%, var(--paper)); }
+.rjslot.bad { border-color: #d0403a; background: color-mix(in srgb, #d0403a 14%, var(--paper)); }
+.rjtray { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.rjwire { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 2px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: 600 14px var(--f-body); cursor: pointer; }
+.rjwire i { width: 28px; height: 12px; border-radius: 6px; border: 1px solid var(--line); }
+.rjwire.on { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+.tester { margin: 12px 0; }
+.tester .lamps { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; max-width: 420px; margin-top: 6px; }
+.rjlamp { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; font: 800 14px var(--f-body); border: 2px solid var(--line); }
+.rjlamp.on { background: #39c05a; color: #fff; border-color: #2a9a46; box-shadow: 0 0 10px #39c05a; }
+.rjlamp.off { background: color-mix(in srgb, #d0403a 18%, var(--paper)); color: #b0302a; }
 @media (max-width: 640px) { .nbody { font-size: 16.5px; } .nbody h3 { font-size: 19px; } }
 .nwhy, .ntrap { display: flex; gap: 12px; padding: 14px 16px; border-radius: 12px; margin: 0 0 18px; background: var(--paper); border: 2px solid var(--line); }
 .nwhy .ic, .ntrap .ic { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--accent); }
@@ -3316,38 +3349,55 @@ W.cost = el => {
   draw();
 };
 
-// skrętka: T568A i T568B, kabel prosty i z przeplotem
+// skrętka: T568A i T568B, kabel prosty i z przeplotem, gra: wkładanie żył do wtyku
 W.cable = el => {
   const B = [["biało-pomarańczowy", "#e8892b", 1], ["pomarańczowy", "#e8892b", 0], ["biało-zielony", "#3c9a58", 1], ["niebieski", "#3a6fd8", 0], ["biało-niebieski", "#3a6fd8", 1], ["zielony", "#3c9a58", 0], ["biało-brązowy", "#8a5a33", 1], ["brązowy", "#8a5a33", 0]];
   const A = [B[2], B[5], B[0], B[3], B[4], B[1], B[6], B[7]];
-  let e1 = "B", e2 = "B", game = null;
   const wire = w => w[2] ? `repeating-linear-gradient(135deg, ${w[1]} 0 6px, #f2f2ee 6px 12px)` : w[1];
-  const plug = (s, lab) => `<div class="plug"><b>${lab}: T568${s}</b>${(s === "A" ? A : B).map((w, i) => `<div class="pin"><i style="background:${wire(w)}"></i>${i + 1} <span>${w[0]}</span></div>`).join("")}</div>`;
+  const short = n => n.replace("biało-", "b-").replace("pomarańczowy", "pom.").replace("niebieski", "nieb.").replace("zielony", "ziel.").replace("brązowy", "brąz.");
+  // gra
+  let std = "B", slots, sel, done;
+  const reset = () => { slots = Array(8).fill(null); sel = null; done = false; };
+  reset();
+  const target = () => std === "A" ? A : B;
+  const tray = () => B.filter(w => !slots.includes(w)).sort((x, y) => x[0].localeCompare(y[0]));
   const draw = () => {
-    el.innerHTML = `<div class="wrow">Koniec 1: <button class="chip${e1 === "A" ? " on" : ""}" data-e="1A">T568A</button><button class="chip${e1 === "B" ? " on" : ""}" data-e="1B">T568B</button>
-      Koniec 2: <button class="chip${e2 === "A" ? " on" : ""}" data-e="2A">T568A</button><button class="chip${e2 === "B" ? " on" : ""}" data-e="2B">T568B</button></div>
-      <div class="two">${plug(e1, "Koniec 1")}${plug(e2, "Koniec 2")}</div>
-      <p><b>${e1 === e2 ? "Kabel prosty (straight)." : "Kabel z przeplotem (crossover)."}</b> ${e1 === e2 ? "Tester pokaże 1–1, 2–2 … 8–8. Takiego kabla używasz na egzaminie do łączenia komputera z przełącznikiem." : "Pary pomarańczowa i zielona zamieniają się miejscami: tester pokaże 1–3, 2–6, 3–1, 6–2. Dawniej łączyło się tak dwa komputery bezpośrednio, dziś karty robią to same (Auto MDI-X)."}</p>
-      <div class="game"><button class="primary gstart">Sprawdź się: ułóż T568B</button><div class="gbox"></div></div>`;
-    wq(el, ".gstart").onclick = startGame;
+    const T = target();
+    el.innerHTML = `<div class="rjg">
+      <div class="wrow">Układasz: <button class="chip${std === "B" ? " on" : ""}" data-std="B">T568B (egzamin)</button><button class="chip${std === "A" ? " on" : ""}" data-std="A">T568A</button></div>
+      <p class="rjhelp">${done ? "Zaciśnięte. Wynik testera niżej." : sel ? `Masz w ręce: <b>${sel[0]}</b>. Kliknij pin we wtyku, do którego ją wkładasz.` : "1. Kliknij żyłę na dole. 2. Kliknij pin we wtyku. Kliknięcie zajętego pinu wyjmuje żyłę."}</p>
+      <div class="rjplug" aria-label="Wtyk RJ45 widziany od góry: zatrzask w dół, styki do ciebie">
+        <div class="rjlabel">styki (złote blaszki)</div>
+        <div class="rjslots">${slots.map((w, i) => {
+          const st = done ? (w === T[i] ? " ok" : " bad") : "";
+          return `<button class="rjslot${w ? " full" : ""}${st}" data-s="${i}" aria-label="Pin ${i + 1}${w ? ": " + w[0] : ": pusty"}"><span class="rjn">${i + 1}</span><i style="${w ? "background:" + wire(w) : ""}"></i>${w ? `<small>${short(w[0])}</small>` : "<small>pusty</small>"}</button>`;
+        }).join("")}</div>
+        <div class="rjjack">płaszcz kabla ↓ (zatrzask jest pod spodem)</div>
+      </div>
+      ${done ? "" : `<div class="rjtray">${tray().map(w => `<button class="rjwire${sel === w ? " on" : ""}" data-w="${B.indexOf(w)}"><i style="background:${wire(w)}"></i>${w[0]}</button>`).join("") || `<p class="muted">Wszystkie żyły są we wtyku.</p>`}</div>`}
+      <div class="row-btns">${done ? `<button class="primary rjagain">Jeszcze raz</button>` : `<button class="primary rjcrimp"${slots.includes(null) ? " disabled" : ""}>Zaciśnij i sprawdź testerem</button><button class="rjclear">Wyjmij wszystko</button>`}</div>
+      <div class="rjres">${done ? result() : ""}</div></div>`;
   };
-  const startGame = () => {
-    game = [];
-    const order = [...B].sort(() => Math.random() - 0.5);
-    const box = wq(el, ".gbox");
-    const g = () => {
-      box.innerHTML = `<p>Klikaj kolory w kolejności od pinu 1 (zatrzask wtyku w dół, styki do ciebie, od lewej).</p><div class="wrow">${order.map(w => `<button class="wbtn" data-w="${w[0]}" ${game.includes(w[0]) ? "disabled" : ""}><i style="background:${wire(w)}"></i>${w[0]}</button>`).join("")}</div><p class="m">${game.map((x, i) => `${i + 1}. ${x}`).join(" · ") || "&nbsp;"}</p>`;
-    };
-    box.onclick = e => {
-      const t = e.target.closest(".wbtn"); if (!t) return;
-      const i = game.length;
-      if (t.dataset.w !== B[i][0]) { box.insertAdjacentHTML("beforeend", `<p class="noc">Pin ${i + 1} to ${B[i][0]}, nie ${t.dataset.w}. Zacznij od nowa: biało-pomarańczowy, pomarańczowy, biało-zielony, niebieski…</p>`); game = []; setTimeout(g, 1600); return; }
-      game.push(t.dataset.w); g();
-      if (game.length === 8) box.insertAdjacentHTML("beforeend", `<p class="okc"><b>Bezbłędnie.</b> Na egzaminie sprawdź jeszcze: izolacja żył najwyżej 25 mm poza płaszczem, pary rozkręcone najwyżej 13 mm, płaszcz pod zatrzaskiem.</p>`);
-    };
-    g();
+  const result = () => {
+    const T = target(), bad = slots.map((w, i) => w === T[i] ? null : i).filter(x => x !== null);
+    const lamps = slots.map((w, i) => `<span class="rjlamp${w === T[i] ? " on" : " off"}">${i + 1}</span>`).join("");
+    return `<div class="tester"><b>Tester</b><div class="lamps">${lamps}</div></div>` + (bad.length
+      ? `<p class="noc"><b>Źle w ${bad.length} ${bad.length === 1 ? "miejscu" : "miejscach"}.</b></p><ul>${bad.map(i => `<li>Pin ${i + 1}: włożyłeś <b>${slots[i][0]}</b>, a powinien być <b>${T[i][0]}</b>.</li>`).join("")}</ul><p>Kolejność T568${std}: ${T.map((w, i) => `${i + 1} ${w[0]}`).join(", ")}.</p>`
+      : `<p class="okc"><b>Wszystkie 8 lampek po kolei. Kabel dobry.</b> Na egzaminie sprawdź jeszcze: izolacja najwyżej 25 mm, pary rozkręcone najwyżej 13 mm, płaszcz wsunięty pod zacisk.</p>`);
   };
-  el.addEventListener("click", e => { const t = e.target.closest("[data-e]"); if (!t) return; if (t.dataset.e[0] === "1") e1 = t.dataset.e[1]; else e2 = t.dataset.e[1]; draw(); });
+  el.addEventListener("click", e => {
+    const t = e.target;
+    const c = t.closest("[data-std]"); if (c) { std = c.dataset.std; reset(); return draw(); }
+    const w = t.closest(".rjwire"); if (w) { const x = B[+w.dataset.w]; sel = sel === x ? null : x; return draw(); }
+    const s = t.closest(".rjslot"); if (s && !done) {
+      const i = +s.dataset.s;
+      if (slots[i]) { const out = slots[i]; slots[i] = sel || null; sel = out; return draw(); }
+      if (sel) { slots[i] = sel; sel = null; }
+      return draw();
+    }
+    if (t.closest(".rjcrimp")) { done = true; return draw(); }
+    if (t.closest(".rjclear") || t.closest(".rjagain")) { reset(); return draw(); }
+  });
   draw();
 };
 
@@ -4755,8 +4805,16 @@ P = U · I = 12 · 25 = <b>300 W</b></pre></div>
 <li>Dodaj → Goscie → zostaw <b>Odczyt</b>.</li>
 <li>Karta <b>Udostępnianie</b> → Udostępnianie zaawansowane → Udostępnij ten folder → Uprawnienia → Wszyscy: Pełna kontrola (dokładne prawa robi NTFS).</li></ol>
 <p>Z innego komputera: Win + R → <code>\\\\SERWER\\Projekty</code>.</p></div>
-<h3>Jak liczyć wynik</h3>
-<div class="anal">Udział daje Zmianę, NTFS daje Odczyt → przez sieć masz <b>Odczyt</b> (mniejsze). Siedząc przy komputerze liczy się tylko NTFS.</div>
+<h3>Dwie listy uprawnień: po kolei</h3>
+<p>Szef ma na swoim komputerze folder <code>C:\\Faktury</code> i go udostępnia. Ania na swoim komputerze wpisuje <code>\\\\SZEF\\Faktury</code> i widzi pliki.</p>
+<dl><dt>lista udziału (karta Udostępnianie)</dt><dd>działa tylko, gdy ktoś wchodzi <b>przez sieć</b></dd>
+<dt>lista NTFS (karta Zabezpieczenia)</dt><dd>działa <b>zawsze</b></dd></dl>
+<div class="ex"><p>Ania wchodzi przez sieć do folderu Faktury. W udziale ma Odczyt, w NTFS ma Modyfikację. Co może zrobić?</p>
+<ol class="steps"><li>Windows sprawdza listę udziału: Ania może <b>tylko czytać</b>.</li>
+<li>Windows sprawdza listę NTFS: Ania może <b>zmieniać</b>.</li>
+<li>Ania dostaje to, na co pozwalają <b>obie</b> listy: <b>tylko czytanie</b>.</li></ol>
+<p>Gdyby Ania usiadła przy komputerze szefa, nie wchodzi przez sieć, więc lista udziału jej nie dotyczy. Może zmieniać.</p></div>
+<div class="anal">Na egzaminie: w udziale daj wszystkim dużo, a dokładne prawa ustaw w NTFS.</div>
 <details class="more"><summary>Rzadziej, ale bywa na teście</summary>
 <dl><dt>dziedziczenie</dt><dd>podfolder bierze prawa folderu wyżej; wyłączasz w Zaawansowane</dd>
 <dt>kopiowanie</dt><dd>plik bierze prawa nowego folderu</dd>
@@ -5126,6 +5184,11 @@ drwxrwxr-x ... test</i></pre>
 <i>  7 → właściciel  rwx
   5 → grupa       r-x
   0 → pozostali   ---</i></pre>
+<div class="ex"><p>plik skrypt.sh: właściciel może wszystko, grupa czyta i uruchamia, pozostali tylko czytają</p>
+<pre class="term">właściciel: czytać + pisać + uruchomić = 4 + 2 + 1 = 7
+grupa:      czytać + uruchomić         = 4 + 1     = 5
+pozostali:  czytać                     = 4         = 4
+<b>$</b> chmod 754 skrypt.sh</pre></div>
 <div class="anal">to jak klucze do pokoju: właściciel ma komplet, współlokatorzy (grupa) mogą wejść i się rozejrzeć, a goście (pozostali) nie wchodzą wcale.</div>
 <div class="ex"><p>w katalogu domowym utwórz katalog test i ustaw do niego prawa o wartości 711 (styczeń 2023)</p>
 <pre class="term"><b>$</b> mkdir ~/test
@@ -5202,6 +5265,15 @@ drwxrwxr-x ... test</i></pre>
   body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>adres sieci, rozgłoszeniowy, pierwszy i ostatni host</li><li>hosty: <b>2^(32 − prefiks) − 2</b></li><li>blok = 256 − maska w „ciekawym” oktecie</li><li>prywatne: 10.x, 172.16–31.x, 192.168.x</li></ul></div>
 <p>Adres IPv4 to 32 bity, 4 liczby 0–255. Maska mówi, ile bitów to sieć. /27 = 255.255.255.224.</p>
 <div class="anal">Adres to ulica i numer domu. Maska mówi, gdzie kończy się nazwa ulicy. Do innej ulicy idziesz przez bramę (router).</div>
+<h3>Po co maska: kawałki adresów</h3>
+<p>Firma ma 256 adresów (od .0 do .255) i chce 4 osobne sieci, np. po jednej na piętro. Maska <b>/26</b> tnie je na <b>4 kawałki po 64</b>:</p>
+<pre class="term">.0   – .63    piętro 1
+.64  – .127   piętro 2
+.128 – .191   piętro 3
+.192 – .255   piętro 4</pre>
+<p>W każdym kawałku <b>pierwszy</b> adres to nazwa sieci, a <b>ostatni</b> to „do wszystkich”. Komputerom ich nie dajesz, zostaje 62.</p>
+<p>Każda liczba więcej za ukośnikiem dzieli kawałek na pół:</p>
+<pre class="term">/24 → 256   /25 → 128   /26 → 64   /27 → 32   /28 → 16   /29 → 8   /30 → 4</pre>
 <h3>Hosty i maski</h3>
 <pre class="term">/24  255.255.255.0    254 hosty
 /25  255.255.255.128  126
@@ -5406,7 +5478,7 @@ rozgłoszenie  192.168.10.95</pre>
   trap: "Bez zapisanego pliku cały rezultat ma 0 punktów. Sprawdź, czy VAT liczysz od sumy netto." }
 ]],
 ["Sieci: praktyka", "cable", [
-{ id: "kabel", t: "Zarabianie kabla RJ45 i gniazda", d: "Skrętka: kolejność żył T568B, zaciskanie RJ45 i test.", u: ["u-p1", "u-p2", "u-p14"], qk: "T568|piny 1 i 2|keystone|Żyły skrętki", w: "cable", wt: "Kolory żył i mini gra", img: ["rj45", "crimp", "tester", "keystone"],
+{ id: "kabel", t: "Zarabianie kabla RJ45 i gniazda", d: "Skrętka: kolejność żył T568B, zaciskanie RJ45 i test.", u: ["u-p1", "u-p2", "u-p14"], qk: "T568|piny 1 i 2|keystone|Żyły skrętki", w: "cable", wt: "Gra: włóż żyły do wtyku i zaciśnij", img: ["rj45", "crimp", "tester", "keystone"],
   why: "Okablowanie jest w 31 z 42 arkuszy. Kryteria: standard T568B, izolacja żył najwyżej 25 mm, pary rozkręcone najwyżej 13 mm, test testerem.",
   body: `<div class="must"><b>To wystarczy na egzamin:</b><ul><li>kolejność żył <b>T568B</b> (kolory niżej)</li><li>prosty kabel: oba końce T568B</li><li>izolacja zdjęta najwyżej <b>25 mm</b>, pary rozkręcone najwyżej <b>13 mm</b> (kryteria CKE)</li></ul></div>
 <h3>Kolejność T568B (zatrzask do dołu, styki do Ciebie, od lewej)</h3>
@@ -5654,6 +5726,23 @@ done
 ]]
 ];
 
+// słowniczek: najprostsze słowa każdej lekcji, pokazywane na górze lekcji
+const SLOWA = {"liczby": [["bit", "jedna cyfra 0 albo 1"], ["bajt", "8 bitów, np. 0100 1101"], ["system dwójkowy", "liczby zapisane tylko zerami i jedynkami"], ["waga", "ile jest warta pozycja cyfry: 1, 2, 4, 8, 16…"], ["hex (szesnastkowy)", "cyfry 0–9 i litery A–F; A to 10, F to 15"]], "u2-bity": [["U2", "sposób zapisu liczb ujemnych w komputerze"], ["odwrócić bity", "zamienić każde 0 na 1 i każde 1 na 0"], ["najstarszy bit", "pierwszy bit z lewej"], ["AND, OR, XOR", "działania na bitach, liczone kolumna po kolumnie"]], "bramki": [["bramka", "mały układ: dostaje 0/1 na wejściach, daje 0/1 na wyjściu"], ["wejście", "to, co wchodzi do bramki (A, B)"], ["wyjście", "wynik bramki"], ["tabela prawdy", "tabelka: dla każdych wejść jaki jest wynik"]], "jednostki": [["b (mała)", "bit; w nim podaje się prędkość łącza (Mb/s)"], ["B (duża)", "bajt = 8 bitów; w nim podaje się rozmiar pliku (MB)"], ["kilo (k)", "1000"], ["kibi (Ki)", "1024"], ["Hz", "ile razy coś dzieje się w ciągu sekundy"]], "procesor": [["procesor (CPU)", "część komputera, która wykonuje program"], ["rdzeń", "osobna część procesora, która liczy; więcej rdzeni = więcej rzeczy naraz"], ["cache", "bardzo szybka, mała pamięć w procesorze"], ["taktowanie (GHz)", "ile miliardów kroków na sekundę robi procesor"]], "elektryka": [["napięcie (V)", "„siła”, która pcha prąd"], ["prąd (A)", "ile prądu płynie"], ["opór (Ω)", "jak bardzo element hamuje prąd"], ["moc (W)", "ile energii urządzenie zużywa"], ["multimetr", "miernik napięcia, prądu i oporu"]], "plyta": [["płyta główna", "duża płytka, do której wpina się wszystkie części"], ["złącze / slot", "gniazdo, do którego coś wkładasz"], ["socket", "gniazdo procesora"], ["UEFI (BIOS)", "ustawienia płyty uruchamiane przed systemem"]], "ram": [["RAM", "pamięć na programy, które teraz działają; kasuje się po wyłączeniu"], ["moduł", "jedna kość pamięci"], ["DDR4, DDR5", "generacje pamięci; nie pasują do siebie"], ["dual channel", "dwie kości pracują razem i jest szybciej"]], "dyski": [["HDD", "dysk z obracającymi się talerzami"], ["SSD", "dysk bez ruchomych części, dużo szybszy"], ["partycja", "wydzielony kawałek dysku, np. C: i D:"], ["system plików", "sposób zapisu plików na dysku: NTFS, FAT32, ext4"], ["formatowanie", "przygotowanie partycji do zapisu (kasuje dane)"]], "raid": [["RAID", "kilka dysków połączonych w jeden"], ["macierz", "inna nazwa na taki zestaw dysków"], ["lustro", "ta sama kopia danych na dwóch dyskach"], ["pojemność", "ile danych zmieści się w sumie"]], "montaz": [["ESD", "wyładowanie elektrostatyczne; może zepsuć części"], ["opaska antystatyczna", "opaska na rękę, która odprowadza ładunek"], ["pasta termoprzewodząca", "pasta między procesorem a chłodzeniem"], ["POST", "test sprzętu zaraz po włączeniu"]], "diagnostyka": [["usterka", "coś nie działa"], ["POST", "test sprzętu po włączeniu; błąd sygnalizuje piskami"], ["S.M.A.R.T.", "dane o zdrowiu dysku"], ["sterownik", "program, dzięki któremu system obsługuje urządzenie"]], "peryferia": [["peryferia", "urządzenia podłączane do komputera: drukarka, skaner, monitor"], ["toner", "proszek w drukarce laserowej"], ["tusz", "płynny atrament w drukarce atramentowej"], ["dpi", "ile kropek na cal; im więcej, tym dokładniej"]], "zasilanie": [["zasilacz", "zamienia prąd z gniazdka na prąd dla części komputera"], ["UPS", "zasilacz awaryjny z baterią"], ["W (wat)", "moc, którą urządzenie naprawdę zużywa"], ["VA", "moc podawana przy UPS; zawsze większa liczba niż w W"]], "win-instalacja": [["partycja", "wydzielony kawałek dysku, np. C:"], ["konto lokalne", "użytkownik zapisany tylko na tym jednym komputerze"], ["grupa", "zbiór kont, którym nadajesz uprawnienia naraz"], ["Win + R", "okienko Uruchom: wpisujesz nazwę narzędzia i Enter"], ["sterownik", "program do obsługi urządzenia"]], "win-siec": [["adres IP", "numer komputera w sieci, np. 192.168.10.20"], ["maska", "mówi, które adresy są w tej samej sieci; zwykle 255.255.255.0"], ["brama", "adres rutera; przez niego wychodzisz do innych sieci i internetu"], ["DNS", "serwer, który zamienia nazwy (google.pl) na adresy IP"], ["ping", "polecenie: sprawdź, czy drugi komputer odpowiada"]], "ntfs": [["folder", "katalog z plikami"], ["uprawnienia", "kto może co robić z plikiem: czytać, zmieniać, usuwać"], ["NTFS", "system plików Windows; trzyma listę uprawnień przy każdym folderze (karta Zabezpieczenia)"], ["udostępnić", "pozwolić innym wejść do folderu przez sieć"], ["udział", "udostępniony folder; inni otwierają go jako \\\\KOMPUTER\\Nazwa"]], "win-narzedzia": [["przystawka (.msc)", "okienko do zarządzania, np. devmgmt.msc"], ["usługa", "program działający w tle, np. Bufor wydruku"], ["dziennik zdarzeń", "lista błędów i ostrzeżeń systemu"], ["wiersz poleceń (cmd)", "czarne okno do wpisywania poleceń"]], "kopie": [["kopia zapasowa", "druga kopia plików na wypadek awarii"], ["przywracanie", "odzyskanie plików albo systemu z kopii"], ["punkt przywracania", "zapisany stan ustawień Windows, do którego można wrócić"], ["nośnik", "gdzie zapisujesz kopię: dysk, pendrive, chmura"]], "ad": [["serwer", "komputer, który daje usługi innym komputerom"], ["domena", "wszystkie komputery i konta firmy zarządzane z jednego serwera, np. firma.local"], ["Active Directory (AD)", "spis kont, haseł, grup i komputerów w domenie"], ["kontroler domeny", "serwer, na którym działa Active Directory"], ["OU (jednostka organizacyjna)", "folder w AD na konta, np. Biuro"], ["konto domenowe", "login, którym zalogujesz się na każdym komputerze w domenie"]], "dhcp": [["DHCP", "usługa, która sama daje komputerom adres IP"], ["zakres", "od którego do którego adresu serwer rozdaje"], ["wykluczenie", "adresy, których serwer nie rozda"], ["rezerwacja", "stały adres dla jednego komputera"], ["adres MAC", "stały numer karty sieciowej, np. 08-00-27-AB-CD-EF"]], "dns": [["DNS", "zamienia nazwę (www.firma.local) na adres IP"], ["strefa", "zbiór nazw jednej domeny na serwerze DNS"], ["rekord", "jeden wpis w strefie, np. www → 192.168.10.1"], ["strefa wsteczna", "zamiana w drugą stronę: adres → nazwa"]], "gpo": [["zasady grupy (GPO)", "paczka ustawień wymuszana przez serwer, np. zakaz Panelu sterowania"], ["połączyć GPO z OU", "sprawić, że zasady działają na konta z tej OU"], ["Konfiguracja użytkownika", "ustawienia dla ludzi (działają po zalogowaniu)"], ["Konfiguracja komputera", "ustawienia dla samego komputera (działają po starcie)"]], "pliki-profile": [["udział", "folder na serwerze, który inni otwierają przez sieć"], ["$ na końcu nazwy", "ukrywa udział na liście, np. profile$"], ["profil", "pulpit, dokumenty i ustawienia jednego użytkownika"], ["profil mobilny", "profil trzymany na serwerze, więc jest na każdym komputerze"], ["folder macierzysty", "prywatny dysk sieciowy użytkownika, np. H:"]], "role": [["rola", "usługa, którą serwer daje innym, np. strona WWW albo DHCP"], ["IIS", "serwer stron WWW w Windows"], ["witryna", "strona WWW na serwerze"], ["port", "numer usługi na komputerze; strona WWW to zwykle 80"]], "linux-start": [["terminal", "okno, w którym wpisujesz polecenia"], ["katalog", "to samo co folder"], ["ścieżka", "adres pliku, np. /home/jan/plik.txt"], ["sudo", "wykonaj polecenie jako administrator"], ["~", "Twój katalog domowy"]], "linux-siec": [["interfejs", "karta sieciowa w Linuksie, np. enp0s3"], ["netplan", "plik z ustawieniami sieci w Ubuntu"], ["adres IP i maska", "np. 192.168.10.30/24"], ["brama", "adres rutera, przez który wychodzisz do innych sieci"]], "linux-konta": [["użytkownik", "konto, na które się logujesz"], ["grupa", "zbiór użytkowników, np. ksiegowosc"], ["katalog domowy", "folder użytkownika w /home"], ["root", "administrator w Linuksie"]], "linux-prawa": [["właściciel", "kto jest „panem” pliku (zwykle ten, kto go stworzył)"], ["grupa", "zbiór użytkowników, np. dział"], ["inni", "wszyscy pozostali"], ["r, w, x", "czytać, pisać (zmieniać), uruchomić"], ["chmod", "polecenie, które ustawia, kto co może"]], "linux-uslugi": [["usługa", "program działający w tle, np. serwer SSH"], ["pakiet", "program do zainstalowania"], ["apt", "instalator programów w Ubuntu i Debianie"], ["systemctl", "polecenie do włączania i wyłączania usług"]], "osi": [["model OSI", "podział pracy sieci na 7 warstw, jak piętra"], ["warstwa", "jedno „piętro” z jednym zadaniem"], ["protokół", "umowa, jak urządzenia rozmawiają"], ["adres MAC", "stały numer karty sieciowej"]], "ipv4": [["adres IP", "numer komputera w sieci, np. 192.168.1.100"], ["sieć", "grupa komputerów, które rozmawiają bezpośrednio"], ["maska (/26)", "mówi, które adresy są w tej samej sieci"], ["host", "komputer (albo inne urządzenie) z adresem"], ["adres rozgłoszeniowy", "ostatni adres sieci, „do wszystkich”"]], "ipv6": [["IPv6", "nowszy, dużo dłuższy rodzaj adresu IP"], ["hex", "cyfry 0–9 i litery a–f"], ["grupa", "4 znaki między dwukropkami"], ["::", "skrót: w tym miejscu same zera"]], "protokoly": [["port", "numer usługi na komputerze, np. 80 to strony WWW"], ["protokół", "umowa, jak programy rozmawiają, np. HTTP"], ["szyfrowanie", "dane zamienione tak, że obcy ich nie przeczyta"], ["usługa", "program, który coś daje innym, np. poczta"]], "media": [["skrętka", "kabel sieciowy z 8 żyłami skręconymi w pary"], ["żyła", "jeden cienki kabelek w środku"], ["ekran", "folia lub oplot chroniący przed zakłóceniami"], ["światłowód", "kabel, w którym dane biegną światłem"]], "urzadzenia": [["przełącznik (switch)", "łączy komputery w jednej sieci"], ["ruter", "łączy różne sieci, np. Twoją z internetem"], ["punkt dostępowy", "daje Wi-Fi"], ["port", "gniazdo w urządzeniu, do którego wpinasz kabel"]], "wifi": [["Wi-Fi", "sieć bez kabli"], ["SSID", "nazwa sieci Wi-Fi"], ["WPA2", "zabezpieczenie Wi-Fi hasłem"], ["kanał", "„pas” częstotliwości, na którym nadaje sieć"]], "vlan": [["przełącznik zarządzalny", "switch, który ustawiasz przez przeglądarkę"], ["VLAN", "osobna sieć utworzona w tym samym przełączniku"], ["port", "gniazdo w przełączniku"], ["tag (znacznik)", "numer VLAN doklejony do danych"]], "routing": [["ruter", "urządzenie, które łączy różne sieci"], ["trasa", "informacja: do tej sieci idź tędy"], ["brama domyślna", "adres rutera, do którego komputer wysyła wszystko, co poza jego siecią"], ["NAT", "ruter podmienia Twój adres na swój publiczny"]], "topologie": [["topologia", "kształt połączeń w sieci"], ["węzeł", "urządzenie w sieci"], ["klient", "komputer, który korzysta z usług"], ["serwer", "komputer, który daje usługi"]], "kosztorys": [["netto", "cena bez podatku VAT"], ["VAT", "podatek, zwykle 23%"], ["brutto", "netto + VAT"], ["formuła", "obliczenie w komórce, zaczyna się od ="]], "kabel": [["wtyk RJ45", "przezroczysta plastikowa końcówka kabla sieciowego"], ["pin", "jedno z 8 miejsc we wtyku na żyłę"], ["T568B", "kolejność kolorów żył, której używasz na egzaminie"], ["zaciskarka", "narzędzie, które zaciska wtyk na kablu"], ["tester", "urządzenie, które sprawdza, czy wszystkie żyły łączą się dobrze"]], "ruter": [["ruter", "pudełko, które łączy sieć domową z internetem i daje Wi-Fi"], ["panel", "strona ustawień rutera otwierana w przeglądarce"], ["WAN", "strona do internetu"], ["LAN", "sieć w środku, Twoje komputery"], ["SSID", "nazwa sieci Wi-Fi"]], "drukarka-siec": [["drukarka sieciowa", "drukarka z kablem sieciowym albo Wi-Fi, a nie USB"], ["adres statyczny", "adres IP ustawiony na stałe, który się nie zmienia"], ["port TCP/IP", "sposób, w jaki Windows łączy się z drukarką po adresie IP"], ["sterownik", "program, dzięki któremu Windows umie drukować na tej drukarce"]], "egzamin-praktyka": [["arkusz", "kartka z zadaniem na egzaminie"], ["rezultat (R.1, R.2…)", "punkt, który sprawdza egzaminator"], ["zgłoszenie", "podniesienie ręki, żeby egzaminator coś sprawdził"], ["zrzut ekranu", "zdjęcie ekranu, klawisz PrtSc"]], "diag-praktyka": [["CPU-Z", "program pokazujący procesor, płytę i RAM"], ["CrystalDiskInfo", "program pokazujący dysk i jego stan"], ["parametr", "jedna dana, np. 16 GB RAM"], ["wymagania", "czego potrzebuje program, żeby działał"]], "skrypty": [["skrypt", "plik z listą poleceń, które wykonują się po kolei"], [".bat", "skrypt w Windows"], ["bash (.sh)", "skrypt w Linuksie"], ["zmienna", "„pudełko” z nazwą, w którym trzymasz wartość"], ["parametr", "to, co wpisujesz po nazwie skryptu przy uruchamianiu"]], "zagrozenia": [["malware", "złośliwy program"], ["atak", "próba włamania albo zepsucia czegoś"], ["antywirus", "program, który wykrywa złośliwe programy"], ["zapora (firewall)", "blokuje niechciany ruch z sieci"], ["2FA", "hasło plus kod z telefonu"]], "licencje": [["licencja", "umowa, co wolno robić z programem"], ["kod źródłowy", "tekst programu, z którego go zbudowano"], ["dane osobowe", "dane, po których można rozpoznać człowieka"], ["RODO", "prawo chroniące dane osobowe"]], "wirtualizacja": [["maszyna wirtualna", "komputer udawany przez program, np. VirtualBox"], ["gospodarz (host)", "prawdziwy komputer, na którym działają maszyny"], ["migawka (snapshot)", "zapisany stan maszyny, do którego można wrócić"], ["karta sieciowa maszyny", "ustawienie, z kim maszyna może rozmawiać"]], "zespol": [["etyka", "uczciwe zachowanie w pracy"], ["komunikacja", "jasne tłumaczenie i słuchanie"], ["harmonogram", "plan: co i kiedy robisz"], ["panel", "strona ustawień urządzenia, często po angielsku"]]};
+
+// zrzuty ekranu krok po kroku: zrzuty/manifest.js ustawia window.ZRZUTY = { idLekcji: [["ad/01.webp", "opis kroku"], …] }
+let shotsLoad = null;
+function showShots(box) {
+  if (!box) return;
+  const draw = () => {
+    const S = (window.ZRZUTY || {})[box.dataset.id] || [];
+    if (!S.length || !box.isConnected) return;
+    box.innerHTML = `<div class="nbody"><h3>Krok po kroku na zrzutach</h3></div><ol class="shots">${S.map(([f, t], i) => `<li><a href="zrzuty/${encodeURI(f)}" target="_blank" rel="noopener"><img src="zrzuty/${encodeURI(f)}" alt="Krok ${i + 1}: ${esc(t)}" loading="lazy"></a><p><b>Krok ${i + 1}.</b> ${esc(t)}</p></li>`).join("")}</ol>`;
+  };
+  if (window.ZRZUTY) return draw();
+  if (!shotsLoad) shotsLoad = new Promise(res => { const s = document.createElement("script"); s.src = "zrzuty/manifest.js"; s.onload = s.onerror = res; document.head.appendChild(s); });
+  shotsLoad.then(draw);
+}
+
 // ---------- nauka: silnik ----------
 // Przeczytane lekcje zapisują się w stats.lab pod kluczem "n-" + id lekcji (jak odhaczenia w Co umieć).
 const LESSONS = NAUKA.flatMap(ch => ch[2].map(l => Object.assign(l, { ch: ch[0], chIcon: ch[1] })));
@@ -5669,7 +5758,7 @@ function figure(key) {
 
 const lessonTextCache = {};
 function lessonText(id) {
-  if (!(id in lessonTextCache)) { const L = LESSONS.find(l => l.id === id); lessonTextCache[id] = L ? (L.body + " " + (L.trap || "") + " " + (L.why || "")).replace(/<[^>]+>/g, " ").toLowerCase() : ""; }
+  if (!(id in lessonTextCache)) { const L = LESSONS.find(l => l.id === id); lessonTextCache[id] = L ? (L.body + " " + (SLOWA[L.id] || []).flat().join(" ") + " " + (L.trap || "") + " " + (L.why || "")).replace(/<[^>]+>/g, " ").toLowerCase() : ""; }
   return lessonTextCache[id];
 }
 function renderNauka() {
@@ -5709,7 +5798,9 @@ function renderNauka() {
     <p class="nmeta"><span>Lekcja ${i + 1} z ${LESSONS.length}</span><span>ok. ${Math.max(2, Math.round(lessonText(L.id).split(/\s+/).length / 180))} min czytania</span>${stats.lab["n-" + L.id] ? `<span class="ok">${ico("check")}przeczytana</span>` : ""}</p>
     <nav class="ntoc" aria-label="W tej lekcji"></nav>
     ${L.why ? `<div class="nwhy">${ico("target")}<div><b>Na egzaminie:</b> ${L.why}</div></div>` : ""}
+    ${(SLOWA[L.id] || []).length ? `<div class="nbody"><section class="slowa"><h3>Słowa, które musisz znać</h3><ul>${SLOWA[L.id].map(([t, d]) => `<li><b>${esc(t)}</b> <span>${esc(d)}</span></li>`).join("")}</ul></section></div>` : ""}
     <div class="nbody">${L.body}</div>
+    <div class="nshots" data-id="${L.id}"></div>
     ${[[L.w, L.wt], [L.w2, L.wt2]].filter(x => x[0]).map((x, k) => `<section class="card nwidget"><h3>${ico("zap")}${esc(x[1] || "Pokliknij i zobacz")}</h3><div class="wbox" id="nw${k}" data-w="${x[0]}"></div></section>`).join("")}
     ${(L.img || []).length ? `<div class="nfigs">${L.img.map(figure).join("")}</div>` : ""}
     ${L.trap ? `<div class="ntrap">${ico("lightbulb")}<div><b>Pułapki na teście:</b> ${L.trap}</div></div>` : ""}
@@ -5720,6 +5811,7 @@ function renderNauka() {
       ${next ? `<a class="btn" href="#nauka/${next.id}">${esc(next.t)} →</a>` : ""}</div></article>`;
   el.querySelectorAll(".wbox[data-w]").forEach(b => { if (W[b.dataset.w]) W[b.dataset.w](b); });
   // spis treści: nagłówki z treści, animacje, pułapki i pytania; przewijanie bez zmiany adresu
+  showShots(el.querySelector(".nshots"));
   const toc = [...el.querySelectorAll(".nbody h3, .nwidget h3, .ntrap, .ncheck h3")];
   el.querySelector(".ntoc").innerHTML = toc.length > 1 ? `<b>W tej lekcji:</b>` + toc.map((h, k) => {
     const t = h.classList.contains("ntrap") ? "Pułapki" : h.closest(".nwidget") ? "▶ " + h.textContent.trim() : h.textContent.trim();
