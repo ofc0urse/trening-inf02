@@ -992,7 +992,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
 <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
 <symbol id="i-binary" viewBox="0 0 24 24"><rect x="14" y="14" width="4" height="6" rx="2" /><rect x="6" y="4" width="4" height="6" rx="2" /><path d="M6 20h4" /><path d="M14 10h4" /><path d="M6 14h2v6" /><path d="M14 4h2v6" /></symbol>
-<symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol>
+<symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol>
 <symbol id="i-cable" viewBox="0 0 24 24"><path d="M17 21v-2a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1" /><path d="M19 15V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V9" /><path d="M21 21v-2h-4" /><path d="M3 5h4V3" /><path d="M7 5a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1V3" /></symbol>
 <symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></symbol>
 <symbol id="i-calendar-clock" viewBox="0 0 24 24"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5" /><path d="M16 2v4" /><path d="M8 2v4" /><path d="M3 10h5" /><path d="M17.5 17.5 16 16.3V14" /><circle cx="16" cy="16" r="6" /></symbol>
@@ -2371,7 +2371,8 @@ function renderStats() {
   const umiec = UMIEC.flatMap(g => g[2]), lab = LAB_SETUP.concat(LAB_TASKS), m = Q.filter(isMastered).length;
   const row = (href, icon, label, a, b) => `<a href="${href}"><i>${ico(icon)}</i><b>${label}</b><span>${a} z ${b}</span><span class="track" aria-hidden="true"><i style="width:${100 * a / b}%"></i></span></a>`;
   document.getElementById("ov-prog").innerHTML =
-    row("#quiz", "trophy", "Opanowane pytania", m, Q.length) +
+    row("#quiz", "trophy", "Pytania z sesji 2024–2026", Q.filter(q => padlo(q) && isMastered(q)).length, Q.filter(padlo).length) +
+    row("#quiz", "library", "Cała baza pytań", m, Q.length) +
     row("#umiec", "list-checks", "Co umieć", done(umiec), umiec.length) +
     row("#lab", "flask-conical", "Lab", done(lab), lab.length) +
     row("#arkusze", "file-text", "Arkusze praktyczne", PRAKT_LIST.filter(a => stats.lab["ark-" + a[0]]).length, PRAKT_LIST.length);
