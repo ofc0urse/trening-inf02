@@ -1,5 +1,5 @@
 // Trening komend w zakładce Nauka: zadanie, uczeń wpisuje polecenie z pamięci.
-// Format: [id, system ("win" cmd, "ps" PowerShell, "lin" Linux), zadanie, [akceptowane odpowiedzi, pierwsza jest wzorcowa], wyjaśnienie]
+// Format: [id, system ("win" cmd, "ps" PowerShell, "lin" Linux, "cisco" Cisco IOS), zadanie, [akceptowane odpowiedzi, pierwsza jest wzorcowa], wyjaśnienie]
 // Porównanie: bez wielkości liter w Windows, spacje zwinięte, w Linuksie „sudo ” na początku jest pomijane.
 window.KOMENDY = [
   // Windows: sieć
@@ -163,5 +163,28 @@ window.KOMENDY = [
   ["l86", "lin", "Sprawdź plik strefy DNS /etc/bind/db.firma.lan dla strefy firma.lan", ["named-checkzone firma.lan /etc/bind/db.firma.lan"], "Plik główny sprawdza named-checkconf."],
   ["l87", "lin", "Sprawdź poprawność pliku konfiguracji Samby", ["testparm"], ""],
   ["l88", "lin", "Otwórz w ufw port 2222 TCP", ["ufw allow 2222/tcp", "ufw allow 2222"], ""],
-  ["l89", "lin", "Zrestartuj serwer DHCP isc", ["systemctl restart isc-dhcp-server", "service isc-dhcp-server restart"], ""]
+  ["l89", "lin", "Zrestartuj serwer DHCP isc", ["systemctl restart isc-dhcp-server", "service isc-dhcp-server restart"], ""],
+  // Cisco IOS i dodatkowe polecenia Linuksa
+  ["c1", "cisco", "Z trybu użytkownika (Switch>) przejdź do trybu uprzywilejowanego", ["enable", "en"], "Znak zachęty zmienia się z > na #."],
+  ["c2", "cisco", "Wejdź do trybu konfiguracji globalnej (z trybu #)", ["configure terminal", "conf t", "config t", "configure t"], "Znak zachęty: Switch(config)#."],
+  ["c3", "cisco", "Nadaj urządzeniu nazwę S1 (tryb konfiguracji)", ["hostname S1"], ""],
+  ["c4", "cisco", "Utwórz VLAN 10 (tryb konfiguracji)", ["vlan 10"], "Potem name BIURO nadaje mu nazwę."],
+  ["c5", "cisco", "Ustaw bieżący port jako port dostępowy (tryb interfejsu)", ["switchport mode access"], ""],
+  ["c6", "cisco", "Przypisz bieżący port do VLAN 10 (tryb interfejsu)", ["switchport access vlan 10"], ""],
+  ["c7", "cisco", "Ustaw bieżący port jako trunk (tryb interfejsu)", ["switchport mode trunk"], "Trunk niesie wiele VLAN-ów, standard 802.1Q."],
+  ["c8", "cisco", "Nadaj portowi rutera adres 192.168.10.1/24 (tryb interfejsu)", ["ip address 192.168.10.1 255.255.255.0"], "W IOS maskę piszesz pełną, nie /24."],
+  ["c9", "cisco", "Włącz port rutera (tryb interfejsu)", ["no shutdown", "no shut"], "Porty rutera są domyślnie wyłączone."],
+  ["c10", "cisco", "Pokaż bieżącą konfigurację (tryb #)", ["show running-config", "show run", "sh run"], ""],
+  ["c11", "cisco", "Pokaż krótko porty, ich adresy i stan (tryb #)", ["show ip interface brief", "sh ip int br", "show ip int brief", "show ip int br"], ""],
+  ["c12", "cisco", "Pokaż VLAN-y i przypisane do nich porty (tryb #)", ["show vlan brief", "sh vlan br", "show vlan br"], ""],
+  ["c13", "cisco", "Zapisz konfigurację, żeby przetrwała restart (tryb #)", ["copy running-config startup-config", "copy run start", "wr", "write memory", "write"], ""],
+  ["c14", "cisco", "Ustaw szyfrowane hasło Cisco123 do trybu uprzywilejowanego (tryb konfiguracji)", ["enable secret Cisco123"], "enable password zapisuje hasło jawnym tekstem, enable secret zaszyfrowanym."],
+  ["c15", "cisco", "Wejdź w konfigurację portu GigabitEthernet0/0 (tryb konfiguracji)", ["interface g0/0", "interface gigabitethernet0/0", "int g0/0", "int gi0/0", "interface gi0/0"], ""],
+  ["l90", "lin", "Pokaż procesy w formie drzewa z numerami PID", ["pstree -p"], ""],
+  ["l91", "lin", "Podaj PID programu gimp", ["pidof gimp", "pgrep gimp"], ""],
+  ["l92", "lin", "Zapisz skrócony spis sprzętu do pliku sprzet.txt", ["lshw -short > sprzet.txt"], "lshw najlepiej z sudo, bo bez niego pokazuje mniej."],
+  ["l93", "lin", "Pokaż informacje o płycie głównej (DMI)", ["dmidecode -t baseboard", "dmidecode -t 2"], ""],
+  ["l94", "lin", "Pokaż tablicę ARP (sąsiedzi IP → MAC) nowym poleceniem", ["ip neighbour", "ip neigh", "ip n", "ip neighbor"], "Starsze: arp -n."],
+  ["l95", "lin", "Pokaż czas działania systemu w czytelnej formie", ["uptime -p"], "uptime -s pokazuje, od kiedy system działa."],
+  ["l96", "lin", "Sprawdź architekturę systemu (np. x86_64)", ["uname -m", "arch"], ""]
 ];

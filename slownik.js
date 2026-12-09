@@ -386,5 +386,12 @@ window.SLOWNIK = [
   ["~/.bashrc", "Plik ustawień powłoki bash danego użytkownika. Wpisane w nim aliasy i zmienne działają przy każdym logowaniu."],
   ["/etc/shells", "Lista powłok, które wolno ustawić użytkownikom, np. /bin/bash, /bin/sh."],
   ["inetd / telnetd", "Stary serwer Telnet w Linuksie, uruchamiany przez inetd. Telnet nie szyfruje, więc zwykle używa się SSH."],
-  ["/etc/default", "Katalog z prostymi ustawieniami startowymi usług w Debianie i Ubuntu, np. /etc/default/isc-dhcp-server albo /etc/default/ufw."]
+  ["/etc/default", "Katalog z prostymi ustawieniami startowymi usług w Debianie i Ubuntu, np. /etc/default/isc-dhcp-server albo /etc/default/ufw."],
+  // Cisco i diagnostyka
+  ["Cisco IOS", "System przełączników i ruterów Cisco obsługiwany komendami. Tryby: Switch> (użytkownik), Switch# (enable), Switch(config)# (conf t)."],
+  ["Packet Tracer", "Darmowy symulator sieci od Cisco. Układasz w nim przełączniki, rutery i komputery i konfigurujesz je jak prawdziwe."],
+  ["running-config / startup-config", "W Cisco: running-config to bieżąca konfiguracja w RAM, startup-config to zapisana, wczytywana przy starcie. Zapis: copy running-config startup-config."],
+  ["Port access / trunk", "Port access należy do jednego VLAN-u (komputer). Port trunk przenosi wiele VLAN-ów z tagami 802.1Q (między przełącznikami)."],
+  ["dir.conf", "Plik Apache /etc/apache2/mods-available/dir.conf z listą plików startowych (DirectoryIndex). Pierwszy znaleziony plik otwiera się jako strona."],
+  ["lshw / dmidecode", "Linux: szczegóły sprzętu. lshw -short daje krótki spis, dmidecode -t baseboard pokazuje płytę główną. Oba najlepiej z sudo."]
 ];
