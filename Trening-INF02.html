@@ -51,7 +51,8 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-::selection { background: var(--accent); color: var(--accent-ink); }
+::selection { background: var(--accent-soft); color: var(--ink); }
+.nch, .nchips, header nav, button, .btn, .nitem .nm, .chip { -webkit-user-select: none; user-select: none; }
 html { scrollbar-color: var(--line) var(--bg); }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 500 17px/1.6 var(--f-body); caret-color: var(--accent); font-variant-numeric: tabular-nums; }
 .wrap { max-width: 1200px; margin: 0 auto; padding-block: 0 80px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
@@ -140,6 +141,33 @@ select { font: 700 16px var(--f-body); padding: 9px 12px; min-height: 46px; bord
 .nprog-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 15px; }
 .nprog-top span { color: var(--muted); font-weight: 700; }
 .nprog-top span b { color: var(--accent); font-size: 18px; }
+.nhero-btns { display: grid; gap: 10px; justify-items: stretch; }
+.nhero-btns .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.kom .kprog { display: flex; align-items: center; gap: 12px; max-width: 560px; margin: 4px 0 12px; font-size: 14px; }
+.kom .kprog .track { flex: 1; }
+.kom .kprog b { white-space: nowrap; }
+.kfil { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.kfil button { padding: 7px 14px; border-radius: 999px; font-size: 14px; }
+.kfil button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.kcard { padding: 18px 20px; border-width: 2px; transition: border-color .15s; }
+.kcard.good { border-color: var(--accent); }
+.kcard.bad { border-color: var(--bad); }
+.khead { display: flex; align-items: center; gap: 10px; }
+.ksys { font: 800 12px var(--f-head); letter-spacing: .04em; text-transform: uppercase; padding: 3px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-deep); }
+:root[data-theme="dark"] .ksys { color: var(--accent); }
+.ksys.ks-lin, :root[data-theme="dark"] .ksys.ks-lin { background: var(--warn-soft); color: var(--warn); }
+.kok { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); font-weight: 700; }
+.kok .ic { width: 15px; height: 15px; }
+.ktask { font: 700 18px/1.4 var(--f-head); margin: 10px 0 12px; }
+.kin { display: flex; align-items: center; gap: 10px; background: #121814; border-radius: 10px; padding: 10px 14px; border: 2px solid transparent; }
+.kin:focus-within { border-color: var(--accent); }
+.kpr { font: 600 15px var(--f-mono); color: #7fd49c; white-space: nowrap; }
+.kin input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #e6ede8; font: 500 16px var(--f-mono); padding: 2px 0; }
+.kres { margin: 12px 0 0; display: grid; gap: 6px; font-size: 15px; line-height: 1.5; }
+.kres code { font: 600 14px var(--f-mono); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+.kres small { color: var(--muted); font-size: 13px; }
+.kres span { color: var(--muted); }
+.kcard .row-btns { margin-top: 14px; }
 .gloss .gtop { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
 .gloss .gtop .nsearch { margin: 0; flex: 1; min-width: 0; }
 .gloss .gtop #gcount { white-space: nowrap; }
@@ -523,7 +551,7 @@ section.in, .qcard.in .qtext, .qcard.in .ans, .expl, .score { animation: fade .2
 .subex ol { margin: 0; padding-left: 22px; }
 .subex li { margin-bottom: 6px; }
 /* ---------- nauka ---------- */
-.nch { display: flex; align-items: center; gap: 10px; }
+.nch { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid var(--line); }
 .nch small { margin-left: auto; font: 600 14px var(--f-body); color: var(--muted); }
 .nhero { display: grid; gap: 14px 24px; grid-template-columns: 1fr auto; align-items: end; padding: 20px clamp(16px, 3vw, 26px); }
 .nhero h2 { margin-top: 0; }
@@ -540,7 +568,8 @@ a.btn.primary, .ncont { background: var(--accent); border-color: var(--accent-de
 .nchips a { padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--paper); font-size: 14px; font-weight: 700; text-decoration: none; color: var(--ink); }
 .nchips a:hover { border-color: var(--accent); }
 .nchips small { color: var(--muted); font-weight: 600; }
-.nchap { scroll-margin-top: 120px; }
+.nchap { scroll-margin-top: 120px; margin-top: 34px; }
+.nchap:first-of-type { margin-top: 22px; }
 .nitem .nok .ic { width: 16px; height: 16px; color: var(--accent); margin-right: 6px; vertical-align: -2px; }
 .nmeta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: -8px 0 14px; font-size: 14px; color: var(--muted); }
 .nmeta .ok { color: var(--accent); font-weight: 700; display: inline-flex; gap: 4px; align-items: center; }
@@ -1303,6 +1332,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
 <script src="arkusze/wyjasnienia.js"></script>
 <script src="arkusze/sesje.js"></script>
 <script src="slownik.js"></script>
+<script src="komendy.js"></script>
 <script>
 // [id, dział, pytanie, [POPRAWNA, zła, zła, zła], wyjaśnienie]. Id nie zmieniać: po nich zapisują się postępy.
 const CATS = { sprzet: "Sprzęt", windows: "Windows", linux: "Linux", sieci: "Sieci", serwer: "Serwery", bezp: "Bezpieczeństwo i BHP", podstawy: "Liczby, bramki, elektronika", dyski: "Dyski, RAID, kopie" };
@@ -1964,7 +1994,13 @@ const LAB_TASKS = [
   ["R", "Linux: diagnostyka do tabeli jak w styczniu 2024. Wersja jądra, system, procesor, pamięć RAM, dyski, karta sieciowa (nazwa, MAC, adres IP) i stan SMART dysku.", "ok. 15 min", ["Przygotuj tabelę: parametr, polecenie, wynik. Wyniki przepisuj dokładnie, z jednostkami.", "PRE:uname -r                 # wersja jądra\ncat /etc/os-release      # nazwa i wersja systemu\nlscpu                    # Model name, CPU(s)\nfree -h                  # pamięć RAM\nlsblk                    # dyski i partycje\ndf -h                    # zajęte i wolne miejsce\nip a                     # karty: nazwa, MAC (link/ether), adres (inet)\nlspci | grep -i ethernet # model karty sieciowej", "SMART: `sudo apt install smartmontools`, potem `sudo smartctl -a /dev/sda`. W maszynie wirtualnej dysk zwykle nie podaje danych SMART. Wtedy w tabeli wpisujesz „brak danych”, tak jak każą zasady oceniania CKE.", "Zrzut ekranu okna maszyny: w VirtualBox menu Widok → Zrób zrzut ekranu (Host+E). Nazwij plik tak, jak każe zadanie.", "Na egzaminie jedna niezgodność w wierszu tabeli może kosztować punkt za cały wiersz. Porównaj tabelę ze zrzutami przed oddaniem."]],
   ["S", "Linux: wspólny katalog działu. Grupa ksiegowosc, użytkownicy anna i piotr w tej grupie, katalog /srv/ksiegowosc z prawami 2770: grupa pisze, inni nic nie widzą, nowe pliki dostają grupę ksiegowosc.", "ok. 15 min", ["PRE:sudo groupadd ksiegowosc\nsudo useradd -m -s /bin/bash -G ksiegowosc anna\nsudo passwd anna\nsudo adduser piotr\nsudo usermod -aG ksiegowosc piotr", "`useradd -G` przy tworzeniu konta, `usermod -aG` przy dopisywaniu istniejącego. Bez `-a` usuniesz go z innych grup.", "PRE:sudo mkdir -p /srv/ksiegowosc\nsudo chown root:ksiegowosc /srv/ksiegowosc\nsudo chmod 2770 /srv/ksiegowosc\nls -ld /srv/ksiegowosc", "Wynik `drwxrws---`: litera `s` w miejscu x grupy to bit setgid (cyfra 2 z przodu). Dzięki niemu pliki utworzone w katalogu należą do grupy ksiegowosc, a nie do grupy autora.", "Test: `su - anna`, `touch /srv/ksiegowosc/faktura.txt`, `ls -l /srv/ksiegowosc` (grupa ksiegowosc), `exit`. Potem jako egzamin: `ls /srv/ksiegowosc` powinno dać „Brak dostępu”.", "Członkostwo sprawdzisz poleceniem `id anna`. Nowa grupa działa dopiero po ponownym zalogowaniu, dlatego test robisz przez `su -`."]],
   ["T", "Linux: serwer WWW Apache2. Strona z plikiem index.html o treści z zadania, dostępna z Windows 11 pod adresem serwera.", "ok. 15 min", ["`sudo apt install apache2` (internet przez drugą kartę NAT, jak w zadaniu O). Sprawdź: `systemctl status apache2`.", "Domyślne pliki strony leżą w /var/www/html. Podmień stronę startową:", "PRE:echo '<h1>Egzamin INF.02</h1>' | sudo tee /var/www/html/index.html\nsudo systemctl restart apache2", "Zapora: jeśli `sudo ufw status` pokazuje „active”, wpisz `sudo ufw allow 'Apache'` (port 80).", "Test na Linuksie: `curl http://localhost`. Test na Windows 11: przeglądarka http://192.168.10.20.", "Port inny niż 80 (np. 8080): w /etc/apache2/ports.conf dopisz `Listen 8080`, w /etc/apache2/sites-enabled/000-default.conf zmień `<VirtualHost *:80>` na `<VirtualHost *:8080>`, potem `sudo systemctl restart apache2`."]],
-  ["U", "Skan sieci nmap (Zenmap): znajdź komputery w sieci 192.168.10.0/24 i otwarte porty na serwerze. Wynik zapisz do pliku.", "ok. 10 min", ["Linux: `sudo apt install nmap`. Windows: instalator nmap z nmap.org ma w zestawie Zenmap (okienkowy).", "PRE:nmap -sn 192.168.10.0/24           # które komputery odpowiadają (bez skanu portów)\nsudo nmap -sS 192.168.10.1            # otwarte porty TCP na serwerze\nnmap -sV -p 22,53,80,445 192.168.10.1  # wersje usług na wybranych portach\nnmap -sn 192.168.10.0/24 -oN skan.txt  # wynik do pliku", "W Zenmapie: Target 192.168.10.0/24, Profile „Ping scan” albo „Quick scan” → Scan. Zakładka „Ports / Hosts” pokazuje porty.", "Odczyt: 53 = DNS, 88 i 389 = kontroler domeny (Kerberos, LDAP), 445 = udziały SMB, 3389 = pulpit zdalny, 22 = SSH, 80 = WWW.", "Windows Server odpowiada na ping dopiero po włączeniu reguły „Żądanie echa ICMPv4-In” w wf.msc. Bez niej skan -sn może go nie pokazać."]]
+  ["U", "Skan sieci nmap (Zenmap): znajdź komputery w sieci 192.168.10.0/24 i otwarte porty na serwerze. Wynik zapisz do pliku.", "ok. 10 min", ["Linux: `sudo apt install nmap`. Windows: instalator nmap z nmap.org ma w zestawie Zenmap (okienkowy).", "PRE:nmap -sn 192.168.10.0/24           # które komputery odpowiadają (bez skanu portów)\nsudo nmap -sS 192.168.10.1            # otwarte porty TCP na serwerze\nnmap -sV -p 22,53,80,445 192.168.10.1  # wersje usług na wybranych portach\nnmap -sn 192.168.10.0/24 -oN skan.txt  # wynik do pliku", "W Zenmapie: Target 192.168.10.0/24, Profile „Ping scan” albo „Quick scan” → Scan. Zakładka „Ports / Hosts” pokazuje porty.", "Odczyt: 53 = DNS, 88 i 389 = kontroler domeny (Kerberos, LDAP), 445 = udziały SMB, 3389 = pulpit zdalny, 22 = SSH, 80 = WWW.", "Windows Server odpowiada na ping dopiero po włączeniu reguły „Żądanie echa ICMPv4-In” w wf.msc. Bez niej skan -sn może go nie pokazać."]],
+  ["V", "Linux jako serwer DHCP (isc-dhcp-server): druga karta 192.168.20.1/24 w osobnej sieci lan2, pula .100–.150, brama i DNS 192.168.20.1, rezerwacja .110 dla MAC klienta.", "ok. 25 min", ["VirtualBox, przy wyłączonej maszynie: Karta 1 jako NAT (internet do instalacji), Karta 2 jako Sieć wewnętrzna o nazwie lan2. Klienta Windows 11 też podepnij do lan2. Osobna sieć jest po to, żeby serwer DHCP z Linuksa nie gryzł się z DHCP na Windows Server.", "`ip a`: zwykle enp0s3 to NAT, enp0s8 to lan2. W netplanie (`sudo nano /etc/netplan/*.yaml`) ustaw:", "PRE:network:\n  version: 2\n  ethernets:\n    enp0s3:\n      dhcp4: true\n    enp0s8:\n      dhcp4: false\n      addresses: [192.168.20.1/24]", "`sudo netplan apply`, potem `sudo apt update` i `sudo apt install isc-dhcp-server`. Po instalacji usługa może pokazać błąd, bo nie ma jeszcze konfiguracji. To normalne.", "`sudo nano /etc/default/isc-dhcp-server`: wpisz kartę, na której ma rozdawać adresy:", "PRE:INTERFACESv4=\"enp0s8\"\nINTERFACESv6=\"\"", "`sudo nano /etc/dhcp/dhcpd.conf`: odkomentuj `authoritative;` i dopisz na końcu (MAC klienta odczytasz na Windows z `ipconfig /all`, wpisujesz go z dwukropkami):", "PRE:subnet 192.168.20.0 netmask 255.255.255.0 {\n  range 192.168.20.100 192.168.20.150;\n  option routers 192.168.20.1;\n  option domain-name-servers 192.168.20.1, 8.8.8.8;\n  option domain-name \"firma.lan\";\n  default-lease-time 600;\n  max-lease-time 7200;\n}\nhost klient1 {\n  hardware ethernet 08:00:27:aa:bb:cc;\n  fixed-address 192.168.20.110;\n}", "Każda linia w środku kończy się średnikiem, nawiasy klamrowe muszą się domykać. `sudo dhcpd -t -cf /etc/dhcp/dhcpd.conf` sprawdza plik i podaje numer złej linii.", "`sudo systemctl restart isc-dhcp-server`, potem `systemctl status isc-dhcp-server` (ma być active, na zielono).", "Na Windows 11: `ipconfig /release`, `ipconfig /renew`, `ipconfig /all`. Ma być adres 192.168.20.110 i serwer DHCP 192.168.20.1. Na Linuksie wydane adresy zobaczysz w `cat /var/lib/dhcp/dhcpd.leases`."]],
+  ["W", "Linux jako ruter z NAT: klienci z lan2 (192.168.20.0/24) wychodzą do internetu przez serwer. Działa także po restarcie.", "ok. 15 min", ["Potrzebny układ z zadania V: enp0s3 to WAN (NAT VirtualBoxa, internet), enp0s8 to LAN 192.168.20.1/24.", "Włącz przekazywanie pakietów: `sudo nano /etc/sysctl.conf` i usuń # przed linią:", "PRE:net.ipv4.ip_forward=1", "`sudo sysctl -p` wczytuje zmianę od razu (wypisze tę linię). Sprawdzenie: `cat /proc/sys/net/ipv4/ip_forward` ma dać 1.", "Maskarada, czyli NAT: pakiety wychodzące przez kartę WAN dostają adres serwera.", "PRE:sudo iptables -t nat -A POSTROUTING -o enp0s3 -j MASQUERADE", "`-t nat` to tabela NAT, `-A POSTROUTING` dopisuje regułę na wyjściu, `-o enp0s3` to karta WAN, `-j MASQUERADE` podmienia adres. Podgląd: `sudo iptables -t nat -L -n -v`.", "Reguły iptables znikają po restarcie. Żeby zostały: `sudo apt install iptables-persistent` (na oba pytania odpowiedz Yes), a po każdej zmianie `sudo netfilter-persistent save`.", "Jeśli `sudo ufw status` pokazuje „active”, ufw domyślnie blokuje przekazywanie. W /etc/default/ufw ustaw `DEFAULT_FORWARD_POLICY=\"ACCEPT\"` i zrób `sudo ufw reload`.", "Test na Windows 11 w lan2 (brama 192.168.20.1 z DHCP albo wpisana ręcznie): `ping 8.8.8.8`, potem `tracert 8.8.8.8`. Pierwszy skok ma być 192.168.20.1."]],
+  ["X", "Linux: serwer FTP vsftpd. Użytkownik egzamin loguje się, może wysyłać pliki i jest zamknięty w swoim katalogu domowym. Anonimowy dostęp wyłączony.", "ok. 15 min", ["`sudo apt install vsftpd` (internet przez kartę NAT, jak w zadaniu O). Przed zmianami zrób kopię: `sudo cp /etc/vsftpd.conf /etc/vsftpd.conf.bak`.", "`sudo nano /etc/vsftpd.conf` i ustaw te linie (część jest zakomentowana, wtedy usuń #):", "PRE:anonymous_enable=NO\nlocal_enable=YES\nwrite_enable=YES\nchroot_local_user=YES\nallow_writeable_chroot=YES", "chroot_local_user zamyka użytkownika w jego katalogu domowym, żeby nie chodził po całym dysku. allow_writeable_chroot jest potrzebne, bo katalog domowy jest zapisywalny, a bez tego vsftpd odmówi logowania. Linii listen i listen_ipv6 nie ruszaj.", "`sudo systemctl restart vsftpd` i `systemctl status vsftpd`. Zapora, jeśli aktywna: `sudo ufw allow 20:21/tcp`.", "Test z Windows 11 w wierszu poleceń:", "PRE:ftp 192.168.10.20\n(login egzamin, hasło)\nls\nput C:\\Windows\\win.ini\nbye", "Wariant z dostępem anonimowym, gdy zadanie go wymaga: `anonymous_enable=YES`, `anon_root=/srv/ftp`. Do wysyłania przez anonima dochodzą `anon_upload_enable=YES` i `anon_mkdir_write_enable=YES`. Sam /srv/ftp musi zostać bez prawa zapisu (755), a pliki wysyła się do podkatalogu z prawami 777."]],
+  ["Y", "Linux: SSH na porcie 2222, logować może się tylko egzamin, root nie może. Logowanie z Windows 11 kluczem zamiast hasła.", "ok. 20 min", ["Najpierw zadanie O (SSH działa na porcie 22). Kopia: `sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak`.", "`sudo nano /etc/ssh/sshd_config`: usuń # przed Port i zmień numer, dopisz dwie linie:", "PRE:Port 2222\nPermitRootLogin no\nAllowUsers egzamin", "AllowUsers wpuszcza tylko wymienione konta (kilka oddzielasz spacją). DenyUsers działa odwrotnie. Wielkość liter ma znaczenie.", "`sudo sshd -t` sprawdza plik. W Ubuntu 22.10 i nowszych SSH startuje przez gniazdo (ssh.socket), więc po zmianie portu: `sudo systemctl daemon-reload`, potem `sudo systemctl restart ssh.socket ssh`. Sprawdź `sudo ss -tlnp | grep 2222`. Zapora: `sudo ufw allow 2222/tcp`.", "Na Windows 11 w PowerShell: `ssh -p 2222 egzamin@192.168.10.20`. Port podajesz małym -p.", "Klucz: na Windows 11 `ssh-keygen -t ed25519` (Enter na wszystkie pytania). Powstaje para w C:\\Users\\Ty\\.ssh: id_ed25519 (prywatny, zostaje u Ciebie) i id_ed25519.pub (publiczny, idzie na serwer).", "Wysłanie klucza publicznego do pliku authorized_keys na serwerze (jedna linia w PowerShell):", "PRE:type $env:USERPROFILE\\.ssh\\id_ed25519.pub | ssh -p 2222 egzamin@192.168.10.20 \"mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys\"", "Z Linuksa na Linuksa robi to jedno polecenie: `ssh-copy-id -p 2222 egzamin@192.168.10.20`. Kopiowanie plików przez SSH: `scp -P 2222 plik egzamin@192.168.10.20:~` (w scp port to duże -P).", "Test: `ssh -p 2222 egzamin@192.168.10.20` loguje bez pytania o hasło. Próba `ssh -p 2222 root@192.168.10.20` ma się nie udać."]],
+  ["Z", "Linux: Apache2 serwuje stronę z katalogu /srv/www, a stroną startową jest start.html zamiast index.html.", "ok. 15 min", ["Najpierw zadanie T (Apache zainstalowany i działa).", "PRE:sudo mkdir -p /srv/www\necho '<h1>Strona z /srv/www</h1>' | sudo tee /srv/www/start.html\nsudo chmod 755 /srv/www", "`sudo nano /etc/apache2/sites-available/000-default.conf`: wewnątrz <VirtualHost *:80> zmień DocumentRoot i dopisz DirectoryIndex:", "PRE:DocumentRoot /srv/www\nDirectoryIndex start.html", "Apache domyślnie nie wpuszcza do katalogów spoza /var/www. `sudo nano /etc/apache2/apache2.conf`: obok gotowego bloku dla /var/www/ dopisz taki sam dla nowego katalogu:", "PRE:<Directory /srv/www/>\n    Options Indexes FollowSymLinks\n    AllowOverride None\n    Require all granted\n</Directory>", "`sudo apachectl configtest` ma odpowiedzieć „Syntax OK”. Potem `sudo systemctl restart apache2`.", "Test: `curl localhost` wypisze kod z start.html, a na Windows 11 przeglądarka pod http://192.168.10.20 pokaże tę stronę. Bez bloku <Directory> dostaniesz błąd 403 Forbidden.", "Druga witryna: `sudo cp 000-default.conf strona2.conf` w katalogu sites-available, edytujesz ją, włączasz `sudo a2ensite strona2.conf` (wyłączasz `a2dissite`) i robisz `sudo systemctl reload apache2`."]],
+  ["AA", "Linux: serwer DNS bind9. Strefa firma.lan z rekordami serwer (A), www (CNAME) i strefa wsteczna dla 192.168.20.0/24 z PTR.", "ok. 30 min", ["Tego na egzaminie raczej nie będzie, ale DNS na Linuksie dobrze tłumaczy, jak działają strefy. Układ jak w zadaniu V: serwer 192.168.20.1 w lan2.", "`sudo apt install bind9 bind9-utils`. `sudo nano /etc/bind/named.conf.local` i dopisz obie strefy. Strefa wsteczna to adres sieci od tyłu z dopiskiem .in-addr.arpa:", "PRE:zone \"firma.lan\" {\n    type master;\n    file \"/etc/bind/db.firma.lan\";\n};\nzone \"20.168.192.in-addr.arpa\" {\n    type master;\n    file \"/etc/bind/db.192.168.20\";\n};", "Plik strefy do przodu zrób z gotowego wzoru: `sudo cp /etc/bind/db.local /etc/bind/db.firma.lan` i zmień go na:", "PRE:$TTL 604800\n@   IN SOA serwer.firma.lan. root.firma.lan. (\n        2 604800 86400 2419200 604800 )\n@       IN NS    serwer.firma.lan.\n@       IN A     192.168.20.1\nserwer  IN A     192.168.20.1\nwww     IN CNAME serwer", "Kropka na końcu pełnej nazwy (serwer.firma.lan.) jest obowiązkowa. Bez niej bind dokleja nazwę strefy i wychodzi serwer.firma.lan.firma.lan. Numer seryjny (tu 2) zwiększasz po każdej zmianie pliku.", "Strefa wsteczna: `sudo cp /etc/bind/db.firma.lan /etc/bind/db.192.168.20`, usuń linie A i CNAME, dopisz rekord PTR. 1 to ostatni oktet adresu serwera:", "PRE:@   IN NS   serwer.firma.lan.\n1   IN PTR  serwer.firma.lan.", "Sprawdzenie plików: `named-checkconf` (brak odpowiedzi znaczy, że jest dobrze), `named-checkzone firma.lan /etc/bind/db.firma.lan`, `named-checkzone 20.168.192.in-addr.arpa /etc/bind/db.192.168.20`. Potem `sudo systemctl restart bind9`.", "Test: `nslookup www.firma.lan 192.168.20.1` oraz `nslookup 192.168.20.1 192.168.20.1`. Na Windows 11 w lan2 z DNS 192.168.20.1 wystarczy `nslookup www.firma.lan`."]]
 ];
 // Treść w stylu arkusza CKE i to, co sprawdza egzaminator. Klucz = id zadania z LAB_TASKS.
 const LAB_CKE = {
@@ -1993,7 +2029,13 @@ const LAB_CKE = {
   R: ["Na serwerze z systemem Linux odczytaj parametry i zapisz je w tabeli 4 w arkuszu egzaminacyjnym: wersja jądra systemu, nazwa i wersja dystrybucji, model procesora i liczba rdzeni, ilość pamięci RAM, nazwa i pojemność dysku, nazwa interfejsu sieciowego, jego adres MAC i adres IP, stan SMART dysku. Przy każdym parametrze podaj polecenie, którego użyłeś.", ["każdy wiersz: parametr, polecenie, wynik", "wyniki zgodne z systemem, z jednostkami", "MAC z ip a (link/ether)", "SMART: wynik albo „brak danych”"]],
   T: ["Na serwerze z systemem Linux zainstaluj serwer WWW Apache2. Zastąp domyślną stronę plikiem index.html zawierającym tekst: Egzamin INF.02. Sprawdź działanie strony z przeglądarki na stacji roboczej, wpisując adres IP serwera. Wykonaj zrzut ekranu.", ["usługa apache2 działa i jest włączona", "/var/www/html/index.html z właściwym tekstem", "strona otwiera się z Windows 11", "zrzut ekranu z przeglądarki"]],
   U: ["Za pomocą programu nmap lub Zenmap przeskanuj sieć 192.168.10.0/24 i ustal adresy IP działających urządzeń. Następnie sprawdź, jakie porty TCP są otwarte na serwerze 192.168.10.1. Wyniki zapisz w tabeli: adres IP, otwarty port, nazwa usługi.", ["wszystkie działające hosty znalezione", "porty serwera odczytane poprawnie", "nazwy usług zgodne z numerami portów"]],
-  S: ["Na serwerze z systemem Linux utwórz grupę ksiegowosc oraz konta anna i piotr należące do tej grupy (grupa dodatkowa). Utwórz katalog /srv/ksiegowosc, którego grupą jest ksiegowosc. Członkowie grupy mają mieć pełne prawa do katalogu, pozostali użytkownicy brak praw. Pliki tworzone w katalogu mają automatycznie należeć do grupy ksiegowosc.", ["id anna i id piotr pokazują grupę ksiegowosc", "ls -ld: drwxrws--- root ksiegowosc", "plik utworzony przez annę ma grupę ksiegowosc", "inny użytkownik dostaje Brak dostępu"]]
+  S: ["Na serwerze z systemem Linux utwórz grupę ksiegowosc oraz konta anna i piotr należące do tej grupy (grupa dodatkowa). Utwórz katalog /srv/ksiegowosc, którego grupą jest ksiegowosc. Członkowie grupy mają mieć pełne prawa do katalogu, pozostali użytkownicy brak praw. Pliki tworzone w katalogu mają automatycznie należeć do grupy ksiegowosc.", ["id anna i id piotr pokazują grupę ksiegowosc", "ls -ld: drwxrws--- root ksiegowosc", "plik utworzony przez annę ma grupę ksiegowosc", "inny użytkownik dostaje Brak dostępu"]],
+  V: ["Na serwerze z systemem Linux skonfiguruj drugi interfejs sieciowy: adres 192.168.20.1/24. Zainstaluj i skonfiguruj serwer DHCP działający tylko na tym interfejsie:\n– pula adresów 192.168.20.100–192.168.20.150\n– brama domyślna i serwer DNS: 192.168.20.1\n– nazwa domeny: firma.lan\n– rezerwacja adresu 192.168.20.110 dla karty sieciowej stacji roboczej.\nSprawdź na stacji roboczej, że otrzymała zarezerwowany adres.", ["interfejs 192.168.20.1/24", "usługa isc-dhcp-server działa na właściwej karcie", "pula, brama i DNS zgodne z treścią", "stacja dostała 192.168.20.110"]],
+  W: ["Skonfiguruj serwer z systemem Linux jako ruter z translacją adresów (NAT) dla sieci 192.168.20.0/24. Interfejs enp0s3 prowadzi do internetu. Konfiguracja ma działać po ponownym uruchomieniu serwera. Sprawdź połączenie ze stacji roboczej poleceniem ping 8.8.8.8.", ["ip_forward włączone na stałe", "reguła MASQUERADE na karcie WAN", "reguły zapisane i obecne po restarcie", "stacja robocza pinguje adres w internecie"]],
+  X: ["Na serwerze z systemem Linux zainstaluj serwer FTP vsftpd. Skonfiguruj go tak, aby:\n– logowanie anonimowe było wyłączone,\n– użytkownik egzamin mógł się zalogować i przesyłać pliki,\n– użytkownik był ograniczony do swojego katalogu domowego.\nPrześlij plik ze stacji roboczej i wykonaj zrzut ekranu.", ["anonymous_enable=NO", "logowanie i zapis dla egzamin", "chroot do katalogu domowego", "plik przesłany ze stacji roboczej"]],
+  Y: ["Zmodyfikuj konfigurację serwera SSH na serwerze z systemem Linux:\n– usługa nasłuchuje na porcie 2222,\n– logowanie konta root jest zabronione,\n– zalogować może się wyłącznie użytkownik egzamin.\nNa stacji roboczej wygeneruj parę kluczy i skonfiguruj logowanie kluczem bez podawania hasła.", ["port 2222 nasłuchuje", "PermitRootLogin no", "AllowUsers egzamin", "logowanie kluczem bez hasła"]],
+  Z: ["Skonfiguruj serwer Apache2 na serwerze z systemem Linux tak, aby katalogiem witryny był /srv/www, a stroną domyślną plik start.html z tekstem: Strona z /srv/www. Sprawdź działanie strony w przeglądarce na stacji roboczej.", ["DocumentRoot /srv/www", "DirectoryIndex start.html", "dostęp do katalogu w apache2.conf, bez błędu 403", "strona widoczna na stacji roboczej"]],
+  AA: ["Na serwerze z systemem Linux zainstaluj i skonfiguruj serwer DNS bind9:\n– strefa wyszukiwania do przodu firma.lan z rekordem A serwer → 192.168.20.1 i aliasem www → serwer,\n– strefa wyszukiwania wstecznego dla sieci 192.168.20.0/24 z rekordem PTR dla 192.168.20.1.\nSprawdź działanie poleceniem nslookup.", ["strefy zadeklarowane w named.conf.local", "rekordy A, CNAME i PTR poprawne", "named-checkzone bez błędów", "nslookup zwraca właściwe odpowiedzi"]]
 };
 
 const CHEAT = [
@@ -2185,12 +2227,12 @@ function streak() {
 
 // ---------- nagrody: XP, poziomy, serie, konfetti ----------
 // XP liczone z postępów (nie zgubi się przy synchronizacji) + stats.x za bonusy (serie, gry)
-const XP_Q_OK = 10, XP_Q_BAD = 2, XP_LESSON = 50, XP_TICK = 25, XP_ARK = 120;
+const XP_Q_OK = 10, XP_Q_BAD = 2, XP_LESSON = 50, XP_TICK = 25, XP_ARK = 120, XP_CMD = 8;
 const LVL_NAMES = ["Świeżak w serwerowni", "Odkurzacz klawiatur", "Zaciskacz wtyków", "Pingownik", "Pan od kabelków", "Łowca adresów IP", "Pogromca masek", "Strażnik DHCP", "Zaklinacz DNS", "Szef OU", "Władca GPO", "Admin domeny", "Mistrz Linuksa", "Technik in spe", "Technik informatyk", "Legenda INF.02"];
 function xpTotal() {
   let x = stats.x || 0;
   for (const v of Object.values(stats.q)) x += v[0] * XP_Q_OK + v[1] * XP_Q_BAD;
-  for (const k of Object.keys(stats.lab)) x += k.startsWith("n-") ? XP_LESSON : k.startsWith("ark-") ? XP_ARK : XP_TICK;
+  for (const k of Object.keys(stats.lab)) x += k.startsWith("n-") ? XP_LESSON : k.startsWith("ark-") ? XP_ARK : k.startsWith("k-") ? XP_CMD : XP_TICK;
   return x;
 }
 const lvlNeed = n => 100 + 50 * (n - 1); // ile XP na przejście z poziomu n na n+1
@@ -6056,6 +6098,79 @@ function lessonText(id) {
   if (!(id in lessonTextCache)) { const L = LESSONS.find(l => l.id === id); lessonTextCache[id] = L ? (L.body + " " + (SLOWA[L.id] || []).flat().join(" ") + " " + (L.trap || "") + " " + (L.why || "")).replace(/<[^>]+>/g, " ").toLowerCase() : ""; }
   return lessonTextCache[id];
 }
+// Trening komend: zadanie z arkusza, wpisujesz polecenie z pamięci (komendy.js)
+const KOM = window.KOMENDY || [];
+const KOM_SYS = { win: ["Windows cmd", "C:\\>"], ps: ["PowerShell", "PS>"], lin: ["Linux", "$"] };
+let komSys = "all", komCur = null, komSeen = [];
+const komKnown = k => !!stats.lab["k-" + k[0]];
+function komNorm(t, sys) {
+  t = t.trim().replace(/\s+/g, " ").replace(/^(c:\\>|ps>|\$|#)\s*/i, "");
+  if (sys === "lin") t = t.replace(/^sudo /, "");
+  return sys === "lin" ? t : t.toLowerCase();
+}
+function komHtml() {
+  if (!KOM.length) return "";
+  return `<section class="nchap kom" id="nch-kom"><h2 class="nch">${ico("terminal")}Komendy<small id="kom-c"></small></h2>
+    <p class="muted">Na egzaminie praktycznym nikt nie podpowie polecenia. Czytasz zadanie, wpisujesz komendę z pamięci, Enter. Najpierw losują się te, których jeszcze nie umiesz. Pełna lista jest w słowniku poniżej i w Ściądze.</p>
+    <div class="kprog"><span class="track"><i id="kom-bar"></i></span><b id="kom-p"></b></div>
+    <div class="kfil" role="group" aria-label="System">${[["all", "Wszystkie"], ["win", "Windows cmd"], ["ps", "PowerShell"], ["lin", "Linux"]].map(([k, n]) => `<button type="button" data-k="${k}"${k === komSys ? ' class="on"' : ""}>${n}</button>`).join("")}</div>
+    <div class="card kcard" id="kom-card"></div></section>`;
+}
+function komStats(el) {
+  const pool = KOM.filter(k => komSys === "all" || k[1] === komSys), n = pool.filter(komKnown).length;
+  el.querySelector("#kom-c").textContent = `${KOM.filter(komKnown).length} z ${KOM.length}`;
+  el.querySelector("#kom-bar").style.width = (100 * n / pool.length) + "%";
+  el.querySelector("#kom-p").textContent = `${Math.round(100 * n / pool.length)}% · umiesz ${n} z ${pool.length}`;
+}
+function komNext(el) {
+  const pool = KOM.filter(k => komSys === "all" || k[1] === komSys);
+  let cand = pool.filter(k => !komKnown(k) && !komSeen.includes(k[0]));
+  if (!cand.length) cand = pool.filter(k => !komSeen.includes(k[0]));
+  if (!cand.length) { komSeen = []; cand = pool; }
+  komCur = cand[Math.floor(Math.random() * cand.length)];
+  komSeen.push(komCur[0]); if (komSeen.length > Math.min(30, pool.length - 1)) komSeen.shift();
+  const [id, sys, task] = komCur, card = el.querySelector("#kom-card");
+  card.className = "card kcard";
+  card.innerHTML = `<div class="khead"><span class="ksys ks-${sys}">${KOM_SYS[sys][0]}</span>${komKnown(komCur) ? `<span class="kok">${ico("check")}umiesz</span>` : ""}</div>
+    <p class="ktask">${esc(task)}</p>
+    <form class="kin" autocomplete="off"><span class="kpr">${esc(KOM_SYS[sys][1])}</span><input id="kom-in" spellcheck="false" autocapitalize="off" aria-label="Wpisz polecenie"></form>
+    <div class="kres" id="kom-res" hidden></div>
+    <div class="row-btns"><button type="button" class="primary" id="kom-chk">Sprawdź</button><button type="button" id="kom-show">Pokaż odpowiedź</button><button type="button" id="kom-skip">Następna</button></div>`;
+  const inp = card.querySelector("#kom-in");
+  card.querySelector("form").onsubmit = e => { e.preventDefault(); card.dataset.done ? komNext(el) : komCheck(el, false); };
+  card.querySelector("#kom-chk").onclick = () => card.dataset.done ? komNext(el) : komCheck(el, false);
+  card.querySelector("#kom-show").onclick = () => komCheck(el, true);
+  card.querySelector("#kom-skip").onclick = () => komNext(el);
+  delete card.dataset.done;
+  if (el.dataset.komFocus) inp.focus({ preventScroll: true });
+}
+function komCheck(el, reveal) {
+  const [id, sys, , ans, why] = komCur, card = el.querySelector("#kom-card"), v = card.querySelector("#kom-in").value;
+  if (!reveal && !v.trim()) return;
+  const ok = !reveal && ans.some(a => komNorm(a, sys) === komNorm(v, sys));
+  card.dataset.done = 1;
+  card.classList.add(ok ? "good" : "bad");
+  const res = card.querySelector("#kom-res");
+  res.hidden = false;
+  res.innerHTML = `<div><b>${ok ? "Dobrze." : reveal ? "Odpowiedź:" : "Nie tak. Poprawnie:"}</b> <code>${esc(ans[0])}</code></div>${ans.length > 1 ? `<small>Też zaliczy: ${ans.slice(1, 4).map(a => `<code>${esc(a)}</code>`).join(" ")}</small>` : ""}${why ? `<span>${esc(why)}</span>` : ""}`;
+  card.querySelector("#kom-chk").textContent = "Dalej";
+  card.querySelector("#kom-show").hidden = true;
+  card.querySelector("#kom-skip").hidden = true;
+  if (ok && !komKnown(komCur)) { stats.lab["k-" + id] = today(); scheduleSave(); gained(XP_CMD); renderStats(); }
+  else if (!ok && komKnown(komCur)) { delete stats.lab["k-" + id]; scheduleSave(); renderStats(); }
+  komStats(el);
+  card.querySelector("#kom-chk").focus({ preventScroll: true });
+}
+function komInit(el) {
+  if (!KOM.length) return;
+  el.querySelectorAll(".kfil button").forEach(b => b.onclick = () => {
+    komSys = b.dataset.k; komSeen = [];
+    el.querySelectorAll(".kfil button").forEach(x => x.classList.toggle("on", x === b));
+    komStats(el); el.dataset.komFocus = 1; komNext(el);
+  });
+  el.querySelector("#kom-card").addEventListener("focusin", () => el.dataset.komFocus = 1, { once: true });
+  komStats(el); komNext(el);
+}
 // słownik „Co to znaczy?”: słowniczki wszystkich lekcji (z linkiem do lekcji) plus hasła z pytań CKE (slownik.js)
 function glossaryHtml() {
   const seen = new Set(), items = [];
@@ -6081,13 +6196,15 @@ function renderNauka() {
     el.innerHTML = `<div class="nhero card">
         <div><h2>Nauka</h2><p>Cały materiał z „Co umieć” w ${LESSONS.length} krótkich lekcjach. Każda ma: po co to na egzaminie, wyjaśnienie, zdjęcia, animację do poklikania, pułapki z testu i 4 pytania na koniec.</p>
         <div class="nprog"><div class="nprog-top"><b>${read} z ${LESSONS.length} lekcji</b><span><b>${Math.round(100 * read / LESSONS.length)}%</b> · zostało ${LESSONS.length - read}</span></div><span class="track"><i style="width:${100 * read / LESSONS.length}%"></i></span></div></div>
-        ${nxt ? `<a class="btn primary ncont" href="#nauka/${nxt.id}">${read ? "Kontynuuj" : "Zacznij"}: ${esc(nxt.t)} →</a>` : `<p><b>Wszystko przeczytane.</b> Teraz quiz i lab.</p>`}
+        <div class="nhero-btns">${nxt ? `<a class="btn primary ncont" href="#nauka/${nxt.id}">${read ? "Kontynuuj" : "Zacznij"}: ${esc(nxt.t)} →</a>` : `<p><b>Wszystko przeczytane.</b> Teraz quiz i lab.</p>`}${KOM.length ? `<a class="btn" href="#" data-jumpk="kom">${ico("terminal")}Ćwicz komendy</a>` : ""}</div>
       </div>
       <input type="search" class="nsearch" id="nsearch" placeholder="Szukaj lekcji, np. DHCP, RAID, chmod…" aria-label="Szukaj lekcji">
-      <nav class="nchips">${NAUKA.map((ch, i) => { const r = ch[2].filter(l => stats.lab["n-" + l.id]).length; return `<a href="#" data-ch="${i}">${esc(ch[0])} <small>${r}/${ch[2].length}</small></a>`; }).join("")}<a href="#" data-ch="slow" class="gchipl">${ico("circle-help")}Co to znaczy?</a></nav>` +
+      <nav class="nchips">${NAUKA.map((ch, i) => { const r = ch[2].filter(l => stats.lab["n-" + l.id]).length; return `<a href="#" data-ch="${i}">${esc(ch[0])} <small>${r}/${ch[2].length}</small></a>`; }).join("")}<a href="#" data-ch="kom" class="gchipl">${ico("terminal")}Komendy</a><a href="#" data-ch="slow" class="gchipl">${ico("circle-help")}Co to znaczy?</a></nav>` +
       NAUKA.map((ch, i) => { const r = ch[2].filter(l => stats.lab["n-" + l.id]).length; return `<section class="nchap" id="nch-${i}"><h2 class="nch">${ico(ch[1])}${esc(ch[0])}<small>${r} z ${ch[2].length}</small></h2><div class="nlist">${ch[2].map(card).join("")}</div></section>`; }).join("") +
-      `<p class="nempty muted" hidden>Nic nie pasuje. Spróbuj innego słowa.</p>` + glossaryHtml();
+      `<p class="nempty muted" hidden>Nic nie pasuje. Spróbuj innego słowa.</p>` + komHtml() + glossaryHtml();
     el.querySelectorAll(".nchips a").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.getElementById("nch-" + a.dataset.ch).scrollIntoView({ behavior: "smooth", block: "start" }); }));
+    komInit(el);
+    el.querySelectorAll("[data-jumpk]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.getElementById("nch-kom").scrollIntoView({ behavior: "smooth", block: "start" }); }));
     const gs = el.querySelector("#gsearch");
     gs.addEventListener("input", () => {
       const v = gs.value.trim().toLowerCase(); let n = 0;
@@ -6099,7 +6216,7 @@ function renderNauka() {
     el.querySelector("#nsearch").addEventListener("input", e => {
       const v = e.target.value.trim().toLowerCase();
       let any = false;
-      el.querySelectorAll(".nchap:not(.gloss)").forEach(s => {
+      el.querySelectorAll(".nchap:not(.gloss):not(.kom)").forEach(s => {
         let n = 0;
         s.querySelectorAll(".nitem").forEach(a => { const ok = !v || a.dataset.s.includes(v) || lessonText(a.getAttribute("href").split("/")[1]).includes(v); a.hidden = !ok; if (ok) n++; });
         s.hidden = !n; if (n) any = true;
