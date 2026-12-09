@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trening INF.02</title>
+<title>INF.02 Master</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%232f8f55%22/%3E%3Cg%20color%3D%22%23ffffff%22%20transform%3D%22translate%282.4%202.4%29%20scale%28.8%29%22%3E%3Cpath%20d%3D%22M5%204.5h14a1.5%201.5%200%200%201%201.5%201.5v9a1.5%201.5%200%200%201-1.5%201.5h-4v3h-6v-3H5A1.5%201.5%200%200%201%203.5%2015V6A1.5%201.5%200%200%201%205%204.5z%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3Crect%20x%3D%226.10%22%20y%3D%227%22%20width%3D%220.9%22%20height%3D%224.5%22%20rx%3D%22.45%22%20fill%3D%22currentColor%22/%3E%3Crect%20x%3D%227.75%22%20y%3D%227%22%20width%3D%220.9%22%20height%3D%224.5%22%20rx%3D%22.45%22%20fill%3D%22currentColor%22/%3E%3Crect%20x%3D%229.40%22%20y%3D%227%22%20width%3D%220.9%22%20height%3D%224.5%22%20rx%3D%22.45%22%20fill%3D%22currentColor%22/%3E%3Crect%20x%3D%2211.05%22%20y%3D%227%22%20width%3D%220.9%22%20height%3D%224.5%22%20rx%3D%22.45%22%20fill%3D%22currentColor%22/%3E%3Crect%20x%3D%2212.70%22%20y%3D%227%22%20width%3D%220.9%22%20height%3D%224.5%22%20rx%3D%22.45%22%20fill%3D%22currentColor%22/%3E%3Crect%20x%3D%2214.35%22%20y%3D%227%22%20width%3D%220.9%22%20height%3D%224.5%22%20rx%3D%22.45%22%20fill%3D%22currentColor%22/%3E%3Crect%20x%3D%2216.00%22%20y%3D%227%22%20width%3D%220.9%22%20height%3D%224.5%22%20rx%3D%22.45%22%20fill%3D%22currentColor%22/%3E%3Crect%20x%3D%2217.65%22%20y%3D%227%22%20width%3D%220.9%22%20height%3D%224.5%22%20rx%3D%22.45%22%20fill%3D%22currentColor%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#2f8f55">
 <script>try { const t = localStorage.getItem("inf02-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,8 +61,9 @@ section > p, section > ol, section > ul { max-width: 70ch; }
 .bar-top { position: sticky; top: 0; z-index: 5; margin-bottom: 30px; background: var(--paper); border-bottom: 1px solid var(--line); }
 .bar-in { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 10px max(20px, env(safe-area-inset-right, 0px)) 10px max(20px, env(safe-area-inset-left, 0px)); }
 .brand { display: inline-flex; align-items: center; gap: 9px; font: 900 20px var(--f-head); letter-spacing: -0.01em; white-space: nowrap; color: var(--ink); text-decoration: none; }
-.brand i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: var(--accent-ink); }
-.brand i .ic { width: 19px; height: 19px; }
+.brand i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(145deg, var(--accent), var(--accent-deep)); color: #fff; box-shadow: 0 2px 0 color-mix(in srgb, var(--accent-deep) 70%, #000), inset 0 1px 0 rgba(255,255,255,.25); }
+.brand i .ic { width: 22px; height: 22px; stroke: none; }
+.brand > span b { color: var(--accent); font-weight: 900; }
 nav { position: relative; display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 4px 0; }
 nav::-webkit-scrollbar { display: none; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
@@ -123,6 +126,31 @@ select { font: 700 16px var(--f-body); padding: 9px 12px; min-height: 46px; bord
 .pfold > summary .ic { transition: transform .2s; }
 .pfold[open] > summary .ic { transform: rotate(90deg); }
 .pfold[open] { display: grid; gap: inherit; }
+.labhero { display: flex; align-items: center; gap: 22px; padding: 20px 24px; margin: 0 0 8px; }
+.ring { position: relative; flex: none; width: 116px; height: 116px; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 12; }
+.ring .rbg { stroke: var(--line); }
+.ring .rfg { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .6s cubic-bezier(.16, 1, .3, 1); }
+.ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 900 30px/1 var(--f-head); }
+.ring b small { font-size: 16px; color: var(--muted); }
+.labhero-t h2 { margin: 0 0 6px; }
+.labhero-t p { margin: 0 0 4px; }
+@media (max-width: 520px) { .labhero { gap: 14px; padding: 16px; } .ring { width: 88px; height: 88px; } .ring b { font-size: 22px; } }
+.nprog-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 15px; }
+.nprog-top span { color: var(--muted); font-weight: 700; }
+.nprog-top span b { color: var(--accent); font-size: 18px; }
+.gloss .gtop { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.gloss .gtop .nsearch { margin: 0; flex: 1; min-width: 0; }
+.gloss .gtop #gcount { white-space: nowrap; }
+.gl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 760px) { .gl { grid-template-columns: 1fr; } }
+.gl > div { padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); }
+.gl dt { font: 800 16px var(--f-head); margin: 0 0 4px; }
+.gl dd { margin: 0; font-size: 15px; line-height: 1.5; }
+.gl dd a { display: inline-block; margin-top: 4px; font-size: 13px; }
+.nchips .gchipl { display: inline-flex; align-items: center; gap: 6px; }
+.nchips .gchipl .ic { width: 16px; height: 16px; }
 /* przegląd */
 .hero { display: grid; grid-template-columns: 1fr minmax(320px, 420px); gap: 20px; align-items: stretch; }
 .when { padding: 22px 24px; display: grid; gap: 14px; align-content: start; }
@@ -141,15 +169,15 @@ select { font: 700 16px var(--f-body); padding: 9px 12px; min-height: 46px; bord
 .cd.past b .ic { width: 24px; height: 24px; color: var(--accent); }
 .when .warn { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--c-sprzet) 14%, var(--paper)); font-size: 14px; font-weight: 600; }
 .when .warn .ic { flex: none; width: 18px; height: 18px; color: var(--c-sprzet); margin-top: 1px; }
-.est { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 12px; }
+.est { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 12px; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--line); }
 .est > span:first-child { font-weight: 800; }
-.est > b { font: 900 28px/1 var(--f-head); }
+.est > b { font: 900 26px/1 var(--f-head); white-space: nowrap; }
 .est > b small { font-size: 16px; color: var(--muted); }
 .est.good > b { color: var(--accent); } .est.mid > b { color: var(--c-sprzet); } .est.low > b { color: var(--bad); }
 .estbar { grid-column: 1 / -1; position: relative; height: 10px; border-radius: 6px; background: var(--line); overflow: visible; }
 .estbar i { display: block; height: 100%; border-radius: 6px; background: var(--accent); }
 .est.mid .estbar i { background: var(--c-sprzet); } .est.low .estbar i { background: var(--bad); }
-.estbar em { position: absolute; top: -3px; width: 2px; height: 16px; background: var(--ink); opacity: .45; }
+.estbar em { position: absolute; top: -3px; width: 2px; height: 16px; margin-left: -1px; border-radius: 1px; background: var(--ink); opacity: .4; }
 .est .small { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
 .today { padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
 .today #weak { margin-top: auto; }
@@ -501,8 +529,8 @@ section.in, .qcard.in .qtext, .qcard.in .ans, .expl, .score { animation: fade .2
 .nhero h2 { margin-top: 0; }
 .nhero p { margin: 0 0 12px; max-width: 64ch; }
 @media (max-width: 720px) { .nhero { grid-template-columns: 1fr; } }
-.nprog { display: flex; align-items: center; gap: 12px; font-size: 14px; }
-.nprog .track { flex: 1; max-width: 360px; height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.nprog { display: grid; gap: 8px; font-size: 14px; max-width: 480px; }
+.nprog .track { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
 .nprog .track i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
 a.btn.primary, .ncont { background: var(--accent); border-color: var(--accent-deep, var(--accent)); color: var(--accent-ink); }
 .ncont { white-space: normal; text-align: left; }
@@ -971,6 +999,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
 <symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M16 9a5 5 0 0 1 0 6" /><path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol>
 <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M22 9l-6 6" /><path d="M16 9l6 6" /></symbol>
 <symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol>
+<symbol id="i-logo" viewBox="0 0 24 24"><path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-4v3h-6v-3H5A1.5 1.5 0 0 1 3.5 15V6A1.5 1.5 0 0 1 5 4.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="6.10" y="7" width="0.9" height="4.5" rx=".45" fill="currentColor"/><rect x="7.75" y="7" width="0.9" height="4.5" rx=".45" fill="currentColor"/><rect x="9.40" y="7" width="0.9" height="4.5" rx=".45" fill="currentColor"/><rect x="11.05" y="7" width="0.9" height="4.5" rx=".45" fill="currentColor"/><rect x="12.70" y="7" width="0.9" height="4.5" rx=".45" fill="currentColor"/><rect x="14.35" y="7" width="0.9" height="4.5" rx=".45" fill="currentColor"/><rect x="16.00" y="7" width="0.9" height="4.5" rx=".45" fill="currentColor"/><rect x="17.65" y="7" width="0.9" height="4.5" rx=".45" fill="currentColor"/></symbol>
 <symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
 <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
@@ -1009,7 +1038,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
 
 <div id="login">
   <form class="card login-card" id="login-form" autocomplete="on">
-    <span class="brand"><i><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i>Trening INF.02</span>
+    <span class="brand"><i class="logo"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></i><span>INF.02 <b>Master</b></span></span>
     <label for="login-pw">Hasło</label>
     <input type="password" id="login-pw" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
     <p class="login-err" id="login-err" role="alert"></p>
@@ -1018,7 +1047,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
   </form>
 </div>
 <div class="bar-top"><div class="bar-in">
-    <a class="brand" href="#przeglad"><i><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i><span>Trening INF.02</span></a>
+    <a class="brand" href="#przeglad" aria-label="INF.02 Master, przegląd"><i class="logo"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></i><span>INF.02 <b>Master</b></span></a>
     <nav aria-label="Sekcje">
       <span class="pill" aria-hidden="true"></span>
       <a href="#przeglad" data-tab="przeglad"><svg class="ic" aria-hidden="true"><use href="#i-layout-dashboard"/></svg>Przegląd</a>
@@ -1255,6 +1284,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
 
   <!-- LAB -->
   <section id="tab-lab" hidden>
+    <div class="card labhero" id="labhero"></div>
     <h2>Postaw lab</h2>
     <p>Trzy maszyny, ok. 10 GB RAM, 2 godziny.</p>
     <div class="counter" id="setup-count"></div>
@@ -1272,6 +1302,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
 <script src="arkusze/pisemne.js"></script>
 <script src="arkusze/wyjasnienia.js"></script>
 <script src="arkusze/sesje.js"></script>
+<script src="slownik.js"></script>
 <script>
 // [id, dział, pytanie, [POPRAWNA, zła, zła, zła], wyjaśnienie]. Id nie zmieniać: po nich zapisują się postępy.
 const CATS = { sprzet: "Sprzęt", windows: "Windows", linux: "Linux", sieci: "Sieci", serwer: "Serwery", bezp: "Bezpieczeństwo i BHP", podstawy: "Liczby, bramki, elektronika", dyski: "Dyski, RAID, kopie" };
@@ -2328,6 +2359,7 @@ function renderStats() {
 
   const left = daysLeft(), dzis = stats.d[today()] || 0, st = streak();
   document.getElementById("ov-when").innerHTML = whenHtml(left);
+  labRing();
   document.getElementById("ov-today").innerHTML = `${Math.min(dzis, 999)}<small> z ${GOAL}</small>`;
   document.getElementById("ov-today-bar").style.width = Math.min(100, 100 * dzis / GOAL) + "%";
   document.getElementById("ov-streak").textContent = `${st} ${dni(st)}`;
@@ -2617,6 +2649,16 @@ function renderLab() {
   const total = () => { document.getElementById("lab-count").textContent = `Zrobione: ${LAB_TASKS.filter(t => stats.lab[t[0]]).length} z ${LAB_TASKS.length}`; };
   total();
   box.onchange = total;
+}
+
+// koło z procentem zrobionego labu (przygotowanie i ćwiczenia), przeliczane przy każdym odhaczeniu
+function labRing() {
+  const el = document.getElementById("labhero"); if (!el) return;
+  const all = LAB_SETUP.concat(LAB_TASKS), done = all.filter(t => stats.lab[t[0]]).length, pct = Math.round(100 * done / all.length);
+  const ex = LAB_TASKS.filter(t => !stats.lab[t[0]]).length, R = 52, C = 2 * Math.PI * R;
+  el.innerHTML = `<div class="ring" role="img" aria-label="Lab zrobiony w ${pct}%"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" class="rbg"/><circle cx="60" cy="60" r="${R}" class="rfg" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - done / all.length)).toFixed(1)}"/></svg><b><span>${pct}<small>%</small></span></b></div>
+    <div class="labhero-t"><h2>Twój lab</h2><p><b>${done} z ${all.length}</b> zrobione. ${ex ? `Zostało <b>${ex}</b> ${ex === 1 ? "ćwiczenie" : ex < 5 ? "ćwiczenia" : "ćwiczeń"} jak na egzaminie.` : "Wszystkie ćwiczenia zrobione. Teraz arkusze na czas."}</p>
+    <p class="muted small">Odhaczaj zadanie dopiero wtedy, gdy zrobisz je bez podglądania.</p></div>`;
 }
 
 function renderUmiec() {
@@ -6013,6 +6055,20 @@ function lessonText(id) {
   if (!(id in lessonTextCache)) { const L = LESSONS.find(l => l.id === id); lessonTextCache[id] = L ? (L.body + " " + (SLOWA[L.id] || []).flat().join(" ") + " " + (L.trap || "") + " " + (L.why || "")).replace(/<[^>]+>/g, " ").toLowerCase() : ""; }
   return lessonTextCache[id];
 }
+// słownik „Co to znaczy?”: słowniczki wszystkich lekcji (z linkiem do lekcji) plus hasła z pytań CKE (slownik.js)
+function glossaryHtml() {
+  const seen = new Set(), items = [];
+  const add = (t, d, lid) => { const k = t.toLowerCase().trim(); if (seen.has(k)) return; seen.add(k); items.push({ t, d, lid }); };
+  (window.SLOWNIK || []).forEach(([t, d]) => add(t, d, null));
+  Object.entries(SLOWA).forEach(([lid, arr]) => arr.forEach(([t, d]) => add(t, d, lid)));
+  items.sort((a, b) => a.t.localeCompare(b.t, "pl", { sensitivity: "base" }));
+  const title = id => (LESSONS.find(l => l.id === id) || {}).t || "";
+  return `<section class="nchap gloss" id="nch-slow"><h2 class="nch">${ico("circle-help")}Co to znaczy?<small>${items.length} haseł</small></h2>
+    <p class="muted">Słowa i skróty z lekcji i z pytań CKE, wytłumaczone po ludzku. Wpisz, czego nie rozumiesz.</p>
+    <div class="gtop"><input type="search" class="nsearch" id="gsearch" placeholder="Np. NAT, VLAN, umask, keystone…" aria-label="Szukaj w słowniku"><span id="gcount" class="muted"></span></div>
+    <div class="gl">${items.map(x => `<div data-t="${esc(" " + x.t.toLowerCase().replace(/[^0-9a-ząćęłńóśźż]+/g, " "))}" data-d="${esc(" " + x.d.toLowerCase().replace(/[^0-9a-ząćęłńóśźż]+/g, " "))}"><dt>${esc(x.t)}</dt><dd>${esc(x.d)}${x.lid ? ` <a href="#nauka/${x.lid}">Lekcja: ${esc(title(x.lid))}</a>` : ""}</dd></div>`).join("")}</div>
+    <p class="gempty muted" hidden>Nie ma takiego hasła. Spróbuj krótszego słowa albo skrótu.</p></section>`;
+}
 function renderNauka() {
   const el = document.getElementById("nauka-view");
   const id = location.hash.split("/")[1];
@@ -6023,18 +6079,26 @@ function renderNauka() {
     const card = l => `<a class="card nitem${stats.lab["n-" + l.id] ? " done" : ""}" href="#nauka/${l.id}" data-s="${esc((l.t + " " + (l.d || "")).toLowerCase())}"><span class="nt">${stats.lab["n-" + l.id] ? `<span class="nok">${ico("check")}</span>` : ""}${esc(l.t)}</span><span class="nd">${esc(l.d || "")}</span><span class="nm">${l.w ? `<span>${ico("zap")}${l.w2 ? "2 animacje" : "animacja"}</span>` : ""}${(l.img || []).length ? `<span>${ico("image")}${l.img.length} zdj.</span>` : ""}</span></a>`;
     el.innerHTML = `<div class="nhero card">
         <div><h2>Nauka</h2><p>Cały materiał z „Co umieć” w ${LESSONS.length} krótkich lekcjach. Każda ma: po co to na egzaminie, wyjaśnienie, zdjęcia, animację do poklikania, pułapki z testu i 4 pytania na koniec.</p>
-        <div class="nprog"><span class="track"><i style="width:${100 * read / LESSONS.length}%"></i></span><b>${read} z ${LESSONS.length} przeczytanych</b></div></div>
+        <div class="nprog"><div class="nprog-top"><b>${read} z ${LESSONS.length} lekcji</b><span><b>${Math.round(100 * read / LESSONS.length)}%</b> · zostało ${LESSONS.length - read}</span></div><span class="track"><i style="width:${100 * read / LESSONS.length}%"></i></span></div></div>
         ${nxt ? `<a class="btn primary ncont" href="#nauka/${nxt.id}">${read ? "Kontynuuj" : "Zacznij"}: ${esc(nxt.t)} →</a>` : `<p><b>Wszystko przeczytane.</b> Teraz quiz i lab.</p>`}
       </div>
       <input type="search" class="nsearch" id="nsearch" placeholder="Szukaj lekcji, np. DHCP, RAID, chmod…" aria-label="Szukaj lekcji">
-      <nav class="nchips">${NAUKA.map((ch, i) => { const r = ch[2].filter(l => stats.lab["n-" + l.id]).length; return `<a href="#" data-ch="${i}">${esc(ch[0])} <small>${r}/${ch[2].length}</small></a>`; }).join("")}</nav>` +
+      <nav class="nchips">${NAUKA.map((ch, i) => { const r = ch[2].filter(l => stats.lab["n-" + l.id]).length; return `<a href="#" data-ch="${i}">${esc(ch[0])} <small>${r}/${ch[2].length}</small></a>`; }).join("")}<a href="#" data-ch="slow" class="gchipl">${ico("circle-help")}Co to znaczy?</a></nav>` +
       NAUKA.map((ch, i) => { const r = ch[2].filter(l => stats.lab["n-" + l.id]).length; return `<section class="nchap" id="nch-${i}"><h2 class="nch">${ico(ch[1])}${esc(ch[0])}<small>${r} z ${ch[2].length}</small></h2><div class="nlist">${ch[2].map(card).join("")}</div></section>`; }).join("") +
-      `<p class="nempty muted" hidden>Nic nie pasuje. Spróbuj innego słowa.</p>`;
+      `<p class="nempty muted" hidden>Nic nie pasuje. Spróbuj innego słowa.</p>` + glossaryHtml();
     el.querySelectorAll(".nchips a").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.getElementById("nch-" + a.dataset.ch).scrollIntoView({ behavior: "smooth", block: "start" }); }));
+    const gs = el.querySelector("#gsearch");
+    gs.addEventListener("input", () => {
+      const v = gs.value.trim().toLowerCase(); let n = 0;
+      // najpierw hasła, w których szukane słowo jest w nazwie; w opisach tylko od początku słowa (żeby „nat” nie łapało „donationware”)
+      el.querySelectorAll(".gl > div").forEach(d => { const inT = v && d.dataset.t.includes(" " + v), ok = !v || inT || d.dataset.d.includes(" " + v); d.hidden = !ok; d.style.order = v && !inT ? 1 : ""; if (ok) n++; });
+      el.querySelector("#gcount").textContent = v ? `${n} ${n === 1 ? "hasło" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "hasła" : "haseł"}` : "";
+      el.querySelector(".gempty").hidden = n > 0;
+    });
     el.querySelector("#nsearch").addEventListener("input", e => {
       const v = e.target.value.trim().toLowerCase();
       let any = false;
-      el.querySelectorAll(".nchap").forEach(s => {
+      el.querySelectorAll(".nchap:not(.gloss)").forEach(s => {
         let n = 0;
         s.querySelectorAll(".nitem").forEach(a => { const ok = !v || a.dataset.s.includes(v) || lessonText(a.getAttribute("href").split("/")[1]).includes(v); a.hidden = !ok; if (ok) n++; });
         s.hidden = !n; if (n) any = true;
