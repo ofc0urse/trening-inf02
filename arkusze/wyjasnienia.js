@@ -925,5 +925,18 @@ window.CKE_W = {
   2310: "Najnowszy i zalecany standard zabezpieczeń Wi-Fi to WPA3, a WPA2 jest wciąż dopuszczalne. TKIP i RC4 są przestarzałe i łatwe do złamania. PSK to tylko sposób uwierzytelniania wspólnym kluczem.",
   2311: "Plugins (wtyczki) to dodatki, które pozwalają przeglądarce obsłużyć inne typy treści, np. dawniej Flash albo Javę. Dziś przeglądarki wbudowały większość tych funkcji.",
   2312: "route print pokazuje tablicę routingu Windows: sieć docelową, maskę, bramę, interfejs i metrykę. Ten sam wynik daje netstat -r.",
-  2313: "To zaciskarka do wtyków modularnych RJ45 (8P8C) i RJ11. Służy do kabli skrętkowych, np. U/UTP. Złącza do kabli koncentrycznych i światłowodów zakłada się innymi narzędziami."
+  2313: "To zaciskarka do wtyków modularnych RJ45 (8P8C) i RJ11. Służy do kabli skrętkowych, np. U/UTP. Złącza do kabli koncentrycznych i światłowodów zakłada się innymi narzędziami.",
+  // próbny test INF.02
+  2314: "Ctrl dodaje do zaznaczenia pojedyncze pliki w dowolnych miejscach listy. Shift zaznacza cały ciągły zakres od pierwszego do klikniętego pliku.",
+  2315: "Potrzebny jest przewód z wtykiem DisplayPort po jednej stronie i HDMI po drugiej. SATA i eSATA to dyski, USB A–B to np. drukarka, a D-SUB to analogowy VGA.",
+  2316: "Oprogramowanie, które samo się powiela, to wirusy i robaki. Przed nimi chroni program antywirusowy. Program szpiegowski (spyware) to zagrożenie, nie ochrona.",
+  2317: "RAID 1 (lustro) zapisuje te same dane na dwóch dyskach. Awaria jednego dysku nie zatrzymuje serwera, a odczyt może iść z obu dysków naraz, więc jest szybszy. Kopia zapasowa i punkt przywracania nie przyspieszają pracy.",
+  2318: "Na śledziu są gniazdo RJ45 do skrętki i okrągłe złącze BNC do kabla koncentrycznego. To stara karta sieciowa Ethernet na złącze ISA.",
+  2319: "ipconfig /renew prosi serwer DHCP o adres od nowa. /release oddaje adres, /flushdns czyści pamięć podręczną DNS, a /displaydns ją pokazuje.",
+  2320: "Defragmentacja układa kawałki każdego pliku obok siebie, więc głowica dysku HDD mniej skacze i odczyt jest szybszy. Fragmentacja to sam problem, a nie jego rozwiązanie.",
+  2321: "Bandwidth control ogranicza prędkość na wybranym porcie. Port Mirroring kopiuje ruch z jednego portu na drugi do podsłuchu, a Link aggregation łączy kilka portów w jedno szybsze łącze.",
+  2322: "W Linuksie o tym, czy plik da się uruchomić, decyduje prawo x, a nie rozszerzenie. Po chmod +x wykonaj.txt skrypt uruchomisz poleceniem ./wykonaj.txt.",
+  2323: "chkdsk sprawdza system plików, a z przełącznikiem /f naprawia znalezione błędy. Zmianę systemu plików robi convert, defragmentację defrag, a formatowanie format.",
+  2324: "DoS (Denial of Service) ma przeciążyć usługę albo urządzenie, żeby przestało działać. Smurf to jedna konkretna odmiana DoS, a pytanie dotyczy całej klasy ataków. Spoofing to podszywanie się, a zero-day to wykorzystanie nieznanej jeszcze luki.",
+  2325: "S-STP (dziś S/FTP): S na początku to wspólny ekran z siatki na cały kabel, a STP oznacza, że każda para ma własny ekran. UTP nie ma ekranu, a FTP ma tylko wspólną folię na cały kabel."
 };
