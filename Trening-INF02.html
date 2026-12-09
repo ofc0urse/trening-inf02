@@ -107,13 +107,34 @@ select { font: 700 16px var(--f-body); padding: 9px 12px; min-height: 46px; bord
 
 /* przegląd */
 .hero { display: grid; grid-template-columns: 1fr minmax(320px, 420px); gap: 20px; align-items: stretch; }
-.when { padding: 26px 28px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.when { padding: 22px 24px; display: grid; gap: 14px; align-content: start; }
 .when .lbl { font: 800 15px var(--f-head); color: var(--muted); display: inline-flex; gap: 7px; align-items: center; }
 .when .lbl .ic { color: var(--accent); }
-.when .dates { color: var(--muted); font-weight: 700; }
-.when .dates a, .nw { font-weight: 800; white-space: nowrap; }
+.when a, .nw { font-weight: 800; white-space: nowrap; }
 .nw { font-weight: inherit; }
-.today { padding: 22px 24px; display: grid; gap: 14px; align-content: start; }
+.cds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cd { display: grid; gap: 2px; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 10%, var(--paper)); border: 2px solid color-mix(in srgb, var(--accent) 30%, var(--line)); }
+.cd .k { font: 800 14px var(--f-head); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.cd b { font: 900 clamp(34px, 5vw, 48px)/1.05 var(--f-head); color: var(--ink); display: flex; align-items: baseline; gap: 6px; }
+.cd b small { font-size: 18px; color: var(--muted); font-weight: 800; }
+.cd .d { color: var(--muted); font-weight: 700; font-size: 14px; }
+.cd.past { background: var(--paper); border-color: var(--line); }
+.cd.past b { font-size: 24px; color: var(--muted); align-items: center; }
+.cd.past b .ic { width: 24px; height: 24px; color: var(--accent); }
+.when .warn { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--c-sprzet) 14%, var(--paper)); font-size: 14px; font-weight: 600; }
+.when .warn .ic { flex: none; width: 18px; height: 18px; color: var(--c-sprzet); margin-top: 1px; }
+.est { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 12px; }
+.est > span:first-child { font-weight: 800; }
+.est > b { font: 900 28px/1 var(--f-head); }
+.est > b small { font-size: 16px; color: var(--muted); }
+.est.good > b { color: var(--accent); } .est.mid > b { color: var(--c-sprzet); } .est.low > b { color: var(--bad); }
+.estbar { grid-column: 1 / -1; position: relative; height: 10px; border-radius: 6px; background: var(--line); overflow: visible; }
+.estbar i { display: block; height: 100%; border-radius: 6px; background: var(--accent); }
+.est.mid .estbar i { background: var(--c-sprzet); } .est.low .estbar i { background: var(--bad); }
+.estbar em { position: absolute; top: -3px; width: 2px; height: 16px; background: var(--ink); opacity: .45; }
+.est .small { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
+.today { padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+.today #weak { margin-top: auto; }
 .today .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 800; }
 .today .row .ic { color: var(--accent); }
 .today .row .fl { color: var(--c-sprzet); }
@@ -172,9 +193,12 @@ select { font: 700 16px var(--f-body); padding: 9px 12px; min-height: 46px; bord
 .mode:hover:not(:disabled) .go { transform: translateX(3px); }
 .filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 0; font-size: 15px; font-weight: 700; }
 #tab-quiz, #tab-podsieci, #tab-liczby { max-width: 780px; margin-inline: auto; }
+@media (max-width: 420px) { .cds { grid-template-columns: 1fr 1fr; gap: 8px; } .cd { padding: 12px; } .cd b { font-size: 30px; } }
 @media (max-width: 860px) {
   .hero, .more { grid-template-columns: 1fr; }
   .when { padding: 22px; }
+  .lvlcard { gap: 12px; padding: 14px; }
+  .lvlbadge { width: 44px; height: 44px; font-size: 20px; }
 }
 /* menu w drugim wierszu, gdy wszystkie zakładki nie mieszczą się obok logo */
 /* 10 zakładek: menu zawsze w osobnym wierszu pod logo */
@@ -571,18 +595,18 @@ ol.shots p { margin: 0; padding: 10px 14px; line-height: 1.45; }
 .lvlchip b::before { content: "⚡"; margin-right: 2px; }
 .lvlring { display: block; width: 34px; height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; }
 .lvlring i { display: block; height: 100%; background: linear-gradient(90deg, #f2c14e, #e8892b); border-radius: 4px; transition: width .6s; }
-.lvlcard { margin: 0 0 18px; padding: 16px 18px; background: linear-gradient(135deg, color-mix(in srgb, #f2c14e 18%, var(--paper)), color-mix(in srgb, #9b59d0 10%, var(--paper))); }
-.lvltop { display: flex; align-items: center; gap: 12px; }
-.lvltop > div { flex: 1; min-width: 0; }
-.lvltop small { display: block; color: var(--muted); font-size: 13px; }
-.lvltop b { font: 800 19px var(--f-head, var(--f-body)); }
-.lvlbadge { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 14px; background: linear-gradient(135deg, #f2c14e, #e8892b); color: #3a2400; font: 900 22px var(--f-body); box-shadow: 0 3px 0 #b5651d; }
-.sndbtn { flex: none; padding: 6px 10px; border: 2px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: 600 13px var(--f-body); cursor: pointer; }
-.lvlbar { height: 14px; margin: 12px 0 6px; border-radius: 8px; background: color-mix(in srgb, var(--line) 80%, transparent); overflow: hidden; }
+.lvlcard { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; margin: 20px 0 0; padding: 16px 20px; background: linear-gradient(135deg, color-mix(in srgb, #f2c14e 16%, var(--paper)), color-mix(in srgb, #9b59d0 8%, var(--paper))); }
+.lvlmid { display: grid; gap: 10px; min-width: 0; }
+.lvlhead { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
+.lvlhead > b { font: 800 19px var(--f-head, var(--f-body)); }
+.lvlhead span { color: var(--muted); font-size: 14px; font-weight: 600; }
+.lvlhead span b { color: var(--ink); }
+.lvlbadge { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 14px; background: linear-gradient(135deg, #f2c14e, #e8892b); color: #3a2400; font: 900 23px var(--f-body); box-shadow: 0 3px 0 #b5651d; }
+.sndbtn { display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; padding: 0; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--muted); cursor: pointer; }
+.sndbtn[aria-pressed="true"] { color: var(--accent); }
+.sndbtn .ic { width: 20px; height: 20px; }
+.lvlbar { height: 12px; border-radius: 8px; background: color-mix(in srgb, var(--line) 80%, transparent); overflow: hidden; }
 .lvlbar i { display: block; height: 100%; border-radius: 8px; background: repeating-linear-gradient(135deg, #f2c14e 0 10px, #f5cd6a 10px 20px); transition: width .8s cubic-bezier(.16, 1, .3, 1); }
-.lvlnext { margin: 0 0 10px; font-size: 15px; }
-.lvlhow { display: flex; flex-wrap: wrap; gap: 6px; }
-.lvlhow span { padding: 3px 8px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 12.5px; }
 .xpfloat { position: fixed; z-index: 9999; pointer-events: none; padding: 4px 10px; border-radius: 999px; background: #f2c14e; color: #3a2400; font: 900 15px var(--f-body); box-shadow: 0 4px 14px rgba(0,0,0,.2); animation: xpup 1.2s cubic-bezier(.16, 1, .3, 1) forwards; white-space: nowrap; }
 @keyframes xpup { 0% { transform: translateY(8px) scale(.6); opacity: 0; } 20% { transform: translateY(0) scale(1.15); opacity: 1; } 100% { transform: translateY(-60px) scale(1); opacity: 0; } }
 #toasts { position: fixed; z-index: 9998; left: 50%; top: 70px; transform: translateX(-50%); display: grid; gap: 8px; width: min(92vw, 420px); pointer-events: none; }
@@ -924,6 +948,9 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
 <symbol id="i-cable" viewBox="0 0 24 24"><path d="M17 21v-2a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1" /><path d="M19 15V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V9" /><path d="M21 21v-2h-4" /><path d="M3 5h4V3" /><path d="M7 5a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1V3" /></symbol>
 <symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></symbol>
 <symbol id="i-calendar-clock" viewBox="0 0 24 24"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5" /><path d="M16 2v4" /><path d="M8 2v4" /><path d="M3 10h5" /><path d="M17.5 17.5 16 16.3V14" /><circle cx="16" cy="16" r="6" /></symbol>
+<symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M16 9a5 5 0 0 1 0 6" /><path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol>
+<symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M22 9l-6 6" /><path d="M16 9l6 6" /></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol>
 <symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
 <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
@@ -995,8 +1022,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
   <section id="tab-przeglad">
     <div class="hero">
       <div class="card when">
-        <h1 id="ov-days">Ładuję</h1>
-        <span class="dates" id="ov-dates"></span>
+        <div id="ov-when"><h1>Ładuję</h1></div>
       </div>
       <div class="card today">
         <div class="row"><span><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg> Dziś</span><span class="num" id="ov-today">0<small> z 30</small></span></div>
@@ -1195,8 +1221,8 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
     <div class="callout">
       <p><strong>Harmonogram CKE, zima 2027:</strong> część pisemna 7–13 stycznia, praktyczna 15–19 stycznia (dodatkowy termin 29 stycznia), wyniki 31 marca. Lato 2027: pisemna 2–10 czerwca, praktyczna 11–17 czerwca, wyniki 27 sierpnia. Dokładny dzień poda szkoła.</p>
       <p>Teoria: próg 20 z 40, Twój cel 30. Praktyka: próg 75%, na ćwiczeniach mierz w 85–90%.</p>
-      <div class="datebox"><label for="examdate">Twój dzień teorii:</label><input type="date" id="examdate" min="2026-11-01" max="2027-12-31"></div>
-      <div class="datebox"><label for="pracdate">Twój dzień praktyki:</label><input type="date" id="pracdate" min="2026-11-01" max="2027-12-31"></div>
+      <div class="datebox"><label for="examdate">Twój dzień teorii:</label><input type="date" id="examdate" min="2027-01-07" max="2027-06-10"></div>
+      <div class="datebox"><label for="pracdate">Twój dzień praktyki:</label><input type="date" id="pracdate" min="2027-01-15" max="2027-06-17"></div>
     </div>
     <h2>Plan dzień po dniu</h2>
     <p>Plan układa się sam od dzisiaj. Teoria zaczyna od Twoich najsłabszych działów, a lab bierze kolejne zadania, których jeszcze nie odhaczyłeś. Gdy coś zrobisz albo zmienisz datę, plan się przelicza. Bez wpisanych dat liczy do 7 stycznia (teoria) i 15 stycznia (praktyka).</p>
@@ -2215,10 +2241,10 @@ function drawLvl() {
   const n = document.getElementById("lvl-n"), bar = document.getElementById("lvl-bar");
   if (n) { n.textContent = L.n; bar.style.width = pct + "%"; document.getElementById("lvlchip").title = `Poziom ${L.n}: ${L.name}`; }
   const c = document.getElementById("lvlcard");
-  if (c) c.innerHTML = `<div class="lvltop"><span class="lvlbadge">${L.n}</span><div><small>Poziom ${L.n}</small><b>${esc(L.name)}</b></div><button class="sndbtn" type="button" aria-pressed="${sndOn()}">${sndOn() ? "🔊 dźwięk" : "🔇 dźwięk"}</button></div>
-    <div class="lvlbar" aria-hidden="true"><i style="width:${pct}%"></i></div>
-    <p class="lvlnext">Jeszcze <b>${L.need - L.rest} XP</b> do: ${esc(L.next)}</p>
-    <div class="lvlhow"><span>✅ dobra odpowiedź +10</span><span>🔥 seria +bonus</span><span>📖 lekcja +50</span><span>☑️ zadanie +25</span><span>📝 arkusz +120</span></div>`;
+  if (c) c.innerHTML = `<span class="lvlbadge">${L.n}</span>
+    <div class="lvlmid"><div class="lvlhead"><b>${esc(L.name)}</b><span>poziom ${L.n} · jeszcze <b>${L.need - L.rest} XP</b> do: ${esc(L.next)}</span></div>
+      <div class="lvlbar" role="img" aria-label="${pct}% do następnego poziomu" title="XP: dobra odpowiedź +10, seria bonus, lekcja +50, zadanie +25, arkusz +120"><i style="width:${pct}%"></i></div></div>
+    <button class="sndbtn" type="button" aria-pressed="${sndOn()}" aria-label="Dźwięk ${sndOn() ? "włączony" : "wyłączony"}" title="Dźwięk">${ico(sndOn() ? "volume-2" : "volume-x")}</button>`;
 }
 addEventListener("hashchange", () => { const c = document.getElementById("combo"); if (c) c.hidden = true; });
 document.addEventListener("click", e => {
@@ -2227,14 +2253,20 @@ document.addEventListener("click", e => {
   drawLvl(); if (sndOn()) beep("ok");
 });
 
-// część pisemna według harmonogramu CKE: 7–13 stycznia 2027; bez wpisanej daty liczymy do pierwszego dnia
-const EXAM_DEFAULT = "2027-01-07";
-function examDate() { return /^\d{4}-\d{2}-\d{2}$/.test(stats.exam) ? stats.exam : EXAM_DEFAULT; }
-function daysLeft() {
-  const [y, m, dd] = examDate().split("-").map(Number);
+// terminy według harmonogramu CKE na 2026/2027; bez wpisanej daty liczymy do pierwszego dnia sesji zimowej.
+// Data spoza terminów CKE (np. wpisana przed ogłoszeniem harmonogramu) jest pomijana, żeby licznik nie kłamał.
+const EXAM_DEFAULT = "2027-01-07", PRAC_DEFAULT = "2027-01-15";
+const SESJE_T = [["2027-01-07", "2027-01-13"], ["2027-06-02", "2027-06-10"]];
+const SESJE_P = [["2027-01-15", "2027-01-19"], ["2027-01-29", "2027-01-29"], ["2027-06-11", "2027-06-17"]];
+const inSesja = (d, S) => /^\d{4}-\d{2}-\d{2}$/.test(d) && S.some(([a, b]) => d >= a && d <= b);
+function examDate() { return inSesja(stats.exam, SESJE_T) ? stats.exam : EXAM_DEFAULT; }
+function pracDate() { return inSesja(stats.pd, SESJE_P) ? stats.pd : PRAC_DEFAULT; }
+function dayDiff(iso) {
+  const [y, m, dd] = iso.split("-").map(Number);
   const t = new Date(); t.setHours(0, 0, 0, 0);
   return Math.round((new Date(y, m - 1, dd) - t) / 86400000);
 }
+function daysLeft() { return dayDiff(examDate()); }
 function dni(n) { return n === 1 ? "dzień" : "dni"; }
 
 // ---------- statystyki ----------
@@ -2291,10 +2323,7 @@ function renderStats() {
   document.getElementById("bad-desc").textContent = n ? `Do poprawy: ${n} ${n === 1 ? "pytanie" : n < 5 ? "pytania" : "pytań"}` : "Pojawią się tu pytania, w których się pomylisz";
 
   const left = daysLeft(), dzis = stats.d[today()] || 0, st = streak();
-  document.getElementById("ov-days").textContent = left > 0 ? `Teoria za ${left} ${dni(left)}` : left === 0 ? "Teoria dziś" : "Teoria już była";
-  document.getElementById("ov-dates").innerHTML = stats.exam
-    ? `Twój dzień: <span class="nw">${plDate(stats.exam)}</span> · <span class="nw">praktyka 15–19 stycznia</span> · <a href="#plan">zmień</a>`
-    : `<span class="nw">Pisemny 7–13 stycznia</span> · <span class="nw">praktyka 15–19 stycznia</span> · <a href="#plan">wpisz swój dzień</a>`;
+  document.getElementById("ov-when").innerHTML = whenHtml(left);
   document.getElementById("ov-today").innerHTML = `${Math.min(dzis, 999)}<small> z ${GOAL}</small>`;
   document.getElementById("ov-today-bar").style.width = Math.min(100, 100 * dzis / GOAL) + "%";
   document.getElementById("ov-streak").textContent = `${st} ${dni(st)}`;
@@ -2323,6 +2352,32 @@ function renderStats() {
       <span class="r">${x.ok}/40</span></div>`;
   }).join("");
   renderWeeks();
+}
+
+// góra Przeglądu: dwa liczniki (teoria i praktyka) i szacowany wynik testu z Twoich odpowiedzi
+function countTile(kind, iso, own, range) {
+  const n = dayDiff(iso);
+  const big = n > 0 ? `${n}<small> ${dni(n)}</small>` : n === 0 ? "dziś" : `${ico("check")}<small> za Tobą</small>`;
+  return `<div class="cd${n < 0 ? " past" : ""}"><span class="k">${kind}</span><b>${big}</b><span class="d">${own ? plDate(iso) : range}</span></div>`;
+}
+function estScore() {
+  let pts = 0, seen = 0;
+  Object.entries(EXAM_MIX).forEach(([c, n]) => { const st = catStats(c); if (st.pct !== null) seen++; pts += n * (st.pct === null ? 25 : st.pct) / 100; });
+  return seen ? Math.round(pts * 40 / Object.values(EXAM_MIX).reduce((a, b) => a + b, 0)) : null;
+}
+function whenHtml(left) {
+  const ownT = inSesja(stats.exam, SESJE_T), ownP = inSesja(stats.pd, SESJE_P);
+  const badT = stats.exam && !ownT, badP = stats.pd && !ownP;
+  const est = estScore();
+  const cls = est === null ? "" : est >= 30 ? " good" : est >= 20 ? " mid" : " low";
+  const pdLeft = dayDiff(pracDate());
+  const head = left > 0 ? "Do egzaminu" : pdLeft >= 0 ? "Teoria za Tobą, teraz praktyka" : "Egzamin za Tobą";
+  return `<span class="lbl">${ico("calendar-days")} ${head}</span>
+    <div class="cds">${countTile("Teoria", examDate(), ownT, "7–13 stycznia")}${countTile("Praktyka", pracDate(), ownP, "15–19 stycznia")}</div>
+    ${badT || badP ? `<p class="warn">${ico("triangle-alert")}<span>Zapisany dzień ${badT ? `teorii (${plDate(stats.exam)})` : `praktyki (${plDate(stats.pd)})`} nie pasuje do terminów CKE, więc liczę do pierwszego dnia sesji. <a href="#plan">Popraw datę</a></span></p>` : ""}
+    <div class="est${cls}"><span>Szacowany wynik testu</span><b>${est === null ? "–" : `${est}<small>/40</small>`}</b>
+      <span class="estbar" aria-hidden="true"><i style="width:${est === null ? 0 : est / 40 * 100}%"></i><em style="left:50%"></em><em style="left:75%"></em></span>
+      <span class="small">${est === null ? "Odpowiedz na kilka pytań, a policzę Twój wynik." : `Z Twojej skuteczności w działach, w proporcjach jak na arkuszu. Próg 20, cel 30.`}${(ownT && ownP) ? "" : ` <a href="#plan">${ownT ? "Wpisz dzień praktyki" : "Wpisz swój dzień"}</a>`}</span></div>`;
 }
 
 function renderCatSelect() {
@@ -2582,7 +2637,7 @@ const DNI_TYG = ["nd", "pn", "wt", "śr", "cz", "pt", "sb"];
 function isoAdd(iso, n) { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
 function dow(iso) { return new Date(iso + "T12:00:00Z").getUTCDay(); }
 function planDays() {
-  const start = today(), theory = stats.exam || "2027-01-07", prac = stats.pd || "2027-01-15";
+  const start = today(), theory = examDate(), prac = pracDate();
   const cats = Object.keys(CATS).map(c => ({ c, p: catStats(c).pct ?? -1 })).sort((a, b) => a.p - b.p);
   const todo = LAB_ORDER.filter(id => !stats.lab[id] && LAB_TASKS.some(t => t[0] === id));
   const name = id => `${id}: ${LAB_SHORT[id] || ""}`;
