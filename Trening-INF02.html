@@ -51,7 +51,8 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-::selection { background: var(--accent); color: var(--accent-ink); }
+::selection { background: var(--accent-soft); color: var(--ink); }
+.nch, .nchips, header nav, button, .btn, .nitem .nm, .chip { -webkit-user-select: none; user-select: none; }
 html { scrollbar-color: var(--line) var(--bg); }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 500 17px/1.6 var(--f-body); caret-color: var(--accent); font-variant-numeric: tabular-nums; }
 .wrap { max-width: 1200px; margin: 0 auto; padding-block: 0 80px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
@@ -550,7 +551,7 @@ section.in, .qcard.in .qtext, .qcard.in .ans, .expl, .score { animation: fade .2
 .subex ol { margin: 0; padding-left: 22px; }
 .subex li { margin-bottom: 6px; }
 /* ---------- nauka ---------- */
-.nch { display: flex; align-items: center; gap: 10px; }
+.nch { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid var(--line); }
 .nch small { margin-left: auto; font: 600 14px var(--f-body); color: var(--muted); }
 .nhero { display: grid; gap: 14px 24px; grid-template-columns: 1fr auto; align-items: end; padding: 20px clamp(16px, 3vw, 26px); }
 .nhero h2 { margin-top: 0; }
@@ -567,7 +568,8 @@ a.btn.primary, .ncont { background: var(--accent); border-color: var(--accent-de
 .nchips a { padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--paper); font-size: 14px; font-weight: 700; text-decoration: none; color: var(--ink); }
 .nchips a:hover { border-color: var(--accent); }
 .nchips small { color: var(--muted); font-weight: 600; }
-.nchap { scroll-margin-top: 120px; }
+.nchap { scroll-margin-top: 120px; margin-top: 34px; }
+.nchap:first-of-type { margin-top: 22px; }
 .nitem .nok .ic { width: 16px; height: 16px; color: var(--accent); margin-right: 6px; vertical-align: -2px; }
 .nmeta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: -8px 0 14px; font-size: 14px; color: var(--muted); }
 .nmeta .ok { color: var(--accent); font-weight: 700; display: inline-flex; gap: 4px; align-items: center; }
