@@ -198,6 +198,8 @@ nav { order: 3; flex-basis: 100%; }
 /* pytanie */
 .qcard { max-width: 780px; background: var(--paper); border: 2px solid var(--line); border-radius: 20px; padding: 24px clamp(16px, 4vw, 32px) 22px; }
 .qhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.qhead .padlo { color: var(--accent); font-weight: 800; cursor: help; }
+.expl .padlo-list { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
 .qprog { height: 4px; background: var(--line); border-radius: 2px; margin: 10px 0 20px; overflow: hidden; }
 .qprog i { display: block; height: 100%; background: var(--accent); }
 .qtext { font-size: clamp(19px, 3.2vw, 22px); line-height: 1.45; font-weight: 500; margin: 0 0 20px; text-wrap: pretty; }
@@ -1025,7 +1027,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
     <div id="quiz-home" class="quizhome">
       <div class="modes">
         <button class="mode main" id="btn-rand"><i class="mi" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg></i><strong>Losowe 20</strong><span>Częściej trafiasz na swoje błędy</span><svg class="ic go" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
-        <button class="mode" id="btn-exam"><i class="mi" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg></i><strong>Egzamin próbny</strong><span>40 pytań, 60 minut, działy w proporcjach jak w CKE</span><svg class="ic go" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+        <button class="mode" id="btn-exam"><i class="mi" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg></i><strong>Egzamin próbny</strong><span>40 pytań, 60 minut, działy jak w CKE, częściej pytania z ostatnich arkuszy</span><svg class="ic go" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
         <button class="mode" id="btn-bad"><i class="mi" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-rotate-ccw"/></svg></i><strong>Moje błędy</strong><span id="bad-desc">Pytania, które ostatnio zawaliłeś</span><svg class="ic go" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
       </div>
       <div class="filter">
@@ -1035,6 +1037,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
         <select id="srcsel">
           <option value="all">wszystkie</option>
           <option value="cke">tylko prawdziwe z arkuszy CKE</option>
+          <option value="padly">tylko te, które padły w arkuszach 2024–2026</option>
           <option value="site">tylko z wyjaśnieniami</option>
           <option value="img">tylko z rysunkami</option>
         </select>
@@ -1222,6 +1225,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
 
 <script src="arkusze/pisemne.js"></script>
 <script src="arkusze/wyjasnienia.js"></script>
+<script src="arkusze/sesje.js"></script>
 <script>
 // [id, dział, pytanie, [POPRAWNA, zła, zła, zła], wyjaśnienie]. Id nie zmieniać: po nich zapisują się postępy.
 const CATS = { sprzet: "Sprzęt", windows: "Windows", linux: "Linux", sieci: "Sieci", serwer: "Serwery", bezp: "Bezpieczeństwo i BHP", podstawy: "Liczby, bramki, elektronika", dyski: "Dyski, RAID, kopie" };
@@ -1611,7 +1615,10 @@ const Q = [
 // prawdziwe pytania z arkuszy CKE (arkusze/pisemne.js): id od 100000; wyjaśnienia w arkusze/wyjasnienia.js, na razie przy części pytań
 const CKE_BASE = 100000;
 const CKE_EXPL = window.CKE_W || {};
-if (Array.isArray(window.CKE_Q)) window.CKE_Q.forEach(c => Q.push([CKE_BASE + c[0], c[1], c[2], c[3], CKE_EXPL[c[0]] || "", c[4] ? `<img src="arkusze/img/p/${c[4]}" alt="Rysunek do pytania" loading="lazy">` : ""]));
+// q[6]: sesje, w których pytanie padło w arkuszach 2024–2026 (arkusze/sesje.js). CKE powtarza pytania, więc takie losujemy częściej.
+const CKE_S = window.CKE_SESJE || {};
+if (Array.isArray(window.CKE_Q)) window.CKE_Q.forEach(c => Q.push([CKE_BASE + c[0], c[1], c[2], c[3], CKE_EXPL[c[0]] || "", c[4] ? `<img src="arkusze/img/p/${c[4]}" alt="Rysunek do pytania" loading="lazy">` : "", CKE_S[c[0]] || null]));
+const padlo = q => (q[6] && q[6].length) || 0;
 const isCke = q => q[0] >= CKE_BASE;
 
 
@@ -2330,28 +2337,31 @@ const runEl = document.getElementById("quiz-run");
 const homeEl = document.getElementById("quiz-home");
 
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function weight(q) { const v = stats.q[q[0]]; if (!v) return 2; return Math.max(0.3, 1 + 2 * v[1] - v[0] + (v[2] === 0 ? 2 : 0)); }
-function weightedPick(pool, n) {
+function weight(q) { const v = stats.q[q[0]], b = 1 + 1.5 * padlo(q); if (!v) return 2 * b; return Math.max(0.3, 1 + 2 * v[1] - v[0] + (v[2] === 0 ? 2 : 0)) * b; }
+// losowanie bez powtórzeń z wagą: pytania, które padły w ostatnich arkuszach, częściej
+function pickBy(pool, n, w) {
   const left = pool.slice(), out = [];
   while (out.length < n && left.length) {
-    const total = left.reduce((a, q) => a + weight(q), 0);
+    const total = left.reduce((a, q) => a + w(q), 0);
     let r = Math.random() * total, i = 0;
-    for (; i < left.length - 1; i++) { r -= weight(left[i]); if (r <= 0) break; }
+    for (; i < left.length - 1; i++) { r -= w(left[i]); if (r <= 0) break; }
     out.push(left.splice(i, 1)[0]);
   }
   return out;
 }
-// egzamin próbny: działy w proporcjach zbliżonych do arkuszy CKE (sieci i protokoły najwięcej), reszta losowo
+function weightedPick(pool, n) { return pickBy(pool, n, weight); }
+// egzamin próbny: działy w proporcjach zbliżonych do arkuszy CKE (sieci i protokoły najwięcej), reszta losowo;
+// w każdym dziale pytania z ostatnich arkuszy mają większą szansę, bo CKE je powtarza
 const EXAM_MIX = { sieci: 12, windows: 7, sprzet: 6, dyski: 4, serwer: 4, linux: 4, podstawy: 2, bezp: 1 };
 function examDraw() {
   const out = [];
   const src = Q.filter(srcOk);
-  Object.entries(EXAM_MIX).forEach(([c, n]) => out.push(...shuffle(src.filter(q => q[1] === c)).slice(0, n)));
-  const rest = shuffle(src.filter(q => !out.includes(q)));
-  while (out.length < 40 && rest.length) out.push(rest.pop());
+  const ew = q => 1 + 3 * padlo(q);
+  Object.entries(EXAM_MIX).forEach(([c, n]) => out.push(...pickBy(src.filter(q => q[1] === c), n, ew)));
+  out.push(...pickBy(src.filter(q => !out.includes(q)), 40 - out.length, ew));
   return shuffle(out);
 }
-function srcOk(q) { const s = document.getElementById("srcsel").value; return s === "cke" ? isCke(q) : s === "site" ? !isCke(q) : s === "img" ? !!q[5] : true; }
+function srcOk(q) { const s = document.getElementById("srcsel").value; return s === "cke" ? isCke(q) : s === "padly" ? padlo(q) > 0 : s === "site" ? !isCke(q) : s === "img" ? !!q[5] : true; }
 function pool() { const c = document.getElementById("catsel").value; return Q.filter(q => (!c || q[1] === c) && srcOk(q)); }
 
 function startRun(mode) {
@@ -2401,7 +2411,7 @@ function renderRun() {
   const label = { losowe: "Losowe", egzamin: "Egzamin próbny", bledy: "Moje błędy" }[run.mode];
   const fresh = run.shown !== run.i; run.shown = run.i;
   let html = `<div class="qcard${fresh ? " in" : ""}">
-    <div class="qhead"><span>${label} · ${CATS[q[1]]}${isCke(q) ? " · pytanie z CKE" : ""}</span><span>${exam ? `<span class="timer" id="timer"></span> · ` : ""}${run.i + 1} z ${run.items.length}</span></div>
+    <div class="qhead"><span>${label} · ${CATS[q[1]]}${isCke(q) ? " · pytanie z CKE" : ""}${padlo(q) ? ` · <b class="padlo" title="Padło w arkuszach: ${q[6].join(", ")}">padło ${padlo(q)}×</b>` : ""}</span><span>${exam ? `<span class="timer" id="timer"></span> · ` : ""}${run.i + 1} z ${run.items.length}</span></div>
     <div class="qprog" aria-hidden="true"><i style="width:${100 * (run.i + (answered ? 1 : 0)) / run.items.length}%"></i></div>
     ${q[5] ? `<figure class="qfig" role="img" aria-label="Rysunek do pytania">${q[5]}</figure>` : ""}<p class="qtext">${esc(q[2])}</p><div class="answers">`;
   it.order.forEach((ai, pos) => {
@@ -2416,7 +2426,7 @@ function renderRun() {
     html += `<button class="${cls}" data-a="${ai}" ${answered && !exam ? "disabled" : ""} aria-label="${L[pos]}: ${esc(q[3][ai])}"><span class="key">${key}</span><span>${esc(q[3][ai])}</span></button>`;
   });
   html += `</div>`;
-  if (answered && !exam) html += `<div class="expl" role="status">${it.pick === 0 ? `<b class="ok">${ico("check")}Dobrze.</b>` : `<b class="no">${ico("x")}Źle.</b>`}${esc(q[4])}${it.pick === 0 ? "" : lessonLink(q)}</div>`;
+  if (answered && !exam) html += `<div class="expl" role="status">${it.pick === 0 ? `<b class="ok">${ico("check")}Dobrze.</b>` : `<b class="no">${ico("x")}Źle.</b>`}${esc(q[4])}${padlo(q) ? `<span class="padlo-list">Padło w arkuszach: ${q[6].join(", ")}.</span>` : ""}${it.pick === 0 ? "" : lessonLink(q)}</div>`;
   const canGo = exam || answered;
   html += `<div class="qnav"><button id="btn-quit">Przerwij</button><span class="right">
       ${exam && run.i > 0 ? `<button id="btn-prev">Wstecz</button>` : ""}
