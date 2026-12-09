@@ -369,5 +369,22 @@ window.SLOWNIK = [
   ["bcdedit", "Polecenie cmd do ustawień rozruchu Windows (BCD), np. tryb awaryjny albo menu wyboru systemu."],
   ["DISM", "Polecenie do naprawy i obsługi obrazu Windows. DISM /Online /Cleanup-Image /RestoreHealth naprawia system przed sfc /scannow."],
   ["wbadmin", "Polecenie cmd do Kopii zapasowej Windows Server: tworzenie i przywracanie kopii."],
-  ["winget", "Menedżer pakietów Windows: winget install instaluje programy z linii poleceń, jak apt w Linuksie."]
+  ["winget", "Menedżer pakietów Windows: winget install instaluje programy z linii poleceń, jak apt w Linuksie."],
+  // usługi serwera Ubuntu
+  ["bind9", "Serwer DNS w Linuksie. Strefy deklaruje się w /etc/bind/named.conf.local, a rekordy wpisuje w plikach stref, np. /etc/bind/db.firma.lan."],
+  ["vsftpd", "Serwer FTP w Linuksie. Konfiguracja w /etc/vsftpd.conf: anonymous_enable, local_enable, write_enable, chroot_local_user."],
+  ["dhcpd.conf", "Plik konfiguracji serwera isc-dhcp-server: /etc/dhcp/dhcpd.conf. W bloku subnet są range, option routers i option domain-name-servers. Kartę wskazuje się w /etc/default/isc-dhcp-server."],
+  ["ip_forward / sysctl", "Przełącznik w jądrze Linuksa, który pozwala przekazywać pakiety między kartami, czyli działać jak ruter. Na stałe: net.ipv4.ip_forward=1 w /etc/sysctl.conf, potem sysctl -p."],
+  ["MASQUERADE", "Reguła iptables robiąca NAT: pakiety z sieci lokalnej wychodzą do internetu z adresem karty WAN serwera."],
+  ["iptables-persistent", "Pakiet, który zapisuje reguły iptables i wczytuje je przy starcie. Zapis: netfilter-persistent save."],
+  ["sshd_config", "Plik konfiguracji serwera SSH: /etc/ssh/sshd_config. Ustawia się w nim Port, PermitRootLogin i AllowUsers albo DenyUsers."],
+  ["authorized_keys", "Plik ~/.ssh/authorized_keys na serwerze z kluczami publicznymi, którymi wolno się logować na to konto bez hasła."],
+  ["ssh-keygen", "Tworzy parę kluczy SSH: prywatny zostaje u Ciebie, publiczny (.pub) wysyłasz na serwer."],
+  ["a2ensite / a2dissite", "Polecenia Apache w Ubuntu: włączają i wyłączają witrynę z katalogu /etc/apache2/sites-available. Potem reload apache2."],
+  ["DocumentRoot / DirectoryIndex", "Ustawienia witryny Apache: DocumentRoot to katalog ze stroną, DirectoryIndex to plik, który otwiera się jako strona startowa."],
+  ["ports.conf", "Plik /etc/apache2/ports.conf z portami, na których słucha Apache (Listen 80). Drugi port dopisujesz tutaj i w VirtualHost."],
+  ["~/.bashrc", "Plik ustawień powłoki bash danego użytkownika. Wpisane w nim aliasy i zmienne działają przy każdym logowaniu."],
+  ["/etc/shells", "Lista powłok, które wolno ustawić użytkownikom, np. /bin/bash, /bin/sh."],
+  ["inetd / telnetd", "Stary serwer Telnet w Linuksie, uruchamiany przez inetd. Telnet nie szyfruje, więc zwykle używa się SSH."],
+  ["/etc/default", "Katalog z prostymi ustawieniami startowymi usług w Debianie i Ubuntu, np. /etc/default/isc-dhcp-server albo /etc/default/ufw."]
 ];
