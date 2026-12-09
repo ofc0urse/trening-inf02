@@ -140,6 +140,33 @@ select { font: 700 16px var(--f-body); padding: 9px 12px; min-height: 46px; bord
 .nprog-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 15px; }
 .nprog-top span { color: var(--muted); font-weight: 700; }
 .nprog-top span b { color: var(--accent); font-size: 18px; }
+.nhero-btns { display: grid; gap: 10px; justify-items: stretch; }
+.nhero-btns .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.kom .kprog { display: flex; align-items: center; gap: 12px; max-width: 560px; margin: 4px 0 12px; font-size: 14px; }
+.kom .kprog .track { flex: 1; }
+.kom .kprog b { white-space: nowrap; }
+.kfil { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.kfil button { padding: 7px 14px; border-radius: 999px; font-size: 14px; }
+.kfil button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.kcard { padding: 18px 20px; border-width: 2px; transition: border-color .15s; }
+.kcard.good { border-color: var(--accent); }
+.kcard.bad { border-color: var(--bad); }
+.khead { display: flex; align-items: center; gap: 10px; }
+.ksys { font: 800 12px var(--f-head); letter-spacing: .04em; text-transform: uppercase; padding: 3px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-deep); }
+:root[data-theme="dark"] .ksys { color: var(--accent); }
+.ksys.ks-lin, :root[data-theme="dark"] .ksys.ks-lin { background: var(--warn-soft); color: var(--warn); }
+.kok { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); font-weight: 700; }
+.kok .ic { width: 15px; height: 15px; }
+.ktask { font: 700 18px/1.4 var(--f-head); margin: 10px 0 12px; }
+.kin { display: flex; align-items: center; gap: 10px; background: #121814; border-radius: 10px; padding: 10px 14px; border: 2px solid transparent; }
+.kin:focus-within { border-color: var(--accent); }
+.kpr { font: 600 15px var(--f-mono); color: #7fd49c; white-space: nowrap; }
+.kin input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #e6ede8; font: 500 16px var(--f-mono); padding: 2px 0; }
+.kres { margin: 12px 0 0; display: grid; gap: 6px; font-size: 15px; line-height: 1.5; }
+.kres code { font: 600 14px var(--f-mono); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+.kres small { color: var(--muted); font-size: 13px; }
+.kres span { color: var(--muted); }
+.kcard .row-btns { margin-top: 14px; }
 .gloss .gtop { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
 .gloss .gtop .nsearch { margin: 0; flex: 1; min-width: 0; }
 .gloss .gtop #gcount { white-space: nowrap; }
@@ -1303,6 +1330,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
 <script src="arkusze/wyjasnienia.js"></script>
 <script src="arkusze/sesje.js"></script>
 <script src="slownik.js"></script>
+<script src="komendy.js"></script>
 <script>
 // [id, dział, pytanie, [POPRAWNA, zła, zła, zła], wyjaśnienie]. Id nie zmieniać: po nich zapisują się postępy.
 const CATS = { sprzet: "Sprzęt", windows: "Windows", linux: "Linux", sieci: "Sieci", serwer: "Serwery", bezp: "Bezpieczeństwo i BHP", podstawy: "Liczby, bramki, elektronika", dyski: "Dyski, RAID, kopie" };
@@ -2185,12 +2213,12 @@ function streak() {
 
 // ---------- nagrody: XP, poziomy, serie, konfetti ----------
 // XP liczone z postępów (nie zgubi się przy synchronizacji) + stats.x za bonusy (serie, gry)
-const XP_Q_OK = 10, XP_Q_BAD = 2, XP_LESSON = 50, XP_TICK = 25, XP_ARK = 120;
+const XP_Q_OK = 10, XP_Q_BAD = 2, XP_LESSON = 50, XP_TICK = 25, XP_ARK = 120, XP_CMD = 8;
 const LVL_NAMES = ["Świeżak w serwerowni", "Odkurzacz klawiatur", "Zaciskacz wtyków", "Pingownik", "Pan od kabelków", "Łowca adresów IP", "Pogromca masek", "Strażnik DHCP", "Zaklinacz DNS", "Szef OU", "Władca GPO", "Admin domeny", "Mistrz Linuksa", "Technik in spe", "Technik informatyk", "Legenda INF.02"];
 function xpTotal() {
   let x = stats.x || 0;
   for (const v of Object.values(stats.q)) x += v[0] * XP_Q_OK + v[1] * XP_Q_BAD;
-  for (const k of Object.keys(stats.lab)) x += k.startsWith("n-") ? XP_LESSON : k.startsWith("ark-") ? XP_ARK : XP_TICK;
+  for (const k of Object.keys(stats.lab)) x += k.startsWith("n-") ? XP_LESSON : k.startsWith("ark-") ? XP_ARK : k.startsWith("k-") ? XP_CMD : XP_TICK;
   return x;
 }
 const lvlNeed = n => 100 + 50 * (n - 1); // ile XP na przejście z poziomu n na n+1
@@ -6056,6 +6084,79 @@ function lessonText(id) {
   if (!(id in lessonTextCache)) { const L = LESSONS.find(l => l.id === id); lessonTextCache[id] = L ? (L.body + " " + (SLOWA[L.id] || []).flat().join(" ") + " " + (L.trap || "") + " " + (L.why || "")).replace(/<[^>]+>/g, " ").toLowerCase() : ""; }
   return lessonTextCache[id];
 }
+// Trening komend: zadanie z arkusza, wpisujesz polecenie z pamięci (komendy.js)
+const KOM = window.KOMENDY || [];
+const KOM_SYS = { win: ["Windows cmd", "C:\\>"], ps: ["PowerShell", "PS>"], lin: ["Linux", "$"] };
+let komSys = "all", komCur = null, komSeen = [];
+const komKnown = k => !!stats.lab["k-" + k[0]];
+function komNorm(t, sys) {
+  t = t.trim().replace(/\s+/g, " ").replace(/^(c:\\>|ps>|\$|#)\s*/i, "");
+  if (sys === "lin") t = t.replace(/^sudo /, "");
+  return sys === "lin" ? t : t.toLowerCase();
+}
+function komHtml() {
+  if (!KOM.length) return "";
+  return `<section class="nchap kom" id="nch-kom"><h2 class="nch">${ico("terminal")}Komendy<small id="kom-c"></small></h2>
+    <p class="muted">Na egzaminie praktycznym nikt nie podpowie polecenia. Czytasz zadanie, wpisujesz komendę z pamięci, Enter. Najpierw losują się te, których jeszcze nie umiesz. Pełna lista jest w słowniku poniżej i w Ściądze.</p>
+    <div class="kprog"><span class="track"><i id="kom-bar"></i></span><b id="kom-p"></b></div>
+    <div class="kfil" role="group" aria-label="System">${[["all", "Wszystkie"], ["win", "Windows cmd"], ["ps", "PowerShell"], ["lin", "Linux"]].map(([k, n]) => `<button type="button" data-k="${k}"${k === komSys ? ' class="on"' : ""}>${n}</button>`).join("")}</div>
+    <div class="card kcard" id="kom-card"></div></section>`;
+}
+function komStats(el) {
+  const pool = KOM.filter(k => komSys === "all" || k[1] === komSys), n = pool.filter(komKnown).length;
+  el.querySelector("#kom-c").textContent = `${KOM.filter(komKnown).length} z ${KOM.length}`;
+  el.querySelector("#kom-bar").style.width = (100 * n / pool.length) + "%";
+  el.querySelector("#kom-p").textContent = `${Math.round(100 * n / pool.length)}% · umiesz ${n} z ${pool.length}`;
+}
+function komNext(el) {
+  const pool = KOM.filter(k => komSys === "all" || k[1] === komSys);
+  let cand = pool.filter(k => !komKnown(k) && !komSeen.includes(k[0]));
+  if (!cand.length) cand = pool.filter(k => !komSeen.includes(k[0]));
+  if (!cand.length) { komSeen = []; cand = pool; }
+  komCur = cand[Math.floor(Math.random() * cand.length)];
+  komSeen.push(komCur[0]); if (komSeen.length > Math.min(30, pool.length - 1)) komSeen.shift();
+  const [id, sys, task] = komCur, card = el.querySelector("#kom-card");
+  card.className = "card kcard";
+  card.innerHTML = `<div class="khead"><span class="ksys ks-${sys}">${KOM_SYS[sys][0]}</span>${komKnown(komCur) ? `<span class="kok">${ico("check")}umiesz</span>` : ""}</div>
+    <p class="ktask">${esc(task)}</p>
+    <form class="kin" autocomplete="off"><span class="kpr">${esc(KOM_SYS[sys][1])}</span><input id="kom-in" spellcheck="false" autocapitalize="off" aria-label="Wpisz polecenie"></form>
+    <div class="kres" id="kom-res" hidden></div>
+    <div class="row-btns"><button type="button" class="primary" id="kom-chk">Sprawdź</button><button type="button" id="kom-show">Pokaż odpowiedź</button><button type="button" id="kom-skip">Następna</button></div>`;
+  const inp = card.querySelector("#kom-in");
+  card.querySelector("form").onsubmit = e => { e.preventDefault(); card.dataset.done ? komNext(el) : komCheck(el, false); };
+  card.querySelector("#kom-chk").onclick = () => card.dataset.done ? komNext(el) : komCheck(el, false);
+  card.querySelector("#kom-show").onclick = () => komCheck(el, true);
+  card.querySelector("#kom-skip").onclick = () => komNext(el);
+  delete card.dataset.done;
+  if (el.dataset.komFocus) inp.focus({ preventScroll: true });
+}
+function komCheck(el, reveal) {
+  const [id, sys, , ans, why] = komCur, card = el.querySelector("#kom-card"), v = card.querySelector("#kom-in").value;
+  if (!reveal && !v.trim()) return;
+  const ok = !reveal && ans.some(a => komNorm(a, sys) === komNorm(v, sys));
+  card.dataset.done = 1;
+  card.classList.add(ok ? "good" : "bad");
+  const res = card.querySelector("#kom-res");
+  res.hidden = false;
+  res.innerHTML = `<div><b>${ok ? "Dobrze." : reveal ? "Odpowiedź:" : "Nie tak. Poprawnie:"}</b> <code>${esc(ans[0])}</code></div>${ans.length > 1 ? `<small>Też zaliczy: ${ans.slice(1, 4).map(a => `<code>${esc(a)}</code>`).join(" ")}</small>` : ""}${why ? `<span>${esc(why)}</span>` : ""}`;
+  card.querySelector("#kom-chk").textContent = "Dalej";
+  card.querySelector("#kom-show").hidden = true;
+  card.querySelector("#kom-skip").hidden = true;
+  if (ok && !komKnown(komCur)) { stats.lab["k-" + id] = today(); scheduleSave(); gained(XP_CMD); renderStats(); }
+  else if (!ok && komKnown(komCur)) { delete stats.lab["k-" + id]; scheduleSave(); renderStats(); }
+  komStats(el);
+  card.querySelector("#kom-chk").focus({ preventScroll: true });
+}
+function komInit(el) {
+  if (!KOM.length) return;
+  el.querySelectorAll(".kfil button").forEach(b => b.onclick = () => {
+    komSys = b.dataset.k; komSeen = [];
+    el.querySelectorAll(".kfil button").forEach(x => x.classList.toggle("on", x === b));
+    komStats(el); el.dataset.komFocus = 1; komNext(el);
+  });
+  el.querySelector("#kom-card").addEventListener("focusin", () => el.dataset.komFocus = 1, { once: true });
+  komStats(el); komNext(el);
+}
 // słownik „Co to znaczy?”: słowniczki wszystkich lekcji (z linkiem do lekcji) plus hasła z pytań CKE (slownik.js)
 function glossaryHtml() {
   const seen = new Set(), items = [];
@@ -6081,13 +6182,15 @@ function renderNauka() {
     el.innerHTML = `<div class="nhero card">
         <div><h2>Nauka</h2><p>Cały materiał z „Co umieć” w ${LESSONS.length} krótkich lekcjach. Każda ma: po co to na egzaminie, wyjaśnienie, zdjęcia, animację do poklikania, pułapki z testu i 4 pytania na koniec.</p>
         <div class="nprog"><div class="nprog-top"><b>${read} z ${LESSONS.length} lekcji</b><span><b>${Math.round(100 * read / LESSONS.length)}%</b> · zostało ${LESSONS.length - read}</span></div><span class="track"><i style="width:${100 * read / LESSONS.length}%"></i></span></div></div>
-        ${nxt ? `<a class="btn primary ncont" href="#nauka/${nxt.id}">${read ? "Kontynuuj" : "Zacznij"}: ${esc(nxt.t)} →</a>` : `<p><b>Wszystko przeczytane.</b> Teraz quiz i lab.</p>`}
+        <div class="nhero-btns">${nxt ? `<a class="btn primary ncont" href="#nauka/${nxt.id}">${read ? "Kontynuuj" : "Zacznij"}: ${esc(nxt.t)} →</a>` : `<p><b>Wszystko przeczytane.</b> Teraz quiz i lab.</p>`}${KOM.length ? `<a class="btn" href="#" data-jumpk="kom">${ico("terminal")}Ćwicz komendy</a>` : ""}</div>
       </div>
       <input type="search" class="nsearch" id="nsearch" placeholder="Szukaj lekcji, np. DHCP, RAID, chmod…" aria-label="Szukaj lekcji">
-      <nav class="nchips">${NAUKA.map((ch, i) => { const r = ch[2].filter(l => stats.lab["n-" + l.id]).length; return `<a href="#" data-ch="${i}">${esc(ch[0])} <small>${r}/${ch[2].length}</small></a>`; }).join("")}<a href="#" data-ch="slow" class="gchipl">${ico("circle-help")}Co to znaczy?</a></nav>` +
+      <nav class="nchips">${NAUKA.map((ch, i) => { const r = ch[2].filter(l => stats.lab["n-" + l.id]).length; return `<a href="#" data-ch="${i}">${esc(ch[0])} <small>${r}/${ch[2].length}</small></a>`; }).join("")}<a href="#" data-ch="kom" class="gchipl">${ico("terminal")}Komendy</a><a href="#" data-ch="slow" class="gchipl">${ico("circle-help")}Co to znaczy?</a></nav>` +
       NAUKA.map((ch, i) => { const r = ch[2].filter(l => stats.lab["n-" + l.id]).length; return `<section class="nchap" id="nch-${i}"><h2 class="nch">${ico(ch[1])}${esc(ch[0])}<small>${r} z ${ch[2].length}</small></h2><div class="nlist">${ch[2].map(card).join("")}</div></section>`; }).join("") +
-      `<p class="nempty muted" hidden>Nic nie pasuje. Spróbuj innego słowa.</p>` + glossaryHtml();
+      `<p class="nempty muted" hidden>Nic nie pasuje. Spróbuj innego słowa.</p>` + komHtml() + glossaryHtml();
     el.querySelectorAll(".nchips a").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.getElementById("nch-" + a.dataset.ch).scrollIntoView({ behavior: "smooth", block: "start" }); }));
+    komInit(el);
+    el.querySelectorAll("[data-jumpk]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.getElementById("nch-kom").scrollIntoView({ behavior: "smooth", block: "start" }); }));
     const gs = el.querySelector("#gsearch");
     gs.addEventListener("input", () => {
       const v = gs.value.trim().toLowerCase(); let n = 0;
@@ -6099,7 +6202,7 @@ function renderNauka() {
     el.querySelector("#nsearch").addEventListener("input", e => {
       const v = e.target.value.trim().toLowerCase();
       let any = false;
-      el.querySelectorAll(".nchap:not(.gloss)").forEach(s => {
+      el.querySelectorAll(".nchap:not(.gloss):not(.kom)").forEach(s => {
         let n = 0;
         s.querySelectorAll(".nitem").forEach(a => { const ok = !v || a.dataset.s.includes(v) || lessonText(a.getAttribute("href").split("/")[1]).includes(v); a.hidden = !ok; if (ok) n++; });
         s.hidden = !n; if (n) any = true;
