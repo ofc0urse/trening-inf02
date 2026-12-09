@@ -105,15 +105,54 @@ button:disabled { opacity: 0.45; cursor: default; }
 select { font: 700 16px var(--f-body); padding: 9px 12px; min-height: 46px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); }
 .card { background: var(--paper); border: 2px solid var(--line); border-radius: 18px; }
 
+/* co umieć: zwijane grupy */
+.ugrp { margin: 12px 0 0; border: 2px solid var(--line); border-radius: 16px; background: var(--paper); }
+.ugrp > summary { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto 120px 20px; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; list-style: none; }
+.ugrp > summary::-webkit-details-marker { display: none; }
+.ugrp > summary b { font: 800 18px var(--f-head); }
+.ugrp > summary .counter { margin: 0; color: var(--muted); font-weight: 700; font-size: 14px; white-space: nowrap; }
+.ugrp > summary > .ic { color: var(--muted); transition: transform .2s; }
+.ugrp[open] > summary > .ic { transform: rotate(90deg); }
+.ugi { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
+.ubar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.ubar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 4px; transition: width .4s; }
+.ugrp > div { padding: 0 16px 8px; border-top: 2px solid var(--line); }
+@media (max-width: 600px) { .ugrp > summary { grid-template-columns: 32px minmax(0, 1fr) auto 20px; } .ubar { display: none; } }
+.pfold > summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; font-weight: 800; color: var(--accent); padding: 10px 0; }
+.pfold > summary::-webkit-details-marker { display: none; }
+.pfold > summary .ic { transition: transform .2s; }
+.pfold[open] > summary .ic { transform: rotate(90deg); }
+.pfold[open] { display: grid; gap: inherit; }
 /* przegląd */
 .hero { display: grid; grid-template-columns: 1fr minmax(320px, 420px); gap: 20px; align-items: stretch; }
-.when { padding: 26px 28px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.when { padding: 22px 24px; display: grid; gap: 14px; align-content: start; }
 .when .lbl { font: 800 15px var(--f-head); color: var(--muted); display: inline-flex; gap: 7px; align-items: center; }
 .when .lbl .ic { color: var(--accent); }
-.when .dates { color: var(--muted); font-weight: 700; }
-.when .dates a, .nw { font-weight: 800; white-space: nowrap; }
+.when a, .nw { font-weight: 800; white-space: nowrap; }
 .nw { font-weight: inherit; }
-.today { padding: 22px 24px; display: grid; gap: 14px; align-content: start; }
+.cds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cd { display: grid; gap: 2px; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 10%, var(--paper)); border: 2px solid color-mix(in srgb, var(--accent) 30%, var(--line)); }
+.cd .k { font: 800 14px var(--f-head); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.cd b { font: 900 clamp(34px, 5vw, 48px)/1.05 var(--f-head); color: var(--ink); display: flex; align-items: baseline; gap: 6px; }
+.cd b small { font-size: 18px; color: var(--muted); font-weight: 800; }
+.cd .d { color: var(--muted); font-weight: 700; font-size: 14px; }
+.cd.past { background: var(--paper); border-color: var(--line); }
+.cd.past b { font-size: 24px; color: var(--muted); align-items: center; }
+.cd.past b .ic { width: 24px; height: 24px; color: var(--accent); }
+.when .warn { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--c-sprzet) 14%, var(--paper)); font-size: 14px; font-weight: 600; }
+.when .warn .ic { flex: none; width: 18px; height: 18px; color: var(--c-sprzet); margin-top: 1px; }
+.est { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 12px; }
+.est > span:first-child { font-weight: 800; }
+.est > b { font: 900 28px/1 var(--f-head); }
+.est > b small { font-size: 16px; color: var(--muted); }
+.est.good > b { color: var(--accent); } .est.mid > b { color: var(--c-sprzet); } .est.low > b { color: var(--bad); }
+.estbar { grid-column: 1 / -1; position: relative; height: 10px; border-radius: 6px; background: var(--line); overflow: visible; }
+.estbar i { display: block; height: 100%; border-radius: 6px; background: var(--accent); }
+.est.mid .estbar i { background: var(--c-sprzet); } .est.low .estbar i { background: var(--bad); }
+.estbar em { position: absolute; top: -3px; width: 2px; height: 16px; background: var(--ink); opacity: .45; }
+.est .small { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
+.today { padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+.today #weak { margin-top: auto; }
 .today .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 800; }
 .today .row .ic { color: var(--accent); }
 .today .row .fl { color: var(--c-sprzet); }
@@ -172,9 +211,12 @@ select { font: 700 16px var(--f-body); padding: 9px 12px; min-height: 46px; bord
 .mode:hover:not(:disabled) .go { transform: translateX(3px); }
 .filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 0; font-size: 15px; font-weight: 700; }
 #tab-quiz, #tab-podsieci, #tab-liczby { max-width: 780px; margin-inline: auto; }
+@media (max-width: 420px) { .cds { grid-template-columns: 1fr 1fr; gap: 8px; } .cd { padding: 12px; } .cd b { font-size: 30px; } }
 @media (max-width: 860px) {
   .hero, .more { grid-template-columns: 1fr; }
   .when { padding: 22px; }
+  .lvlcard { gap: 12px; padding: 14px; }
+  .lvlbadge { width: 44px; height: 44px; font-size: 20px; }
 }
 /* menu w drugim wierszu, gdy wszystkie zakładki nie mieszczą się obok logo */
 /* 10 zakładek: menu zawsze w osobnym wierszu pod logo */
@@ -198,6 +240,8 @@ nav { order: 3; flex-basis: 100%; }
 /* pytanie */
 .qcard { max-width: 780px; background: var(--paper); border: 2px solid var(--line); border-radius: 20px; padding: 24px clamp(16px, 4vw, 32px) 22px; }
 .qhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.qhead .padlo { color: var(--accent); font-weight: 800; cursor: help; }
+.expl .padlo-list { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
 .qprog { height: 4px; background: var(--line); border-radius: 2px; margin: 10px 0 20px; overflow: hidden; }
 .qprog i { display: block; height: 100%; background: var(--accent); }
 .qtext { font-size: clamp(19px, 3.2vw, 22px); line-height: 1.45; font-weight: 500; margin: 0 0 20px; text-wrap: pretty; }
@@ -406,9 +450,11 @@ section.in, .qcard.in .qtext, .qcard.in .ans, .expl, .score { animation: fade .2
 .ark-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .ark-big > b { font: 900 40px/1 var(--f-head); color: var(--accent); }
 .ark-pis .row-btns { margin: 0; }
-.ark-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
-.ark-cat { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left; padding: 12px 14px; cursor: pointer; color: var(--ink); font: inherit; }
-.ark-cat .ci { grid-row: span 2; color: var(--accent); }
+.ark-cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 900px) { .ark-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ark-cat { display: grid; grid-template-columns: 36px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; row-gap: 2px; align-items: center; text-align: left; padding: 12px 14px; min-height: 0; cursor: pointer; color: var(--ink); font: inherit; }
+.ark-cat b { line-height: 1.2; }
+.ark-cat .ci { grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
 .ark-cat small { color: var(--muted); font-size: 13px; }
 .ark-cat:hover { border-color: var(--accent); }
 .ark-ses h3 { margin: 18px 0 8px; font-size: 17px; text-transform: capitalize; }
@@ -569,18 +615,18 @@ ol.shots p { margin: 0; padding: 10px 14px; line-height: 1.45; }
 .lvlchip b::before { content: "⚡"; margin-right: 2px; }
 .lvlring { display: block; width: 34px; height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; }
 .lvlring i { display: block; height: 100%; background: linear-gradient(90deg, #f2c14e, #e8892b); border-radius: 4px; transition: width .6s; }
-.lvlcard { margin: 0 0 18px; padding: 16px 18px; background: linear-gradient(135deg, color-mix(in srgb, #f2c14e 18%, var(--paper)), color-mix(in srgb, #9b59d0 10%, var(--paper))); }
-.lvltop { display: flex; align-items: center; gap: 12px; }
-.lvltop > div { flex: 1; min-width: 0; }
-.lvltop small { display: block; color: var(--muted); font-size: 13px; }
-.lvltop b { font: 800 19px var(--f-head, var(--f-body)); }
-.lvlbadge { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 14px; background: linear-gradient(135deg, #f2c14e, #e8892b); color: #3a2400; font: 900 22px var(--f-body); box-shadow: 0 3px 0 #b5651d; }
-.sndbtn { flex: none; padding: 6px 10px; border: 2px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: 600 13px var(--f-body); cursor: pointer; }
-.lvlbar { height: 14px; margin: 12px 0 6px; border-radius: 8px; background: color-mix(in srgb, var(--line) 80%, transparent); overflow: hidden; }
+.lvlcard { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; margin: 20px 0 0; padding: 16px 20px; background: linear-gradient(135deg, color-mix(in srgb, #f2c14e 16%, var(--paper)), color-mix(in srgb, #9b59d0 8%, var(--paper))); }
+.lvlmid { display: grid; gap: 10px; min-width: 0; }
+.lvlhead { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
+.lvlhead > b { font: 800 19px var(--f-head, var(--f-body)); }
+.lvlhead span { color: var(--muted); font-size: 14px; font-weight: 600; }
+.lvlhead span b { color: var(--ink); }
+.lvlbadge { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 14px; background: linear-gradient(135deg, #f2c14e, #e8892b); color: #3a2400; font: 900 23px var(--f-body); box-shadow: 0 3px 0 #b5651d; }
+.sndbtn { display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; padding: 0; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--muted); cursor: pointer; }
+.sndbtn[aria-pressed="true"] { color: var(--accent); }
+.sndbtn .ic { width: 20px; height: 20px; }
+.lvlbar { height: 12px; border-radius: 8px; background: color-mix(in srgb, var(--line) 80%, transparent); overflow: hidden; }
 .lvlbar i { display: block; height: 100%; border-radius: 8px; background: repeating-linear-gradient(135deg, #f2c14e 0 10px, #f5cd6a 10px 20px); transition: width .8s cubic-bezier(.16, 1, .3, 1); }
-.lvlnext { margin: 0 0 10px; font-size: 15px; }
-.lvlhow { display: flex; flex-wrap: wrap; gap: 6px; }
-.lvlhow span { padding: 3px 8px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 12.5px; }
 .xpfloat { position: fixed; z-index: 9999; pointer-events: none; padding: 4px 10px; border-radius: 999px; background: #f2c14e; color: #3a2400; font: 900 15px var(--f-body); box-shadow: 0 4px 14px rgba(0,0,0,.2); animation: xpup 1.2s cubic-bezier(.16, 1, .3, 1) forwards; white-space: nowrap; }
 @keyframes xpup { 0% { transform: translateY(8px) scale(.6); opacity: 0; } 20% { transform: translateY(0) scale(1.15); opacity: 1; } 100% { transform: translateY(-60px) scale(1); opacity: 0; } }
 #toasts { position: fixed; z-index: 9998; left: 50%; top: 70px; transform: translateX(-50%); display: grid; gap: 8px; width: min(92vw, 420px); pointer-events: none; }
@@ -922,6 +968,9 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
 <symbol id="i-cable" viewBox="0 0 24 24"><path d="M17 21v-2a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1" /><path d="M19 15V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V9" /><path d="M21 21v-2h-4" /><path d="M3 5h4V3" /><path d="M7 5a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1V3" /></symbol>
 <symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></symbol>
 <symbol id="i-calendar-clock" viewBox="0 0 24 24"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5" /><path d="M16 2v4" /><path d="M8 2v4" /><path d="M3 10h5" /><path d="M17.5 17.5 16 16.3V14" /><circle cx="16" cy="16" r="6" /></symbol>
+<symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M16 9a5 5 0 0 1 0 6" /><path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol>
+<symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M22 9l-6 6" /><path d="M16 9l6 6" /></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol>
 <symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
 <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
@@ -993,8 +1042,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
   <section id="tab-przeglad">
     <div class="hero">
       <div class="card when">
-        <h1 id="ov-days">Ładuję</h1>
-        <span class="dates" id="ov-dates"></span>
+        <div id="ov-when"><h1>Ładuję</h1></div>
       </div>
       <div class="card today">
         <div class="row"><span><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg> Dziś</span><span class="num" id="ov-today">0<small> z 30</small></span></div>
@@ -1025,7 +1073,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
     <div id="quiz-home" class="quizhome">
       <div class="modes">
         <button class="mode main" id="btn-rand"><i class="mi" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg></i><strong>Losowe 20</strong><span>Częściej trafiasz na swoje błędy</span><svg class="ic go" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
-        <button class="mode" id="btn-exam"><i class="mi" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg></i><strong>Egzamin próbny</strong><span>40 pytań, 60 minut, działy w proporcjach jak w CKE</span><svg class="ic go" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+        <button class="mode" id="btn-exam"><i class="mi" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg></i><strong>Egzamin próbny</strong><span>40 pytań, 60 minut, działy jak w CKE, częściej pytania z ostatnich arkuszy</span><svg class="ic go" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
         <button class="mode" id="btn-bad"><i class="mi" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-rotate-ccw"/></svg></i><strong>Moje błędy</strong><span id="bad-desc">Pytania, które ostatnio zawaliłeś</span><svg class="ic go" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
       </div>
       <div class="filter">
@@ -1035,6 +1083,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
         <select id="srcsel">
           <option value="all">wszystkie</option>
           <option value="cke">tylko prawdziwe z arkuszy CKE</option>
+          <option value="padly">tylko te, które padły w arkuszach 2024–2026</option>
           <option value="site">tylko z wyjaśnieniami</option>
           <option value="img">tylko z rysunkami</option>
         </select>
@@ -1163,7 +1212,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
   <!-- ŚCIĄGA -->
   <section id="tab-sciaga" hidden>
     <div class="toc">
-      <a href="#sciaga" data-jump="s-liczby">Liczby</a><a href="#sciaga" data-jump="s-bramki">Bramki</a><a href="#sciaga" data-jump="s-jednostki">Jednostki</a><a href="#sciaga" data-jump="s-porty">Porty</a><a href="#sciaga" data-jump="s-maski">Maski</a><a href="#sciaga" data-jump="s-adresy">Adresy specjalne</a><a href="#sciaga" data-jump="s-kabel">T568B</a><a href="#sciaga" data-jump="s-polecenia">Polecenia</a><a href="#sciaga" data-jump="s-msc">Przystawki</a><a href="#sciaga" data-jump="s-dns">DNS i DHCP</a><a href="#sciaga" data-jump="s-raid">RAID</a><a href="#sciaga" data-jump="s-chmod">chmod</a><a href="#sciaga" data-jump="s-konta">Konta Linux</a><a href="#sciaga" data-jump="s-osi">OSI</a>
+      <a href="#sciaga" data-jump="s-porty">Porty</a><a href="#sciaga" data-jump="s-maski">Maski</a><a href="#sciaga" data-jump="s-adresy">Adresy specjalne</a><a href="#sciaga" data-jump="s-kabel">T568B</a><a href="#sciaga" data-jump="s-polecenia">Polecenia</a><a href="#sciaga" data-jump="s-msc">Przystawki</a><a href="#sciaga" data-jump="s-dns">DNS i DHCP</a><a href="#sciaga" data-jump="s-raid">RAID</a><a href="#sciaga" data-jump="s-chmod">chmod</a><a href="#sciaga" data-jump="s-konta">Konta Linux</a><a href="#sciaga" data-jump="s-osi">OSI</a><a href="#sciaga" data-jump="s-jednostki">Jednostki</a><a href="#sciaga" data-jump="s-liczby">Liczby</a><a href="#sciaga" data-jump="s-bramki">Bramki</a>
     </div>
     <div id="cheat"></div>
   </section>
@@ -1172,10 +1221,10 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
   <section id="tab-arkusze" hidden>
     <div id="ark-home">
       <h2>Część pisemna: prawdziwe pytania CKE</h2>
-      <p>Pytania z dawnych arkuszy INF.02 i EE.08, z oryginalnymi rysunkami i słowami jak na egzaminie. Pytania się powtarzają, więc im więcej przerobisz, tym więcej rozpoznasz na sali.</p>
+      <p>Pytania z dawnych arkuszy INF.02, EE.08, E.12 i E.13, z oryginalnymi rysunkami i słowami jak na egzaminie. CKE powtarza pytania: arkusze EE.08 ze stycznia 2024, 2025 i 2026 mają po 37–39 wspólnych pytań na 40. Dlatego pytania, które padły w ostatnich latach, losujemy częściej.</p>
       <div class="ark-pis card">
         <div class="ark-big"><b id="ark-n">0</b><span>prawdziwych pytań, w tym <b id="ark-img">0</b> z rysunkiem</span></div>
-        <div class="row-btns"><button class="primary" id="ark-exam"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg>Arkusz: 40 pytań, 60 minut</button><button id="ark-imgq"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>Tylko pytania z rysunkami</button></div>
+        <div class="row-btns"><button class="primary" id="ark-exam"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg>Arkusz: 40 pytań, 60 minut</button><button id="ark-imgq"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>Tylko pytania z rysunkami</button><button id="ark-padly"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg>Padły w arkuszach 2024–2026</button></div>
       </div>
       <h3>Ćwicz dział (20 pytań CKE)</h3>
       <div class="ark-cats" id="ark-cats"></div>
@@ -1190,10 +1239,10 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
   <!-- PLAN -->
   <section id="tab-plan" hidden>
     <div class="callout">
-      <p><strong>Harmonogram CKE, zima 2027:</strong> część pisemna 7–13 stycznia, praktyczna 15–19 stycznia (dodatkowy termin 29 stycznia), wyniki 31 marca. Dokładny dzień poda szkoła.</p>
+      <p><strong>Harmonogram CKE, zima 2027:</strong> część pisemna 7–13 stycznia, praktyczna 15–19 stycznia (dodatkowy termin 29 stycznia), wyniki 31 marca. Lato 2027: pisemna 2–10 czerwca, praktyczna 11–17 czerwca, wyniki 27 sierpnia. Dokładny dzień poda szkoła.</p>
       <p>Teoria: próg 20 z 40, Twój cel 30. Praktyka: próg 75%, na ćwiczeniach mierz w 85–90%.</p>
-      <div class="datebox"><label for="examdate">Twój dzień teorii:</label><input type="date" id="examdate" min="2026-11-01" max="2027-12-31"></div>
-      <div class="datebox"><label for="pracdate">Twój dzień praktyki:</label><input type="date" id="pracdate" min="2026-11-01" max="2027-12-31"></div>
+      <div class="datebox"><label for="examdate">Twój dzień teorii:</label><input type="date" id="examdate" min="2027-01-07" max="2027-06-10"></div>
+      <div class="datebox"><label for="pracdate">Twój dzień praktyki:</label><input type="date" id="pracdate" min="2027-01-15" max="2027-06-17"></div>
     </div>
     <h2>Plan dzień po dniu</h2>
     <p>Plan układa się sam od dzisiaj. Teoria zaczyna od Twoich najsłabszych działów, a lab bierze kolejne zadania, których jeszcze nie odhaczyłeś. Gdy coś zrobisz albo zmienisz datę, plan się przelicza. Bez wpisanych dat liczy do 7 stycznia (teoria) i 15 stycznia (praktyka).</p>
@@ -1222,6 +1271,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
 
 <script src="arkusze/pisemne.js"></script>
 <script src="arkusze/wyjasnienia.js"></script>
+<script src="arkusze/sesje.js"></script>
 <script>
 // [id, dział, pytanie, [POPRAWNA, zła, zła, zła], wyjaśnienie]. Id nie zmieniać: po nich zapisują się postępy.
 const CATS = { sprzet: "Sprzęt", windows: "Windows", linux: "Linux", sieci: "Sieci", serwer: "Serwery", bezp: "Bezpieczeństwo i BHP", podstawy: "Liczby, bramki, elektronika", dyski: "Dyski, RAID, kopie" };
@@ -1547,7 +1597,7 @@ const Q = [
 [666,"sprzet","Czas reakcji matrycy monitora podaje się w:",["milisekundach (ms)", "hercach (Hz)", "kandelach na m² (cd/m²)", "punktach na cal (dpi)"],"Hz to częstotliwość odświeżania, cd/m² jasność, dpi rozdzielczość drukarki i skanera."],
 [667,"sprzet","Skaner z podajnikiem ADF:",["sam pobiera kolejne kartki do skanowania", "skanuje przedmioty w 3D", "rozpoznaje tekst bez programu OCR", "skanuje tylko slajdy"],"ADF to automatyczny podajnik dokumentów, przydatny przy wielostronicowych dokumentach."],
 [668,"sprzet","Program OCR:",["zamienia zeskanowany obraz tekstu na tekst do edycji", "kalibruje kolory skanera", "kompresuje obraz do JPEG", "drukuje dwustronnie"],"OCR to optyczne rozpoznawanie znaków."],
-[669,"sprzet","Windows 11 wymaga od komputera między innymi:",["modułu TPM 2.0 i rozruchu UEFI z Secure Boot", "TPM 1.2 i trybu Legacy", "karty graficznej z 8 GB pamięci", "dysku NVMe"],"Minimalnie: procesor 64-bit z listy zgodnych, 4 GB RAM, 64 GB dysku, UEFI z Secure Boot, TPM 2.0. Na egzaminie w 2026 obowiązuje Windows 11 w wersji 24H2 lub nowszej."],
+[669,"sprzet","Windows 11 wymaga od komputera między innymi:",["modułu TPM 2.0 i rozruchu UEFI z Secure Boot", "TPM 1.2 i trybu Legacy", "karty graficznej z 8 GB pamięci", "dysku NVMe"],"Minimalnie: procesor 64-bit z listy zgodnych, 4 GB RAM, 64 GB dysku, UEFI z Secure Boot, TPM 2.0. Na egzaminach w 2027 obowiązuje Windows 11 w wersji co najmniej 25H2."],
 [680,"sieci","Protokół IP należy do warstwy modelu OSI:",["sieciowej (3)", "łącza danych (2)", "transportowej (4)", "aplikacji (7)"],"Warstwa 3: IP, ICMP, routery. Warstwa 4: TCP, UDP. Warstwa 2: Ethernet, MAC, przełączniki."],
 [681,"sieci","Jednostka danych w warstwie łącza danych to:",["ramka", "pakiet", "segment", "datagram aplikacji"],"Warstwa 4 to segment (TCP) lub datagram (UDP), warstwa 3 pakiet, warstwa 2 ramka, warstwa 1 bity."],
 [682,"sieci","Połączenie TCP nawiązuje się w trzech krokach (three-way handshake):",["SYN, SYN-ACK, ACK", "SYN, ACK, FIN", "DISCOVER, OFFER, ACK", "HELLO, ACK, BYE"],"DISCOVER, OFFER, REQUEST, ACK to DHCP. FIN zamyka połączenie TCP."],
@@ -1611,87 +1661,15 @@ const Q = [
 // prawdziwe pytania z arkuszy CKE (arkusze/pisemne.js): id od 100000; wyjaśnienia w arkusze/wyjasnienia.js, na razie przy części pytań
 const CKE_BASE = 100000;
 const CKE_EXPL = window.CKE_W || {};
-if (Array.isArray(window.CKE_Q)) window.CKE_Q.forEach(c => Q.push([CKE_BASE + c[0], c[1], c[2], c[3], CKE_EXPL[c[0]] || "", c[4] ? `<img src="arkusze/img/p/${c[4]}" alt="Rysunek do pytania" loading="lazy">` : ""]));
+// q[6]: sesje, w których pytanie padło w arkuszach 2024–2026 (arkusze/sesje.js). CKE powtarza pytania, więc takie losujemy częściej.
+const CKE_S = window.CKE_SESJE || {};
+if (Array.isArray(window.CKE_Q)) window.CKE_Q.forEach(c => Q.push([CKE_BASE + c[0], c[1], c[2], c[3], CKE_EXPL[c[0]] || "", c[4] ? `<img src="arkusze/img/p/${c[4]}" alt="Rysunek do pytania" loading="lazy">` : "", CKE_S[c[0]] || null]));
+const padlo = q => (q[6] && q[6].length) || 0;
 const isCke = q => q[0] >= CKE_BASE;
 
 
 // grupa: [tytuł, ikona Lucide, punkty]; punkt: [id, co umieć, teoria/praktyka, gdzie ćwiczyć]. Id nie zmieniać: po nich zapisuje się odhaczenie.
 const UMIEC = [
-  ["Podstawy informatyki i elektroniki", "binary", [
-    ["u-x1", "Przeliczasz liczby między systemami dwójkowym, ósemkowym, dziesiętnym i szesnastkowym w obie strony.", "Teoria", "Trener: Liczby"],
-    ["u-x2", "Wiesz, że cyfra ósemkowa to 3 bity, a szesnastkowa 4 bity, i liczysz, ile bitów ma liczba.", "Teoria", "Ściąga: Liczby"],
-    ["u-x3", "Dodajesz i odejmujesz liczby dwójkowe, ósemkowe i szesnastkowe, także z wynikiem w innym systemie.", "Teoria", "Quiz: Liczby, bramki"],
-    ["u-x4", "Zapisujesz liczby ujemne w kodzie U2 i odróżniasz go od kodu ZM.", "Teoria", "Ściąga: Liczby"],
-    ["u-x5", "Robisz operacje bitowe AND, OR, XOR i NOT na liczbach dwójkowych.", "Teoria", "Trener: Liczby"],
-    ["u-x6", "Znasz bramki AND, OR, NOT, NAND, NOR i XOR: symbol i tabelę prawdy.", "Teoria", "Ściąga: Bramki"],
-    ["u-x7", "Liczysz wyjście prostego układu z dwóch albo trzech bramek dla podanych wejść.", "Teoria", "Trener: Bramki"],
-    ["u-x8", "Przeliczasz jednostki: bit i bajt, kb/s i kB/s, KiB i kB, Hz, kHz, MHz, GHz.", "Teoria", "Ściąga: Jednostki"],
-    ["u-x9", "Znasz kodowanie znaków ASCII i Unicode (UTF-8) na poziomie testu.", "Teoria", "Quiz: Liczby, bramki"],
-    ["u-x10", "Znasz budowę procesora: ALU, rejestry, licznik rozkazów, pamięć podręczna, cykl rozkazu.", "Teoria", "Quiz: Liczby, bramki"],
-    ["u-x11", "Znasz wielkości i jednostki: napięcie V, prąd A, opór Ω, moc W. Liczysz z prawa Ohma i P = U · I.", "Teoria", "Ściąga: Jednostki"],
-    ["u-x12", "Odróżniasz prąd stały i przemienny oraz parametry sygnału: amplituda, okres, częstotliwość.", "Teoria", "Quiz: Liczby, bramki"],
-    ["u-x13", "Rozpoznajesz elementy na schemacie: rezystor, kondensator, cewka, dioda, tranzystor, transformator. Wiesz, które są czynne.", "Teoria", "Quiz: Liczby, bramki"],
-    ["u-x14", "Znasz przyrządy: multimetr (V, A, Ω), próbnik stanów logicznych, tester zasilacza, oscyloskop.", "Teoria", "Quiz: Liczby, bramki"],
-    ["u-x15", "Liczysz moc zasilacza z poboru podzespołów i znasz napięcia pamięci DDR3, DDR3L, DDR4, DDR5.", "Teoria", "Ściąga: Jednostki"]
-  ]],
-  ["Sprzęt i budowa komputera", "cpu", [
-    ["u-s1", "Rozpoznajesz na zdjęciu podzespoły: płytę główną, procesor, RAM, zasilacz, karty rozszerzeń, chipset, baterię CMOS.", "Teoria", "Quiz: Sprzęt"],
-    ["u-s2", "Znasz złącza: SATA, M.2, PCIe x1 i x16, DIMM, ATX 24-pin, EPS 8-pin, USB-A i USB-C, HDMI, DisplayPort, DVI, VGA, RJ-45, RJ-11.", "Teoria", "Quiz: Sprzęt"],
-    ["u-s3", "Rozróżniasz pamięci DDR3, DDR4 i DDR5, SO-DIMM, ECC. Wiesz, co oznaczają taktowanie, opóźnienie CL i dual channel.", "Teoria", "Quiz: Sprzęt"],
-    ["u-s4", "Znasz dyski HDD, SSD SATA i NVMe, tablice partycji MBR i GPT oraz systemy plików NTFS, FAT32, exFAT, ext4.", "Teoria", "Quiz: Sprzęt"],
-    ["u-s5", "Przeliczasz liczby między systemami dwójkowym, ósemkowym, dziesiętnym i szesnastkowym. Rozróżniasz bit i bajt, KB i KiB.", "Teoria", "Quiz: Sprzęt"],
-    ["u-s6", "Znasz RAID 0, 1, 5 i 10: ile dysków potrzeba, ile zostaje pojemności, ile dysków może paść.", "Teoria", "Ściąga: RAID"],
-    ["u-s7", "Składasz komputer: procesor, pasta i chłodzenie, RAM, dysk, zasilacz, przewody z panelu przedniego.", "Praktyka", "Własny PC, wyłączony z prądu"],
-    ["u-s8", "Ustawiasz BIOS/UEFI: kolejność bootowania, wirtualizację, Secure Boot, hasło. Wiesz, po co jest aktualizacja BIOS.", "Teoria i praktyka", "Własny PC"],
-    ["u-s9", "Diagnozujesz usterki: sygnały POST, test pamięci, SMART dysku, pomiar zasilacza multimetrem, przegrzewanie.", "Teoria", "Quiz: Sprzęt"],
-    ["u-s10", "Znasz peryferia: drukarki laserowe, atramentowe, termiczne i igłowe, skanery, monitory LCD i OLED, rozdzielczość, odświeżanie, DPI.", "Teoria", "Quiz: Sprzęt"],
-    ["u-s11", "Dobierasz zasilanie: moc w W i VA, UPS offline, line-interactive i online, listwa przeciwprzepięciowa.", "Teoria", "Quiz: Sprzęt"],
-    ["u-s12", "Znasz BHP: opaska antystatyczna, pomoc przy porażeniu prądem, ergonomia stanowiska, utylizacja elektroodpadów i tonerów.", "Teoria", "Quiz: Bezpieczeństwo"],
-    ["u-s13", "Obsługujesz drukarki: wymiana tonera, tuszu, bębna i taśmy, kalibracja, czyszczenie głowic, typowe usterki wydruku.", "Teoria i praktyka", "Quiz: Sprzęt"],
-    ["u-s14", "Rozpoznajesz na zdjęciu złącza, gniazda i karty, bo w teście co czwarte pytanie ma rysunek.", "Teoria", "Arkusze CKE"],
-    ["u-s15", "Czytasz kody POST i sygnały dźwiękowe BIOS, wiesz, co oznacza dany błąd przy starcie.", "Teoria", "Quiz: Sprzęt"]
-  ]],
-  ["Windows na stacji roboczej", "monitor", [
-    ["u-w1", "Instalujesz Windows 10 albo 11 i dzielisz dysk na partycje w instalatorze i w diskmgmt.msc.", "Praktyka", "Lab: maszyna Win 11"],
-    ["u-w2", "Zakładasz konta lokalne i grupy w lusrmgr.msc. Ustawiasz „hasło nigdy nie wygasa”, „zmień hasło przy logowaniu”, wyłączenie konta.", "Praktyka", "Lab: maszyna Win 11"],
-    ["u-w3", "Ustawiasz statyczny adres IP, maskę, bramę i DNS w ncpa.cpl, potem sprawdzasz ipconfig /all.", "Praktyka", "Lab: maszyna Win 11"],
-    ["u-w4", "Odróżniasz uprawnienia NTFS od uprawnień udostępniania i liczysz uprawnienia efektywne. Rozumiesz dziedziczenie.", "Teoria i praktyka", "Quiz: Windows"],
-    ["u-w5", "Udostępniasz folder i drukarkę w sieci, mapujesz dysk sieciowy, także poleceniem net use.", "Praktyka", "Lab A4 i B"],
-    ["u-w6", "W zaporze wf.msc włączasz regułę ICMP, żeby działał ping, i otwierasz port.", "Praktyka", "Lab B"],
-    ["u-w7", "Znasz polecenia: ipconfig, ping, tracert, nslookup, netstat, arp -a, net user, chkdsk, sfc /scannow, gpupdate /force, diskpart.", "Teoria i praktyka", "Ściąga: Polecenia"],
-    ["u-w8", "Wiesz, do czego służą Menedżer urządzeń, Podgląd zdarzeń, Menedżer zadań, msconfig, regedit, services.msc.", "Teoria", "Ściąga: Przystawki"],
-    ["u-w9", "Robisz kopię zapasową i przywracasz system: punkt przywracania, obraz systemu. Odróżniasz kopię pełną, przyrostową i różnicową.", "Teoria", "Quiz: Windows"],
-    ["u-w10", "Dołączasz komputer do domeny i logujesz się kontem domenowym.", "Praktyka", "Lab B"],
-    ["u-w11", "Znasz aktualizacje, sterowniki, BitLocker i Windows Defender na poziomie testu.", "Teoria", "Quiz: Windows"]
-  ]],
-  ["Windows Server", "server", [
-    ["u-ws1", "Zmieniasz nazwę serwera i ustawiasz statyczny IP przed instalacją ról.", "Praktyka", "Lab A1"],
-    ["u-ws2", "Instalujesz rolę AD DS i promujesz serwer na kontroler domeny w nowym lesie.", "Praktyka", "Lab A1"],
-    ["u-ws3", "Tworzysz jednostki organizacyjne, użytkowników i grupy w dsa.msc. Ustawiasz godziny logowania, datę wygaśnięcia konta, folder domowy i profil mobilny.", "Praktyka", "Lab A2"],
-    ["u-ws4", "Konfigurujesz DHCP: zakres, wykluczenia, rezerwację po MAC, opcje 003 (router) i 006 (DNS), autoryzację serwera.", "Praktyka", "Lab A5"],
-    ["u-ws5", "Konfigurujesz DNS: strefę wyszukiwania do przodu i wstecz, rekordy A, AAAA, CNAME, MX, PTR.", "Praktyka", "Lab A6, Ściąga: DNS"],
-    ["u-ws6", "Ustawiasz zasady grupy w gpmc.msc: długość, złożoność i wiek hasła, blokadę konta, tapetę, blokadę Panelu sterowania, mapowanie dysku.", "Praktyka", "Lab A3"],
-    ["u-ws7", "Stawiasz serwer plików: udział, uprawnienia, przydziały dyskowe.", "Praktyka", "Lab A4"],
-    ["u-ws8", "Znasz pozostałe role: serwer wydruku, IIS, FTP, routing i NAT (RRAS), WSUS, Hyper-V.", "Teoria", "Quiz: Serwer"],
-    ["u-ws9", "Tworzysz dyski dynamiczne: lustrzany, łączony, rozłożony. Wiesz, który odpowiada któremu RAID.", "Teoria i praktyka", "Ściąga: RAID"],
-    ["u-ws10", "Stawiasz witrynę w IIS z podanego folderu na podanym porcie (np. 8080) i dodajesz dla niej rekord A w DNS.", "Praktyka", "Lab K"],
-    ["u-ws11", "Ustawiasz profil mobilny i folder macierzysty przez %username% oraz uprawnienia udziału i NTFS, które są do tego potrzebne.", "Praktyka", "Lab N"],
-    ["u-ws12", "Instalujesz role i konta także z PowerShella: Install-WindowsFeature, New-ADUser, New-ADGroup, Add-ADGroupMember.", "Teoria i praktyka", "Quiz: Serwery"]
-  ]],
-  ["Linux", "terminal", [
-    ["u-l1", "Instalujesz Ubuntu Server albo Debiana, logujesz się, używasz sudo.", "Praktyka", "Lab: maszyna Ubuntu"],
-    ["u-l2", "Ustawiasz statyczny IP przez netplan (Ubuntu) albo /etc/network/interfaces (Debian). Sprawdzasz ip a i ip route.", "Praktyka", "Lab C"],
-    ["u-l3", "Zarządzasz kontami: adduser, passwd, usermod -aG, groupadd, userdel. Wiesz, co jest w /etc/passwd, /etc/shadow i /etc/group.", "Teoria i praktyka", "Lab C"],
-    ["u-l4", "Nadajesz prawa: chmod liczbowo i literowo, chown, chgrp. Rozumiesz umask.", "Teoria i praktyka", "Lab C, Ściąga: chmod"],
-    ["u-l5", "Pracujesz na plikach: ls -l, cd, mkdir, cp, mv, rm, cat, nano, find, grep, tar, ln.", "Teoria i praktyka", "Ściąga: Polecenia"],
-    ["u-l6", "Instalujesz pakiety przez apt i zarządzasz usługami przez systemctl start, enable i status.", "Praktyka", "Lab C"],
-    ["u-l7", "Sprawdzasz system: ping, traceroute, ss, df -h, du, free, top, ps, kill, dmesg.", "Teoria", "Quiz: Linux"],
-    ["u-l8", "Znasz katalogi /etc, /home, /var/log, /dev, /proc, /boot oraz montowanie przez mount i /etc/fstab.", "Teoria", "Quiz: Linux"],
-    ["u-l9", "Wiesz, do czego służą SSH, Samba, Apache, isc-dhcp-server i bind9.", "Teoria", "Quiz: Linux"],
-    ["u-l10", "Tworzysz grupę i konto z podanymi parametrami: groupadd -g, useradd -u -g -d -m -s, i sprawdzasz wynik przez id i getent. Polecenia wpisujesz do tabeli.", "Praktyka", "Lab L"],
-    ["u-l11", "Odczytujesz pola /etc/passwd (login, UID, GID, opis, katalog domowy, powłoka) i znasz zakresy UID: 0 to root, zwykłe konta od 1000.", "Teoria", "Ściąga: Konta Linux"],
-    ["u-l12", "Piszesz netplan z adresem, bramą (routes: to: default) i DNS, sprawdzasz go przez netplan try. Na Debianie robisz to samo w /etc/network/interfaces.", "Praktyka", "Lab C"]
-  ]],
   ["Sieci: teoria", "network", [
     ["u-n1", "Znasz model OSI i TCP/IP. Przypisujesz urządzenie i protokół do warstwy.", "Teoria", "Quiz: Sieci"],
     ["u-n2", "Znasz klasy adresów, adresy prywatne i specjalne: 127.0.0.1, 169.254.x.x, 0.0.0.0, 255.255.255.255.", "Teoria", "Ściąga: Adresy specjalne"],
@@ -1731,6 +1709,63 @@ const UMIEC = [
     ["u-p16", "Robisz ping przy egzaminatorze i zgłaszasz gotowość, zanim zacznie oceniać.", "Praktyka, ok. 40 z 42 arkuszy", "Lab B i C"],
     ["u-p17", "Liczysz adresację WAN z nietypowej maski (np. 90.0.0.3/28 z bramą 90.0.0.2) i po zmianie adresu LAN rutera wracasz do panelu na nowym adresie.", "Praktyka", "Lab M"]
   ]],
+  ["Windows Server", "server", [
+    ["u-ws1", "Zmieniasz nazwę serwera i ustawiasz statyczny IP przed instalacją ról.", "Praktyka", "Lab A1"],
+    ["u-ws2", "Instalujesz rolę AD DS i promujesz serwer na kontroler domeny w nowym lesie.", "Praktyka", "Lab A1"],
+    ["u-ws3", "Tworzysz jednostki organizacyjne, użytkowników i grupy w dsa.msc. Ustawiasz godziny logowania, datę wygaśnięcia konta, folder domowy i profil mobilny.", "Praktyka", "Lab A2"],
+    ["u-ws4", "Konfigurujesz DHCP: zakres, wykluczenia, rezerwację po MAC, opcje 003 (router) i 006 (DNS), autoryzację serwera.", "Praktyka", "Lab A5"],
+    ["u-ws5", "Konfigurujesz DNS: strefę wyszukiwania do przodu i wstecz, rekordy A, AAAA, CNAME, MX, PTR.", "Praktyka", "Lab A6, Ściąga: DNS"],
+    ["u-ws6", "Ustawiasz zasady grupy w gpmc.msc: długość, złożoność i wiek hasła, blokadę konta, tapetę, blokadę Panelu sterowania, mapowanie dysku.", "Praktyka", "Lab A3"],
+    ["u-ws7", "Stawiasz serwer plików: udział, uprawnienia, przydziały dyskowe.", "Praktyka", "Lab A4"],
+    ["u-ws8", "Znasz pozostałe role: serwer wydruku, IIS, FTP, routing i NAT (RRAS), WSUS, Hyper-V.", "Teoria", "Quiz: Serwer"],
+    ["u-ws9", "Tworzysz dyski dynamiczne: lustrzany, łączony, rozłożony. Wiesz, który odpowiada któremu RAID.", "Teoria i praktyka", "Ściąga: RAID"],
+    ["u-ws10", "Stawiasz witrynę w IIS z podanego folderu na podanym porcie (np. 8080) i dodajesz dla niej rekord A w DNS.", "Praktyka", "Lab K"],
+    ["u-ws11", "Ustawiasz profil mobilny i folder macierzysty przez %username% oraz uprawnienia udziału i NTFS, które są do tego potrzebne.", "Praktyka", "Lab N"],
+    ["u-ws12", "Instalujesz role i konta także z PowerShella: Install-WindowsFeature, New-ADUser, New-ADGroup, Add-ADGroupMember.", "Teoria i praktyka", "Quiz: Serwery"]
+  ]],
+  ["Windows na stacji roboczej", "monitor", [
+    ["u-w1", "Instalujesz Windows 10 albo 11 i dzielisz dysk na partycje w instalatorze i w diskmgmt.msc.", "Praktyka", "Lab: maszyna Win 11"],
+    ["u-w2", "Zakładasz konta lokalne i grupy w lusrmgr.msc. Ustawiasz „hasło nigdy nie wygasa”, „zmień hasło przy logowaniu”, wyłączenie konta.", "Praktyka", "Lab: maszyna Win 11"],
+    ["u-w3", "Ustawiasz statyczny adres IP, maskę, bramę i DNS w ncpa.cpl, potem sprawdzasz ipconfig /all.", "Praktyka", "Lab: maszyna Win 11"],
+    ["u-w4", "Odróżniasz uprawnienia NTFS od uprawnień udostępniania i liczysz uprawnienia efektywne. Rozumiesz dziedziczenie.", "Teoria i praktyka", "Quiz: Windows"],
+    ["u-w5", "Udostępniasz folder i drukarkę w sieci, mapujesz dysk sieciowy, także poleceniem net use.", "Praktyka", "Lab A4 i B"],
+    ["u-w6", "W zaporze wf.msc włączasz regułę ICMP, żeby działał ping, i otwierasz port.", "Praktyka", "Lab B"],
+    ["u-w7", "Znasz polecenia: ipconfig, ping, tracert, nslookup, netstat, arp -a, net user, chkdsk, sfc /scannow, gpupdate /force, diskpart.", "Teoria i praktyka", "Ściąga: Polecenia"],
+    ["u-w8", "Wiesz, do czego służą Menedżer urządzeń, Podgląd zdarzeń, Menedżer zadań, msconfig, regedit, services.msc.", "Teoria", "Ściąga: Przystawki"],
+    ["u-w9", "Robisz kopię zapasową i przywracasz system: punkt przywracania, obraz systemu. Odróżniasz kopię pełną, przyrostową i różnicową.", "Teoria", "Quiz: Windows"],
+    ["u-w10", "Dołączasz komputer do domeny i logujesz się kontem domenowym.", "Praktyka", "Lab B"],
+    ["u-w11", "Znasz aktualizacje, sterowniki, BitLocker i Windows Defender na poziomie testu.", "Teoria", "Quiz: Windows"]
+  ]],
+  ["Linux", "terminal", [
+    ["u-l1", "Instalujesz Ubuntu Server albo Debiana, logujesz się, używasz sudo.", "Praktyka", "Lab: maszyna Ubuntu"],
+    ["u-l2", "Ustawiasz statyczny IP przez netplan (Ubuntu) albo /etc/network/interfaces (Debian). Sprawdzasz ip a i ip route.", "Praktyka", "Lab C"],
+    ["u-l3", "Zarządzasz kontami: adduser, passwd, usermod -aG, groupadd, userdel. Wiesz, co jest w /etc/passwd, /etc/shadow i /etc/group.", "Teoria i praktyka", "Lab C"],
+    ["u-l4", "Nadajesz prawa: chmod liczbowo i literowo, chown, chgrp. Rozumiesz umask.", "Teoria i praktyka", "Lab C, Ściąga: chmod"],
+    ["u-l5", "Pracujesz na plikach: ls -l, cd, mkdir, cp, mv, rm, cat, nano, find, grep, tar, ln.", "Teoria i praktyka", "Ściąga: Polecenia"],
+    ["u-l6", "Instalujesz pakiety przez apt i zarządzasz usługami przez systemctl start, enable i status.", "Praktyka", "Lab C"],
+    ["u-l7", "Sprawdzasz system: ping, traceroute, ss, df -h, du, free, top, ps, kill, dmesg.", "Teoria", "Quiz: Linux"],
+    ["u-l8", "Znasz katalogi /etc, /home, /var/log, /dev, /proc, /boot oraz montowanie przez mount i /etc/fstab.", "Teoria", "Quiz: Linux"],
+    ["u-l9", "Wiesz, do czego służą SSH, Samba, Apache, isc-dhcp-server i bind9.", "Teoria", "Quiz: Linux"],
+    ["u-l10", "Tworzysz grupę i konto z podanymi parametrami: groupadd -g, useradd -u -g -d -m -s, i sprawdzasz wynik przez id i getent. Polecenia wpisujesz do tabeli.", "Praktyka", "Lab L"],
+    ["u-l11", "Odczytujesz pola /etc/passwd (login, UID, GID, opis, katalog domowy, powłoka) i znasz zakresy UID: 0 to root, zwykłe konta od 1000.", "Teoria", "Ściąga: Konta Linux"],
+    ["u-l12", "Piszesz netplan z adresem, bramą (routes: to: default) i DNS, sprawdzasz go przez netplan try. Na Debianie robisz to samo w /etc/network/interfaces.", "Praktyka", "Lab C"]
+  ]],
+  ["Sprzęt i budowa komputera", "cpu", [
+    ["u-s1", "Rozpoznajesz na zdjęciu podzespoły: płytę główną, procesor, RAM, zasilacz, karty rozszerzeń, chipset, baterię CMOS.", "Teoria", "Quiz: Sprzęt"],
+    ["u-s2", "Znasz złącza: SATA, M.2, PCIe x1 i x16, DIMM, ATX 24-pin, EPS 8-pin, USB-A i USB-C, HDMI, DisplayPort, DVI, VGA, RJ-45, RJ-11.", "Teoria", "Quiz: Sprzęt"],
+    ["u-s3", "Rozróżniasz pamięci DDR3, DDR4 i DDR5, SO-DIMM, ECC. Wiesz, co oznaczają taktowanie, opóźnienie CL i dual channel.", "Teoria", "Quiz: Sprzęt"],
+    ["u-s4", "Znasz dyski HDD, SSD SATA i NVMe, tablice partycji MBR i GPT oraz systemy plików NTFS, FAT32, exFAT, ext4.", "Teoria", "Quiz: Sprzęt"],
+    ["u-s6", "Znasz RAID 0, 1, 5 i 10: ile dysków potrzeba, ile zostaje pojemności, ile dysków może paść.", "Teoria", "Ściąga: RAID"],
+    ["u-s7", "Składasz komputer: procesor, pasta i chłodzenie, RAM, dysk, zasilacz, przewody z panelu przedniego.", "Praktyka", "Własny PC, wyłączony z prądu"],
+    ["u-s8", "Ustawiasz BIOS/UEFI: kolejność bootowania, wirtualizację, Secure Boot, hasło. Wiesz, po co jest aktualizacja BIOS.", "Teoria i praktyka", "Własny PC"],
+    ["u-s9", "Diagnozujesz usterki: sygnały POST, test pamięci, SMART dysku, pomiar zasilacza multimetrem, przegrzewanie.", "Teoria", "Quiz: Sprzęt"],
+    ["u-s10", "Znasz peryferia: drukarki laserowe, atramentowe, termiczne i igłowe, skanery, monitory LCD i OLED, rozdzielczość, odświeżanie, DPI.", "Teoria", "Quiz: Sprzęt"],
+    ["u-s11", "Dobierasz zasilanie: moc w W i VA, UPS offline, line-interactive i online, listwa przeciwprzepięciowa.", "Teoria", "Quiz: Sprzęt"],
+    ["u-s12", "Znasz BHP: opaska antystatyczna, pomoc przy porażeniu prądem, ergonomia stanowiska, utylizacja elektroodpadów i tonerów.", "Teoria", "Quiz: Bezpieczeństwo"],
+    ["u-s13", "Obsługujesz drukarki: wymiana tonera, tuszu, bębna i taśmy, kalibracja, czyszczenie głowic, typowe usterki wydruku.", "Teoria i praktyka", "Quiz: Sprzęt"],
+    ["u-s14", "Rozpoznajesz na zdjęciu złącza, gniazda i karty, bo w teście co czwarte pytanie ma rysunek.", "Teoria", "Arkusze CKE"],
+    ["u-s15", "Czytasz kody POST i sygnały dźwiękowe BIOS, wiesz, co oznacza dany błąd przy starcie.", "Teoria", "Quiz: Sprzęt"]
+  ]],
   ["Praktyka: diagnostyka, kosztorys, skrypty", "file-text", [
     ["u-d1", "Diagnozujesz komputer programami CPU-Z, GPU-Z, CrystalDiskInfo i smartctl, a wyniki wpisujesz do tabeli zgodnie ze zrzutami. Jedna niezgodność unieważnia cały punkt.", "Praktyka, od 2025 co sesję", "Własny PC"],
     ["u-d2", "Oceniasz, czy komputer spełnia wymagania programu, i uzasadniasz, co trzeba wymienić albo dołożyć.", "Praktyka, od 2025", "Własny PC"],
@@ -1751,6 +1786,14 @@ const UMIEC = [
     ["u-b8", "Znasz wirtualizację: maszyna wirtualna, hiperwizor (Hyper-V, VirtualBox), migawka, karta sieciowa NAT i sieć wewnętrzna.", "Teoria i praktyka", "Lab"],
     ["u-b9", "Odpowiadasz na pytania o pracę w zespole: etyka zawodowa, radzenie sobie ze stresem, komunikacja, planowanie i kontrola zadań. W informatorze CKE są takie pytania.", "Teoria", "Arkusze CKE"],
     ["u-b5", "Rozumiesz angielskie nazwy w panelach: Subnet mask, Default gateway, Lease time, Firmware, Shared folder, Port forwarding.", "Teoria i praktyka", "Panel routera"]
+  ]],
+  ["Podstawy informatyki i elektroniki", "binary", [
+    ["u-x1", "Przeliczasz liczby między systemami dwójkowym, ósemkowym, dziesiętnym i szesnastkowym, także dodawanie. Wiesz, że cyfra ósemkowa to 3 bity, a szesnastkowa 4.", "Teoria", "Trener: Liczby"],
+    ["u-x6", "Znasz bramki AND, OR, NOT, NAND, NOR, XOR i XNOR: symbol, tabelę prawdy i wynik prostego układu.", "Teoria", "Ściąga: Bramki"],
+    ["u-x8", "Przeliczasz jednostki: bit i bajt, Mb/s i MB/s, KiB i kB, Hz, MHz, GHz, np. czas pobrania pliku.", "Teoria", "Ściąga: Jednostki"],
+    ["u-x10", "Znasz budowę procesora: ALU, rejestry, licznik rozkazów, pamięć podręczna, cykl rozkazu.", "Teoria", "Quiz: Liczby, bramki"],
+    ["u-x11", "Znasz wielkości elektryczne: napięcie V, prąd A, opór Ω, moc W, indukcyjność H. Liczysz z prawa Ohma i P = U · I.", "Teoria", "Ściąga: Jednostki"],
+    ["u-x13", "Rozpoznajesz elementy na schemacie (rezystor, kondensator, cewka, dioda, tranzystor) i przyrządy: multimetr, próbnik logiczny, tester zasilacza.", "Teoria", "Quiz: Liczby, bramki"]
   ]]
 ];
 
@@ -1799,7 +1842,7 @@ const PRAKT_LIST = [
 const LAB_SETUP = [
   ["s1","Sprawdź wirtualizację w UEFI","ASUS PRIME H610M-K: Advanced → CPU Configuration → Intel (VMX) Virtualization Technology = Enabled. Zwykle już jest włączona."],
   ["s2","Zainstaluj VirtualBox","W PowerShell wpisz: winget install Oracle.VirtualBox"],
-  ["s3","Pobierz obrazy ISO","Windows Server 2022 albo 2025 Evaluation (180 dni) i Windows 11 Enterprise Evaluation z Microsoft Evaluation Center. Ubuntu Server 24.04 LTS z ubuntu.com/download/server. Na sesje 2027 (rok szkolny 2026/2027) strony z przygotowaniem do egzaminu podają: Windows Server 2019, 2022 lub 2025, aktualny Windows 11 (24H2 albo 25H2), Ubuntu 24.04 lub 26.04 LTS albo openSUSE. Ubuntu 24.04 wystarczy, bo polecenia są te same. Wersję w Twojej szkole sprawdź u nauczyciela."],
+  ["s3","Pobierz obrazy ISO","Windows Server 2022 albo 2025 Evaluation (180 dni) i Windows 11 Enterprise Evaluation z Microsoft Evaluation Center. Ubuntu Server 24.04 LTS z ubuntu.com/download/server. Komunikat CKE na rok szkolny 2026/2027 (sesje zima i lato 2027) dopuszcza: Windows Server Standard 2019, 2022 lub 2025, Windows 11 Pro/Edu co najmniej 25H2, Ubuntu Server i Desktop 24.04 lub 26.04 LTS, openSUSE Leap 16.0 (15.6 tylko zimą 2027). Ubuntu 22.04 wypadło. Do ćwiczeń wystarczy Ubuntu 24.04, bo polecenia są te same. Wersję w Twojej szkole sprawdź u nauczyciela."],
   ["s4","Utwórz trzy maszyny","SERWER: 4 GB RAM, 2 CPU, dysk 60 GB. KLIENT (Windows 11): 4 GB, 2 CPU, 64 GB, w VirtualBox 7 zaznacz EFI i TPM 2.0. UBUNTU: 2 GB, 1 CPU, 25 GB. Każdej ustaw kartę sieciową na Sieć wewnętrzna o nazwie „egzamin”, jak izolowana sieć na egzaminie."],
   ["s5","Zrób migawkę po instalacji","Maszyna → Migawki → Zrób. Przed każdym ćwiczeniem wracasz do czystego systemu jednym kliknięciem."],
 ];
@@ -2208,10 +2251,10 @@ function drawLvl() {
   const n = document.getElementById("lvl-n"), bar = document.getElementById("lvl-bar");
   if (n) { n.textContent = L.n; bar.style.width = pct + "%"; document.getElementById("lvlchip").title = `Poziom ${L.n}: ${L.name}`; }
   const c = document.getElementById("lvlcard");
-  if (c) c.innerHTML = `<div class="lvltop"><span class="lvlbadge">${L.n}</span><div><small>Poziom ${L.n}</small><b>${esc(L.name)}</b></div><button class="sndbtn" type="button" aria-pressed="${sndOn()}">${sndOn() ? "🔊 dźwięk" : "🔇 dźwięk"}</button></div>
-    <div class="lvlbar" aria-hidden="true"><i style="width:${pct}%"></i></div>
-    <p class="lvlnext">Jeszcze <b>${L.need - L.rest} XP</b> do: ${esc(L.next)}</p>
-    <div class="lvlhow"><span>✅ dobra odpowiedź +10</span><span>🔥 seria +bonus</span><span>📖 lekcja +50</span><span>☑️ zadanie +25</span><span>📝 arkusz +120</span></div>`;
+  if (c) c.innerHTML = `<span class="lvlbadge">${L.n}</span>
+    <div class="lvlmid"><div class="lvlhead"><b>${esc(L.name)}</b><span>poziom ${L.n} · jeszcze <b>${L.need - L.rest} XP</b> do: ${esc(L.next)}</span></div>
+      <div class="lvlbar" role="img" aria-label="${pct}% do następnego poziomu" title="XP: dobra odpowiedź +10, seria bonus, lekcja +50, zadanie +25, arkusz +120"><i style="width:${pct}%"></i></div></div>
+    <button class="sndbtn" type="button" aria-pressed="${sndOn()}" aria-label="Dźwięk ${sndOn() ? "włączony" : "wyłączony"}" title="Dźwięk">${ico(sndOn() ? "volume-2" : "volume-x")}</button>`;
 }
 addEventListener("hashchange", () => { const c = document.getElementById("combo"); if (c) c.hidden = true; });
 document.addEventListener("click", e => {
@@ -2220,14 +2263,20 @@ document.addEventListener("click", e => {
   drawLvl(); if (sndOn()) beep("ok");
 });
 
-// część pisemna według harmonogramu CKE: 7–13 stycznia 2027; bez wpisanej daty liczymy do pierwszego dnia
-const EXAM_DEFAULT = "2027-01-07";
-function examDate() { return /^\d{4}-\d{2}-\d{2}$/.test(stats.exam) ? stats.exam : EXAM_DEFAULT; }
-function daysLeft() {
-  const [y, m, dd] = examDate().split("-").map(Number);
+// terminy według harmonogramu CKE na 2026/2027; bez wpisanej daty liczymy do pierwszego dnia sesji zimowej.
+// Data spoza terminów CKE (np. wpisana przed ogłoszeniem harmonogramu) jest pomijana, żeby licznik nie kłamał.
+const EXAM_DEFAULT = "2027-01-07", PRAC_DEFAULT = "2027-01-15";
+const SESJE_T = [["2027-01-07", "2027-01-13"], ["2027-06-02", "2027-06-10"]];
+const SESJE_P = [["2027-01-15", "2027-01-19"], ["2027-01-29", "2027-01-29"], ["2027-06-11", "2027-06-17"]];
+const inSesja = (d, S) => /^\d{4}-\d{2}-\d{2}$/.test(d) && S.some(([a, b]) => d >= a && d <= b);
+function examDate() { return inSesja(stats.exam, SESJE_T) ? stats.exam : EXAM_DEFAULT; }
+function pracDate() { return inSesja(stats.pd, SESJE_P) ? stats.pd : PRAC_DEFAULT; }
+function dayDiff(iso) {
+  const [y, m, dd] = iso.split("-").map(Number);
   const t = new Date(); t.setHours(0, 0, 0, 0);
   return Math.round((new Date(y, m - 1, dd) - t) / 86400000);
 }
+function daysLeft() { return dayDiff(examDate()); }
 function dni(n) { return n === 1 ? "dzień" : "dni"; }
 
 // ---------- statystyki ----------
@@ -2269,14 +2318,8 @@ function renderStats() {
   // dziś i następny krok
   const next = weakest && weakest.pct < 75 ? weakest.c : fresh.c;
   const weak = document.getElementById("weak");
-  const gd = GNAMES.filter(gDue).length;
-  if (gd) {
-    weak.innerHTML = `<button class="primary" id="btn-weak">Powtórka bramek: ${gd}</button><p class="hint2">2 minuty. Bez powtórki zapomnisz to, co już umiesz</p>`;
-    document.getElementById("btn-weak").addEventListener("click", () => { location.hash = "#liczby"; });
-  } else {
-    weak.innerHTML = `<button class="primary" id="btn-weak">Ćwicz: ${CATS[next]}</button><p class="hint2">${weakest && weakest.pct < 75 ? `Najsłabszy dział, ${weakest.pct}% poprawnych` : "Dział, który najmniej przerobiłeś"}</p>`;
-    document.getElementById("btn-weak").addEventListener("click", () => practise(next));
-  }
+  weak.innerHTML = `<button class="primary" id="btn-weak">Ćwicz: ${CATS[next]}</button><p class="hint2">${weakest && weakest.pct < 75 ? `Najsłabszy dział, ${weakest.pct}% poprawnych` : "Dział, który najmniej przerobiłeś"}</p>`;
+  document.getElementById("btn-weak").addEventListener("click", () => practise(next));
 
   const n = badPool(Q).length;
   const btnBad = document.getElementById("btn-bad");
@@ -2284,10 +2327,7 @@ function renderStats() {
   document.getElementById("bad-desc").textContent = n ? `Do poprawy: ${n} ${n === 1 ? "pytanie" : n < 5 ? "pytania" : "pytań"}` : "Pojawią się tu pytania, w których się pomylisz";
 
   const left = daysLeft(), dzis = stats.d[today()] || 0, st = streak();
-  document.getElementById("ov-days").textContent = left > 0 ? `Teoria za ${left} ${dni(left)}` : left === 0 ? "Teoria dziś" : "Teoria już była";
-  document.getElementById("ov-dates").innerHTML = stats.exam
-    ? `Twój dzień: <span class="nw">${plDate(stats.exam)}</span> · <span class="nw">praktyka 15–19 stycznia</span> · <a href="#plan">zmień</a>`
-    : `<span class="nw">Pisemny 7–13 stycznia</span> · <span class="nw">praktyka 15–19 stycznia</span> · <a href="#plan">wpisz swój dzień</a>`;
+  document.getElementById("ov-when").innerHTML = whenHtml(left);
   document.getElementById("ov-today").innerHTML = `${Math.min(dzis, 999)}<small> z ${GOAL}</small>`;
   document.getElementById("ov-today-bar").style.width = Math.min(100, 100 * dzis / GOAL) + "%";
   document.getElementById("ov-streak").textContent = `${st} ${dni(st)}`;
@@ -2301,7 +2341,6 @@ function renderStats() {
   document.getElementById("ov-prog").innerHTML =
     row("#quiz", "trophy", "Opanowane pytania", m, Q.length) +
     row("#umiec", "list-checks", "Co umieć", done(umiec), umiec.length) +
-    row("#liczby", "binary", "Bramki na pamięć", GNAMES.filter(gMastered).length, GNAMES.length) +
     row("#lab", "flask-conical", "Lab", done(lab), lab.length) +
     row("#arkusze", "file-text", "Arkusze praktyczne", PRAKT_LIST.filter(a => stats.lab["ark-" + a[0]]).length, PRAKT_LIST.length);
 
@@ -2318,6 +2357,32 @@ function renderStats() {
   renderWeeks();
 }
 
+// góra Przeglądu: dwa liczniki (teoria i praktyka) i szacowany wynik testu z Twoich odpowiedzi
+function countTile(kind, iso, own, range) {
+  const n = dayDiff(iso);
+  const big = n > 0 ? `${n}<small> ${dni(n)}</small>` : n === 0 ? "dziś" : `${ico("check")}<small> za Tobą</small>`;
+  return `<div class="cd${n < 0 ? " past" : ""}"><span class="k">${kind}</span><b>${big}</b><span class="d">${own ? plDate(iso) : range}</span></div>`;
+}
+function estScore() {
+  let pts = 0, seen = 0;
+  Object.entries(EXAM_MIX).forEach(([c, n]) => { const st = catStats(c); if (st.pct !== null) seen++; pts += n * (st.pct === null ? 25 : st.pct) / 100; });
+  return seen ? Math.round(pts * 40 / Object.values(EXAM_MIX).reduce((a, b) => a + b, 0)) : null;
+}
+function whenHtml(left) {
+  const ownT = inSesja(stats.exam, SESJE_T), ownP = inSesja(stats.pd, SESJE_P);
+  const badT = stats.exam && !ownT, badP = stats.pd && !ownP;
+  const est = estScore();
+  const cls = est === null ? "" : est >= 30 ? " good" : est >= 20 ? " mid" : " low";
+  const pdLeft = dayDiff(pracDate());
+  const head = left > 0 ? "Do egzaminu" : pdLeft >= 0 ? "Teoria za Tobą, teraz praktyka" : "Egzamin za Tobą";
+  return `<span class="lbl">${ico("calendar-days")} ${head}</span>
+    <div class="cds">${countTile("Teoria", examDate(), ownT, "7–13 stycznia")}${countTile("Praktyka", pracDate(), ownP, "15–19 stycznia")}</div>
+    ${badT || badP ? `<p class="warn">${ico("triangle-alert")}<span>Zapisany dzień ${badT ? `teorii (${plDate(stats.exam)})` : `praktyki (${plDate(stats.pd)})`} nie pasuje do terminów CKE, więc liczę do pierwszego dnia sesji. <a href="#plan">Popraw datę</a></span></p>` : ""}
+    <div class="est${cls}"><span>Szacowany wynik testu</span><b>${est === null ? "–" : `${est}<small>/40</small>`}</b>
+      <span class="estbar" aria-hidden="true"><i style="width:${est === null ? 0 : est / 40 * 100}%"></i><em style="left:50%"></em><em style="left:75%"></em></span>
+      <span class="small">${est === null ? "Odpowiedz na kilka pytań, a policzę Twój wynik." : `Z Twojej skuteczności w działach, w proporcjach jak na arkuszu. Próg 20, cel 30.`}${(ownT && ownP) ? "" : ` <a href="#plan">${ownT ? "Wpisz dzień praktyki" : "Wpisz swój dzień"}</a>`}</span></div>`;
+}
+
 function renderCatSelect() {
   const sel = document.getElementById("catsel");
   if (sel.options.length) return;
@@ -2330,28 +2395,31 @@ const runEl = document.getElementById("quiz-run");
 const homeEl = document.getElementById("quiz-home");
 
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function weight(q) { const v = stats.q[q[0]]; if (!v) return 2; return Math.max(0.3, 1 + 2 * v[1] - v[0] + (v[2] === 0 ? 2 : 0)); }
-function weightedPick(pool, n) {
+function weight(q) { const v = stats.q[q[0]], b = 1 + 1.5 * padlo(q); if (!v) return 2 * b; return Math.max(0.3, 1 + 2 * v[1] - v[0] + (v[2] === 0 ? 2 : 0)) * b; }
+// losowanie bez powtórzeń z wagą: pytania, które padły w ostatnich arkuszach, częściej
+function pickBy(pool, n, w) {
   const left = pool.slice(), out = [];
   while (out.length < n && left.length) {
-    const total = left.reduce((a, q) => a + weight(q), 0);
+    const total = left.reduce((a, q) => a + w(q), 0);
     let r = Math.random() * total, i = 0;
-    for (; i < left.length - 1; i++) { r -= weight(left[i]); if (r <= 0) break; }
+    for (; i < left.length - 1; i++) { r -= w(left[i]); if (r <= 0) break; }
     out.push(left.splice(i, 1)[0]);
   }
   return out;
 }
-// egzamin próbny: działy w proporcjach zbliżonych do arkuszy CKE (sieci i protokoły najwięcej), reszta losowo
+function weightedPick(pool, n) { return pickBy(pool, n, weight); }
+// egzamin próbny: działy w proporcjach zbliżonych do arkuszy CKE (sieci i protokoły najwięcej), reszta losowo;
+// w każdym dziale pytania z ostatnich arkuszy mają większą szansę, bo CKE je powtarza
 const EXAM_MIX = { sieci: 12, windows: 7, sprzet: 6, dyski: 4, serwer: 4, linux: 4, podstawy: 2, bezp: 1 };
 function examDraw() {
   const out = [];
   const src = Q.filter(srcOk);
-  Object.entries(EXAM_MIX).forEach(([c, n]) => out.push(...shuffle(src.filter(q => q[1] === c)).slice(0, n)));
-  const rest = shuffle(src.filter(q => !out.includes(q)));
-  while (out.length < 40 && rest.length) out.push(rest.pop());
+  const ew = q => 1 + 3 * padlo(q);
+  Object.entries(EXAM_MIX).forEach(([c, n]) => out.push(...pickBy(src.filter(q => q[1] === c), n, ew)));
+  out.push(...pickBy(src.filter(q => !out.includes(q)), 40 - out.length, ew));
   return shuffle(out);
 }
-function srcOk(q) { const s = document.getElementById("srcsel").value; return s === "cke" ? isCke(q) : s === "site" ? !isCke(q) : s === "img" ? !!q[5] : true; }
+function srcOk(q) { const s = document.getElementById("srcsel").value; return s === "cke" ? isCke(q) : s === "padly" ? padlo(q) > 0 : s === "site" ? !isCke(q) : s === "img" ? !!q[5] : true; }
 function pool() { const c = document.getElementById("catsel").value; return Q.filter(q => (!c || q[1] === c) && srcOk(q)); }
 
 function startRun(mode) {
@@ -2401,7 +2469,7 @@ function renderRun() {
   const label = { losowe: "Losowe", egzamin: "Egzamin próbny", bledy: "Moje błędy" }[run.mode];
   const fresh = run.shown !== run.i; run.shown = run.i;
   let html = `<div class="qcard${fresh ? " in" : ""}">
-    <div class="qhead"><span>${label} · ${CATS[q[1]]}${isCke(q) ? " · pytanie z CKE" : ""}</span><span>${exam ? `<span class="timer" id="timer"></span> · ` : ""}${run.i + 1} z ${run.items.length}</span></div>
+    <div class="qhead"><span>${label} · ${CATS[q[1]]}${isCke(q) ? " · pytanie z CKE" : ""}${padlo(q) ? ` · <b class="padlo" title="Padło w arkuszach: ${q[6].join(", ")}">padło ${padlo(q)}×</b>` : ""}</span><span>${exam ? `<span class="timer" id="timer"></span> · ` : ""}${run.i + 1} z ${run.items.length}</span></div>
     <div class="qprog" aria-hidden="true"><i style="width:${100 * (run.i + (answered ? 1 : 0)) / run.items.length}%"></i></div>
     ${q[5] ? `<figure class="qfig" role="img" aria-label="Rysunek do pytania">${q[5]}</figure>` : ""}<p class="qtext">${esc(q[2])}</p><div class="answers">`;
   it.order.forEach((ai, pos) => {
@@ -2416,7 +2484,7 @@ function renderRun() {
     html += `<button class="${cls}" data-a="${ai}" ${answered && !exam ? "disabled" : ""} aria-label="${L[pos]}: ${esc(q[3][ai])}"><span class="key">${key}</span><span>${esc(q[3][ai])}</span></button>`;
   });
   html += `</div>`;
-  if (answered && !exam) html += `<div class="expl" role="status">${it.pick === 0 ? `<b class="ok">${ico("check")}Dobrze.</b>` : `<b class="no">${ico("x")}Źle.</b>`}${esc(q[4])}${it.pick === 0 ? "" : lessonLink(q)}</div>`;
+  if (answered && !exam) html += `<div class="expl" role="status">${it.pick === 0 ? `<b class="ok">${ico("check")}Dobrze.</b>` : `<b class="no">${ico("x")}Źle.</b>`}${esc(q[4])}${padlo(q) ? `<span class="padlo-list">Padło w arkuszach: ${q[6].join(", ")}.</span>` : ""}${it.pick === 0 ? "" : lessonLink(q)}</div>`;
   const canGo = exam || answered;
   html += `<div class="qnav"><button id="btn-quit">Przerwij</button><span class="right">
       ${exam && run.i > 0 ? `<button id="btn-prev">Wstecz</button>` : ""}
@@ -2554,7 +2622,9 @@ function renderLab() {
 function renderUmiec() {
   const el = document.getElementById("umiec-list");
   if (!el.childElementCount) {
-    el.innerHTML = UMIEC.map((g, i) => `<h2>${ico(g[1])}${esc(g[0])}</h2><div class="counter" id="umiec-c${i}"></div><div id="umiec-g${i}"></div>`).join("");
+    // grupy zwinięte, w kolejności wagi na egzaminie; otwarta pierwsza, w której coś zostało do odhaczenia
+    const first = UMIEC.findIndex(g => g[2].some(t => !stats.lab[t[0]]));
+    el.innerHTML = UMIEC.map((g, i) => `<details class="ugrp" data-g="${i}"${i === first ? " open" : ""}><summary><i class="ugi">${ico(g[1])}</i><b>${esc(g[0])}</b><span class="counter" id="umiec-c${i}"></span><span class="ubar" aria-hidden="true"><i id="umiec-b${i}"></i></span>${ico("chevron-right")}</summary><div id="umiec-g${i}"></div></details>`).join("");
     el.addEventListener("change", umiecTotal);
   }
   UMIEC.forEach((g, i) => renderTasks("umiec-g" + i, "umiec-c" + i, g[2], t => `<span class="title">${esc(t[1])}</span><span class="meta">${t[2]} · ${esc(t[3])}</span>`, t => LESSON_OF[t[0]] ? `<a class="nlink" href="#nauka/${LESSON_OF[t[0]]}">${ico("lightbulb")}Czytaj w Nauce</a>` : ""));
@@ -2562,6 +2632,7 @@ function renderUmiec() {
 }
 function umiecTotal() {
   const all = UMIEC.flatMap(g => g[2]);
+  UMIEC.forEach((g, i) => { const n = g[2].filter(t => stats.lab[t[0]]).length, c = document.getElementById("umiec-c" + i), bar = document.getElementById("umiec-b" + i); if (c) c.textContent = `${n} z ${g[2].length}`; if (bar) bar.style.width = 100 * n / g[2].length + "%"; });
   document.getElementById("umiec-total").textContent = `Umiesz: ${all.filter(t => stats.lab[t[0]]).length} z ${all.length}`;
 }
 
@@ -2572,12 +2643,16 @@ const DNI_TYG = ["nd", "pn", "wt", "śr", "cz", "pt", "sb"];
 function isoAdd(iso, n) { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
 function dow(iso) { return new Date(iso + "T12:00:00Z").getUTCDay(); }
 function planDays() {
-  const start = today(), theory = stats.exam || "2027-01-07", prac = stats.pd || "2027-01-15";
+  const start = today(), theory = examDate(), prac = pracDate();
   const cats = Object.keys(CATS).map(c => ({ c, p: catStats(c).pct ?? -1 })).sort((a, b) => a.p - b.p);
+  // działy na kolejne dni: częściej te, które mają więcej pytań na arkuszu i gorzej Ci idą (ważony round robin)
+  const W = Object.fromEntries(cats.map(x => [x.c, (EXAM_MIX[x.c] || 1) * (x.p < 0 ? 3 : 1 + (100 - x.p) / 50)]));
+  const Wsum = Object.values(W).reduce((a, b) => a + b, 0), cur = Object.fromEntries(cats.map(x => [x.c, 0]));
+  const nextCat = () => { cats.forEach(x => cur[x.c] += W[x.c]); const best = cats.reduce((a, b) => cur[b.c] > cur[a.c] ? b : a); cur[best.c] -= Wsum; return best; };
   const todo = LAB_ORDER.filter(id => !stats.lab[id] && LAB_TASKS.some(t => t[0] === id));
   const name = id => `${id}: ${LAB_SHORT[id] || ""}`;
   const days = [];
-  let ci = 0, li = 0, n = 0;
+  let li = 0, n = 0;
   for (let d = start; d <= prac && n < 120; d = isoAdd(d, 1), n++) {
     const wd = dow(d), weekend = wd === 0 || wd === 6;
     let teoria, lab, tag = "";
@@ -2588,7 +2663,7 @@ function planDays() {
       const left = Math.round((new Date(theory) - new Date(d)) / 864e5);
       if (left <= 7 && left % 2 === 0) teoria = "Egzamin próbny 40 pytań na czas, potem „Moje błędy”.";
       else if (weekend) teoria = "Egzamin próbny 40 pytań + jedna sesja z Arkuszy.";
-      else { const c = cats[ci++ % cats.length]; teoria = `20 pytań: ${CATS[c.c]}${c.p >= 0 ? ` (teraz ${c.p}%)` : " (jeszcze nie ćwiczony)"} + „Moje błędy”.`; }
+      else { const c = nextCat(); teoria = `20 pytań: ${CATS[c.c]}${c.p >= 0 ? ` (teraz ${c.p}%)` : " (jeszcze nie ćwiczony)"} + „Moje błędy”.`; }
       lab = weekend ? "Próbna praktyka na czas (150 minut), na końcu sprawdź listę kontrolną."
         : li < todo.length ? `Zadanie ${name(todo[li++])}.` : "Powtórz na czas zadanie, które szło najwolniej.";
     } else {
@@ -2605,7 +2680,7 @@ function renderWeeks() {
   days.forEach((x, i) => { if (i === 0 || x.wd === 1) weeks.push([]); weeks[weeks.length - 1].push(x); });
   document.getElementById("weeks").innerHTML = weeks.map((w, k) => `<div class="week${k === 0 ? " current" : ""}">
     <div class="when">${fmt(w[0].d)}–${fmt(w[w.length - 1].d)}${k === 0 ? `<br><span class="now">ten tydzień</span>` : ""}</div>
-    <div class="pdays">${w.map(x => `<div class="pday${x.d === today() ? " today" : ""}${x.tag ? " exam" : ""}"><span class="pdd">${DNI_TYG[x.wd]} ${fmt(x.d)}${x.d === today() ? " · dziś" : ""}</span><span><b>Teoria:</b> ${esc(x.teoria)}</span><span><b>Lab:</b> ${esc(x.lab)}</span></div>`).join("")}</div></div>`).join("");
+    <div class="pdays">${(k >= 2 && !w.some(x => x.tag) ? `<details class="pfold"><summary>${ico("chevron-right")}Pokaż ${w.length} ${w.length === 1 ? "dzień" : "dni"}</summary>` : "") + w.map(x => `<div class="pday${x.d === today() ? " today" : ""}${x.tag ? " exam" : ""}"><span class="pdd">${DNI_TYG[x.wd]} ${fmt(x.d)}${x.d === today() ? " · dziś" : ""}</span><span><b>Teoria:</b> ${esc(x.teoria)}</span><span><b>Lab:</b> ${esc(x.lab)}</span></div>`).join("") + (k >= 2 && !w.some(x => x.tag) ? "</details>" : "")}</div></div>`).join("");
 }
 
 // kroki: `kod` w linii, "PRE:" jako blok kodu
@@ -2621,7 +2696,9 @@ function howTo(t) {
 function renderCheat() {
   const el = document.getElementById("cheat");
   if (el.childElementCount) return;
-  el.innerHTML = CHEAT.map(([id, title, head, rows]) => {
+  // kolejność jak waga na egzaminie: najpierw porty, adresacja i polecenia, liczby i bramki na końcu
+  const ORD = ["s-porty", "s-maski", "s-adresy", "s-polecenia", "s-msc", "s-dns", "s-raid", "s-chmod", "s-konta", "s-osi", "s-jednostki", "s-liczby", "s-bramki"];
+  el.innerHTML = CHEAT.slice().sort((x, y) => ORD.indexOf(x[0]) - ORD.indexOf(y[0])).map(([id, title, head, rows]) => {
     let html = `<h2 id="${id}">${title}</h2><div class="ref"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>`;
     html += rows.map(r => `<tr>${r.map((c, i) => `<td${i === 0 || (head[i] === "Maska" || head[i] === "Windows" || head[i] === "Linux" || head[i] === "Prawa") ? ' class="m"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("");
     html += `</tbody></table></div>`;
@@ -6022,6 +6099,7 @@ function renderArkusze() {
   const go = (cat, src, mode) => { document.getElementById("catsel").value = cat; document.getElementById("srcsel").value = src; location.hash = "#quiz"; startRun(mode); };
   document.getElementById("ark-exam").onclick = () => go("", "cke", "egzamin");
   document.getElementById("ark-imgq").onclick = () => go("", "img", "losowe");
+  document.getElementById("ark-padly").onclick = () => go("", "padly", "losowe");
   const cats = document.getElementById("ark-cats");
   cats.innerHTML = Object.keys(CATS).map(c => { const all = cke.filter(q => q[1] === c), seen = all.filter(q => stats.q[q[0]]).length;
     return `<button class="card ark-cat" data-c="${c}"><span class="ci">${ico(CAT_ICON[c] || "binary")}</span><b>${CATS[c]}</b><small>${seen} z ${all.length} przerobionych</small></button>`; }).join("");
