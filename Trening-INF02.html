@@ -1190,7 +1190,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
   <!-- PLAN -->
   <section id="tab-plan" hidden>
     <div class="callout">
-      <p><strong>Harmonogram CKE, zima 2027:</strong> część pisemna 7–13 stycznia, praktyczna 15–19 stycznia (dodatkowy termin 29 stycznia), wyniki 31 marca. Dokładny dzień poda szkoła.</p>
+      <p><strong>Harmonogram CKE, zima 2027:</strong> część pisemna 7–13 stycznia, praktyczna 15–19 stycznia (dodatkowy termin 29 stycznia), wyniki 31 marca. Lato 2027: pisemna 2–10 czerwca, praktyczna 11–17 czerwca, wyniki 27 sierpnia. Dokładny dzień poda szkoła.</p>
       <p>Teoria: próg 20 z 40, Twój cel 30. Praktyka: próg 75%, na ćwiczeniach mierz w 85–90%.</p>
       <div class="datebox"><label for="examdate">Twój dzień teorii:</label><input type="date" id="examdate" min="2026-11-01" max="2027-12-31"></div>
       <div class="datebox"><label for="pracdate">Twój dzień praktyki:</label><input type="date" id="pracdate" min="2026-11-01" max="2027-12-31"></div>
@@ -1547,7 +1547,7 @@ const Q = [
 [666,"sprzet","Czas reakcji matrycy monitora podaje się w:",["milisekundach (ms)", "hercach (Hz)", "kandelach na m² (cd/m²)", "punktach na cal (dpi)"],"Hz to częstotliwość odświeżania, cd/m² jasność, dpi rozdzielczość drukarki i skanera."],
 [667,"sprzet","Skaner z podajnikiem ADF:",["sam pobiera kolejne kartki do skanowania", "skanuje przedmioty w 3D", "rozpoznaje tekst bez programu OCR", "skanuje tylko slajdy"],"ADF to automatyczny podajnik dokumentów, przydatny przy wielostronicowych dokumentach."],
 [668,"sprzet","Program OCR:",["zamienia zeskanowany obraz tekstu na tekst do edycji", "kalibruje kolory skanera", "kompresuje obraz do JPEG", "drukuje dwustronnie"],"OCR to optyczne rozpoznawanie znaków."],
-[669,"sprzet","Windows 11 wymaga od komputera między innymi:",["modułu TPM 2.0 i rozruchu UEFI z Secure Boot", "TPM 1.2 i trybu Legacy", "karty graficznej z 8 GB pamięci", "dysku NVMe"],"Minimalnie: procesor 64-bit z listy zgodnych, 4 GB RAM, 64 GB dysku, UEFI z Secure Boot, TPM 2.0. Na egzaminie w 2026 obowiązuje Windows 11 w wersji 24H2 lub nowszej."],
+[669,"sprzet","Windows 11 wymaga od komputera między innymi:",["modułu TPM 2.0 i rozruchu UEFI z Secure Boot", "TPM 1.2 i trybu Legacy", "karty graficznej z 8 GB pamięci", "dysku NVMe"],"Minimalnie: procesor 64-bit z listy zgodnych, 4 GB RAM, 64 GB dysku, UEFI z Secure Boot, TPM 2.0. Na egzaminach w 2027 obowiązuje Windows 11 w wersji co najmniej 25H2."],
 [680,"sieci","Protokół IP należy do warstwy modelu OSI:",["sieciowej (3)", "łącza danych (2)", "transportowej (4)", "aplikacji (7)"],"Warstwa 3: IP, ICMP, routery. Warstwa 4: TCP, UDP. Warstwa 2: Ethernet, MAC, przełączniki."],
 [681,"sieci","Jednostka danych w warstwie łącza danych to:",["ramka", "pakiet", "segment", "datagram aplikacji"],"Warstwa 4 to segment (TCP) lub datagram (UDP), warstwa 3 pakiet, warstwa 2 ramka, warstwa 1 bity."],
 [682,"sieci","Połączenie TCP nawiązuje się w trzech krokach (three-way handshake):",["SYN, SYN-ACK, ACK", "SYN, ACK, FIN", "DISCOVER, OFFER, ACK", "HELLO, ACK, BYE"],"DISCOVER, OFFER, REQUEST, ACK to DHCP. FIN zamyka połączenie TCP."],
@@ -1799,7 +1799,7 @@ const PRAKT_LIST = [
 const LAB_SETUP = [
   ["s1","Sprawdź wirtualizację w UEFI","ASUS PRIME H610M-K: Advanced → CPU Configuration → Intel (VMX) Virtualization Technology = Enabled. Zwykle już jest włączona."],
   ["s2","Zainstaluj VirtualBox","W PowerShell wpisz: winget install Oracle.VirtualBox"],
-  ["s3","Pobierz obrazy ISO","Windows Server 2022 albo 2025 Evaluation (180 dni) i Windows 11 Enterprise Evaluation z Microsoft Evaluation Center. Ubuntu Server 24.04 LTS z ubuntu.com/download/server. Na sesje 2027 (rok szkolny 2026/2027) strony z przygotowaniem do egzaminu podają: Windows Server 2019, 2022 lub 2025, aktualny Windows 11 (24H2 albo 25H2), Ubuntu 24.04 lub 26.04 LTS albo openSUSE. Ubuntu 24.04 wystarczy, bo polecenia są te same. Wersję w Twojej szkole sprawdź u nauczyciela."],
+  ["s3","Pobierz obrazy ISO","Windows Server 2022 albo 2025 Evaluation (180 dni) i Windows 11 Enterprise Evaluation z Microsoft Evaluation Center. Ubuntu Server 24.04 LTS z ubuntu.com/download/server. Komunikat CKE na rok szkolny 2026/2027 (sesje zima i lato 2027) dopuszcza: Windows Server Standard 2019, 2022 lub 2025, Windows 11 Pro/Edu co najmniej 25H2, Ubuntu Server i Desktop 24.04 lub 26.04 LTS, openSUSE Leap 16.0 (15.6 tylko zimą 2027). Ubuntu 22.04 wypadło. Do ćwiczeń wystarczy Ubuntu 24.04, bo polecenia są te same. Wersję w Twojej szkole sprawdź u nauczyciela."],
   ["s4","Utwórz trzy maszyny","SERWER: 4 GB RAM, 2 CPU, dysk 60 GB. KLIENT (Windows 11): 4 GB, 2 CPU, 64 GB, w VirtualBox 7 zaznacz EFI i TPM 2.0. UBUNTU: 2 GB, 1 CPU, 25 GB. Każdej ustaw kartę sieciową na Sieć wewnętrzna o nazwie „egzamin”, jak izolowana sieć na egzaminie."],
   ["s5","Zrób migawkę po instalacji","Maszyna → Migawki → Zrób. Przed każdym ćwiczeniem wracasz do czystego systemu jednym kliknięciem."],
 ];

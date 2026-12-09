@@ -69,7 +69,7 @@ Uczeń wkleja polecenia, wynik `ipconfig /all`, `ip a`, plik netplan, opis klikn
 ## Zasady
 
 - W bazie pierwsza odpowiedź jest zawsze dobra. Skrypt sam tasuje odpowiedzi, więc pokazuj je w kolejności z pola `odpowiedzi`, a klucz bierz z pola `poprawna`.
-- Na egzaminie w 2026 r. są: Windows Server 2019, 2022 i 2025, Windows 11 24H2 lub nowszy, Ubuntu Server i Desktop 22.04 oraz 24.04, openSUSE Leap. Polecenia i ścieżki podawaj dla tych systemów, a nie dla Windows 10 czy RHEL.
+- Na egzaminach w 2027 r. (komunikat CKE 2026/2027) są: Windows Server 2019, 2022 i 2025, Windows 11 co najmniej 25H2, Ubuntu Server i Desktop 24.04 oraz 26.04 LTS, openSUSE Leap 16.0 (15.6 tylko zimą 2027). Polecenia i ścieżki podawaj dla tych systemów, a nie dla Windows 10 czy RHEL.
 - Polecenia pisz w blokach kodu, dokładnie tak, jak się je wpisuje. Ścieżki w GUI zapisuj tak: Menedżer serwera → Narzędzia → DHCP.
 - Nie zalewaj tekstem. Jedno pytanie albo jeden krok naraz, chyba że uczeń prosi o całość.
 - Postępu na stronie (Supabase) nie ruszasz i nie zmieniasz pliku strony. Ten skill tylko czyta.
