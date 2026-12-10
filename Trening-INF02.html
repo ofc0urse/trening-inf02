@@ -522,6 +522,14 @@ section.in, .qcard.in .qtext, .qcard.in .ans, .expl, .score { animation: fade .2
 .ark-bar { position: sticky; top: var(--navh, 100px); z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
 .ark-timer { margin-left: auto; font: 800 18px var(--f-mono); }
 .ark-timer.late { color: var(--warn); }
+.key-box h3 { margin: 4px 0 6px; }
+.key-sum { margin: 12px 0 4px; padding: 12px 16px; border-radius: 12px; border: 2px solid var(--warn); background: var(--warn-soft); font-size: 17px; position: sticky; top: calc(var(--navh, 100px) + 68px); z-index: 4; }
+.key-sum.ok { border-color: var(--accent); background: var(--accent-soft); }
+@media (max-width: 760px) { .key-sum { position: static; } }
+.key-r { margin: 18px 0 2px; display: flex; justify-content: space-between; gap: 12px; font-size: 16px; }
+.key-r small { color: var(--muted); font: 700 13px var(--f-body); }
+.ark-link { display: inline-flex; gap: 8px; align-items: center; font-weight: 800; }
+.bk-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; }
 .ark-doc { max-width: 860px; margin-top: 16px; font-size: 16px; line-height: 1.6; }
 .ark-doc h1 { font-size: clamp(26px, 4vw, 34px); margin: 4px 0 14px; }
 .ark-doc .ark-code { font: 600 13px var(--f-mono); color: var(--muted); text-transform: uppercase; margin: 0; }
@@ -1124,6 +1132,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
       </div>
     </div>
     <p class="sync" id="sync"></p>
+    <div class="bk-row"><button id="bk-save">Zapisz kopię postępu do pliku</button><button id="bk-load">Wczytaj kopię z pliku</button><input type="file" id="bk-file" accept="application/json,.json" hidden></div>
   </section>
 
   <!-- QUIZ -->
@@ -1858,7 +1867,23 @@ const UMIEC = [
   ]]
 ];
 
+// Piąty element (adres) mają arkusze bez treści w tym pliku: otwierasz je na zawodnik-inf.pl.
 const PRAKT_LIST = [
+  ["inf02-2026-06-10", "czerwiec 2026", 10, "INF.02-10-26.06-SG", "https://zawodnik-inf.pl/inf-02/arkusze/2026-czerwiec/zad-10/"],
+  ["inf02-2026-06-09", "czerwiec 2026", 9, "INF.02-09-26.06-SG", "https://zawodnik-inf.pl/inf-02/arkusze/2026-czerwiec/zad-9/"],
+  ["inf02-2026-06-08", "czerwiec 2026", 8, "INF.02-08-26.06-SG", "https://zawodnik-inf.pl/inf-02/arkusze/2026-czerwiec/zad-8/"],
+  ["inf02-2026-06-07", "czerwiec 2026", 7, "INF.02-07-26.06-SG", "https://zawodnik-inf.pl/inf-02/arkusze/2026-czerwiec/zad-7/"],
+  ["inf02-2026-06-06", "czerwiec 2026", 6, "INF.02-06-26.06-SG", "https://zawodnik-inf.pl/inf-02/arkusze/2026-czerwiec/zad-6/"],
+  ["inf02-2026-06-05", "czerwiec 2026", 5, "INF.02-05-26.06-SG", "https://zawodnik-inf.pl/inf-02/arkusze/2026-czerwiec/zad-5/"],
+  ["inf02-2026-06-04", "czerwiec 2026", 4, "INF.02-04-26.06-SG", "https://zawodnik-inf.pl/inf-02/arkusze/2026-czerwiec/zad-4/"],
+  ["inf02-2026-06-03", "czerwiec 2026", 3, "INF.02-03-26.06-SG", "https://zawodnik-inf.pl/inf-02/arkusze/2026-czerwiec/zad-3/"],
+  ["inf02-2026-06-02", "czerwiec 2026", 2, "INF.02-02-26.06-SG", "https://zawodnik-inf.pl/inf-02/arkusze/2026-czerwiec/zad-2/"],
+  ["inf02-2026-06-01", "czerwiec 2026", 1, "INF.02-01-26.06-SG", "https://zawodnik-inf.pl/inf-02/arkusze/2026-czerwiec/zad-1/"],
+  ["inf02-2026-01-05", "styczeń 2026", 5, "INF.02-05-26.01-SG", "https://zawodnik-inf.pl/inf-02/arkusze/2026-styczen/zad-5/"],
+  ["inf02-2026-01-04", "styczeń 2026", 4, "INF.02-04-26.01-SG", "https://zawodnik-inf.pl/inf-02/arkusze/2026-styczen/zad-4/"],
+  ["inf02-2026-01-03", "styczeń 2026", 3, "INF.02-03-26.01-SG", "https://zawodnik-inf.pl/inf-02/arkusze/2026-styczen/zad-3/"],
+  ["inf02-2026-01-02", "styczeń 2026", 2, "INF.02-02-26.01-SG", "https://zawodnik-inf.pl/inf-02/arkusze/2026-styczen/zad-2/"],
+  ["inf02-2026-01-01", "styczeń 2026", 1, "INF.02-01-26.01-SG", "https://zawodnik-inf.pl/inf-02/arkusze/2026-styczen/zad-1/"],
   ["inf02-2025-06-10", "czerwiec 2025", 10, "INF.02-10-25.06-SG"],
   ["inf02-2025-06-09", "czerwiec 2025", 9, "INF.02-09-25.06-SG"],
   ["inf02-2025-06-08", "czerwiec 2025", 8, "INF.02-08-25.06-SG"],
@@ -2000,7 +2025,46 @@ const LAB_TASKS = [
   ["X", "Linux: serwer FTP vsftpd. Użytkownik egzamin loguje się, może wysyłać pliki i jest zamknięty w swoim katalogu domowym. Anonimowy dostęp wyłączony.", "ok. 15 min", ["`sudo apt install vsftpd` (internet przez kartę NAT, jak w zadaniu O). Przed zmianami zrób kopię: `sudo cp /etc/vsftpd.conf /etc/vsftpd.conf.bak`.", "`sudo nano /etc/vsftpd.conf` i ustaw te linie (część jest zakomentowana, wtedy usuń #):", "PRE:anonymous_enable=NO\nlocal_enable=YES\nwrite_enable=YES\nchroot_local_user=YES\nallow_writeable_chroot=YES", "chroot_local_user zamyka użytkownika w jego katalogu domowym, żeby nie chodził po całym dysku. allow_writeable_chroot jest potrzebne, bo katalog domowy jest zapisywalny, a bez tego vsftpd odmówi logowania. Linii listen i listen_ipv6 nie ruszaj.", "`sudo systemctl restart vsftpd` i `systemctl status vsftpd`. Zapora, jeśli aktywna: `sudo ufw allow 20:21/tcp`.", "Test z Windows 11 w wierszu poleceń:", "PRE:ftp 192.168.10.20\n(login egzamin, hasło)\nls\nput C:\\Windows\\win.ini\nbye", "Wariant z dostępem anonimowym, gdy zadanie go wymaga: `anonymous_enable=YES`, `anon_root=/srv/ftp`. Do wysyłania przez anonima dochodzą `anon_upload_enable=YES` i `anon_mkdir_write_enable=YES`. Sam /srv/ftp musi zostać bez prawa zapisu (755), a pliki wysyła się do podkatalogu z prawami 777."]],
   ["Y", "Linux: SSH na porcie 2222, logować może się tylko egzamin, root nie może. Logowanie z Windows 11 kluczem zamiast hasła.", "ok. 20 min", ["Najpierw zadanie O (SSH działa na porcie 22). Kopia: `sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak`.", "`sudo nano /etc/ssh/sshd_config`: usuń # przed Port i zmień numer, dopisz dwie linie:", "PRE:Port 2222\nPermitRootLogin no\nAllowUsers egzamin", "AllowUsers wpuszcza tylko wymienione konta (kilka oddzielasz spacją). DenyUsers działa odwrotnie. Wielkość liter ma znaczenie.", "`sudo sshd -t` sprawdza plik. W Ubuntu 22.10 i nowszych SSH startuje przez gniazdo (ssh.socket), więc po zmianie portu: `sudo systemctl daemon-reload`, potem `sudo systemctl restart ssh.socket ssh`. Sprawdź `sudo ss -tlnp | grep 2222`. Zapora: `sudo ufw allow 2222/tcp`.", "Na Windows 11 w PowerShell: `ssh -p 2222 egzamin@192.168.10.20`. Port podajesz małym -p.", "Klucz: na Windows 11 `ssh-keygen -t ed25519` (Enter na wszystkie pytania). Powstaje para w C:\\Users\\Ty\\.ssh: id_ed25519 (prywatny, zostaje u Ciebie) i id_ed25519.pub (publiczny, idzie na serwer).", "Wysłanie klucza publicznego do pliku authorized_keys na serwerze (jedna linia w PowerShell):", "PRE:type $env:USERPROFILE\\.ssh\\id_ed25519.pub | ssh -p 2222 egzamin@192.168.10.20 \"mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys\"", "Z Linuksa na Linuksa robi to jedno polecenie: `ssh-copy-id -p 2222 egzamin@192.168.10.20`. Kopiowanie plików przez SSH: `scp -P 2222 plik egzamin@192.168.10.20:~` (w scp port to duże -P).", "Test: `ssh -p 2222 egzamin@192.168.10.20` loguje bez pytania o hasło. Próba `ssh -p 2222 root@192.168.10.20` ma się nie udać."]],
   ["Z", "Linux: Apache2 serwuje stronę z katalogu /srv/www, a stroną startową jest start.html zamiast index.html.", "ok. 15 min", ["Najpierw zadanie T (Apache zainstalowany i działa).", "PRE:sudo mkdir -p /srv/www\necho '<h1>Strona z /srv/www</h1>' | sudo tee /srv/www/start.html\nsudo chmod 755 /srv/www", "`sudo nano /etc/apache2/sites-available/000-default.conf`: wewnątrz <VirtualHost *:80> zmień DocumentRoot i dopisz DirectoryIndex:", "PRE:DocumentRoot /srv/www\nDirectoryIndex start.html", "Apache domyślnie nie wpuszcza do katalogów spoza /var/www. `sudo nano /etc/apache2/apache2.conf`: obok gotowego bloku dla /var/www/ dopisz taki sam dla nowego katalogu:", "PRE:<Directory /srv/www/>\n    Options Indexes FollowSymLinks\n    AllowOverride None\n    Require all granted\n</Directory>", "`sudo apachectl configtest` ma odpowiedzieć „Syntax OK”. Potem `sudo systemctl restart apache2`.", "Test: `curl localhost` wypisze kod z start.html, a na Windows 11 przeglądarka pod http://192.168.10.20 pokaże tę stronę. Bez bloku <Directory> dostaniesz błąd 403 Forbidden.", "Druga witryna: `sudo cp 000-default.conf strona2.conf` w katalogu sites-available, edytujesz ją, włączasz `sudo a2ensite strona2.conf` (wyłączasz `a2dissite`) i robisz `sudo systemctl reload apache2`."]],
-  ["AA", "Linux: serwer DNS bind9. Strefa firma.lan z rekordami serwer (A), www (CNAME) i strefa wsteczna dla 192.168.20.0/24 z PTR.", "ok. 30 min", ["Tego na egzaminie raczej nie będzie, ale DNS na Linuksie dobrze tłumaczy, jak działają strefy. Układ jak w zadaniu V: serwer 192.168.20.1 w lan2.", "`sudo apt install bind9 bind9-utils`. `sudo nano /etc/bind/named.conf.local` i dopisz obie strefy. Strefa wsteczna to adres sieci od tyłu z dopiskiem .in-addr.arpa:", "PRE:zone \"firma.lan\" {\n    type master;\n    file \"/etc/bind/db.firma.lan\";\n};\nzone \"20.168.192.in-addr.arpa\" {\n    type master;\n    file \"/etc/bind/db.192.168.20\";\n};", "Plik strefy do przodu zrób z gotowego wzoru: `sudo cp /etc/bind/db.local /etc/bind/db.firma.lan` i zmień go na:", "PRE:$TTL 604800\n@   IN SOA serwer.firma.lan. root.firma.lan. (\n        2 604800 86400 2419200 604800 )\n@       IN NS    serwer.firma.lan.\n@       IN A     192.168.20.1\nserwer  IN A     192.168.20.1\nwww     IN CNAME serwer", "Kropka na końcu pełnej nazwy (serwer.firma.lan.) jest obowiązkowa. Bez niej bind dokleja nazwę strefy i wychodzi serwer.firma.lan.firma.lan. Numer seryjny (tu 2) zwiększasz po każdej zmianie pliku.", "Strefa wsteczna: `sudo cp /etc/bind/db.firma.lan /etc/bind/db.192.168.20`, usuń linie A i CNAME, dopisz rekord PTR. 1 to ostatni oktet adresu serwera:", "PRE:@   IN NS   serwer.firma.lan.\n1   IN PTR  serwer.firma.lan.", "Sprawdzenie plików: `named-checkconf` (brak odpowiedzi znaczy, że jest dobrze), `named-checkzone firma.lan /etc/bind/db.firma.lan`, `named-checkzone 20.168.192.in-addr.arpa /etc/bind/db.192.168.20`. Potem `sudo systemctl restart bind9`.", "Test: `nslookup www.firma.lan 192.168.20.1` oraz `nslookup 192.168.20.1 192.168.20.1`. Na Windows 11 w lan2 z DNS 192.168.20.1 wystarczy `nslookup www.firma.lan`."]]
+  ["AA", "Linux: serwer DNS bind9. Strefa firma.lan z rekordami serwer (A), www (CNAME) i strefa wsteczna dla 192.168.20.0/24 z PTR.", "ok. 30 min", ["Tego na egzaminie raczej nie będzie, ale DNS na Linuksie dobrze tłumaczy, jak działają strefy. Układ jak w zadaniu V: serwer 192.168.20.1 w lan2.", "`sudo apt install bind9 bind9-utils`. `sudo nano /etc/bind/named.conf.local` i dopisz obie strefy. Strefa wsteczna to adres sieci od tyłu z dopiskiem .in-addr.arpa:", "PRE:zone \"firma.lan\" {\n    type master;\n    file \"/etc/bind/db.firma.lan\";\n};\nzone \"20.168.192.in-addr.arpa\" {\n    type master;\n    file \"/etc/bind/db.192.168.20\";\n};", "Plik strefy do przodu zrób z gotowego wzoru: `sudo cp /etc/bind/db.local /etc/bind/db.firma.lan` i zmień go na:", "PRE:$TTL 604800\n@   IN SOA serwer.firma.lan. root.firma.lan. (\n        2 604800 86400 2419200 604800 )\n@       IN NS    serwer.firma.lan.\n@       IN A     192.168.20.1\nserwer  IN A     192.168.20.1\nwww     IN CNAME serwer", "Kropka na końcu pełnej nazwy (serwer.firma.lan.) jest obowiązkowa. Bez niej bind dokleja nazwę strefy i wychodzi serwer.firma.lan.firma.lan. Numer seryjny (tu 2) zwiększasz po każdej zmianie pliku.", "Strefa wsteczna: `sudo cp /etc/bind/db.firma.lan /etc/bind/db.192.168.20`, usuń linie A i CNAME, dopisz rekord PTR. 1 to ostatni oktet adresu serwera:", "PRE:@   IN NS   serwer.firma.lan.\n1   IN PTR  serwer.firma.lan.", "Sprawdzenie plików: `named-checkconf` (brak odpowiedzi znaczy, że jest dobrze), `named-checkzone firma.lan /etc/bind/db.firma.lan`, `named-checkzone 20.168.192.in-addr.arpa /etc/bind/db.192.168.20`. Potem `sudo systemctl restart bind9`.", "Test: `nslookup www.firma.lan 192.168.20.1` oraz `nslookup 192.168.20.1 192.168.20.1`. Na Windows 11 w lan2 z DNS 192.168.20.1 wystarczy `nslookup www.firma.lan`."]],
+  ["AB","Serwer: drukarka sieciowa 192.168.0.200 na porcie TCP/IP w trybie RAW i strona testowa.","ok. 15 min",[
+    "Win + R, `control printers` → Dodaj drukarkę → „Drukarki, której szukam, nie ma na liście” → „Dodaj drukarkę lokalną lub sieciową z ustawieniami ręcznymi” → Dalej.",
+    "Zaznacz „Utwórz nowy port”, typ „Standardowy port TCP/IP” → Dalej.",
+    "Nazwa hosta lub adres IP: 192.168.0.200. Odznacz „Wykonaj zapytanie o drukarkę i automatycznie wybierz sterownik”, bo w labie drukarki nie ma → Dalej.",
+    "Gdy kreator nie znajdzie urządzenia: Typ urządzenia „Niestandardowe” → Ustawienia → Protokół Raw, numer portu 9100 → OK → Dalej.",
+    "Sterownik: producent i model z zadania. Gdy zadanie wskazuje sterownik z nośnika, użyj „Z dysku” i podaj ścieżkę. W labie możesz wziąć Generic → Generic / Text Only.",
+    "Nazwę drukarki wpisz dokładnie jak w zadaniu. Udostępniania nie włączaj, jeśli zadanie o nie nie prosi. Zaznacz „Drukuj stronę testową” → Zakończ.",
+    "Sprawdź: prawy klik na drukarce → Właściwości drukarki → zakładka Porty. Zaznaczony ma być port 192.168.0.200. Zrób zrzut. W labie drukarka nie odpowie i strona zostanie w kolejce, na egzaminie wydrukuje się naprawdę i to jest dowód dla kryterium."
+  ]],
+  ["AC","Stacja: drugi dysk, jedna partycja NTFS M: z etykietą DANE, udział DRUGI tylko dla Administratorów i mapowanie K: z serwera.","ok. 25 min",[
+    "VirtualBox: wyłącz INF02-Win11, Ustawienia → Pamięć → kontroler SATA → dodaj nowy dysk 5 GB (VDI, dynamicznie przydzielany) → OK i uruchom maszynę.",
+    "Win + R, `diskmgmt.msc`. W oknie „Inicjowanie dysku” wybierz styl z zadania (domyślnie GPT) → OK.",
+    "Prawy klik na nieprzydzielonym miejscu → Nowy wolumin prosty → cały rozmiar (jedna partycja) → litera M → system plików NTFS, etykieta DANE → Zakończ.",
+    "Udział: Eksplorator → M: → prawy klik → Właściwości → Udostępnianie → Udostępnianie zaawansowane → zaznacz „Udostępnij ten folder”, nazwa udziału DRUGI → Uprawnienia.",
+    "W Uprawnieniach usuń grupę Wszyscy, dodaj grupę Administratorzy z Pełną kontrolą → OK. To pierwsze kryterium (uprawnienia udziału).",
+    "Zakładka Zabezpieczenia → Zaawansowane → Wyłącz dziedziczenie → Usuń wszystkie odziedziczone uprawnienia, potem Dodaj: Administratorzy z Pełną kontrolą. To drugie, osobne kryterium (zabezpieczenia NTFS). Każda zakładka liczy się osobno.",
+    "Na serwerze (zalogowany jako Administrator, hasło takie samo jak na stacji):",
+    "PRE:net use K: \\\\192.168.0.33\\DRUGI /persistent:yes",
+    "Sprawdź: Ten komputer → K: widoczny, `dir K:` działa. Zrób zrzut. Gdy stacja ma inny adres, podstaw jej adres albo nazwę komputera."
+  ]],
+  ["AD","Stacja i serwer: konto lokalne TESTY w grupie Administratorzy, nazwa karty LAN2, reguła zapory dla pinga i ping z serwera.","ok. 20 min",[
+    "Win + R, `lusrmgr.msc` (Windows 11 Pro) → Użytkownicy → prawy klik → Nowy użytkownik. Nazwa TESTY, hasło z zadania. Odznacz „Użytkownik musi zmienić hasło przy następnym logowaniu”, zaznacz „Hasło nigdy nie wygasa”, jeśli zadanie tego chce → Utwórz.",
+    "Grupy → Administratorzy → Właściwości → Dodaj → TESTY → OK. To samo w cmd jako administrator (w angielskim systemie grupa nazywa się Administrators):",
+    "PRE:net user TESTY Zaq1@wsx /add\nnet localgroup Administratorzy TESTY /add",
+    "Zmiana nazwy karty: Win + R, `ncpa.cpl` → klik karty → F2 → LAN2 → Enter. Kartę rozpoznajesz po tym, do czego jest podłączona (sieć wewnętrzna ma 169.254.x.x przed ustawieniem adresu), nie po kolejności na liście.",
+    "Prawy klik → Właściwości → Protokół internetowy w wersji 4 → 192.168.0.33, maska 255.255.255.0, brama i DNS jak w zadaniu.",
+    "Ping z serwera nie przejdzie, dopóki zapora na stacji go blokuje. W cmd jako administrator:",
+    "PRE:netsh advfirewall firewall add rule name=\"ICMP Allow incoming V4 echo request\" protocol=icmpv4:8,any dir=in action=allow",
+    "Z serwera: `ping 192.168.0.33`. Na egzaminie pingi pokazujesz egzaminatorowi po podniesieniu ręki. Zrób zrzut."
+  ]],
+  ["AE","Sprzęt: montaż dysku i modułu RAM przy odłączonym zasilaniu, w opasce antystatycznej.","ok. 20 min",[
+    "Przygotuj stanowisko: śrubokręt, opaska antystatyczna, wolny stół. Zdejmij z nadgarstka zegarek i bransoletki.",
+    "Wyłącz komputer, wyjmij wtyczkę z gniazdka, przytrzymaj przycisk zasilania 5 sekund, żeby rozładować kondensatory. Montaż przy odłączonym zasilaniu to osobne kryterium w przebiegu.",
+    "Załóż opaskę antystatyczną i przypnij jej drugi koniec do metalowej obudowy. Zdejmij boczną ściankę.",
+    "Dysk: włóż do zatoki 3,5″ albo 2,5″ i przykręć (cztery śruby albo szyna). Ma siedzieć stabilnie, bez luzu.",
+    "Przewód danych SATA: jeden koniec do dysku, drugi do portu SATA na płycie. Zasilanie: wtyk SATA z zasilacza do dysku. Wtyki mają zabezpieczenie kształtem, nie wciskaj na siłę.",
+    "RAM: odchyl zatrzaski gniazda, dopasuj wycięcie w module do klucza w gnieździe i dociśnij oba końce, aż zatrzaski kliknęły. Typ (DDR3 albo DDR4) musi pasować do płyty, inny nie wejdzie.",
+    "Zamknij obudowę, podłącz zasilanie i włącz (na egzaminie dopiero za zgodą egzaminatora). W UEFI (Del albo F2) sprawdź, czy widać dysk i całą pamięć. Odłóż narzędzia, stanowisko zostaw uporządkowane."
+  ]]
 ];
 // Treść w stylu arkusza CKE i to, co sprawdza egzaminator. Klucz = id zadania z LAB_TASKS.
 const LAB_CKE = {
@@ -2035,7 +2099,11 @@ const LAB_CKE = {
   X: ["Na serwerze z systemem Linux zainstaluj serwer FTP vsftpd. Skonfiguruj go tak, aby:\n– logowanie anonimowe było wyłączone,\n– użytkownik egzamin mógł się zalogować i przesyłać pliki,\n– użytkownik był ograniczony do swojego katalogu domowego.\nPrześlij plik ze stacji roboczej i wykonaj zrzut ekranu.", ["anonymous_enable=NO", "logowanie i zapis dla egzamin", "chroot do katalogu domowego", "plik przesłany ze stacji roboczej"]],
   Y: ["Zmodyfikuj konfigurację serwera SSH na serwerze z systemem Linux:\n– usługa nasłuchuje na porcie 2222,\n– logowanie konta root jest zabronione,\n– zalogować może się wyłącznie użytkownik egzamin.\nNa stacji roboczej wygeneruj parę kluczy i skonfiguruj logowanie kluczem bez podawania hasła.", ["port 2222 nasłuchuje", "PermitRootLogin no", "AllowUsers egzamin", "logowanie kluczem bez hasła"]],
   Z: ["Skonfiguruj serwer Apache2 na serwerze z systemem Linux tak, aby katalogiem witryny był /srv/www, a stroną domyślną plik start.html z tekstem: Strona z /srv/www. Sprawdź działanie strony w przeglądarce na stacji roboczej.", ["DocumentRoot /srv/www", "DirectoryIndex start.html", "dostęp do katalogu w apache2.conf, bez błędu 403", "strona widoczna na stacji roboczej"]],
-  AA: ["Na serwerze z systemem Linux zainstaluj i skonfiguruj serwer DNS bind9:\n– strefa wyszukiwania do przodu firma.lan z rekordem A serwer → 192.168.20.1 i aliasem www → serwer,\n– strefa wyszukiwania wstecznego dla sieci 192.168.20.0/24 z rekordem PTR dla 192.168.20.1.\nSprawdź działanie poleceniem nslookup.", ["strefy zadeklarowane w named.conf.local", "rekordy A, CNAME i PTR poprawne", "named-checkzone bez błędów", "nslookup zwraca właściwe odpowiedzi"]]
+  AA: ["Na serwerze z systemem Linux zainstaluj i skonfiguruj serwer DNS bind9:\n– strefa wyszukiwania do przodu firma.lan z rekordem A serwer → 192.168.20.1 i aliasem www → serwer,\n– strefa wyszukiwania wstecznego dla sieci 192.168.20.0/24 z rekordem PTR dla 192.168.20.1.\nSprawdź działanie poleceniem nslookup.", ["strefy zadeklarowane w named.conf.local", "rekordy A, CNAME i PTR poprawne", "named-checkzone bez błędów", "nslookup zwraca właściwe odpowiedzi"]],
+  AB: ["Na serwerze zainstaluj drukarkę sieciową dostępną pod adresem 192.168.0.200. Użyj portu TCP/IP w trybie RAW. Nazwę drukarki ustaw tak, jak podaje zadanie. Wydrukuj stronę testową.", ["drukarka zainstalowana na porcie TCP/IP 192.168.0.200", "port w trybie RAW", "strona testowa wydrukowana"]],
+  AC: ["Na stacji roboczej, na dodatkowym dysku, utwórz jedną partycję NTFS na całą pojemność, z literą M i etykietą DANE. Udostępnij ją jako DRUGI z pełnymi uprawnieniami tylko dla grupy Administratorzy (uprawnienia udziału oraz zabezpieczenia NTFS). Na serwerze zmapuj ten udział jako K: dla konta Administrator.", ["jedna partycja NTFS na całym dysku", "litera M: i etykieta DANE", "udział o nazwie DRUGI", "uprawnienia udziału: pełna kontrola tylko Administratorzy", "zabezpieczenia NTFS: pełna kontrola tylko Administratorzy", "K: widoczny na serwerze dla Administratora"]],
+  AD: ["Na stacji roboczej zmień nazwę połączenia sieciowego na LAN2 i ustaw adres 192.168.0.33/24 z bramą i DNS wskazującymi kartę LANW serwera. Utwórz konto lokalne TESTY z hasłem z zadania i dodaj je do grupy Administratorzy. Sprawdź, czy serwer wykonuje ping do stacji.", ["nazwa połączenia LAN2, adres, maska, brama i DNS jak w zadaniu", "konto TESTY z hasłem w grupie Administratorzy", "ping z serwera do stacji przechodzi"]],
+  AE: ["Zamontuj w jednostce centralnej dysk twardy z przewodem sygnałowym i zasilającym oraz moduł pamięci RAM. Prace wykonuj przy odłączonym zasilaniu, w opasce antystatycznej. Po montażu zgłoś gotowość i uruchom komputer dopiero za zgodą egzaminatora.", ["dysk zamontowany stabilnie", "podłączony przewód sygnałowy i zasilający", "montaż przy odłączonym zasilaniu jednostki", "użyta opaska antystatyczna", "stanowisko uporządkowane po pracy"]]
 };
 
 const CHEAT = [
@@ -2081,7 +2149,7 @@ const CHEAT = [
 const T568B = [["b-pom","#f4a259","#fff"],["pom","#e8892b","#e8892b"],["b-ziel","#4caf6a","#fff"],["nieb","#3a6fd8","#3a6fd8"],["b-nieb","#3a6fd8","#fff"],["ziel","#3c9a58","#3c9a58"],["b-brąz","#8a5a3c","#fff"],["brąz","#7a4b2e","#7a4b2e"]];
 
 // ---------- zapis postępów ----------
-let stats = { q: {}, s: [], lab: {}, d: {}, exam: "", sub: [0, 0], lic: [0, 0], gate: {} };
+let stats = { q: {}, s: [], lab: {}, d: {}, exam: "", sub: [0, 0], lic: [0, 0], gate: {}, kl: {} };
 const GOAL = 30; // odpowiedzi dziennie
 function today() { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; }
 function bumpDay() {
@@ -2103,9 +2171,9 @@ function lsRead() { try { return JSON.parse(localStorage.getItem(lsKey()) || "nu
 function lsWrite() { try { localStorage.setItem(lsKey(), JSON.stringify(stats)); } catch (e) {} }
 function normalize(s) {
   if (!s || typeof s !== "object") s = {};
-  return { q: s.q || {}, s: Array.isArray(s.s) ? s.s : [], lab: s.lab || {}, d: s.d || {}, exam: typeof s.exam === "string" ? s.exam : "", sub: Array.isArray(s.sub) ? s.sub : [0, 0], lic: Array.isArray(s.lic) ? s.lic : [0, 0], gate: s.gate && typeof s.gate === "object" ? s.gate : {}, prac: s.prac && s.prac.start ? s.prac : null, pr: Array.isArray(s.pr) ? s.pr : [], pd: typeof s.pd === "string" ? s.pd : "", x: +s.x > 0 ? +s.x : 0 };
+  return { q: s.q || {}, s: Array.isArray(s.s) ? s.s : [], lab: s.lab || {}, d: s.d || {}, exam: typeof s.exam === "string" ? s.exam : "", sub: Array.isArray(s.sub) ? s.sub : [0, 0], lic: Array.isArray(s.lic) ? s.lic : [0, 0], gate: s.gate && typeof s.gate === "object" ? s.gate : {}, prac: s.prac && s.prac.start ? s.prac : null, pr: Array.isArray(s.pr) ? s.pr : [], pd: typeof s.pd === "string" ? s.pd : "", x: +s.x > 0 ? +s.x : 0, kl: s.kl && typeof s.kl === "object" ? s.kl : {} };
 }
-const amount = s => Object.values(s.q).reduce((a, v) => a + v[0] + v[1], 0) + Object.keys(s.lab).length;
+const amount = s => Object.values(s.q).reduce((a, v) => a + v[0] + v[1], 0) + Object.keys(s.lab).length + Object.values(s.kl || {}).reduce((a, v) => a + Object.keys(v.m || {}).length, 0);
 
 // SHA-256 bez crypto.subtle, bo plik otwarty z dysku (file://) nie ma bezpiecznego kontekstu
 function sha256(str) {
@@ -2205,6 +2273,23 @@ function logout() {
 }
 document.getElementById("login-form").addEventListener("submit", login);
 document.getElementById("logout").addEventListener("click", logout);
+// kopia postępu: plik JSON do zapisania na dysku i wczytania z powrotem (np. po zmianie hasła albo gdy chmura nie działa)
+document.getElementById("bk-save").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(stats)], { type: "application/json" }), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "inf02-postep-" + today() + ".json";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+document.getElementById("bk-load").addEventListener("click", () => document.getElementById("bk-file").click());
+document.getElementById("bk-file").addEventListener("change", e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  f.text().then(t => {
+    const j = JSON.parse(t);
+    if (!j || typeof j !== "object" || !j.q || !j.lab) throw new Error("to nie jest kopia postępu");
+    const r = normalize(j);
+    if (!confirm(`Wczytać kopię? Obecny postęp (${amount(stats)} wpisów) zostanie zastąpiony kopią (${amount(r)} wpisów).`)) return;
+    stats = r; lsWrite(); renderAll(); scheduleSave(); toast("<b>Kopia wczytana</b>");
+  }).catch(err => alert("Nie udało się wczytać pliku: " + err.message));
+});
 
 function record(id, ok) {
   const v = stats.q[id] || [0, 0, 0];
@@ -2662,11 +2747,11 @@ function renderTasks(elId, countId, list, render, extra) {
 }
 
 const LAB_GROUPS = [
-  ["Windows Server", ["A1", "A2", "A3", "A4", "A5", "A6", "K", "N"]],
-  ["Windows 11", ["B"]],
-  ["Linux (Ubuntu)", ["C", "L", "S", "O", "P", "T", "Q", "R", "H"]],
+  ["Windows Server", ["A1", "A2", "A3", "A4", "A5", "A6", "K", "N", "AB"]],
+  ["Windows 11", ["B", "AD", "AC"]],
+  ["Linux (Ubuntu)", ["C", "L", "S", "O", "P", "T", "Q", "R", "H", "V", "W", "X", "Y", "Z", "AA"]],
   ["Sieć i urządzenia", ["D", "M", "J", "E", "U"]],
-  ["Sprzęt, skrypty, kosztorys", ["F", "G", "I"]]
+  ["Sprzęt, skrypty, kosztorys", ["AE", "F", "G", "I"]]
 ];
 let labGroup = -1;
 function renderLab() {
@@ -2722,8 +2807,8 @@ function umiecTotal() {
 }
 
 // plan liczony na żywo: od dziś do Twojego dnia teorii i praktyki, według Twoich wyników i odhaczonego labu
-const LAB_ORDER = ["A1", "A2", "A3", "A4", "A5", "A6", "B", "C", "L", "S", "D", "M", "J", "K", "N", "O", "P", "T", "Q", "R", "U", "H", "G", "F", "I", "E"];
-const LAB_SHORT = { A1: "serwer, IP i domena AD", A2: "OU, konta i grupa", A3: "GPO", A4: "udział i uprawnienia NTFS", A5: "DHCP", A6: "DNS", B: "klient Windows 11 w domenie", C: "Ubuntu: IP, sudo, chmod", D: "ruter Wi-Fi w emulatorze", E: "kabel RJ45", F: "diagnostyka sprzętu do tabeli", G: "skrypt .bat", H: "skrypt bash", I: "kosztorys", J: "przełącznik i VLAN", K: "IIS i strona WWW", L: "Linux: GID i UID", M: "ruter WAN/LAN jak w 01.2025", N: "profil mobilny i folder domowy", O: "Linux: SSH", P: "Linux: Samba", Q: "Linux: nowy dysk i fstab", R: "Linux: diagnostyka", S: "Linux: grupa i setgid", T: "Linux: Apache2", U: "skan sieci nmap" };
+const LAB_ORDER = ["A1", "A2", "A3", "A4", "A5", "A6", "B", "AD", "AC", "AB", "C", "L", "S", "D", "M", "J", "K", "N", "O", "P", "T", "Q", "R", "U", "H", "G", "F", "I", "AE", "E"];
+const LAB_SHORT = { A1: "serwer, IP i domena AD", A2: "OU, konta i grupa", A3: "GPO", A4: "udział i uprawnienia NTFS", A5: "DHCP", A6: "DNS", B: "klient Windows 11 w domenie", C: "Ubuntu: IP, sudo, chmod", D: "ruter Wi-Fi w emulatorze", E: "kabel RJ45", F: "diagnostyka sprzętu do tabeli", G: "skrypt .bat", H: "skrypt bash", I: "kosztorys", J: "przełącznik i VLAN", K: "IIS i strona WWW", L: "Linux: GID i UID", M: "ruter WAN/LAN jak w 01.2025", N: "profil mobilny i folder domowy", O: "Linux: SSH", P: "Linux: Samba", Q: "Linux: nowy dysk i fstab", R: "Linux: diagnostyka", S: "Linux: grupa i setgid", T: "Linux: Apache2", U: "skan sieci nmap", AB: "drukarka TCP/IP RAW", AC: "dysk M:, udział DRUGI, mapowanie K:", AD: "konto TESTY, nazwa karty, zapora i ping", AE: "montaż dysku i RAM" };
 const DNI_TYG = ["nd", "pn", "wt", "śr", "cz", "pt", "sb"];
 function isoAdd(iso, n) { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
 function dow(iso) { return new Date(iso + "T12:00:00Z").getUTCDay(); }
@@ -3161,7 +3246,7 @@ function renderPrac() {
     el.innerHTML = `<div class="prac-row"><button class="primary" id="prac-start">${ico("timer")}Start: 150 minut</button><button id="prac-sheet">${ico("file-text")}Losuj arkusz CKE</button></div>
       ${hist ? `<p class="small muted" style="margin:12px 0 0">Ostatnie wyniki: ${hist}</p>` : ""}`;
     document.getElementById("prac-start").onclick = () => { stats.prac = { start: Date.now(), marks: {} }; scheduleSave(); renderPrac(); };
-    document.getElementById("prac-sheet").onclick = () => { const sh = PRAKT_LIST[rnd(PRAKT_LIST.length)]; location.hash = "#arkusze"; openSheet(sh[0]); };
+    document.getElementById("prac-sheet").onclick = () => { const own = PRAKT_LIST.filter(a => !a[4]); const sh = own[rnd(own.length)]; location.hash = "#arkusze"; openSheet(sh[0]); };
     return;
   }
   const left = pracLeft(), sc = pracScore();
@@ -6305,20 +6390,75 @@ function loadPrakt(cb) {
   document.head.appendChild(s);
 }
 let arkTick = null;
+function loadKlucze(cb) {
+  if (window.CKE_KLUCZE) return cb();
+  const sc = document.createElement("script");
+  sc.src = "arkusze/klucze.js";
+  sc.onload = cb; sc.onerror = () => cb();
+  document.head.appendChild(sc);
+}
+// ocena według klucza: kryterium 0 albo 1, próg 75% liczony od wszystkich kryteriów (puste liczą się jako 0)
+function keyCalc(id) {
+  const K = window.CKE_KLUCZE[id], m = (stats.kl[id] && stats.kl[id].m) || {};
+  const total = K.rezultaty.reduce((n, r) => n + r[1].length, 0), y = Object.values(m).filter(v => v === "y").length;
+  return { total, y, need: Math.ceil(total * 0.75), pct: Math.round(100 * y / total) };
+}
+function renderKey(id) {
+  const box = document.getElementById("ark-key"); if (!box) return;
+  const K = (window.CKE_KLUCZE || {})[id];
+  if (!K) { box.innerHTML = `<p class="small muted">Do tego arkusza nie mam listy kryteriów CKE. Po skończeniu oceń się w zakładce Lab → „Próbna praktyka na czas” (kryteria uogólnione z 42 kluczy). Próg zdania to 75%.</p>`; return; }
+  const rec = stats.kl[id] || {}, m = rec.m || {}, c = keyCalc(id), ok = c.y >= c.need;
+  let html = `<h3>Ocena według klucza CKE</h3><p class="small muted">${esc(K.nazwa)}. Zaznacz „Tak” tylko wtedy, gdy działało przy egzaminatorze albo masz na to zrzut. Brak zaznaczenia liczy się jak 0.</p>
+    <div class="key-sum${ok ? " ok" : ""}" id="key-sum"><b>${c.y} z ${c.total}</b> punktów (${c.pct}%). Próg 75%: ${c.need}. ${ok ? "To by zdało." : `Brakuje ${c.need - c.y}.`}</div>`;
+  K.rezultaty.forEach(([name, items], gi) => {
+    const g = items.filter((_, ii) => m[gi + "-" + ii] === "y").length;
+    html += `<h4 class="key-r">${esc(name)} <small>${g} z ${items.length}</small></h4>`;
+    items.forEach((it, ii) => {
+      const k = gi + "-" + ii, v = m[k] || "";
+      html += `<div class="crit"><span>${esc(it)}</span><span class="seg" role="group" aria-label="${esc(it)}">` +
+        [["y", "Tak"], ["n", "Nie"]].map(([x, l]) => `<button data-k="${k}" data-v="${x}" class="${v === x ? "on " + x : ""}" aria-pressed="${v === x}">${l}</button>`).join("") + `</span></div>`;
+    });
+  });
+  html += `<div class="prac-row" style="margin-top:16px"><button class="primary" id="key-save">Zapisz wynik arkusza</button>${rec.t ? `<span class="small muted">Ostatni zapis: ${rec.t.slice(8, 10)}.${rec.t.slice(5, 7)}, ${rec.pct}% (${rec.y} z ${rec.total})</span>` : ""}</div>`;
+  box.innerHTML = html;
+  box.querySelectorAll(".seg button").forEach(btn => btn.onclick = () => {
+    const r = stats.kl[id] = stats.kl[id] || { m: {} };
+    r.m = r.m || {};
+    if (r.m[btn.dataset.k] === btn.dataset.v) delete r.m[btn.dataset.k]; else r.m[btn.dataset.k] = btn.dataset.v;
+    scheduleSave(); const y = window.scrollY; renderKey(id); window.scrollTo(0, y);
+  });
+  document.getElementById("key-save").onclick = () => {
+    const r = stats.kl[id] = stats.kl[id] || { m: {} }, k2 = keyCalc(id);
+    Object.assign(r, { t: today(), y: k2.y, total: k2.total, pct: k2.pct });
+    stats.pr.push({ t: today(), pct: k2.pct }); stats.pr = stats.pr.slice(-30);
+    stats.lab["ark-" + id] = today();
+    scheduleSave(); renderStats();
+    const done = document.getElementById("ark-done"); if (done) done.checked = true;
+    if (k2.y >= k2.need) { confetti(120); beep("lvl"); toast(`<b>${k2.pct}%: powyżej progu 75%</b><span>Tak ma wyglądać wynik na egzaminie.</span>`, true); gained(0); }
+    else toast(`<b>${k2.pct}%: do progu brakuje ${k2.need - k2.y} pkt</b><span>Sprawdź, które rezultaty dały zero, i powtórz je w labie.</span>`);
+    renderKey(id);
+  };
+}
 function openSheet(id) {
   const a = PRAKT_LIST.find(x => x[0] === id); if (!a) return;
   const home = document.getElementById("ark-home"), view = document.getElementById("ark-view");
   home.hidden = true; view.hidden = false;
   view.innerHTML = `<p class="muted">Wczytuję arkusz…</p>`;
   window.scrollTo(0, 0);
-  loadPrakt(() => {
+  const load = cb => a[4] ? cb() : loadPrakt(cb);
+  load(() => loadKlucze(() => {
     const k = "ark-" + id, mine = stats.prac && stats.prac.sheet === id;
+    const body = a[4]
+      ? `<p>Treści tego arkusza nie trzymam w stronie. Arkusz i zasady oceniania w PDF pobierasz sam na zawodnik-inf.pl, po potwierdzeniu, że nie jesteś robotem. Włącz tu czas, rób na maszynach i oceń się niżej.</p>
+         <p><a class="ark-link" href="${esc(a[4])}" target="_blank" rel="noopener">${ico("file-text")}Otwórz arkusz na zawodnik-inf.pl</a></p>`
+      : (window.CKE_PRAKT[id] || "<p>Brak treści.</p>");
     view.innerHTML = `<div class="ark-bar"><button id="ark-back">← Wszystkie arkusze</button><span class="ark-timer" id="ark-timer"></span>
         <button class="primary" id="ark-start">${ico("timer")}${mine ? "Czas leci" : "Start: 150 minut"}</button></div>
       <article class="ark-doc"><p class="ark-code">INF.02 · ${esc(a[1])} · zadanie ${String(a[2]).padStart(2, "0")}${a[3] ? " · " + esc(a[3]) : ""}</p>
-      <h1>Arkusz praktyczny</h1>${window.CKE_PRAKT[id] || "<p>Brak treści.</p>"}</article>
-      <div class="ark-end card"><label><input type="checkbox" id="ark-done" ${stats.lab[k] ? "checked" : ""}> Zrobiłem ten arkusz w 150 minut</label>
-      <p class="small muted">Po skończeniu oceń się kryteriami w zakładce Lab → „Próbna praktyka na czas”. Próg zdania to 75%.</p></div>`;
+      <h1>Arkusz praktyczny</h1>${body}</article>
+      <div class="ark-end card"><div class="key-box" id="ark-key"></div>
+      <label style="margin-top:14px"><input type="checkbox" id="ark-done" ${stats.lab[k] ? "checked" : ""}> Zrobiłem ten arkusz w 150 minut</label></div>`;
+    renderKey(id);
     document.getElementById("ark-back").onclick = closeSheet;
     document.getElementById("ark-done").onchange = e => { if (e.target.checked) stats.lab[k] = today(); else delete stats.lab[k]; scheduleSave(); renderStats(); if (e.target.checked) { confetti(120); beep("lvl"); toast("<b>Arkusz zrobiony! +120 XP</b><span>Tak wygląda prawdziwy egzamin.</span>", true); gained(0); } else drawLvl(); };
     document.getElementById("ark-start").onclick = () => {
@@ -6328,7 +6468,7 @@ function openSheet(id) {
       arkClock(id);
     };
     arkClock(id);
-  });
+  }));
 }
 function arkClock(id) {
   clearTimeout(arkTick);
