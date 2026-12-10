@@ -188,6 +188,7 @@ select { font: 700 16px var(--f-body); padding: 9px 12px; min-height: 46px; bord
 .when a, .nw { font-weight: 800; white-space: nowrap; }
 .nw { font-weight: inherit; }
 .cds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.whenreq { margin: 0; }
 .cd { display: grid; gap: 2px; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 10%, var(--paper)); border: 2px solid color-mix(in srgb, var(--accent) 30%, var(--line)); }
 .cd .k { font: 800 14px var(--f-head); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
 .cd b { font: 900 clamp(34px, 5vw, 48px)/1.05 var(--f-head); color: var(--ink); display: flex; align-items: baseline; gap: 6px; }
@@ -2343,7 +2344,9 @@ document.addEventListener("click", e => {
 
 // terminy według harmonogramu CKE na 2026/2027; bez wpisanej daty liczymy do pierwszego dnia sesji zimowej.
 // Data spoza terminów CKE (np. wpisana przed ogłoszeniem harmonogramu) jest pomijana, żeby licznik nie kłamał.
-const EXAM_DEFAULT = "2027-01-07", PRAC_DEFAULT = "2027-01-15";
+// terminy naszej szkoły (kartka od wychowawcy): teoria 8.01.2027 o 9:00, praktyka 19.01.2027 o 8:00
+const EXAM_DEFAULT = "2027-01-08", PRAC_DEFAULT = "2027-01-19";
+const HOUR_OF = { [EXAM_DEFAULT]: "9:00", [PRAC_DEFAULT]: "8:00" };
 const SESJE_T = [["2027-01-07", "2027-01-13"], ["2027-06-02", "2027-06-10"]];
 const SESJE_P = [["2027-01-15", "2027-01-19"], ["2027-01-29", "2027-01-29"], ["2027-06-11", "2027-06-17"]];
 const inSesja = (d, S) => /^\d{4}-\d{2}-\d{2}$/.test(d) && S.some(([a, b]) => d >= a && d <= b);
@@ -2438,10 +2441,10 @@ function renderStats() {
 }
 
 // góra Przeglądu: dwa liczniki (teoria i praktyka) i szacowany wynik testu z Twoich odpowiedzi
-function countTile(kind, iso, own, range) {
+function countTile(kind, iso) {
   const n = dayDiff(iso);
   const big = n > 0 ? `${n}<small> ${dni(n)}</small>` : n === 0 ? "dziś" : `${ico("check")}<small> za Tobą</small>`;
-  return `<div class="cd${n < 0 ? " past" : ""}"><span class="k">${kind}</span><b>${big}</b><span class="d">${own ? plDate(iso) : range}</span></div>`;
+  return `<div class="cd${n < 0 ? " past" : ""}"><span class="k">${kind}</span><b>${big}</b><span class="d">${plDate(iso)}${HOUR_OF[iso] ? `, godz. ${HOUR_OF[iso]}` : ""}</span></div>`;
 }
 function estScore() {
   let pts = 0, seen = 0;
@@ -2456,11 +2459,12 @@ function whenHtml(left) {
   const pdLeft = dayDiff(pracDate());
   const head = left > 0 ? "Do egzaminu" : pdLeft >= 0 ? "Teoria za Tobą, teraz praktyka" : "Egzamin za Tobą";
   return `<span class="lbl">${ico("calendar-days")} ${head}</span>
-    <div class="cds">${countTile("Teoria", examDate(), ownT, "7–13 stycznia")}${countTile("Praktyka", pracDate(), ownP, "15–19 stycznia")}</div>
-    ${badT || badP ? `<p class="warn">${ico("triangle-alert")}<span>Zapisany dzień ${badT ? `teorii (${plDate(stats.exam)})` : `praktyki (${plDate(stats.pd)})`} nie pasuje do terminów CKE, więc liczę do pierwszego dnia sesji. <a href="#plan">Popraw datę</a></span></p>` : ""}
+    <div class="cds">${countTile("Teoria", examDate())}${countTile("Praktyka", pracDate())}</div>
+    ${pdLeft >= 0 && left <= 30 ? `<p class="small muted whenreq">Bądź 30 minut wcześniej z dowodem osobistym. Na teorię: 2 czarne długopisy i prosty kalkulator.</p>` : ""}
+    ${badT || badP ? `<p class="warn">${ico("triangle-alert")}<span>Zapisany dzień ${badT ? `teorii (${plDate(stats.exam)})` : `praktyki (${plDate(stats.pd)})`} nie pasuje do terminów CKE, więc liczę do terminu szkoły (teoria 8, praktyka 19 stycznia). <a href="#plan">Popraw datę</a></span></p>` : ""}
     <div class="est${cls}"><span>Szacowany wynik testu</span><b>${est === null ? "–" : `${est}<small>/40</small>`}</b>
       <span class="estbar" aria-hidden="true"><i style="width:${est === null ? 0 : est / 40 * 100}%"></i><em style="left:50%"></em><em style="left:75%"></em></span>
-      <span class="small">${est === null ? "Odpowiedz na kilka pytań, a policzę Twój wynik." : `Z Twojej skuteczności w działach, w proporcjach jak na arkuszu. Próg 20, cel 30.`}${(ownT && ownP) ? "" : ` <a href="#plan">${ownT ? "Wpisz dzień praktyki" : "Wpisz swój dzień"}</a>`}</span></div>`;
+      <span class="small">${est === null ? "Odpowiedz na kilka pytań, a policzę Twój wynik." : `Z Twojej skuteczności w działach, w proporcjach jak na arkuszu. Próg 20, cel 30.`}</span></div>`;
 }
 
 function renderCatSelect() {
