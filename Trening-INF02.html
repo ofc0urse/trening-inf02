@@ -1097,6 +1097,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
       <a href="#arkusze" data-tab="arkusze"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>Arkusze</a>
       <a href="#plan" data-tab="plan"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg>Plan</a>
       <a href="#lab" data-tab="lab"><svg class="ic" aria-hidden="true"><use href="#i-flask-conical"/></svg>Lab</a>
+      <a href="#sprzet" data-tab="sprzet"><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg>Sprzęt</a>
     </nav>
     <a class="lvlchip" id="lvlchip" href="#przeglad" aria-label="Twój poziom"><b id="lvl-n">1</b><span class="lvlring"><i id="lvl-bar"></i></span></a>
     <button class="theme" id="logout" aria-label="Wyloguj"><svg class="ic" aria-hidden="true"><use href="#i-log-out"/></svg></button>
@@ -1335,6 +1336,13 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
     <p>Bierzesz prawdziwy arkusz CKE, masz 150 minut, potem oceniasz się kryteriami jak egzaminator. Próg zdania to 75%.</p>
     <div class="card prac" id="prac"></div>
   </section>
+
+  <!-- SPRZĘT: emulator rutera i stacja robocza -->
+  <section id="tab-sprzet" hidden>
+    <h2>Ruter jak na egzaminie</h2>
+    <p>Panel rutera TP-Link TL-WR841N z zapisem ustawień, listą klientów DHCP i stacją roboczą z ipconfig i ping. Zrób zadanie i sprawdź je według kryteriów.</p>
+    <div id="sprzet-root"></div>
+  </section>
 </div>
 
 <script src="arkusze/pisemne.js"></script>
@@ -1342,6 +1350,7 @@ ul.krit li::before { content: "☐"; position: absolute; left: 2px; color: var(-
 <script src="arkusze/sesje.js"></script>
 <script src="slownik.js"></script>
 <script src="komendy.js"></script>
+<script src="sprzet.js"></script>
 <script>
 // [id, dział, pytanie, [POPRAWNA, zła, zła, zła], wyjaśnienie]. Id nie zmieniać: po nich zapisują się postępy.
 const CATS = { sprzet: "Sprzęt", windows: "Windows", linux: "Linux", sieci: "Sieci", serwer: "Serwery", bezp: "Bezpieczeństwo i BHP", podstawy: "Liczby, bramki, elektronika", dyski: "Dyski, RAID, kopie" };
@@ -6489,7 +6498,7 @@ function closeSheet() {
 }
 
 // ---------- zakładki ----------
-const TABS = ["przeglad", "nauka", "quiz", "umiec", "podsieci", "liczby", "sciaga", "arkusze", "plan", "lab"];
+const TABS = ["przeglad", "nauka", "quiz", "umiec", "podsieci", "liczby", "sciaga", "arkusze", "plan", "lab", "sprzet"];
 let inTimer = null;
 function movePill() {
   const nav = document.querySelector("nav"), a = nav.querySelector("a[aria-current]"), pill = nav.querySelector(".pill");
@@ -6514,6 +6523,7 @@ function showTab() {
     const a = document.querySelector(`nav a[data-tab="${t}"]`);
     if (t === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
+  if (tab === "sprzet") Sprzet.mount(document.getElementById("sprzet-root"));
   if (top) window.scrollTo(0, 0);
   movePill();
 }
