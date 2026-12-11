@@ -88,7 +88,7 @@
       const open = swUi.group === it[0], kids = it[2];
       return `<a href="#" class="sw-s${open ? " open" : ""}" data-act="swside" data-id="${it[0]}">${it[1]}${kids ? `<b>${open ? "&#8964;" : "&rsaquo;"}</b>` : ""}</a>` + (open && kids ? kids.map(k => `<a href="#" class="sw-k${swUi.page === k[0] ? " cur" : ""}" data-act="swkid" data-id="${k[0]}">&bull; ${k[1]}</a>`).join("") : "");
     }).join("");
-    return `<div class="sp-win"><div class="swp"><div class="sw-top"><div class="sw-logo"><span>&#9783;</span> tp-link</div><nav>${Object.keys(SWM).map(t => `<a href="#" data-act="swtop" data-t="${t}" class="${swUi.top === t ? "on" : ""}">${SWM[t][0]}</a>`).join("")}</nav><div class="sw-act"><a href="#" data-act="swsave">&#128190; Save</a><a href="#" data-act="swout">&#10162; Log Out</a></div></div><div class="sw-body"><div class="sw-side">${side}</div><div class="sw-main">${swPage()}</div></div><div class="sw-foot">Copyright &copy; 2018 &nbsp; TP-Link Technologies Co., Ltd. All rights reserved.<span>TL-SG2008 3.0</span></div>${swModal()}</div></div>`;
+    return `<div class="sp-win"><div class="swp"><div class="sw-top"><div class="sw-logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path fill="#68c9d8" fill-rule="evenodd" d="M3 2h14a8.5 8.5 0 010 17H10v9H3zM10 8.5v4h7a2 2 0 000-4z"/></svg> tp-link</div><nav>${Object.keys(SWM).map(t => `<a href="#" data-act="swtop" data-t="${t}" class="${swUi.top === t ? "on" : ""}">${SWM[t][0]}</a>`).join("")}</nav><div class="sw-act"><a href="#" data-act="swsave">&#128190; Save</a><a href="#" data-act="swout">&#10162; Log Out</a></div></div><div class="sw-body"><div class="sw-side">${side}</div><div class="sw-main">${swPage()}</div></div><div class="sw-foot">Copyright &copy; 2018 &nbsp; TP-Link Technologies Co., Ltd. All rights reserved.<span>TL-SG2008 3.0</span></div>${swModal()}</div></div>`;
   }
   function swApply() {
     const m = swUi.modal, W = S.sw, root_ = document.querySelector(".sw-modal");
@@ -161,10 +161,10 @@
   /* ---------- stan ---------- */
   const defRouter = () => ({
     lan: { ip: "192.168.0.1", mask: "255.255.255.0" },
-    wan: { type: "dyn", ip: "", mask: "", gw: "", dns1: "", dns2: "" },
+    wan: { type: "dyn", ip: "", mask: "", gw: "", dns1: "", dns2: "", mtu: 1500 },
     dhcp: { on: true, start: "192.168.0.100", end: "192.168.0.199", lease: 120, gw: "", domain: "", dns1: "", dns2: "" },
     resv: [], routes: [],
-    wlan: { on: true, ssid: "TP-LINK_" + randMac().slice(6, 12), chan: "Auto", bcast: true },
+    wlan: { on: true, ssid: "TP-LINK_9415E8", mode: "11bgn mixed", width: "Auto", chan: "Auto", bcast: true },
     wsec: { type: "none", pass: "" },
     clients: [], pwd: "admin"
   });
@@ -287,12 +287,12 @@
     ["status", "Status"], ["wizard", "Quick Setup"], ["wps", "WPS"],
     ["Network", [["wan", "WAN"], ["macclone", "MAC Clone"], ["lan", "LAN"]]],
     ["Wireless", [["wlan", "Wireless Settings"], ["wsec", "Wireless Security"], ["wmac", "Wireless MAC Filtering"], ["wadv", "Wireless Advanced"], ["wstat", "Wireless Statistics"]]],
-    ["DHCP", [["dhcp", "DHCP Settings"], ["clients", "DHCP Clients List"], ["resv", "Address Reservation"]]],
+    ["DHCP", [["dhcp", "DHCP Settings"], ["clients", "DHCP Client List"], ["resv", "Address Reservation"]]],
     ["Forwarding", [["vs", "Virtual Servers"], ["pt", "Port Triggering"], ["dmz", "DMZ"], ["upnp", "UPnP"]]],
     ["Security", [["fw", "Basic Security"], ["advsec", "Advanced Security"], ["local", "Local Management"], ["remote", "Remote Management"]]],
     ["parent", "Parental Control"],
     ["Access Control", [["acr", "Rule"], ["ach", "Host"], ["act", "Target"], ["acs", "Schedule"]]],
-    ["routes", "Static Routing"], ["bw", "Bandwidth Control"], ["ipmac", "IP & MAC Binding"], ["ddns", "Dynamic DNS"],
+    ["Advanced Routing", [["routes", "Static Routing List"], ["rtable", "System Routing Table"]]], ["bw", "Bandwidth Control"], ["ipmac", "IP & MAC Binding"], ["ddns", "Dynamic DNS"],
     ["System Tools", [["time", "Time Settings"], ["diag", "Diagnostic"], ["fwup", "Firmware Upgrade"], ["factory", "Factory Defaults"], ["backup", "Backup & Restore"], ["reboot", "Reboot"], ["pwd", "Password"], ["log", "System Log"], ["stats", "Statistics"]]]
   ];
   const TITLES = {}; MENU.forEach(m => { if (typeof m[1] === "string") TITLES[m[0]] = m[1]; else m[1].forEach(c => TITLES[c[0]] = c[1]); });
@@ -317,28 +317,30 @@
   const radio = (name, val, opts) => opts.map(([v, l]) => `<label><input type="radio" name="${name}" value="${v}"${String(val) === String(v) ? " checked" : ""}> ${l}</label>`).join(" &nbsp; ");
   const R_ = (el, name) => { const x = el.querySelector(`input[name="${name}"]:checked`); return x ? x.value : ""; };
 
+  const sec = t => `<tr><td colspan="2" class="tp-sh">${esc(t)}</td></tr>`;
+  const prevNext = `<div class="tp-btns"><button class="tp-btn" data-act="none">Previous</button> <button class="tp-btn" data-act="none">Next</button></div>`;
   const PAGES = {
     status() {
-      const R = S.router;
-      const wanOn = R.wan.type === "static" && R.wan.ip;
-      const sec = (t, r) => `<tr><td colspan="2" class="tp-sub">${t}</td></tr>${r}`;
+      const R = S.router, w = R.wlan, up = R.wan.type === "static" && R.wan.ip;
       return `<div class="tp-h1">Status</div><div class="tp-blue"></div><table class="tp-t tp-st">
-        ${sec("Firmware", row("Firmware Version:", "3.16.9 (emulator)") + row("Hardware Version:", "WR841N v9 00000000"))}
-        ${sec("LAN", row("MAC Address:", "9C-5C-8E-11-22-33") + row("IP Address:", esc(R.lan.ip)) + row("Subnet Mask:", esc(R.lan.mask)))}
-        ${sec("Wireless", row("Wireless Radio:", R.wlan.on ? "Enable" : "Disable") + row("Name (SSID):", esc(R.wlan.ssid)) + row("Channel:", esc(R.wlan.chan)))}
-        ${sec("WAN", row("MAC Address:", "9C-5C-8E-11-22-34") + row("IP Address:", wanOn ? esc(R.wan.ip) : "0.0.0.0") + row("Subnet Mask:", wanOn ? esc(R.wan.mask) : "0.0.0.0") + row("Default Gateway:", wanOn ? esc(R.wan.gw) : "0.0.0.0") + row("DNS Server:", esc(R.wan.dns1 || "0.0.0.0")))}
+        ${row("Firmware Version:", "3.14.2 Build 130626 Rel.41505n")}${row("Hardware Version:", "WR841N v9 00000000")}
+        ${sec("LAN")}${row("MAC Address:", "00-0A-EB-94-15-E8")}${row("IP Address:", esc(R.lan.ip))}${row("Subnet Mask:", esc(R.lan.mask))}
+        ${sec("Wireless")}${row("Wireless Radio:", w.on ? "Enable" : "Disable")}${row("Name (SSID):", esc(w.ssid))}${row("Mode:", esc(w.mode))}${row("Channel Width:", w.width === "Auto" ? "Automatic" : esc(w.width))}${row("Channel:", w.chan === "Auto" ? "Auto (Current channel 2)" : esc(w.chan))}${row("Max Tx Rate:", "300Mbps")}${row("MAC Address:", "00-0A-EB-94-15-E8")}${row("WDS Status:", "Disable")}
+        ${sec("WAN")}${row("MAC Address:", "00-0A-EB-94-15-E9")}${row("IP Address:", up ? esc(R.wan.ip) : "0.0.0.0")}${row("Subnet Mask:", up ? esc(R.wan.mask) : "0.0.0.0")}${row("Default Gateway:", up ? esc(R.wan.gw) : "0.0.0.0")}${row("DNS Server:", esc(R.wan.dns1 || "0.0.0.0") + ", " + esc(R.wan.dns2 || "0.0.0.0"))}
       </table>`;
     },
-    lan() { const R = S.router.lan; return page("LAN", row("IP Address:", inp("ip", R.ip)) + row("Subnet Mask:", maskSel(R.mask)) + row("IGMP Proxy:", `<select><option>Disable</option><option>Enable</option></select>`)); },
+    lan() { const R = S.router.lan; return page("LAN", row("MAC Address:", "00-0A-EB-94-15-E8") + row("IP Address:", inp("ip", R.ip)) + row("Subnet Mask:", maskSel(R.mask)) + row("IGMP Proxy:", `<select><option>Disable</option><option>Enable</option></select>`)); },
     wan() {
-      const W = S.router.wan, ty = ui.wanType || W.type, st = ty === "static";
-      return page("WAN", row("WAN Connection Type:", `<select data-f="type" data-chg="1"><option value="dyn"${ty === "dyn" ? " selected" : ""}>Dynamic IP</option><option value="static"${st ? " selected" : ""}>Static IP</option><option value="pppoe"${ty === "pppoe" ? " selected" : ""}>PPPoE/Russia PPPoE</option></select>`) +
-        (st ? row("IP Address:", inp("ip", W.ip)) + row("Subnet Mask:", inp("mask", W.mask)) + row("Default Gateway:", inp("gw", W.gw)) + row("Primary DNS:", inp("dns1", W.dns1)) + row("Secondary DNS:", inp("dns2", W.dns2)) : `<tr><td></td><td class="tp-gray">${ty === "dyn" ? "Adres z DHCP dostawcy." : "PPPoE nie ma w emulatorze ustawień."}</td></tr>`));
+      const W = S.router.wan, ty = ui.wanType || W.type, st = ty === "static", T = [["dyn", "Dynamic IP"], ["static", "Static IP"], ["pppoe", "PPPoE/Russia PPPoE"], ["l2tp", "L2TP/Russia L2TP"], ["pptp", "PPTP/Russia PPTP"]];
+      const head = row("WAN Connection Type:", `<select data-f="type" data-chg="1">${T.map(t => `<option value="${t[0]}"${ty === t[0] ? " selected" : ""}>${t[1]}</option>`).join("")}</select>`);
+      if (st) return page("WAN", head + row("IP Address:", inp("ip", W.ip)) + row("Subnet Mask:", inp("mask", W.mask)) + row("Default Gateway:", inp("gw", W.gw)) + row("MTU Size (in bytes):", inp("mtu", W.mtu || 1500, 5, 4) + " (The default is 1500, do not change unless necessary.)") + row("Primary DNS:", inp("dns1", W.dns1)) + row("Secondary DNS:", inp("dns2", W.dns2) + " (Optional)"));
+      if (ty === "dyn") return page("WAN", head + row("IP Address:", "0.0.0.0") + row("Subnet Mask:", "0.0.0.0") + row("Default Gateway:", "0.0.0.0 &nbsp;<button class=\"tp-btn\" disabled>Renew</button> <button class=\"tp-btn\" disabled>Release</button>") + row("MTU Size (in bytes):", inp("mtu", W.mtu || 1500, 5, 4) + " (The default is 1500, do not change unless necessary.)") + row("", `<label><input type="checkbox"> Use These DNS Servers</label>`) + row("Primary DNS:", inp("dns1", W.dns1)) + row("Secondary DNS:", inp("dns2", W.dns2) + " (Optional)") + row("", `<label><input type="checkbox"> Get IP with Unicast DHCP (It is usually not required.)</label>`));
+      return page("WAN", head + `<tr><td></td><td class="tp-gray">Ten typ połączenia nie ma w emulatorze ustawień.</td></tr>`);
     },
     dhcp() { const D = S.router.dhcp; return page("DHCP Settings", row("DHCP Server:", radio("dh", D.on ? 1 : 0, [[0, "Disable"], [1, "Enable"]])) + row("Start IP Address:", inp("start", D.start)) + row("End IP Address:", inp("end", D.end)) + row("Address Lease Time:", inp("lease", D.lease, 4, 4) + " minutes (1~2880 minutes, the default value is 120)") + row("Default Gateway:", inp("gw", D.gw) + " (Optional)") + row("Default Domain:", inp("domain", D.domain, 15, 30) + " (Optional)") + row("Primary DNS:", inp("dns1", D.dns1) + " (Optional)") + row("Secondary DNS:", inp("dns2", D.dns2) + " (Optional)")); },
     clients() {
       const c = S.router.clients;
-      return `<div class="tp-h1">DHCP Clients List</div><div class="tp-blue"></div><table class="tp-t tp-list"><tr><th>ID</th><th>Client Name</th><th>MAC Address</th><th>Assigned IP</th><th>Lease Time</th></tr>${c.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.name)}</td><td>${macFmt(x.mac)}</td><td>${x.ip}</td><td>${Math.floor(x.lease / 3600)}:${String(Math.floor(x.lease / 60) % 60).padStart(2, "0")}:00</td></tr>`).join("")}</table><div class="tp-blue"></div><button class="tp-btn" data-act="refresh">Refresh</button>`;
+      return `<div class="tp-h1">DHCP Client List</div><div class="tp-blue"></div><table class="tp-t tp-list"><tr><th>ID</th><th>Client Name</th><th>MAC Address</th><th>Assigned IP</th><th>Lease Time</th></tr>${c.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.name)}</td><td>${macFmt(x.mac)}</td><td>${x.ip}</td><td>${Math.floor(x.lease / 3600)}:${String(Math.floor(x.lease / 60) % 60).padStart(2, "0")}:00</td></tr>`).join("")}</table><div class="tp-blue"></div><button class="tp-btn" data-act="refresh">Refresh</button>`;
     },
     resv() {
       const R = S.router;
@@ -347,19 +349,32 @@
         return `<div class="tp-h1">Add or Modify an Address Reservation Entry</div><div class="tp-blue"></div>${ui.err ? `<div class="tp-err">${esc(ui.err)}</div>` : ""}<table class="tp-t">${row("MAC Address:", inp("mac", e.mac, 17, 17)) + row("Reserved IP Address:", inp("ip", e.ip)) + row("Status:", `<select data-f="on"><option value="1"${e.on ? " selected" : ""}>Enabled</option><option value="0"${e.on ? "" : " selected"}>Disabled</option></select>`)}</table><div class="tp-blue"></div><button class="tp-btn" data-act="save">Save</button> <button class="tp-btn" data-act="back">Back</button>`;
       }
       return `<div class="tp-h1">Address Reservation</div><div class="tp-blue"></div><table class="tp-t tp-list"><tr><th>ID</th><th>MAC Address</th><th>Reserved IP Address</th><th>Status</th><th>Modify</th></tr>${R.resv.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.mac)}</td><td>${esc(x.ip)}</td><td>${x.on ? "Enabled" : "Disabled"}</td><td><a href="#" data-act="redit" data-i="${i}">Modify</a> <a href="#" data-act="rdel" data-i="${i}">Delete</a></td></tr>`).join("")}</table>
-        <div class="tp-btns"><button class="tp-btn" data-act="radd">Add New...</button> <button class="tp-btn" data-act="ren">Enable All</button> <button class="tp-btn" data-act="rdis">Disable All</button> <button class="tp-btn" data-act="rall">Delete All</button></div><div class="tp-blue"></div>`;
+        <div class="tp-btns"><button class="tp-btn" data-act="radd">Add New...</button> <button class="tp-btn" data-act="ren">Enable All</button> <button class="tp-btn" data-act="rdis">Disable All</button> <button class="tp-btn" data-act="rall">Delete All</button></div><div class="tp-blue"></div>${prevNext}`;
     },
-    wlan() { const W = S.router.wlan; return page("Wireless Settings", row("SSID:", inp("ssid", W.ssid, 20, 32)) + row("Region:", `<select><option>Poland</option></select>`) + row("Channel:", `<select data-f="chan">${["Auto", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(c => `<option${String(c) === String(W.chan) ? " selected" : ""}>${c}</option>`).join("")}</select>`) + row("Mode:", `<select><option>11bgn mixed</option></select>`) + row("", `<label><input type="checkbox" data-f="on"${W.on ? " checked" : ""}> Enable Wireless Router Radio</label><br><label><input type="checkbox" data-f="bcast"${W.bcast ? " checked" : ""}> Enable SSID Broadcast</label>`)); },
-    wsec() { const W = S.router.wsec; return page("Wireless Security", row("", radio("ws", W.type, [["none", "Disable Security"], ["wep", "WEP"], ["wpa", "WPA-PSK/WPA2-PSK"]])) + row("Version:", `<select><option>WPA2-PSK</option><option>WPA-PSK</option><option>Automatic</option></select>`) + row("Encryption:", `<select><option>AES</option><option>TKIP</option><option>Automatic</option></select>`) + row("PSK Password:", inp("pass", W.pass, 30, 63) + "<br>(You can enter ASCII characters between 8 and 63 or Hexadecimal characters between 8 and 64.)")); },
+    wlan() {
+      const W = S.router.wlan, sel = (f, v, o) => `<select data-f="${f}">${o.map(x => `<option${String(x) === String(v) ? " selected" : ""}>${x}</option>`).join("")}</select>`;
+      return page("Wireless Settings", row("Wireless Network Name:", inp("ssid", W.ssid, 20, 32) + " (Also called the SSID)") + row("Mode:", sel("mode", W.mode, ["11bg mixed", "11bgn mixed"])) + row("Channel Width:", sel("width", W.width, ["Auto", "20MHz", "40MHz"])) + row("Channel:", sel("chan", W.chan, ["Auto", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13])) + row("Max Tx Rate:", sel("rate", "300Mbps", ["300Mbps", "150Mbps", "54Mbps"])) + row("", `<label><input type="checkbox" data-f="on"${W.on ? " checked" : ""}> Enable Wireless Router Radio</label><br><label><input type="checkbox" data-f="bcast"${W.bcast ? " checked" : ""}> Enable SSID Broadcast</label><br><label><input type="checkbox" data-f="wds"> Enable WDS Bridging</label>`));
+    },
+    wsec() {
+      const W = S.router.wsec, o = (a, v) => `<select>${a.map(x => `<option${x === v ? " selected" : ""}>${x}</option>`).join("")}</select>`;
+      return page("Wireless Security",
+        `<tr><td colspan="2"><label><input type="radio" name="ws" value="none"${W.type === "none" ? " checked" : ""}> <b>Disable Security</b></label></td></tr>` +
+        `<tr><td colspan="2"><label><input type="radio" name="ws" value="wpa"${W.type === "wpa" ? " checked" : ""}> <b>WPA/WPA2 - Personal(Recommended)</b></label></td></tr>` +
+        row("Version:", o(["Automatic(Recommended)", "WPA-PSK", "WPA2-PSK"], "Automatic(Recommended)")) + row("Encryption:", o(["Automatic", "TKIP", "AES"], "AES")) +
+        row("Wireless Password:", inp("pass", W.pass, 30, 63) + "<br>(You can enter ASCII characters between 8 and 63 or Hexadecimal characters between 8 and 64.)") +
+        row("Group Key Update Period:", inp("gk", "0", 6, 6) + " Seconds (Keep it default if you are not sure, minimum is 30, 0 means no update)") +
+        `<tr><td colspan="2"><label><input type="radio" name="ws" value="ent"${W.type === "ent" ? " checked" : ""}> <b>WPA/WPA2 - Enterprise</b></label></td></tr>` +
+        `<tr><td colspan="2"><label><input type="radio" name="ws" value="wep"${W.type === "wep" ? " checked" : ""}> <b>WEP</b></label></td></tr>`);
+    },
     routes() {
       const R = S.router;
       if (ui.routeEdit !== null) { const e = ui.routeEdit === -1 ? { net: "", mask: "", gw: "", on: true } : R.routes[ui.routeEdit]; return `<div class="tp-h1">Add or Modify a Static Route Entry</div><div class="tp-blue"></div>${ui.err ? `<div class="tp-err">${esc(ui.err)}</div>` : ""}<table class="tp-t">${row("Destination Network:", inp("net", e.net)) + row("Subnet Mask:", inp("mask", e.mask)) + row("Default Gateway:", inp("gw", e.gw)) + row("Status:", `<select data-f="on"><option value="1"${e.on ? " selected" : ""}>Enabled</option><option value="0"${e.on ? "" : " selected"}>Disabled</option></select>`)}</table><div class="tp-blue"></div><button class="tp-btn" data-act="save">Save</button> <button class="tp-btn" data-act="back">Back</button>`; }
-      return `<div class="tp-h1">Static Routing</div><div class="tp-blue"></div><table class="tp-t tp-list"><tr><th>ID</th><th>Destination Network</th><th>Subnet Mask</th><th>Default Gateway</th><th>Status</th><th>Modify</th></tr>${R.routes.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.net)}</td><td>${esc(x.mask)}</td><td>${esc(x.gw)}</td><td>${x.on ? "Enabled" : "Disabled"}</td><td><a href="#" data-act="tedit" data-i="${i}">Modify</a> <a href="#" data-act="tdel" data-i="${i}">Delete</a></td></tr>`).join("")}</table><div class="tp-btns"><button class="tp-btn" data-act="tadd">Add New...</button></div><div class="tp-blue"></div>`;
+      return `<div class="tp-h1">Static Routing</div><div class="tp-blue"></div><table class="tp-t tp-list"><tr><th>ID</th><th>Destination Network</th><th>Subnet Mask</th><th>Default Gateway</th><th>Status</th><th>Modify</th></tr>${R.routes.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.net)}</td><td>${esc(x.mask)}</td><td>${esc(x.gw)}</td><td>${x.on ? "Enabled" : "Disabled"}</td><td><a href="#" data-act="tedit" data-i="${i}">Modify</a> <a href="#" data-act="tdel" data-i="${i}">Delete</a></td></tr>`).join("")}</table><div class="tp-btns"><button class="tp-btn" data-act="tadd">Add New...</button> <button class="tp-btn" data-act="tena">Enable All</button> <button class="tp-btn" data-act="tdisa">Disable All</button> <button class="tp-btn" data-act="tdela">Delete All</button></div><div class="tp-blue"></div>${prevNext}`;
     },
     fw() { return page("Basic Security", row("Firewall:", `<label><input type="checkbox" checked> Enable SPI Firewall</label>`) + row("VPN:", `<label><input type="checkbox" checked> PPTP Passthrough</label><br><label><input type="checkbox" checked> L2TP Passthrough</label><br><label><input type="checkbox" checked> IPSec Passthrough</label>`) + row("ALG:", `<label><input type="checkbox" checked> FTP ALG</label><br><label><input type="checkbox" checked> TFTP ALG</label>`)); },
     factory() { return page("Factory Defaults", `<tr><td colspan="2">Click the following button to reset all configuration settings to their default values.</td></tr>`, false) + `<button class="tp-btn" data-act="factory">Restore</button>`; },
-    reboot() { return page("Reboot", `<tr><td colspan="2">Click this button to reboot the device.</td></tr>`, false) + `<button class="tp-btn" data-act="reboot">Reboot</button>`; },
-    pwd() { return page("Password", row("Old User Name:", inp("ou", "admin", 15, 14)) + row("Old Password:", inp("op", "", 15, 14)) + row("New User Name:", inp("nu", "", 15, 14)) + row("New Password:", inp("np", "", 15, 14)) + row("Confirm New Password:", inp("cp", "", 15, 14))); }
+    reboot() { return page("Reboot", `<tr><td colspan="2">Click this button to reboot this device.</td></tr>`, false) + `<button class="tp-btn" data-act="reboot">Reboot</button>`; },
+    pwd() { return page("Password", `<tr><td colspan="2" class="tp-gray">The username and password must not exceed 14 characters in length and must not include any spaces!</td></tr>` + row("Old User Name:", inp("ou", "", 15, 14)) + row("Old Password:", inp("op", "", 15, 14)) + row("New User Name:", inp("nu", "", 15, 14)) + row("New Password:", inp("np", "", 15, 14)) + row("Confirm New Password:", inp("cp", "", 15, 14))); }
   };
   const generic = id => `<div class="tp-h1">${esc(TITLES[id] || id)}</div><div class="tp-blue"></div><p class="tp-gray" style="padding:20px">Ta strona istnieje w prawdziwym ruterze, ale w emulatorze nie ma jej ustawień. Do zadań z arkuszy nie jest potrzebna.</p>`;
 
@@ -375,14 +390,16 @@
     },
     wan(el) {
       const W = S.router.wan, t = V(el, "type"); if (!t) return "";
-      if (t !== "static") { W.type = t; ui.wanType = null; return ""; }
+      const mtu = el.querySelector('[data-f="mtu"]') ? +V(el, "mtu") : W.mtu;
+      if (el.querySelector('[data-f="mtu"]') && !(mtu >= 576 && mtu <= 1500)) return "The MTU size is invalid (576~1500).";
+      if (t !== "static") { W.type = t; W.mtu = mtu || 1500; ui.wanType = null; return ""; }
       const ip = V(el, "ip"), mk = V(el, "mask"), gw = V(el, "gw");
       if (ipn(ip) === null) return "The IP address is invalid. Please input again.";
       if (!maskOk(mk)) return "The subnet mask is invalid. Please input again.";
       if (ipn(gw) === null) return "The gateway is invalid. Please input again.";
       if (!same(ipn(gw), ipn(ip), ipn(mk))) return "The gateway should be in the same subnet as the IP address.";
       for (const k of ["dns1", "dns2"]) if (V(el, k) && ipn(V(el, k)) === null) return "The DNS server address is invalid.";
-      Object.assign(W, { type: t, ip, mask: mk, gw, dns1: V(el, "dns1"), dns2: V(el, "dns2") }); ui.wanType = null; return "";
+      Object.assign(W, { type: t, ip, mask: mk, gw, mtu, dns1: V(el, "dns1"), dns2: V(el, "dns2") }); ui.wanType = null; return "";
     },
     dhcp(el) {
       const R = S.router, on = R_(el, "dh") === "1", a = V(el, "start"), b = V(el, "end"), ls = +V(el, "lease"), gw = V(el, "gw");
@@ -405,8 +422,8 @@
       if (ui.resvEdit === -1) R.resv.push(e); else R.resv[ui.resvEdit] = e;
       ui.resvEdit = null; return "";
     },
-    wlan(el) { const W = S.router.wlan, s = V(el, "ssid"); if (!s) return "The SSID must not be empty."; Object.assign(W, { ssid: s, chan: selVal(el, "chan"), on: V(el, "on"), bcast: V(el, "bcast") }); return ""; },
-    wsec(el) { const t = R_(el, "ws"), p = V(el, "pass"); if (t === "wpa" && (p.length < 8 || p.length > 63)) return "The PSK password must be 8 to 63 characters."; S.router.wsec = { type: t || "none", pass: p }; return ""; },
+    wlan(el) { const W = S.router.wlan, n = V(el, "ssid"); if (!n) return "The SSID must not be empty."; Object.assign(W, { ssid: n, mode: selVal(el, "mode"), width: selVal(el, "width"), chan: selVal(el, "chan"), on: V(el, "on"), bcast: V(el, "bcast") }); return ""; },
+    wsec(el) { const t = R_(el, "ws") || "none", p = V(el, "pass"); if (t === "wpa" && (p.length < 8 || p.length > 63)) return "The Wireless Password must be 8 to 63 characters."; S.router.wsec = { type: t, pass: t === "wpa" ? p : S.router.wsec.pass }; return ""; },
     routes(el) {
       const R = S.router, n = V(el, "net"), mk = V(el, "mask"), gw = V(el, "gw");
       if (ipn(n) === null || !maskOk(mk) || ipn(gw) === null) return "Check the destination network, subnet mask and gateway.";
@@ -414,7 +431,13 @@
       if (ui.routeEdit === -1) R.routes.push(e); else R.routes[ui.routeEdit] = e;
       ui.routeEdit = null; return "";
     },
-    pwd() { return ""; }
+    pwd(el) {
+      if (V(el, "ou") !== "admin" || V(el, "op") !== S.router.pwd) return "The old user name or password is incorrect.";
+      const nu = V(el, "nu"), np = V(el, "np");
+      if (!nu || !np || /\s/.test(nu + np) || nu.length > 14 || np.length > 14) return "The user name and password must not be empty, exceed 14 characters or include spaces.";
+      if (np !== V(el, "cp")) return "The new password and the confirmation do not match.";
+      S.router.pwd = np; return "";
+    }
   };
 
   /* ---------- widok ---------- */
@@ -433,8 +456,8 @@
 .sp-note{margin-top:8px;font-size:14px;color:var(--muted);min-height:20px}
 .tp{border:1px solid #666;background:#fafafa;color:#000;font:12px Arial,Helvetica,sans-serif;min-width:900px;overflow:hidden;border-radius:4px}
 .tp *{box-sizing:border-box}
-.tp-top{background:#000;color:#fff;height:90px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:4px solid rgb(102,186,51)}
-.tp-logo{font:italic 900 34px Arial Black,Arial,sans-serif;letter-spacing:-1px}.tp-logo i{color:rgb(102,186,51);font-style:normal}
+.tp-top{background:linear-gradient(#2b6a22,#5aa63c 55%,#3e8a2f);color:#fff;height:90px;display:flex;align-items:center;justify-content:space-between;padding:0 26px}
+.tp-logo{font:900 34px Arial Black,Arial,sans-serif;letter-spacing:1px;color:#fff;text-shadow:1px 1px 0 #1d4c16,-1px -1px 0 #1d4c16,1px -1px 0 #1d4c16,-1px 1px 0 #1d4c16}
 .tp-model{text-align:right;font-weight:bold}.tp-model b{font-size:16px;display:block}
 .tp-body{display:flex;min-height:560px}
 .tp-menu{width:182px;background:rgb(150,150,150);padding-top:20px;flex:none}
@@ -442,15 +465,15 @@
 .tp-g.open{background:rgb(102,186,51)}
 .tp-s{display:block;height:22px;line-height:22px;padding-left:23px;background:#606060;color:#fff;text-decoration:none;font-weight:bold;margin:0}
 .tp-s.cur,.tp-g.cur{color:rgb(171,221,47)}.tp-s:hover,.tp-g:hover{color:rgb(171,221,47)}
-.tp-main{flex:1;background:rgb(250,250,250);padding:42px 30px 30px;min-width:0}
-.tp-help{width:260px;flex:none;padding:42px 14px;color:#333;border-left:1px solid #bbb;background:#f3f3f3;line-height:1.5}
-.tp-help b{display:block;margin-bottom:8px;color:#003399}
+.tp-main{flex:1;background:#fff;padding:42px 30px 30px;min-width:0}
+.tp-help{width:260px;flex:none;padding:42px 14px;color:#222;border-left:1px solid #b9c9b2;background:#edf5e9;line-height:1.5}
+.tp-help b{display:block;margin-bottom:10px;color:#000;font-size:15px}
 .tp-h1{background:rgb(102,186,51);color:#fff;font:bold 16px Arial;padding:3px 15px;margin-top:0}
 .tp-blue{height:6px;background:linear-gradient(#cfe9c4,#eaf5e5)}
 .tp-t{border-collapse:collapse;margin:8px 0;width:100%}.tp-t td{padding:5px 6px;vertical-align:top}
 .tp-item{text-align:right;font-weight:bold;width:210px;white-space:nowrap;padding-right:14px!important;font-size:13px}
 .tp-sub{background:#ddd;font-weight:bold;font-size:13px;padding:3px 10px!important}
-.tp-st .tp-item{width:150px;font-weight:normal}
+.tp-sh{font:bold 16px Arial;padding:16px 0 6px!important;border-top:1px solid #8bb87a}.tp-st .tp-item{width:220px}
 .tp-list th{background:#ddd;text-align:left;padding:4px 8px}.tp-list td{border-bottom:1px solid #ddd}
 .tp input.tp-text{height:22px;min-height:0;padding:0 3px;border:1px solid #767676;border-radius:0;box-shadow:none;background:#fff;color:#000;font:12px Arial}
 .tp input.tp-text:focus{outline:1px solid #3a7d1e}
@@ -463,7 +486,7 @@
 .swp a{text-decoration:none;font-weight:normal}
 .swp button{min-height:0;border-radius:2px;border-width:1px;transform:none;font:13px Arial}
 .sw-top{display:flex;align-items:center;background:#3d4852;height:56px;padding-left:14px}
-.sw-logo{color:#fff;font:22px Arial;width:170px;display:flex;align-items:center;gap:8px}.sw-logo span{color:#68c9d8;font-size:30px}
+.sw-logo{color:#fff;font:22px Arial;width:170px;display:flex;align-items:center;gap:8px}
 .sw-top nav{display:flex;flex:1;height:100%}
 .sw-top nav a{display:flex;align-items:center;padding:0 22px;color:#c9d0d6;font-size:13px;border-bottom:3px solid transparent}
 .sw-top nav a.on{color:#68c9d8;background:#323d46;border-bottom-color:#68c9d8;font-weight:bold}
@@ -526,8 +549,8 @@
       return `<a class="tp-g${open ? " open" : ""}" href="#" data-act="go" data-p="${m[1][0][0]}">${m[0]}</a>` + (open ? m[1].map(c => `<a class="tp-s${ui.page === c[0] ? " cur" : ""}" href="#" data-act="go" data-p="${c[0]}">${c[1]}</a>`).join("") : "");
     }).join("");
     const body = PAGES[ui.page] ? PAGES[ui.page]() : generic(ui.page);
-    return `<div class="sp-win"><div class="tp"><div class="tp-top"><div class="tp-logo">tp<i>-</i>link</div><div class="tp-model"><b>300M Wireless N Router</b>Model No. TL-WR841N</div></div>
-      <div class="tp-body"><div class="tp-menu">${menu}</div><div class="tp-main" id="tp-main">${body}</div><div class="tp-help"><b>Help</b>${esc(HELP[ui.page] || "Pomoc dla tej strony nie jest dostępna w emulatorze.")}</div></div></div></div>`;
+    return `<div class="sp-win"><div class="tp"><div class="tp-top"><div class="tp-logo">TP-LINK</div><div class="tp-model"><b>300M Wireless N Router</b>Model No. TL-WR841N / TL-WR841ND</div></div>
+      <div class="tp-body"><div class="tp-menu">${menu}</div><div class="tp-main" id="tp-main">${body}</div><div class="tp-help"><b>${esc(TITLES[ui.page] || "Page")} Help</b>${esc(HELP[ui.page] || "Pomoc dla tej strony nie jest dostępna w emulatorze.")}</div></div></div></div>`;
   }
   function pcHtml() {
     const p = S.pc, st = p.mode === "static";
@@ -572,6 +595,8 @@
     else if (act === "tadd") { ui.routeEdit = -1; ui.err = ""; }
     else if (act === "tedit") { ui.routeEdit = +a.dataset.i; ui.err = ""; }
     else if (act === "tdel") { R.routes.splice(+a.dataset.i, 1); save(); }
+    else if (act === "tena" || act === "tdisa") { R.routes.forEach(r => r.on = act === "tena"); save(); }
+    else if (act === "tdela") { R.routes = []; save(); }
     else if (act === "factory") { S.router = defRouter(); save(); ui.note = "Przywrócono ustawienia fabryczne."; }
     else if (act === "reboot") { ui.note = "Ruter uruchomiony ponownie. Ustawienia zostały zachowane."; }
     else if (act === "pcsave") {
